@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Enums;
+
+use BenSampo\Enum\Enum;
+
+/**
+ * @method static static ADMIN()
+ * @method static static EMPLOYEE()
+ * @method static static CONTRACTOR()
+ * @method static static BUDGET_OFFICER()
+ * @method static static ACCOUNTING_OFFICER()
+ * @method static static TREASURY_OFFICER()
+ */
+final class UserRole extends Enum
+{
+    const ADMIN = "Admin";
+    const EMPLOYEE = "Employee";
+    const CONTRACTOR = "Contractor";
+    const BUDGET_OFFICER = "Budget Officer";
+    const ACCOUNTING_OFFICER = "Accounting Officer";
+    const TREASURY_OFFICER = "Treasury Officer";
+}
