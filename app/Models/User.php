@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Enums\UserRole;
 
 class User extends Authenticatable
 {
@@ -58,5 +59,43 @@ class User extends Authenticatable
         } else {
             return url('media-example/no-image.png');
         }
+    }
+
+    /**
+     * The roles that belong to the user.
+     */
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class);
+    }
+
+    public function isBudgetOfficer()
+    {
+        return $this->isRole(UserRole::BUDGET_OFFICER());
+    }
+
+    public function isAccountingOfficer()
+    {
+        return $this->isRole(UserRole::ACCOUNTING_OFFICER());
+    }
+
+    public function isTreasuryOfficer()
+    {
+        return $this->isRole(UserRole::TREASURY_OFFICER());
+    }
+
+    public function isAdmin()
+    {
+        return $this->isRole(UserRole::ADMIN());
+    }
+
+    public function isEmployee()
+    {
+        return $this->isRole(UserRole::EMPLOYEE());
+    }
+
+    public function isContractor()
+    {
+        return $this->isRole(UserRole::CONTRACTOR());
     }
 }
