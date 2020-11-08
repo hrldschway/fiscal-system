@@ -5,6 +5,7 @@ namespace App\Enums;
 use BenSampo\Enum\Enum;
 
 /**
+ * @method static static SUPER_ADMIN()
  * @method static static ADMIN()
  * @method static static EMPLOYEE()
  * @method static static CONTRACTOR()
@@ -14,6 +15,7 @@ use BenSampo\Enum\Enum;
  */
 final class UserRole extends Enum
 {
+    const SUPER_ADMIN = "Super Admin";
     const ADMIN = "Admin";
     const EMPLOYEE = "Employee";
     const CONTRACTOR = "Contractor";

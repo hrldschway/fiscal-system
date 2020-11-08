@@ -69,6 +69,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class);
     }
 
+    public function isSuperAdmin()
+    {
+        return $this->isRole(UserRole::SUPER_ADMIN());
+    }
+
     public function isBudgetOfficer()
     {
         return $this->isRole(UserRole::BUDGET_OFFICER());
