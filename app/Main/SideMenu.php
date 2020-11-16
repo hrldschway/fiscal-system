@@ -34,9 +34,16 @@ class SideMenu
             ],
             'accounting' => [
                 'icon' => 'inbox',
-                'route_name' => 'accounting.index',
                 'params' => [],
-                'title' => 'Accounting'
+                'title' => 'Accounting',
+                'sub_menu' => [
+                    'employee' => [
+                        'icon' => '',
+                        'route_name' => 'employee.index',
+                        'params' => [],
+                        'title' => 'Employee'
+                    ],
+                ],
             ],
             'treasurer' => [
                 'icon' => 'inbox',
