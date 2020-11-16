@@ -9,6 +9,7 @@ use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
+use App\Http\Controllers\EmployeeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,10 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-center/create', [ResponsibilityCenterController::class, 'create'])->name('responsibility_center.create');
 
     Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
+    Route::get('employee', [EmployeeController::class, 'index'])->name('employee.index');
+    Route::get('employee/show', [EmployeeController::class, 'show'])->name('employee.show');
+    Route::get('employee/create', [EmployeeController::class, 'create'])->name('employee.create');
+
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 
     // Templates
