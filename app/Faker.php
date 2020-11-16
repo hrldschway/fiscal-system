@@ -243,4 +243,22 @@ class Faker
 
         return $acronyms->shuffle();
     }
+
+    public static function fakeAddress()
+    {
+        $address = collect([
+            'Punta Baja', 'Bunog', 'Iraan', 'Canipaan', 'Latud', 'Lansang'
+        ]);
+
+        return $address->shuffle();
+    }
+
+    public static function fakeState()
+    {
+        $state = collect([
+            'Active', 'Inactive'
+        ]);
+
+        return $state->shuffle();
+    }
 }
