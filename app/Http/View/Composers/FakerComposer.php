@@ -33,7 +33,9 @@ class FakerComposer
                 'jobs' => Faker::fakeJobs(),
                 'notification_count' => Faker::fakeNotificationCount(),
                 'foods' => Faker::fakeFoods(),
-                'acronyms' => Faker::fakeAcronyms()
+                'acronyms' => Faker::fakeAcronyms(),
+                'address' => Faker::fakeAddress(),
+                'state' => Faker::fakeState(),
             ];
         }
 
