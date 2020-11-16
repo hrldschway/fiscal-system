@@ -33,7 +33,7 @@
                 <input type="text" class="input w-full border mt-2" placeholder="Input text">
             </div>
             <div class="text-right mt-5">
-                <button type="button" class="button w-24 bg-theme-1 text-white">Save</button>
+                <button type="button" class="button w-24 bg-theme-1 text-white">Create</button>
             </div>
         </div>
         <!-- END: Form Layout -->
