@@ -32,7 +32,7 @@
             <div class="report-box">
                 <div class="box p-5">
                     <div>
-                        <h2 class="text-2xl text-theme-9 font-medium leading-none mt-3">Inventory Details</h2>
+                        <h2 class="text-2xl text-theme-9 font-medium leading-none mt-3">Responsibility Center Details</h2>
                     </div>
                     <table
                         class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
