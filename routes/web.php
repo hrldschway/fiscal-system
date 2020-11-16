@@ -8,6 +8,7 @@ use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ResponsibilityCenterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,7 +33,12 @@ Route::middleware('loggedin')->group(function() {
 Route::middleware('auth')->group(function() {
 
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
+
     Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
+    Route::get('responsibility-center', [ResponsibilityCenterController::class, 'index'])->name('responsibility_center.index');
+    Route::get('responsibility-center/show', [ResponsibilityCenterController::class, 'show'])->name('responsibility_center.show');
+    Route::get('responsibility-center/create', [ResponsibilityCenterController::class, 'create'])->name('responsibility_center.create');
+
     Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 

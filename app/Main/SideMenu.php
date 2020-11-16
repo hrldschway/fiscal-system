@@ -21,9 +21,16 @@ class SideMenu
             ],
             'budget' => [
                 'icon' => 'inbox',
-                'route_name' => 'budget.index',
                 'params' => [],
-                'title' => 'Budget'
+                'title' => 'Budget',
+                'sub_menu' => [
+                    'responsibility-center' => [
+                        'icon' => '',
+                        'route_name' => 'responsibility_center.index',
+                        'params' => [],
+                        'title' => 'Responsibility Center'
+                    ],
+                ],
             ],
             'accounting' => [
                 'icon' => 'inbox',

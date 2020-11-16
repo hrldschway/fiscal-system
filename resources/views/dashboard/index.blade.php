@@ -5,8 +5,8 @@
 @endsection
 
 @section('subcontent')
-    <div class="grid grid-cols-12 gap-6">
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="grid grid-cols-16 ">
+        <div class="col-span-16 xxl:col-span-9 grid grid-cols-12 gap-6">
             <!-- BEGIN: General Report -->
             <div class="col-span-12 mt-8">
                 <div class="intro-y flex items-center h-10">
@@ -20,7 +20,7 @@
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="book" class="report-box__icon text-theme-10"></i>
+                                    <i data-feather="database" class="report-box__icon text-theme-10"></i>
                                     <div class="ml-auto">
                                         <div class="report-box__indicator bg-theme-9 tooltip cursor-pointer" title="33% Higher than last month">
                                             33% <i data-feather="chevron-up" class="w-4 h-4"></i>
@@ -28,7 +28,7 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">30</div>
-                                <div class="text-base text-gray-600 mt-1">Budget</div>
+                                <div class="text-base text-gray-600 mt-1">Stocks</div>
                             </div>
                         </div>
                     </div>
@@ -44,7 +44,7 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">96</div>
-                                <div class="text-base text-gray-600 mt-1">Accounting</div>
+                                <div class="text-base text-gray-600 mt-1">Value</div>
                             </div>
                         </div>
                     </div>
@@ -52,7 +52,7 @@
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="monitor" class="report-box__icon text-theme-12"></i>
+                                    <i data-feather="activity" class="report-box__icon text-theme-12"></i>
                                     <div class="ml-auto">
                                         <div class="report-box__indicator bg-theme-9 tooltip cursor-pointer" title="12% Higher than last month">
                                             12% <i data-feather="chevron-up" class="w-4 h-4"></i>
@@ -60,7 +60,7 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">70</div>
-                                <div class="text-base text-gray-600 mt-1">Treasurer</div>
+                                <div class="text-base text-gray-600 mt-1">In-Progress</div>
                             </div>
                         </div>
                     </div>
@@ -68,10 +68,10 @@
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="database" class="report-box__icon text-theme-9"></i>
+                                    <i data-feather="truck" class="report-box__icon text-theme-9"></i>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">152</div>
-                                <div class="text-base text-gray-600 mt-1">All Transaction</div>
+                                <div class="text-base text-gray-600 mt-1">Delivered</div>
                             </div>
                         </div>
                     </div>
@@ -81,7 +81,7 @@
 
             <!-- BEGIN: Weekly Top Products -->
             <div class="col-span-12 mt-6">
-                <div class="intro-y block sm:flex items-center h-10">
+                <!-- <div class="intro-y block sm:flex items-center h-10">
                     <h2 class="text-lg font-medium truncate mr-5">Payees</h2>
                     <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
                         <button class="button box flex items-center text-gray-700 dark:text-gray-300">
@@ -91,54 +91,28 @@
                             <i data-feather="file-text" class="hidden sm:block w-4 h-4 mr-2"></i> Export to PDF
                         </button>
                     </div>
-                </div>
+                </div> -->
                 <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="whitespace-no-wrap">DOCUMENTS</th>
-                                <th class="whitespace-no-wrap">PAYEE</th>
-                                <th class="text-center whitespace-no-wrap">CATEGORY</th>
-                                <th class="text-center whitespace-no-wrap">STATUS</th>
-                                <th class="text-center whitespace-no-wrap">ACTIONS</th>
+                                <th class="text-center whitespace-no-wrap">Responsibility Center</th>
+                                <th class="text-center whitespace-no-wrap">PPMP</th>
+                                <th class="text-center whitespace-no-wrap">Purchase Request</th>
+                                <th class="text-center whitespace-no-wrap">Purchase Order</th>
+                                <th class="text-center whitespace-no-wrap">Received</th>
+                                <th class="text-center whitespace-no-wrap">Delivered</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (array_slice($fakers, 0, 10) as $faker)
                                 <tr class="intro-x">
-                                    <td class="w-40">
-                                        <div class="flex">
-                                            <div class="w-10 h-10 image-fit zoom-in">
-                                                <img alt="Midone Tailwind HTML Admin Template" class="tooltip rounded-full" src="{{ asset('dist/images/' . $faker['images'][0]) }}" title="Uploaded at {{ $faker['dates'][0] }}">
-                                            </div>
-                                            <div class="w-10 h-10 image-fit zoom-in -ml-5">
-                                                <img alt="Midone Tailwind HTML Admin Template" class="tooltip rounded-full" src="{{ asset('dist/images/' . $faker['images'][1]) }}" title="Uploaded at {{ $faker['dates'][1] }}">
-                                            </div>
-                                            <div class="w-10 h-10 image-fit zoom-in -ml-5">
-                                                <img alt="Midone Tailwind HTML Admin Template" class="tooltip rounded-full" src="{{ asset('dist/images/' . $faker['images'][2]) }}" title="Uploaded at {{ $faker['dates'][2] }}">
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <a href="" class="font-medium whitespace-no-wrap">{{ $faker['users'][0]['name'] }}</a>
-                                        <div class="text-gray-600 text-xs whitespace-no-wrap">{{ $faker['products'][0]['category'] }}</div>
-                                    </td>
                                     <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
-                                    <td class="w-40">
-                                        <div class="flex items-center justify-center {{ $faker['true_false'][0] ? 'text-theme-9' : 'text-theme-6' }}">
-                                            <i data-feather="check-square" class="w-4 h-4 mr-2"></i> {{ $faker['true_false'][0] ? 'In-Progress' : 'Suspended' }}
-                                        </div>
-                                    </td>
-                                    <td class="table-report__action w-56">
-                                        <div class="flex justify-center items-center">
-                                            <a class="flex items-center mr-3" href="">
-                                                <i data-feather="check-square" class="w-4 h-4 mr-1"></i> Edit
-                                            </a>
-                                            <a class="flex items-center text-theme-6" href="">
-                                                <i data-feather="trash-2" class="w-4 h-4 mr-1"></i> Delete
-                                            </a>
-                                        </div>
-                                    </td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
