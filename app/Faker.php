@@ -225,4 +225,22 @@ class Faker
 
         return $foods->shuffle();
     }
+
+    public static function fakeAcronyms()
+    {
+        $acronyms = collect([
+            [ 'name' => 'SBO', 'description' => 'Sanggunian Bayan Office', 'type' => 'Office', 'code' => '1021'],
+            [ 'name' => 'ADMIN', 'description' => 'Administrative Office', 'type' => 'Office', 'code' => '1031'],
+            [ 'name' => 'MTO', 'description' => 'Municipal Tourism Office', 'type' => 'Office', 'code' => '1091'],
+            [ 'name' => 'ACCTG', 'description' => 'Accounting Office', 'type' => 'Office', 'code' => '1081'],
+            [ 'name' => 'ASSESOR', 'description' => 'Assessor Office', 'type' => 'Office', 'code' => '1101'],
+            [ 'name' => 'ENGINEERING', 'description' => 'Engineering Office', 'type' => 'Office', 'code' => '8751'],
+            [ 'name' => 'MO', 'description' => 'Mayors Office', 'type' => 'Office', 'code' => '1011'],
+            [ 'name' => 'MHO', 'description' => 'Municipal Health Office', 'type' => 'Office', 'code' => '4411'],
+            [ 'name' => 'DILG', 'description' => 'Department of Interior and Local Government', 'type' => 'Office', 'code' => '1999'],
+            [ 'name' => 'PNP', 'description' => 'Philippine National Police', 'type' => 'Office', 'code' => '1181'],    
+        ]);
+
+        return $acronyms->shuffle();
+    }
 }
