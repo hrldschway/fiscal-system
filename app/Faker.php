@@ -108,6 +108,11 @@ class Faker
         return collect([0, 1, 1])->random(1);
     }
 
+    public static function fakeYesNo()
+    {
+        return collect(['Yes', 'No'])->shuffle();
+    }
+
     public static function fakeStocks()
     {
         return collect([
@@ -238,7 +243,7 @@ class Faker
             [ 'name' => 'MO', 'description' => 'Mayors Office', 'type' => 'Office', 'code' => '1011'],
             [ 'name' => 'MHO', 'description' => 'Municipal Health Office', 'type' => 'Office', 'code' => '4411'],
             [ 'name' => 'DILG', 'description' => 'Department of Interior and Local Government', 'type' => 'Office', 'code' => '1999'],
-            [ 'name' => 'PNP', 'description' => 'Philippine National Police', 'type' => 'Office', 'code' => '1181'],    
+            [ 'name' => 'PNP', 'description' => 'Philippine National Police', 'type' => 'Office', 'code' => '1181'],
         ]);
 
         return $acronyms->shuffle();
