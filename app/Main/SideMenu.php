@@ -43,6 +43,13 @@ class SideMenu
                         'params' => [],
                         'title' => 'Employee'
                     ],
+
+                    'creditor' => [
+                        'icon' => '',
+                        'route_name' => 'creditor.index',
+                        'params' => [],
+                        'title' => 'Creditor'
+                    ],
                 ],
             ],
             'treasurer' => [
