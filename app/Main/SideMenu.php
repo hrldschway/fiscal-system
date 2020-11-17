@@ -30,6 +30,13 @@ class SideMenu
                         'params' => [],
                         'title' => 'Responsibility Center'
                     ],
+
+                    'obligation-request' => [
+                        'icon' => '',
+                        'route_name' => 'obligation_request.index',
+                        'params' => [],
+                        'title' => 'Obligation Request'
+                    ],
                 ],
             ],
             'accounting' => [
