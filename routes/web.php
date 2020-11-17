@@ -9,6 +9,7 @@ use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
+use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
@@ -42,6 +43,10 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-center', [ResponsibilityCenterController::class, 'index'])->name('responsibility_center.index');
     Route::get('responsibility-center/show', [ResponsibilityCenterController::class, 'show'])->name('responsibility_center.show');
     Route::get('responsibility-center/create', [ResponsibilityCenterController::class, 'create'])->name('responsibility_center.create');
+
+    Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
+    Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
+    Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
 
     Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligation_request.index');
     Route::get('obligation-request/show', [ObligationRequestController::class, 'show'])->name('obligation_request.show');
