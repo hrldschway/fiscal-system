@@ -36,6 +36,8 @@ class FakerComposer
                 'acronyms' => Faker::fakeAcronyms(),
                 'address' => Faker::fakeAddress(),
                 'state' => Faker::fakeState(),
+                'state1' => Faker::fakeState1(),
+                'department' => Faker::fakeDepartment()
             ];
         }
 

@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\CreditorController;
+use App\Http\Controllers\ObligationRequestController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,10 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-center', [ResponsibilityCenterController::class, 'index'])->name('responsibility_center.index');
     Route::get('responsibility-center/show', [ResponsibilityCenterController::class, 'show'])->name('responsibility_center.show');
     Route::get('responsibility-center/create', [ResponsibilityCenterController::class, 'create'])->name('responsibility_center.create');
+
+    Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligation_request.index');
+    Route::get('obligation-request/show', [ObligationRequestController::class, 'show'])->name('obligation_request.show');
+    Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligation_request.create');
 
     Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
     Route::get('employee', [EmployeeController::class, 'index'])->name('employee.index');
