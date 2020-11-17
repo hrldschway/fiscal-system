@@ -261,4 +261,22 @@ class Faker
 
         return $state->shuffle();
     }
+
+    public static function fakeDepartment()
+    {
+        $department = collect([
+            'Budget', 'Accounting', 'Treasury'
+        ]);
+
+        return $department->shuffle();
+    }
+
+    public static function fakeState1()
+    {
+        $state1 = collect([
+            'In Progress', 'Suspended', 'Completed', 'Send Back to Budget', 'Send Back to Accounting', 'Send Back to Treasury'
+        ]);
+
+        return $state1->shuffle();
+    }
 }
