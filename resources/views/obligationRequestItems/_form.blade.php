@@ -9,6 +9,24 @@
                 <label>Responsibility Center</label>
                 <div class="mt-2">
                     <select data-placeholder="Select Responsibility Center" class="tail-select w-full" multiple>
+                        <option value="1">1021</option>
+                        <option value="2">1031</option>
+                        <option value="3">1091</option>
+                        <option value="4">1081</option>
+                        <option value="5">1101</option>
+                        <option value="6">4411</option>
+                        <option value="6">1999</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-3">
+                <label>Particulars</label>
+                <input type="text" class="input w-full border mt-2" placeholder="Particulars">
+            </div>
+            <div class="mt-3">
+                <label>FPP</label>
+                <div class="mt-2">
+                    <select data-placeholder="Select FPP" class="tail-select w-full" multiple>
                         <option value="1">Administrative Office</option>
                         <option value="2">Mayor's Office</option>
                         <option value="3">Sangguniang Bayan Office</option>
@@ -18,14 +36,6 @@
                         <option value="6">Philippine National Police</option>
                     </select>
                 </div>
-            </div>
-            <div class="mt-3">
-                <label>Particulars</label>
-                <input type="text" class="input w-full border mt-2" placeholder="Particulars">
-            </div>
-            <div>
-                <label>FPP</label>
-                <input type="text" class="input w-full border mt-2" placeholder="FPP">
             </div>
             <div>
                 <label>Acount Code</label>
