@@ -49,9 +49,9 @@
                     <tbody>
                         @foreach (array_slice($fakers, 0, 10) as $faker)
                         <tr class="intro-x">
-                            <td class="text-left">{{ $faker['acronyms'][0]['description'] }}</td>
+                            <td class="text-left">{{ $faker['acronyms'][0]['code'] }}</td>
                             <td class="text-center">{{ $faker['products'][0]['name'] }}</td>
-                            <td class="text-center"></td>
+                            <td class="text-center">{{ $faker['acronyms'][0]['description'] }}</td>
                             <td class="text-center">020-{{ $faker['stocks'][0] }}</td>
                             <td class="text-center">{{ number_format($faker['totals'][0],2) }}</td>
                             <td class="flex justify-center">
