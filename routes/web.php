@@ -12,6 +12,7 @@ use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
+use App\Http\Controllers\ObligationRequestItemsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,6 +46,10 @@ Route::middleware('auth')->group(function() {
     Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligation_request.index');
     Route::get('obligation-request/show', [ObligationRequestController::class, 'show'])->name('obligation_request.show');
     Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligation_request.create');
+
+    Route::get('obligation-request-items', [ObligationRequestItemsController::class, 'index'])->name('obligation_request_items.index');
+    Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
+    Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
     Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
     Route::get('employee', [EmployeeController::class, 'index'])->name('employee.index');

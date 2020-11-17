@@ -39,7 +39,9 @@
                         <tr>
                             <th class="text-center whitespace-no-wrap">PAYEE</th>
                             <th class="text-center whitespace-no-wrap">DEPARTMENT</th>
+                            <th class="text-center whitespace-no-wrap">ADDRESS</th>
                             <th class="text-center whitespace-no-wrap">STATE</th>
+                            <th class="text-center whitespace-no-wrap">TOTAL AMOUNT</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
                             
                         </tr>
@@ -49,7 +51,9 @@
                         <tr class="intro-x">
                             <td class="text-left">{{ $faker['users'][0]['name'] }}</td>
                             <td class="text-center">{{ $faker['department'][0] }}</td>
+                            <td class="text-center">{{ $faker['address'][0] }}</td>
                             <td class="text-center">{{ $faker['state1'][0] }}</td>
+                            <td class="text-center">{{ number_format($faker['totals'][0],2) }}</td>
                             <td class="flex justify-center">
                                 <a href="{{ route('obligation_request.show') }}">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
