@@ -10,6 +10,7 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\CreditorController;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +45,10 @@ Route::middleware('auth')->group(function() {
     Route::get('employee', [EmployeeController::class, 'index'])->name('employee.index');
     Route::get('employee/show', [EmployeeController::class, 'show'])->name('employee.show');
     Route::get('employee/create', [EmployeeController::class, 'create'])->name('employee.create');
+
+    Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
+    Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
+    Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 
