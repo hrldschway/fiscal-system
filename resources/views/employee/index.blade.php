@@ -50,9 +50,9 @@
                     <tbody>
                         @foreach (array_slice($fakers, 0, 10) as $faker)
                         <tr class="intro-x">
-                            <td class="text-left">{{ $faker['users'][0]['name'] }}</td>
-                            <td class="text-center">{{ $faker['address'][0] }}</td>
-                            <td class="text-center">090{{$faker['totals'][0].$faker['totals'][1].$faker['totals'][2] }}
+                            <td class="text-left whitespace-no-wrap">{{ $faker['users'][0]['name'] }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $faker['address'][0] }}</td>
+                            <td class="text-center whitespace-no-wrap">090{{$faker['totals'][0].$faker['totals'][1].$faker['totals'][2] }}
                             </td>
                             <td class="text-center">{{ $faker['users'][0]['email'] }}</td>
                             <td class="text-center">200-{{ $faker['stocks'][0] }}</td>

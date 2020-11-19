@@ -4,13 +4,17 @@
 <title>Obligation Request Details</title>
 @endsection
 @section('subcontent')
-<div class="grid grid-cols-16 gap-6">
+
+<div class="intro-y flex mt-8">
+    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Obligation Request Details</h2>
+</div>
+
+<div class="grid grid-cols-16 gap-6 mt-5">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
             <div class="report-box">
                 <div class="box p-5">
-                    <div class="flex flex-row justify-between">
-                        <h2 class="text-2xl text-theme-9 font-medium leading-none mt-3">Obligation Request Details</h2>
+                    <div class="flex justify-end">
                         <a href="{{ route('obligation_request.create') }}">
                             <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                         </a>
@@ -20,11 +24,11 @@
                         <tbody>
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Name</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Name:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-3">
                                         {{ $faker['users'][0]['name'] }}
                                     </h2>
                                     @endforeach
@@ -33,11 +37,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Department</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Department:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-3">
                                         {{ $faker['department'][0] }}
                                     </h2>
                                     @endforeach
@@ -46,11 +50,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Address</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-3">
                                         {{ $faker['address'][0] }}
                                     </h2>
                                     @endforeach
@@ -59,11 +63,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">State</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">State:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-3">
                                         {{ $faker['state1'][0] }}
                                     </h2>
                                     @endforeach
@@ -72,12 +76,12 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Total Amount</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Total Amount:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
-                                         {{ number_format($faker['totals'][0],2) }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-3">
+                                        {{ number_format($faker['totals'][0],2) }}
                                     </h2>
                                     @endforeach
                                 </td>
@@ -107,7 +111,7 @@
                             <th class="text-center whitespace-no-wrap">ACOUNT CODE</th>
                             <th class="text-center whitespace-no-wrap">AMOUNT</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
-                            
+
                         </tr>
                     </thead>
                     <tbody>
@@ -173,5 +177,5 @@
                 </select>
             </div>
         </div>
-</div>
-@endsection
+    </div>
+    @endsection

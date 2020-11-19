@@ -28,14 +28,18 @@
             </div>
         </div>
 
-        <div class="intro-y flex mt-1">
-            <h2 class="text-lg whitespace-no-wrap">Disbursement Voucher Create Form</h2>
+        <div class="intro-y flex mt-3">
+            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Disbursement Voucher Details</h2>
         </div>
 
-        <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
+        <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y mt-1">
             <div class="report-box">
                 <div class="box p-5">
-
+                <div class="flex justify-end">
+                        <a href="{{ route('disbursement_voucher.create') }}">
+                            <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                        </a>
+                    </div>
                     <table
                         class="table table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
                         <tbody>

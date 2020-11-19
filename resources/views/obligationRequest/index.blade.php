@@ -43,7 +43,7 @@
                             <th class="text-center whitespace-no-wrap">STATE</th>
                             <th class="text-center whitespace-no-wrap">TOTAL AMOUNT</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
-                            
+
                         </tr>
                     </thead>
                     <tbody>

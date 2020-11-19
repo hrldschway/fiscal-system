@@ -6,14 +6,14 @@
 
 @section('subcontent')
 <div class="intro-y flex items-center mt-8">
-    <h2 class="text-lg mr-auto">Disbursement Voucher Create Form</h2>
+    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Disbursement Voucher Create Form</h2>
 </div>
 <div class="grid grid-cols-12 gap-6 mt-5">
     <div class="intro-y col-span-12 lg:col-span-6">
         <!-- BEGIN: Form Layout -->
         <div class="intro-y box p-5">
             <div>
-                <label class="text-small text-gray-700">Obligation Request Id</label>
+                <label class="text-small text-gray-700">Obligation Request ID</label>
                 <input type="text" class="input w-full border mt-2" placeholder="Enter ID">
             </div>
             <div class="mt-3">
@@ -25,7 +25,7 @@
                 <input type="number" class="input w-full border mt-2" placeholder="Enter amount">
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-around mt-2">
+            <div class="mt-3">
                 <div class="mt-3">
                     <label class="text-small text-gray-700">Allotment Obligated</label><br>
                     <input data-target="#button-size" class="show-code center input input--switch border-2 mt-2" type="checkbox">
