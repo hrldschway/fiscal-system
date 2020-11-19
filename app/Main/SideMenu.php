@@ -57,6 +57,13 @@ class SideMenu
                         'params' => [],
                         'title' => 'Creditor'
                     ],
+
+                    'disbursementVoucher' => [
+                        'icon' => '',
+                        'route_name' => 'disbursement_voucher.index',
+                        'params' => [],
+                        'title' => 'Disbursement Voucher'
+                    ],
                 ],
             ],
             'treasurer' => [
