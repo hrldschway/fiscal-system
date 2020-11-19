@@ -28,15 +28,15 @@
             <div class="mt-3">
                 <div class="mt-3">
                     <label class="text-small text-gray-700">Allotment Obligated</label><br>
-                    <input data-target="#button-size" class="show-code center input input--switch border-2 mt-2" type="checkbox">
+                    <input data-target="#button-size" class="toggle__line w-10 h-4 bg-gray-400 rounded-full show-code center input input--switch border-2 mt-2" type="checkbox">
                 </div>
                 <div class="mt-3">
                     <label class="text-small text-gray-700">Supporting Document Complete</label><br>
-                    <input data-target="#button-size" class="show-code center input input--switch border-2 mt-2" type="checkbox">
+                    <input data-target="#button-size" class="toggle__line w-10 h-4 bg-gray-400 rounded-full show-code center input input--switch border-2 mt-2" type="checkbox">
                 </div>
                 <div class="mt-3">
                     <label class="text-small text-gray-700">Funds Available</label><br>
-                    <input data-target="#button-size" class="show-code center input input--switch border-2 mt-2" type="checkbox">
+                    <input data-target="#button-size" class="toggle__line w-10 h-4 bg-gray-400 rounded-full show-code center input input--switch border-2 mt-2" type="checkbox">
                 </div>
             </div>
 
