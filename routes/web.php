@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
@@ -60,6 +61,9 @@ Route::middleware('auth')->group(function() {
     Route::get('employee', [EmployeeController::class, 'index'])->name('employee.index');
     Route::get('employee/show', [EmployeeController::class, 'show'])->name('employee.show');
     Route::get('employee/create', [EmployeeController::class, 'create'])->name('employee.create');
+
+    Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
+    Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
     Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');

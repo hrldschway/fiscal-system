@@ -1,15 +1,15 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Responsibility Center</title>
+<title>Disbursement Voucher</title>
 @endsection
 
 @section('subcontent')
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-            <a href=" {{ route('responsibility_center.create') }}">
-                <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Responsibility Center</button>
+            <a href=" {{ route('disbursement_voucher.create') }}">
+                <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Disbursement Voucher</button>
             </a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-gray-700 dark:text-gray-300">

@@ -28,22 +28,28 @@
             </div>
         </div>
 
+        <div class="intro-y flex mt-1">
+            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Responsibility Center Create Form</h2>
+        </div>
+
         <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
             <div class="report-box">
                 <div class="box p-5">
-                    <div>
-                        <h2 class="text-2xl text-theme-9 font-medium leading-none mt-3">Responsibility Center Details</h2>
+                <div class="flex justify-end">
+                        <a href="{{ route('responsibility_center.create') }}">
+                            <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                        </a>
                     </div>
                     <table
                         class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
                         <tbody>
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Code</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Code:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
                                         {{ $faker['acronyms'][0]['code'] }}
                                     </h2>
                                     @endforeach
@@ -52,11 +58,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Type</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Type:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
                                         {{ $faker['acronyms'][0]['type'] }}
                                     </h2>
                                     @endforeach
@@ -65,11 +71,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Acronym</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Acronym:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
                                         {{ $faker['acronyms'][0]['name'] }}
                                     </h2>
                                     @endforeach
@@ -78,11 +84,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-lg text-gray-700 font-medium leading-none mt-3">Description</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Description:</h2>
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-lg font-medium leading-none mt-3">
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
                                         {{ $faker['acronyms'][0]['description'] }}
                                     </h2>
                                     @endforeach
