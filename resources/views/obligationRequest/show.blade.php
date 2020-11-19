@@ -80,11 +80,8 @@
                                 </td>
                                 <td>
                                     @foreach (array_slice($fakers, 0, 1) as $faker)
-<<<<<<< HEAD
                                     <h2 class="text-base text-gray-600 leading-none mt-3">
-=======
                                     <h2 class="text-lg font-medium leading-none mt-3">
->>>>>>> develop
                                         {{ number_format($faker['totals'][0],2) }}
                                     </h2>
                                     @endforeach
@@ -109,37 +106,7 @@
                 </div>
             </div>
         </div>
-        <!-- BEGIN: Weekly Top Products -->
-        <div class="col-span-12 mt-2">
-            <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
-                <table class="table table-report sm:mt-2">
-                    <thead>
-                        <tr>
-                            <th class="text-center whitespace-no-wrap">RESPONSIBLITY CENTER</th>
-                            <th class="text-center whitespace-no-wrap">PARTICULARS</th>
-                            <th class="text-center whitespace-no-wrap">FPP</th>
-                            <th class="text-center whitespace-no-wrap">ACOUNT CODE</th>
-                            <th class="text-center whitespace-no-wrap">AMOUNT</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
 
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (array_slice($fakers, 0, 5) as $faker)
-                        <tr class="intro-x">
-                            <td class="text-center">{{ $faker['acronyms'][0]['code'] }}</td>
-                            <td class="text-center">{{ $faker['products'][0]['name'] }}</td>
-                            <td class="text-center">{{ $faker['acronyms'][0]['description'] }}</td>
-                            <td class="text-center">020-{{ $faker['stocks'][0] }}</td>
-                            <td class="text-center">{{ $faker['totals'][0] }}.00</td>
-                            <td class="flex justify-center">
-                                <a href="#">
-                                    <i data-feather="trash" class="report-box__icon text-theme-11"></i>
-                                </a>
-                            </td>
-                            @endforeach
-                    </tbody>
-                </table>
         <div class="tab-content mt-2">
             <div class="tab-content__pane box p-2 active" id="timeline">
                 <div class="relative w-1/2 m-8">
