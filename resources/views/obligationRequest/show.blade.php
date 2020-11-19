@@ -283,9 +283,5 @@
             </div>
         </div>
     </div>
-<<<<<<< HEAD
-    @endsection
-=======
 </div>
 @endsection
->>>>>>> develop
