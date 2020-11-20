@@ -1,3 +1,10 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+<title>Obligation Request</title>
+@endsection
+
+@section('subcontent')
 <div class="intro-y flex items-center mt-8">
     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Obligation Request Create Form</h2>
 </div>
@@ -43,3 +50,4 @@
 </div>
 <!-- END: Content -->
 </div>
+@endsection
