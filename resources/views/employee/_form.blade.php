@@ -1,3 +1,10 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+<title>Employee</title>
+@endsection
+
+@section('subcontent')
 <div class="intro-y flex items-center mt-8">
     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Employee Create Form</h2>
 </div>
@@ -58,3 +65,4 @@
 </div>
 <!-- END: Content -->
 </div>
+@endsection
