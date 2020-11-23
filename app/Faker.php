@@ -234,16 +234,16 @@ class Faker
     public static function fakeAcronyms()
     {
         $acronyms = collect([
-            [ 'name' => 'SBO', 'description' => 'Sanggunian Bayan Office', 'type' => 'Office', 'code' => '1021'],
-            [ 'name' => 'ADMIN', 'description' => 'Administrative Office', 'type' => 'Office', 'code' => '1031'],
-            [ 'name' => 'MTO', 'description' => 'Municipal Tourism Office', 'type' => 'Office', 'code' => '1091'],
-            [ 'name' => 'ACCTG', 'description' => 'Accounting Office', 'type' => 'Office', 'code' => '1081'],
-            [ 'name' => 'ASSESOR', 'description' => 'Assessor Office', 'type' => 'Office', 'code' => '1101'],
-            [ 'name' => 'ENGINEERING', 'description' => 'Engineering Office', 'type' => 'Office', 'code' => '8751'],
-            [ 'name' => 'MO', 'description' => 'Mayors Office', 'type' => 'Office', 'code' => '1011'],
-            [ 'name' => 'MHO', 'description' => 'Municipal Health Office', 'type' => 'Office', 'code' => '4411'],
-            [ 'name' => 'DILG', 'description' => 'Department of Interior and Local Government', 'type' => 'Office', 'code' => '1999'],
-            [ 'name' => 'PNP', 'description' => 'Philippine National Police', 'type' => 'Office', 'code' => '1181'],
+            [ 'name' => 'SBO', 'description' => 'Office if the Sangguniang Bayan', 'type' => 'Office', 'code' => '1021', 'fpp' => 'Legislative Services'],
+            [ 'name' => 'ADMIN', 'description' => 'Office of the Municipal Administration', 'type' => 'Office', 'code' => '1031', 'fpp' => 'General Administration Services'],
+            [ 'name' => 'COA', 'description' => 'Office of the Auditor', 'type' => 'Office', 'code' => '1111', 'fpp' => 'Auditing Services'],
+            [ 'name' => 'ACCTG', 'description' => 'Office of the Municipal Accountant', 'type' => 'Office', 'code' => '1081', 'fpp' => 'Accounting and Internal Audit Services'],
+            [ 'name' => 'ASSESOR', 'description' => 'Office of the Municipal Assessor', 'type' => 'Office', 'code' => '1101', 'fpp' => 'Appraisal and Assessment Services'],
+            [ 'name' => 'ENGINEERING', 'description' => 'Office of the Municipal Engineering', 'type' => 'Office', 'code' => '8751', 'fpp' => 'Engineering Services'],
+            [ 'name' => 'MO', 'description' => 'Office of the Municipal Mayor', 'type' => 'Office', 'code' => '1011', 'fpp' => 'Administration and Supervision Municipal Affairs'],
+            [ 'name' => 'MHO', 'description' => 'Municipal Health Office', 'type' => 'Office', 'code' => '4411', 'fpp' => 'Health Services'],
+            [ 'name' => 'MBO', 'description' => 'Office of the Municipal Budget Officer', 'type' => 'Office', 'code' => '1999', 'fpp' => 'Budget Management Services'],
+            [ 'name' => 'PNP', 'description' => 'Philippine National Police', 'type' => 'Office', 'code' => '1181', 'fpp' => 'Protective Services'],
         ]);
 
         return $acronyms->shuffle();

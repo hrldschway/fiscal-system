@@ -188,7 +188,7 @@
                                     <tr class="intro-x">
                                         <td class="text-center">{{ $faker['acronyms'][0]['code'] }}</td>
                                         <td class="text-center">{{ $faker['products'][0]['name'] }}</td>
-                                        <td class="text-center">{{ $faker['acronyms'][0]['description'] }}</td>
+                                        <td class="text-center">{{ $faker['acronyms'][0]['fpp'] }}</td>
                                         <td class="text-center">020-{{ $faker['stocks'][0] }}</td>
                                         <td class="text-center">{{ $faker['totals'][0] }}.00</td>
                                         <td class="flex justify-center">
