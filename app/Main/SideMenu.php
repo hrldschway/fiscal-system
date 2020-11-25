@@ -75,7 +75,7 @@ class SideMenu
 
             'user' => [
                 'icon' => 'user',
-                'route_name' => 'users.create',
+                'route_name' => 'users.index',
                 'params' => [],
                 'title' => 'User'
             ]
