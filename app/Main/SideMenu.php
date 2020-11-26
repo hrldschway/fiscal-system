@@ -26,7 +26,7 @@ class SideMenu
                 'sub_menu' => [
                     'responsibility-center' => [
                         'icon' => '',
-                        'route_name' => 'responsibility_center.index',
+                        'route_name' => 'responsibilityCenters.index',
                         'params' => [],
                         'title' => 'Responsibility Center'
                     ],

@@ -8,7 +8,7 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-            <a href=" {{ route('responsibility_center.create') }}">
+            <a href=" {{ route('responsibilityCenters.create') }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Responsibility Center</button>
             </a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
@@ -38,23 +38,32 @@
                     <thead>
                         <tr>
                             <th class="text-center whitespace-no-wrap">CODE</th>
-                            <th class="text-center whitespace-no-wrap">TYPE</th>
+                            <th class="text-center whitespace-no-wrap">TITLE</th>
                             <th class="text-center whitespace-no-wrap">ACRONYM</th>
-                            <th class="text-center whitespace-no-wrap">DESCRIPTION</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-center whitespace-no-wrap">TYPE</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (array_slice($fakers, 0, 10) as $faker)
+                        @foreach ($responsibilityCenters as $responsibilityCenter)
                         <tr class="intro-x">
-                            <td class="text-center">{{ $faker['acronyms'][0]['code'] }}</td>
-                            <td class="text-center">{{ $faker['acronyms'][0]['type'] }}</td>
-                            <td class="text-center">{{ $faker['acronyms'][0]['name'] }}</td>
-                            <td class="text-center">{{ $faker['acronyms'][0]['description'] }}</td>
+                            <td class="text-center">{{ $responsibilityCenter->code }}</td>
+                            <td class="text-center">{{ $responsibilityCenter->title }}</td>
+                            <td class="text-center">{{ $responsibilityCenter->acronym }}</td>
+                            <td class="text-center">{{ $responsibilityCenter->type }}</td>
                             <td class="flex justify-center">
-                                    <a href="{{ route('responsibility_center.show') }}">
+                                    <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}">
+                                        <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                    </a>
+                                    <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}">
                                         <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                     </a>
+                                    <form action="{{ route('responsibilityCenters.destroy', $responsibilityCenter->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit">
+                                            <i data-feather="trash" class="report-box__icon text-theme-11"></i>
+                                        </button>
+                                    </form>
                                 </td>
                         @endforeach
                     </tbody>

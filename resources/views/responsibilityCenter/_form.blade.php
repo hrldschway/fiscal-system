@@ -1,53 +1,44 @@
-@extends('../layout/' . $layout)
+    <!-- BEGIN: Form Layout -->
+    <div class="intro-y box p-5">
+        <div>
+            <label class="text-small text-gray-700">Code</label>
+            <input type="text" id="code" name="code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" class="input w-full border mt-2" placeholder="Input text">
+        </div>
+        @error('code')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
 
-@section('subhead')
-<title>Responsibility Center</title>
-@endsection
+        <div class="mt-3">
+            <label class="text-small text-gray-700">Title</label>
+            <input type="text" id="title" name="title" value="{{ old('title', $responsibilityCenter->title ?? null) }}" class="input w-full border mt-2" placeholder="Input text">
+        </div>
+        @error('title')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
 
-@section('subcontent')
-<div class="intro-y flex items-center mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Responsibility Center Create Form</h2>
-</div>
-<div class="grid grid-cols-12 gap-6 mt-5">
-    <div class="intro-y col-span-12 lg:col-span-6">
-        <!-- BEGIN: Form Layout -->
-        <div class="intro-y box p-5">
-            <div>
-                <label class="text-small text-gray-700">Code</label>
-                <input type="text" class="input w-full border mt-2" placeholder="Input text">
-            </div>
-            <div class="mt-3">
-                <label class="text-small text-gray-700">Type</label>
-                <div class="mt-2">
-                    <select data-placeholder="Select type" class="tail-select w-full">
-                        <option disabled selected>Select type</option>
-                        <option value="1">Local Projects</option>
-                        <option value="2">Non Office</option>
-                        <option value="3">Central</option>
-                        <option value="4">Regional</option>
-                        <option value="5">Sector</option>
-                        <option value="6">Office</option>
-                        <option value="7">Division</option>
-                        <option value="8">Cluster</option>
-                    </select>
-                </div>
-            </div>
-            <div class="mt-3">
-                <label class="text-small text-gray-700">Acronym</label>
-                <input type="text" class="input w-full border mt-2" placeholder="Input text">
-            </div>
-            <div class="mt-3">
-                <label class="text-small text-gray-700">Description</label>
-                <input type="text" class="input w-full border mt-2" placeholder="Input text">
-            </div>
-            <div class="text-right mt-5">
-                <a href="{{ route('responsibility_center.index') }}" type="button" class="button w-24 bg-theme-1 text-white">Create</a>
+        <div class="mt-3">
+            <label class="text-small text-gray-700">Acronym</label>
+            <input type="text" id="acronym" name="acronym" value="{{ old('acronym', $responsibilityCenter->acronym ?? null) }}" class="input w-full border mt-2" placeholder="Input text">
+        </div>
+        @error('acronym')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
+
+        <div class="mt-3">
+            <label class="text-small text-gray-700">Type</label>
+            <div class="mt-2">
+                <select data-placeholder="Select type" value="{{ old('type', $responsibilityCenter->type ?? null) }}" id="type" name="type" class="tail-select w-full">
+                   @foreach ($responsibilityCenterTypes as $responsibilityCenterType)
+                        <option value="{{ $responsibilityCenterType }}" {{ (isset($responsibilityCenter) && $responsibilityCenter->type == $responsibilityCenterType ? 'selected' : null) }}>{{ ucwords($responsibilityCenterType) }}</option>
+                   @endforeach
+                </select>
             </div>
         </div>
-        <!-- END: Form Layout -->
+        @error('type')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
+
+
     </div>
-</div>
-</div>
-<!-- END: Content -->
-</div>
-@endsection
+    <!-- END: Form Layout -->
+

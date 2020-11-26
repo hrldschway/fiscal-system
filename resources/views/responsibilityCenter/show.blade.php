@@ -36,7 +36,7 @@
             <div class="report-box">
                 <div class="box p-5">
                 <div class="flex justify-end">
-                        <a href="{{ route('responsibility_center.create') }}">
+                        <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}">
                             <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                         </a>
                     </div>
@@ -48,24 +48,20 @@
                                     <h2 class="text-base text-gray-700 leading-none mt-1">Code:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $faker['acronyms'][0]['code'] }}
+                                        {{ $responsibilityCenter->code }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-1">Type:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Title:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $faker['acronyms'][0]['type'] }}
+                                        {{ $responsibilityCenter->title }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
@@ -74,24 +70,20 @@
                                     <h2 class="text-base text-gray-700 leading-none mt-1">Acronym:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $faker['acronyms'][0]['name'] }}
+                                        {{ $responsibilityCenter->acronym }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-1">Description:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Type:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $faker['acronyms'][0]['description'] }}
+                                        {{ $responsibilityCenter->type }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
                         </tbody>
