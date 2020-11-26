@@ -15,12 +15,11 @@ class CreateResponsibilityCentersTable extends Migration
     {
         Schema::create('responsibility_centers', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
-
             $table->string('code');
             $table->string('title');
             $table->string('acronym');
             $table->string('type')->nullable();
+            $table->timestamps();
         });
     }
 
