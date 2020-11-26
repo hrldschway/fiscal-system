@@ -15,6 +15,9 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\UserController;
+use App\Models\User;
+use Illuminate\Foundation\Auth\User as AuthUser;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +47,13 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-center', [ResponsibilityCenterController::class, 'index'])->name('responsibility_center.index');
     Route::get('responsibility-center/show', [ResponsibilityCenterController::class, 'show'])->name('responsibility_center.show');
     Route::get('responsibility-center/create', [ResponsibilityCenterController::class, 'create'])->name('responsibility_center.create');
+
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');

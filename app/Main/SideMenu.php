@@ -71,6 +71,13 @@ class SideMenu
                 'route_name' => 'treasurer.index',
                 'params' => [],
                 'title' => 'Treasurer'
+            ],
+
+            'user' => [
+                'icon' => 'user',
+                'route_name' => 'users.index',
+                'params' => [],
+                'title' => 'User'
             ]
         ];
     }
