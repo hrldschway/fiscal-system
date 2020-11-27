@@ -46,7 +46,7 @@ class SideMenu
                 'sub_menu' => [
                     'employee' => [
                         'icon' => '',
-                        'route_name' => 'employee.index',
+                        'route_name' => 'employees.index',
                         'params' => [],
                         'title' => 'Employee'
                     ],
