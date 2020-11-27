@@ -8,7 +8,7 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-            <a href=" {{ route('employee.create') }}">
+            <a href=" {{ route('employees.create') }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Employee</button>
             </a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
@@ -37,34 +37,38 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
+                            <th class="text-center whitespace-no-wrap">EMPLOYEE NUMBER</th>
                             <th class="text-center whitespace-no-wrap">NAME</th>
-                            <th class="text-center whitespace-no-wrap">ADDRESS</th>
                             <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
                             <th class="text-center whitespace-no-wrap">EMAIL</th>
-                            <th class="text-center whitespace-no-wrap">EMPLOYEE ID</th>
-                            <th class="text-center whitespace-no-wrap">RESPONSIBILITY CENTER</th>
-                            <th class="text-center whitespace-no-wrap">STATE</th>
+                            <th class="text-center whitespace-no-wrap">JOB TITLE</th>
+                            <th class="text-center whitespace-no-wrap">JOB STATE</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (array_slice($fakers, 0, 10) as $faker)
+                        @foreach ($employees as $employee)
                         <tr class="intro-x">
-                            <td class="text-left whitespace-no-wrap">{{ $faker['users'][0]['name'] }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $faker['address'][0] }}</td>
-                            <td class="text-center whitespace-no-wrap">090{{$faker['totals'][0].$faker['totals'][1].$faker['totals'][2] }}
-                            </td>
-                            <td class="text-center">{{ $faker['users'][0]['email'] }}</td>
-                            <td class="text-center">200-{{ $faker['stocks'][0] }}</td>
-                            <td class="text-center">{{ $faker['acronyms'][0]['name'] }}</td>
-                            <td class="text-center">{{ $faker['state'][0] }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->employee_number }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $employee->name }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $employee->contact_number }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $employee->email }}</td>
+                            <td class="text-center whitespace-no-wrap">200-{{ $employee->job_title }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $employee->job_state }}</td>
                             <td class="flex justify-center">
-                                <a href="{{ route('employee.show') }}">
+                                <a href="{{ route('employees.edit', $employee->id) }}">
+                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                </a>
+                                <a href="{{ route('employees.show', $employee->id) }}">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                 </a>
-                                <a href="#">
-                                    <i data-feather="trash" class="report-box__icon text-theme-11"></i>
-                                </a>
+                                <form action="{{ route('employees.destroy', $employee->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit">
+                                        <i data-feather="trash" class="report-box__icon text-theme-11"></i>
+                                    </button>
+                                </form>
                             </td>
                             @endforeach
                     </tbody>
