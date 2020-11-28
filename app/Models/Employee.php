@@ -32,4 +32,9 @@ class Employee extends Model
         'job_state' => JobState::class,
         'grade' => Grade::class
     ];
+
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
+    }
 }
