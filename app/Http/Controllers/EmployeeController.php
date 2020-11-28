@@ -21,9 +21,9 @@ class EmployeeController extends Controller
         return view('employee.index', compact('employees'));
     }
 
-    public function show()
+    public function show(Employee $employee)
     {
-        return view('employee/show');
+        return view('employee.show', compact('employee'));
     }
 
     public function create()
@@ -44,12 +44,33 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index');
     }
 
-    public function update()
+    public function edit(Employee $employee)
     {
+        $genders = array_values(Gender::asArray());
+        $jobStates = array_values(JobState::asArray());
+        $grades = array_values(Grade::asArray());
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'title');
 
+        return view('employee.edit', compact('employee', 'genders', 'jobStates', 'grades', 'responsibilityCenters'));
     }
 
-    public function destroy(){
+    public function update(EmployeeRequest $request, Employee $employee)
+    {
+        $employee->fill(collect($request->validated())->except('password')->toArray());
+        if($request->password) {
+            $employee->password = $request->password;
+        }
 
+        $employee->save();
+
+        return redirect()->route('employees.index');
     }
+
+    public function destroy(Employee $employee)
+    {
+        $employee->delete();
+
+        return redirect()->route('employees.index');
+    }
+    
 }
