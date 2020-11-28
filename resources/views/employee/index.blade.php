@@ -43,6 +43,7 @@
                             <th class="text-center whitespace-no-wrap">EMAIL</th>
                             <th class="text-center whitespace-no-wrap">JOB TITLE</th>
                             <th class="text-center whitespace-no-wrap">JOB STATE</th>
+                            <th class="text-center whitespace-no-wrap">OFFICE</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
@@ -53,8 +54,9 @@
                             <td class="text-center whitespace-no-wrap">{{ $employee->name }}</td>
                             <td class="text-center whitespace-no-wrap">{{ $employee->contact_number }}</td>
                             <td class="text-center whitespace-no-wrap">{{ $employee->email }}</td>
-                            <td class="text-center whitespace-no-wrap">200-{{ $employee->job_title }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $employee->job_title }}</td>
                             <td class="text-center whitespace-no-wrap">{{ $employee->job_state }}</td>
+                            <td class="text-center whitespace-no-wrap">{{ $employee->responsibilityCenter->title }}</td>
                             <td class="flex justify-center">
                                 <a href="{{ route('employees.edit', $employee->id) }}">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
