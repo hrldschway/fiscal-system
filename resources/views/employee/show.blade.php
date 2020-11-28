@@ -14,7 +14,7 @@
             <div class="report-box">
                 <div class="box p-5">
                     <div class="flex flex-row justify-end">
-                        <a href="{{ route('employee.create') }}">
+                        <a href="{{ route('employees.edit', $employee->id) }}">
                             <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                         </a>
                     </div>
@@ -23,40 +23,23 @@
                         <tbody>
                             <tr>
                                 <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Employee Number:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->employee_number }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
                                     <h2 class="text-base text-gray-700 leading-none mt-3">Name:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['users'][0]['name'] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->name }}
                                     </h2>
-                                    @endforeach
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
-                                </td>
-                                <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['address'][0] }}
-                                    </h2>
-                                    @endforeach
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Contact Number:</h2>
-                                </td>
-                                <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        090{{$faker['totals'][0].$faker['totals'][1].$faker['totals'][2] }}
-                                    </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
@@ -65,51 +48,97 @@
                                     <h2 class="text-base text-gray-700 leading-none mt-3">Email:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['users'][0]['email'] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->email }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Employee ID:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Contact Number:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        200-{{ $faker['stocks'][0] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->contact_number }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Responsibility
-                                        Center:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['acronyms'][0]['name'] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->address }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">State:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Gender:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['state'][0] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->gender }}
                                     </h2>
-                                    @endforeach
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Job Title:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->job_title }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Job Description:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->job_description }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Job State:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->job_state }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Grade:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->grade }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->responsibilityCenter->title }}
+                                    </h2>
                                 </td>
                             </tr>
                         </tbody>

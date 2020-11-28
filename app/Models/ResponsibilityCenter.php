@@ -21,4 +21,9 @@ class ResponsibilityCenter extends Model
     protected $enumCasts = [
         'type' => ResponsibilityCenterType::class,
     ]; 
+
+    public function employee()
+    {
+        return $this->hasOne(Employee::class);
+    }
 }
