@@ -17,6 +17,7 @@ class CreateCreditorsTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('address');
+            $table->string('tin');
             $table->string('contact_number');
             $table->string('representative_number')->nullable();
             $table->timestamps();
