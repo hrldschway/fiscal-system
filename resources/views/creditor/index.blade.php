@@ -8,7 +8,7 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-            <a href=" {{ route('creditor.create') }}">
+            <a href=" {{ route('creditors.create') }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Creditor</button>
             </a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
@@ -41,26 +41,30 @@
                             <th class="text-center whitespace-no-wrap">ADDRESS</th>
                             <th class="text-center whitespace-no-wrap">TIN</th>
                             <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
-                            <th class="text-center whitespace-no-wrap">EMAIL</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (array_slice($fakers, 0, 10) as $faker)
+                        @foreach ($creditors as $creditor)
                         <tr class="intro-x">
-                            <td class="text-left">{{ $faker['users'][0]['name'] }}</td>
-                            <td class="text-center">{{ $faker['address'][0] }}</td>
-                            <td class="text-center">010-{{ $faker['stocks'][0] }}</td>
-                            <td class="text-center">090{{$faker['totals'][0].$faker['totals'][1].$faker['totals'][2] }}
-                            </td>
-                            <td class="text-center">{{ $faker['users'][0]['email'] }}</td>
+                            <td class="text-left">{{ $creditor->name }}</td>
+                            <td class="text-center">{{ $creditor->address }}</td>
+                            <td class="text-center">{{ $creditor->tin }}</td>
+                            <td class="text-center">{{ $creditor->contact_number }}</td>
                             <td class="flex justify-center">
-                                <a href="{{ route('creditor.show') }}">
+                                <a href="{{ route('creditors.edit', $creditor->id) }}">
+                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                </a>
+                                <a href="{{ route('creditors.show', $creditor->id) }}">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                 </a>
-                                <a href="#">
-                                    <i data-feather="trash" class="report-box__icon text-theme-11"></i>
-                                </a>
+                                <form action="{{ route('creditors.destroy', $creditor->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit">
+                                        <i data-feather="trash" class="report-box__icon text-theme-11"></i>
+                                    </button>
+                                </form>
                             </td>
                             @endforeach
                     </tbody>
