@@ -14,7 +14,7 @@
             <div class="report-box">
                 <div class="box p-5">
                     <div class="flex flex-row justify-end">
-                        <a href="{{ route('creditor.create') }}">
+                        <a href="{{ route('creditors.edit', $creditor->id) }}">
                             <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                         </a>
                     </div>
@@ -26,11 +26,9 @@
                                     <h2 class="text-base text-gray-700 leading-none mt-3">Name:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['users'][0]['name'] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $creditor->name }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
@@ -39,24 +37,20 @@
                                     <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['address'][0] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $creditor->address }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Employee ID:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">TIN:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        010-{{ $faker['stocks'][0] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $creditor->tin }}
                                     </h2>
-                                    @endforeach
                                 </td>
                             </tr>
 
@@ -65,24 +59,9 @@
                                     <h2 class="text-base text-gray-700 leading-none mt-3">Contact Number:</h2>
                                 </td>
                                 <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        090{{$faker['totals'][0].$faker['totals'][1].$faker['totals'][2] }}
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $creditor->contact_number }}
                                     </h2>
-                                    @endforeach
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Email:</h2>
-                                </td>
-                                <td>
-                                    @foreach (array_slice($fakers, 0, 1) as $faker)
-                                    <h2 class="text-base text-gray-600 leading-none mt-3">
-                                        {{ $faker['users'][0]['email'] }}
-                                    </h2>
-                                    @endforeach
                                 </td>
                             </tr>
                         </tbody>

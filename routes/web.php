@@ -68,6 +68,14 @@ Route::middleware('auth')->group(function() {
     Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
     Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
 
+    Route::get('creditors', [CreditorController::class, 'index'])->name('creditors.index');
+    Route::get('creditors/create', [CreditorController::class, 'create'])->name('creditors.create');
+    Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('creditors.show');
+    Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('creditors.edit');
+    Route::post('creditors', [CreditorController::class, 'store'])->name('creditors.store');
+    Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
+    Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->name('creditors.destroy');
+
 
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
