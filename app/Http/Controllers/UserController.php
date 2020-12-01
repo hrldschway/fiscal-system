@@ -16,6 +16,7 @@ class UserController extends Controller
     public function index()
     {
         $users = User::all()->sortByDesc('id');
+        $users = User::paginate(3);
 
         return view('user.index', compact('users'));
     }

@@ -17,6 +17,7 @@ class EmployeeController extends Controller
     public function index()
     {
         $employees = Employee::all()->sortByDesc('id');
+        $employees = Employee::paginate(3);
 
         return view('employee.index', compact('employees'));
     }
