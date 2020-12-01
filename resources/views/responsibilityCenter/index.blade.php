@@ -41,6 +41,7 @@
                             <th class="text-center whitespace-no-wrap">TITLE</th>
                             <th class="text-center whitespace-no-wrap">ACRONYM</th>
                             <th class="text-center whitespace-no-wrap">TYPE</th>
+                            <th class="text-center whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
