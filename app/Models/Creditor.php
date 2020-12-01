@@ -12,6 +12,7 @@ class Creditor extends Model
     protected $fillable = [
         'name',
         'address',
+        'tin',
         'contact_number',
         'representative_name'
     ];
