@@ -11,7 +11,7 @@ class CreditorController extends Controller
     public function index()
     {
         $creditors = Creditor::all()->sortByDesc('id');
-        $creditors = Creditor::paginate(3);
+        $creditors = Creditor::paginate(15);
 
         return view('creditor.index', compact('creditors'));
     }

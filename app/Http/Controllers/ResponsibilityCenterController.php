@@ -12,7 +12,7 @@ class ResponsibilityCenterController extends Controller
     public function index()
     {
         $responsibilityCenters = ResponsibilityCenter::all()->sortByDesc('id');
-        $responsibilityCenters = ResponsibilityCenter::paginate(3);
+        $responsibilityCenters = ResponsibilityCenter::paginate(15);
 
         return view('responsibilityCenter.index', compact('responsibilityCenters'));
     }
