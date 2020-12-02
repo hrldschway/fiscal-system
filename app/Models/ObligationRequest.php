@@ -16,9 +16,9 @@ class ObligationRequest extends Model
         'total_amount'
     ];
 
-    public function payees()
+    public function payable()
     {
-        return $this->morphedByMany(Payee::class, 'payables');
+        return $this->morphTo();
     }
 
 }
