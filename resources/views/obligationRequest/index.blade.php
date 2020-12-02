@@ -8,7 +8,7 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-            <a href=" {{ route('obligation_request.create') }}">
+            <a href=" {{ route('obligationRequests.create') }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Obligation Request</button>
             </a>
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
@@ -38,78 +38,43 @@
                     <thead>
                         <tr>
                             <th class="text-center whitespace-no-wrap">PAYEE</th>
-                            <th class="text-center whitespace-no-wrap">DEPARTMENT</th>
+                            <th class="text-center whitespace-no-wrap">OFFICE</th>
                             <th class="text-center whitespace-no-wrap">ADDRESS</th>
-                            <th class="text-center whitespace-no-wrap">STATE</th>
                             <th class="text-center whitespace-no-wrap">TOTAL AMOUNT</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
 
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (array_slice($fakers, 0, 10) as $faker)
+                        @foreach ($obligationRequests as $obligationRequest)
                         <tr class="intro-x">
-                            <td class="text-left">{{ $faker['users'][0]['name'] }}</td>
-                            <td class="text-center">{{ $faker['department'][0] }}</td>
-                            <td class="text-center">{{ $faker['address'][0] }}</td>
-                            <td class="text-center">{{ $faker['state1'][0] }}</td>
-                            <td class="text-center">{{ number_format($faker['totals'][0],2) }}</td>
+                            <td class="text-left">{{ $obligationRequest->payable->name }}</td>
+                            <td class="text-center">{{ $obligationRequest->office }}</td>
+                            <td class="text-center">{{ $obligationRequest->address }}</td>
+                            <td class="text-center">{{ $obligationRequest->total_amount }}</td>
                             <td class="flex justify-center">
-                                <a href="{{ route('obligation_request.show') }}">
+                                <a href="{{ route('obligationRequests.edit', $obligationRequest->id) }}">
+                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                </a>
+                                <a href="{{ route('obligationRequests.show', $obligationRequest->id) }}">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                 </a>
-                                <a href="#">
-                                    <i data-feather="trash" class="report-box__icon text-theme-11"></i>
-                                </a>
+                                <form action="{{ route('obligationRequests.destroy', $obligationRequest->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit">
+                                        <i data-feather="trash" class="report-box__icon text-theme-11"></i>
+                                    </button>
+                                </form>
                             </td>
                             @endforeach
                     </tbody>
                 </table>
             </div>
-            <div class="intro-y flex flex-wrap sm:flex-row sm:flex-no-wrap items-center mt-3">
-                <ul class="pagination">
-                    <li>
-                        <a class="pagination__link" href="">
-                            <i class="w-4 h-4" data-feather="chevrons-left"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">
-                            <i class="w-4 h-4" data-feather="chevron-left"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">...</a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">1</a>
-                    </li>
-                    <li>
-                        <a class="pagination__link pagination__link--active" href="">2</a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">3</a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">...</a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">
-                            <i class="w-4 h-4" data-feather="chevron-right"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="pagination__link" href="">
-                            <i class="w-4 h-4" data-feather="chevrons-right"></i>
-                        </a>
-                    </li>
-                </ul>
-                <select class="w-20 input box mt-3 sm:mt-0">
-                    <option>10</option>
-                    <option>25</option>
-                    <option>35</option>
-                    <option>50</option>
-                </select>
+            @if(method_exists($obligationRequests, 'links'))
+            <div class="flex  flex-start">
+                {{ $obligationRequests->links() }}
             </div>
+            @endif
         </div>
         @endsection
