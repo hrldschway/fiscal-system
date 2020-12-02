@@ -18,6 +18,7 @@ class CreateObligationRequestsTable extends Migration
             $table->string('office');
             $table->string('address');
             $table->string('total_amount');
+            $table->morphs('payable');
             $table->timestamps();
         });
     }
