@@ -1,53 +1,53 @@
-@extends('../layout/' . $layout)
-
-@section('subhead')
-<title>Obligation Request</title>
-@endsection
-
-@section('subcontent')
-<div class="intro-y flex items-center mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Obligation Request Create Form</h2>
-</div>
-<div class="grid grid-cols-12 gap-6 mt-5">
-    <div class="intro-y col-span-12 lg:col-span-6">
         <!-- BEGIN: Form Layout -->
         <div class="intro-y box p-5">
-            <div>
-                <label class="text-small text-gray-700">Name</label>
-                <input type="text" class="input w-full border mt-2" placeholder="Complete Name">
-            </div>
             <div class="mt-3">
-                <label class="text-small text-gray-700">Department</label>
+                <label class="text-small text-gray-700">Payee</label>
                 <div class="mt-2">
-                    <select data-placeholder="Select Department" class="tail-select w-full">
-                        <option disabled selected>Select department</option>
-                        <option value="1">Budget</option>
-                        <option value="2">Accounting</option>
-                        <option value="3">Treasury</option>
-                    </select>
-                </div>
-            <div class="mt-3">
-                <label class="text-small text-gray-700">State</label>
-                <div class="mt-2">
-                    <select data-placeholder="Select State" class="tail-select w-full">
-                    <option disabled selected>Select state</option>
-                        <option value="1">In Progress</option>
-                        <option value="2">Suspended</option>
-                        <option value="3">Completed</option>
-                        <option value="4">Send Back to Budget</option>
-                        <option value="5">Send Back to Accounting </option>
-                        <option value="6">Send Back to Treasury</option>
+                    <select data-placeholder="Select grade" id="payable" name="payable"
+                     class="tail-select w-full @error('payable') is-invalid @enderror"
+                      value="{{ old('payee', $obligationRequest->payable ?? null) }}">
+                        @foreach ($payees as $payeeType => $values)
+                            <optgroup label="{{ Str::ucfirst($payeeType) }}">
+                                @foreach($values as $payee)
+                                    <option value="{{ Str::ucfirst(Str::singular($payeeType)) . ' - ' . $payee->id }}" {{ (isset($obligationRequest) && $obligationRequest->payable_id == $payee->id ? 'selected' : null) }}>
+                                        {{ ucwords($payee->name) }}
+                                    </option>
+                                @endforeach
+                            </optgroup>
+                       @endforeach
                     </select>
                 </div>
             </div>
-            <div class="text-right mt-5">
-                <a href="{{ route('obligation_request.index') }}" type="button" class="button w-24 bg-theme-1 text-white">Create</a>
+            @error('payable')
+            <div style="color: red;">{{ $message }}</div>
+            @enderror
+
+            <div class="mt-4">
+                <label class="text-small text-gray-700">Office</label>
+                <input type="text" id="office" name="office" class="input w-full border mt-2" 
+                value="{{ old('office', $obligationRequest->office ?? null) }}" placeholder="Enter office">
             </div>
+            @error('office')
+            <div style="color: red;">{{ $message }}</div>
+            @enderror
+
+            <div class="mt-4">
+                <label class="text-small text-gray-700">Address</label>
+                <input type="text" id="address" name="address" class="input w-full border mt-2" 
+                value="{{ old('address', $obligationRequest->address ?? null) }}" placeholder="Enter address">
+            </div>
+            @error('address')
+            <div style="color: red;">{{ $message }}</div>
+            @enderror
+
+            <div class="mt-4">
+                <label class="text-small text-gray-700">Total Amount</label>
+                <input type="text" id="total_amount" name="total_amount" class="input w-full border mt-2" 
+                value="{{ old('total_amount', $obligationRequest->total_amount ?? null) }}" placeholder="Enter total amount">
+            </div>
+            @error('total_amount')
+            <div style="color: red;">{{ $message }}</div>
+            @enderror
         </div>
         <!-- END: Form Layout -->
-    </div>
-</div>
-</div>
-<!-- END: Content -->
-</div>
-@endsection
+
