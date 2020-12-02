@@ -15,10 +15,10 @@ class CreateObligationRequestsTable extends Migration
     {
         Schema::create('obligation_requests', function (Blueprint $table) {
             $table->id();
+            $table->morphs('payable');
             $table->string('office');
             $table->string('address');
             $table->string('total_amount');
-            $table->morphs('payable');
             $table->timestamps();
         });
     }
