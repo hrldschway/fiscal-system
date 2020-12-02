@@ -16,4 +16,14 @@ class Creditor extends Model
         'contact_number',
         'representative_name'
     ];
+
+    /**
+     * Get all of the obligation request for the creditor.
+     * 
+     * @return object|null
+     */
+    public function obligationRequests()
+    {
+        return $this->morphMany(ObligationRequest::class, 'payable');
+    }
 }
