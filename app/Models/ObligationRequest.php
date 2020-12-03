@@ -13,7 +13,9 @@ class ObligationRequest extends Model
     protected $fillable = [
         'office',
         'address',
-        'total_amount'
+        'total_amount',
+        'payable_id',
+        'payable_type',
     ];
 
     public function payable()

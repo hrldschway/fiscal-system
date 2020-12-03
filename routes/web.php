@@ -16,6 +16,7 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
+use App\Models\ObligationRequest;
 use App\Models\User;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
@@ -81,9 +82,13 @@ Route::middleware('auth')->group(function() {
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
 
-    Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligation_request.index');
-    Route::get('obligation-request/show', [ObligationRequestController::class, 'show'])->name('obligation_request.show');
-    Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligation_request.create');
+    Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligationRequests.index');
+    Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligationRequests.create');
+    Route::get('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'show'])->name('obligationRequests.show');
+    Route::post('obligation-request', [ObligationRequestController::class, 'store'])->name('obligationRequests.store');
+    Route::put('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'update'])->name('obligationRequests.update');
+    Route::get('obligation-request/{obligationRequest}/edit', [ObligationRequestController::class, 'edit'])->name('obligationRequests.edit');
+    Route::delete('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'destroy'])->name('obligationRequests.destroy');
 
     Route::get('obligation-request-items', [ObligationRequestItemsController::class, 'index'])->name('obligation_request_items.index');
     Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');

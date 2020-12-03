@@ -24,7 +24,7 @@ class ObligationRequestRequest extends FormRequest
     public function rules()
     {
         return [
-            'payee' => ['bail', 'required'],
+            'payable' => ['bail', 'required'],
             'office' => ['bail', 'required'],
             'address' => ['bail', 'required'],
             'total_amount' => ['required']

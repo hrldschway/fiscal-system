@@ -33,7 +33,7 @@ class SideMenu
 
                     'obligation-request' => [
                         'icon' => '',
-                        'route_name' => 'obligation_request.index',
+                        'route_name' => 'obligationRequests.index',
                         'params' => [],
                         'title' => 'Obligation Request'
                     ],
