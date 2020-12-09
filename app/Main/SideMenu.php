@@ -44,6 +44,12 @@ class SideMenu
                 'params' => [],
                 'title' => 'Accounting',
                 'sub_menu' => [
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'accounting.index',
+                        'params' => [],
+                        'title' => 'Accounting Board'
+                    ],
                     'employee' => [
                         'icon' => '',
                         'route_name' => 'employees.index',

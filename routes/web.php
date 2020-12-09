@@ -1,6 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\ResponsibilityCenter;
+use App\Models\Employee;
+use App\Models\Creditor;
+use App\Models\ObligationRequest;
+use App\Models\User;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
@@ -16,9 +21,6 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
-use App\Models\ObligationRequest;
-use App\Models\User;
-use Illuminate\Foundation\Auth\User as AuthUser;
 
 /*
 |--------------------------------------------------------------------------
@@ -95,6 +97,7 @@ Route::middleware('auth')->group(function() {
     Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
     Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
+    Route::get('accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');

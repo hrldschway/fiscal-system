@@ -38,7 +38,8 @@ class FakerComposer
                 'state' => Faker::fakeState(),
                 'state1' => Faker::fakeState1(),
                 'department' => Faker::fakeDepartment(),
-                'yesNo' => Faker::fakeYesNo()
+                'yesNo' => Faker::fakeYesNo(),
+                'transaction' => Faker::fakeTransaction(),
             ];
         }
 

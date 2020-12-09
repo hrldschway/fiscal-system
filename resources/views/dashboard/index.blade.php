@@ -5,8 +5,8 @@
 @endsection
 
 @section('subcontent')
-    <div class="grid grid-cols-16 ">
-        <div class="col-span-16 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="grid grid-cols-12 gap-6">
+        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <!-- BEGIN: General Report -->
             <div class="col-span-12 mt-8">
                 <div class="intro-y flex items-center h-10">
@@ -20,7 +20,7 @@
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="database" class="report-box__icon text-theme-10"></i>
+                                    <i data-feather="credit-card" class="report-box__icon text-theme-10"></i>
                                     <div class="ml-auto">
                                         <div class="report-box__indicator bg-theme-9 tooltip cursor-pointer" title="33% Higher than last month">
                                             33% <i data-feather="chevron-up" class="w-4 h-4"></i>
@@ -28,7 +28,7 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">30</div>
-                                <div class="text-base text-gray-600 mt-1">Stocks</div>
+                                <div class="text-base text-gray-600 mt-1">Budget Office</div>
                             </div>
                         </div>
                     </div>
@@ -44,7 +44,7 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">96</div>
-                                <div class="text-base text-gray-600 mt-1">Value</div>
+                                <div class="text-base text-gray-600 mt-1">Accounting Office</div>
                             </div>
                         </div>
                     </div>
@@ -52,7 +52,7 @@
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="activity" class="report-box__icon text-theme-12"></i>
+                                    <i data-feather="credit-card" class="report-box__icon text-theme-12"></i>
                                     <div class="ml-auto">
                                         <div class="report-box__indicator bg-theme-9 tooltip cursor-pointer" title="12% Higher than last month">
                                             12% <i data-feather="chevron-up" class="w-4 h-4"></i>
@@ -60,7 +60,7 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">70</div>
-                                <div class="text-base text-gray-600 mt-1">In-Progress</div>
+                                <div class="text-base text-gray-600 mt-1">Treasury Office</div>
                             </div>
                         </div>
                     </div>
@@ -68,10 +68,21 @@
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="truck" class="report-box__icon text-theme-9"></i>
+                                    <i data-feather="credit-card" class="report-box__icon text-theme-9"></i>
                                 </div>
-                                <div class="text-3xl font-bold leading-8 mt-6">152</div>
-                                <div class="text-base text-gray-600 mt-1">Delivered</div>
+                                <div class="text-3xl font-bold leading-8 mt-6">20</div>
+                                <div class="text-base text-gray-600 mt-1">Mayor's Office</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
+                        <div class="report-box zoom-in">
+                            <div class="box p-5">
+                                <div class="flex">
+                                    <i data-feather="credit-card" class="report-box__icon text-theme-9"></i>
+                                </div>
+                                <div class="text-3xl font-bold leading-8 mt-6">190</div>
+                                <div class="text-base text-gray-600 mt-1">Approved</div>
                             </div>
                         </div>
                     </div>
@@ -96,23 +107,23 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-center whitespace-no-wrap">Responsibility Center</th>
-                                <th class="text-center whitespace-no-wrap">PPMP</th>
-                                <th class="text-center whitespace-no-wrap">Purchase Request</th>
-                                <th class="text-center whitespace-no-wrap">Purchase Order</th>
-                                <th class="text-center whitespace-no-wrap">Received</th>
-                                <th class="text-center whitespace-no-wrap">Delivered</th>
+                                <th class="text-center whitespace-no-wrap">PAYEE</th>
+                                <th class="text-center whitespace-no-wrap">RESPONSIBILITY CENTER</th>
+                                <th class="text-center whitespace-no-wrap">OFFICE</th>
+                                <th class="text-center whitespace-no-wrap">TRANSACTION TYPE</th>
+                                <th class="text-center whitespace-no-wrap">STATE</th>
+                                <th class="text-center whitespace-no-wrap">LAST UPDATE DATE</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (array_slice($fakers, 0, 10) as $faker)
                                 <tr class="intro-x">
-                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
-                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
-                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
-                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
-                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
-                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-left">{{ $faker['acronyms'][0]['description'] }}</td>
+                                    <td class="text-center">{{ $faker['acronyms'][0]['code'] }}</td>
+                                    <td class="text-center">{{ $faker['department'][0] }}</td>
+                                    <td class="text-left">{{ $faker['transaction'][0] }}</td>
+                                    <td class="text-left">{{ $faker['state'][0]}}</td>
+                                    <td class="text-center">{{ $faker['dates'][0] }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
