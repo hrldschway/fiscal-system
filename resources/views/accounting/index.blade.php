@@ -6,4 +6,4 @@
 
 @section('subcontent')
 Accounting
-@endsection
+@endsection 
