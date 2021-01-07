@@ -69,7 +69,7 @@
                             <div class="text-lg">Acceptance Criteria:</div>
 
                             <div
-                                class="inbox__item inbox__item--active inline-block sm:block text-gray-700 dark:text-gray-500 bg-gray-100 dark:bg-dark-1 border-b border-gray-200 dark:border-dark-1">
+                                class="inbox__item inbox__item--active inline-block sm:block text-gray-700" style="background-color: #CFDDE7">
                                 <div class="flex px-5 py-2">
                                     <div class="flex-none flex items-center">
                                         <input class="input flex-none border border-gray-500" type="checkbox">
