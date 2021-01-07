@@ -5,8 +5,8 @@
 @endsection
 
 @section('subcontent')
-    <div class="grid grid-cols-12 gap-6">
-        <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
+    <div class="grid grid-cols-12 ">
+        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <!-- BEGIN: General Report -->
             <div class="col-span-12 mt-8">
                 <div class="intro-y flex items-center h-10">
@@ -16,11 +16,11 @@
                     </a>
                 </div>
                 <div class="grid grid-cols-12 gap-6 mt-5">
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
+                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="credit-card" class="report-box__icon text-theme-10"></i>
+                                    <i data-feather="database" class="report-box__icon text-theme-10"></i>
                                     <div class="ml-auto">
                                         <div class="report-box__indicator bg-theme-9 tooltip cursor-pointer" title="33% Higher than last month">
                                             33% <i data-feather="chevron-up" class="w-4 h-4"></i>
@@ -28,11 +28,11 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">30</div>
-                                <div class="text-base text-gray-600 mt-1">Budget Office</div>
+                                <div class="text-base text-gray-600 mt-1">Stocks</div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
+                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
@@ -44,15 +44,15 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">96</div>
-                                <div class="text-base text-gray-600 mt-1">Accounting Office</div>
+                                <div class="text-base text-gray-600 mt-1">Value</div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
+                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="credit-card" class="report-box__icon text-theme-12"></i>
+                                    <i data-feather="activity" class="report-box__icon text-theme-12"></i>
                                     <div class="ml-auto">
                                         <div class="report-box__indicator bg-theme-9 tooltip cursor-pointer" title="12% Higher than last month">
                                             12% <i data-feather="chevron-up" class="w-4 h-4"></i>
@@ -60,40 +60,18 @@
                                     </div>
                                 </div>
                                 <div class="text-3xl font-bold leading-8 mt-6">70</div>
-                                <div class="text-base text-gray-600 mt-1">Treasury Office</div>
+                                <div class="text-base text-gray-600 mt-1">In-Progress</div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
+                    <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
                         <div class="report-box zoom-in">
                             <div class="box p-5">
                                 <div class="flex">
-                                    <i data-feather="credit-card" class="report-box__icon text-theme-9"></i>
+                                    <i data-feather="truck" class="report-box__icon text-theme-9"></i>
                                 </div>
-                                <div class="text-3xl font-bold leading-8 mt-6">20</div>
-                                <div class="text-base text-gray-600 mt-1">Mayor's Office</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="credit-card" class="report-box__icon text-theme-9"></i>
-                                </div>
-                                <div class="text-3xl font-bold leading-8 mt-6">190</div>
-                                <div class="text-base text-gray-600 mt-1">Approved</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-12 sm:col-span-6 xl:col-span-2 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="flex">
-                                    <i data-feather="credit-card" class="report-box__icon text-theme-9"></i>
-                                </div>
-                                <div class="text-3xl font-bold leading-8 mt-6">85</div>
-                                <div class="text-base text-gray-600 mt-1">Suspended</div>
+                                <div class="text-3xl font-bold leading-8 mt-6">152</div>
+                                <div class="text-base text-gray-600 mt-1">Delivered</div>
                             </div>
                         </div>
                     </div>
@@ -118,23 +96,23 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">PAYEE</th>
-                                <th class="text-left whitespace-no-wrap">RESPONSIBILITY CENTER</th>
-                                <th class="text-left whitespace-no-wrap">APPROVING OFFICE</th>
-                                <th class="text-left whitespace-no-wrap">TRANSACTION TYPE</th>
-                                <th class="text-left whitespace-no-wrap">STATE</th>
-                                <th class="text-right whitespace-no-wrap">UPDATE AT</th>
+                                <th class="text-center whitespace-no-wrap zzzzz">Responsibility Center</th>
+                                <th class="text-center whitespace-no-wrap">PPMP</th>
+                                <th class="text-center whitespace-no-wrap">Purchase Request</th>
+                                <th class="text-center whitespace-no-wrap">Purchase Order</th>
+                                <th class="text-center whitespace-no-wrap">Received</th>
+                                <th class="text-center whitespace-no-wrap">Delivered</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (array_slice($fakers, 0, 10) as $faker)
                                 <tr class="intro-x">
-                                    <td class="text-left">{{ $faker['acronyms'][0]['description'] }}</td>
-                                    <td class="text-left">{{ $faker['acronyms'][0]['code'] }}</td>
-                                    <td class="text-left">{{ $faker['department'][0] }}</td>
-                                    <td class="text-left">{{ $faker['transaction'][0] }}</td>
-                                    <td class="text-left">{{ $faker['state'][0]}}</td>
-                                    <td class="text-right">{{ $faker['dates'][0] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
+                                    <td class="text-center">{{ $faker['products'][0]['category'] }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -219,6 +197,160 @@
                 </div>
             </div>
             <!-- END: Weekly Top Seller -->
+        </div>
+        <div class="col-span-12 xxl:col-span-3 xxl:border-l border-theme-5 -mb-10 pb-10">
+            <div class="xxl:pl-6 grid grid-cols-12 gap-6">
+                <!-- BEGIN: Transactions -->
+                <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3 xxl:mt-8">
+                    <div class="intro-x flex items-center h-10">
+                        <h2 class="text-lg font-medium truncate mr-5">Transactions</h2>
+                    </div>
+                    <div class="mt-5">
+                        @foreach (array_slice($fakers, 0, 5) as $faker)
+                            <div class="intro-x">
+                                <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
+                                    <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                        <img alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/' . $faker['photos'][0]) }}">
+                                    </div>
+                                    <div class="ml-4 mr-auto">
+                                        <div class="font-medium">{{ $faker['users'][0]['name'] }}</div>
+                                        <div class="text-gray-600 text-xs">{{ $faker['dates'][0] }}</div>
+                                    </div>
+                                    <div class="text-theme-9">Php{{ $faker['totals'][0] }}</div>
+                                </div>
+                            </div>
+                        @endforeach
+                        <a href="" class="intro-x w-full block text-center rounded-md py-3 border border-dotted border-theme-15 dark:border-dark-5 text-theme-16 dark:text-gray-600">View More</a>
+                    </div>
+                </div>
+                <!-- END: Transactions -->
+                <!-- BEGIN: Recent Activities -->
+                <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3">
+                    <div class="intro-x flex items-center h-10">
+                        <h2 class="text-lg font-medium truncate mr-5">Recent Activities</h2>
+                        <a href="" class="ml-auto text-theme-1 dark:text-theme-10 truncate">See all</a>
+                    </div>
+                    <div class="report-timeline mt-5 relative">
+                        <div class="intro-x relative flex items-center mb-3">
+                            <div class="report-timeline__image">
+                                <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                    <img alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/' . $fakers[9]['photos'][0]) }}">
+                                </div>
+                            </div>
+                            <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                                <div class="flex items-center">
+                                    <div class="font-medium">{{ $fakers[9]['users'][0]['name'] }}</div>
+                                    <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                                </div>
+                                <div class="text-gray-600 mt-1">Has joined the team</div>
+                            </div>
+                        </div>
+                        <div class="intro-x relative flex items-center mb-3">
+                            <div class="report-timeline__image">
+                                <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                    <img alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/' . $fakers[8]['photos'][0]) }}">
+                                </div>
+                            </div>
+                            <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                                <div class="flex items-center">
+                                    <div class="font-medium">{{ $fakers[8]['users'][0]['name'] }}</div>
+                                    <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                                </div>
+                                <div class="text-gray-600">
+                                    <div class="mt-1">Added 3 new photos</div>
+                                    <div class="flex mt-2">
+                                        <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in" title="{{ $fakers[0]['products'][0]['name'] }}">
+                                            <img alt="Midone Tailwind HTML Admin Template" class="rounded-md border border-white" src="{{ asset('dist/images/' . $fakers[8]['images'][0]) }}">
+                                        </div>
+                                        <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in" title="{{ $fakers[1]['products'][0]['name'] }}">
+                                            <img alt="Midone Tailwind HTML Admin Template" class="rounded-md border border-white" src="{{ asset('dist/images/' . $fakers[8]['images'][1]) }}">
+                                        </div>
+                                        <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in" title="{{ $fakers[2]['products'][0]['name'] }}">
+                                            <img alt="Midone Tailwind HTML Admin Template" class="rounded-md border border-white" src="{{ asset('dist/images/' . $fakers[8]['images'][2]) }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="intro-x text-gray-500 text-xs text-center my-4">12 November</div>
+                        <div class="intro-x relative flex items-center mb-3">
+                            <div class="report-timeline__image">
+                                <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                    <img alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/' . $fakers[7]['photos'][0]) }}">
+                                </div>
+                            </div>
+                            <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                                <div class="flex items-center">
+                                    <div class="font-medium">{{ $fakers[7]['users'][0]['name'] }}</div>
+                                    <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                                </div>
+                                <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10" href="">{{ $fakers[7]['products'][0]['name'] }}</a> price and description</div>
+                            </div>
+                        </div>
+                        <div class="intro-x relative flex items-center mb-3">
+                            <div class="report-timeline__image">
+                                <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                    <img alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/' . $fakers[6]['photos'][0]) }}">
+                                </div>
+                            </div>
+                            <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                                <div class="flex items-center">
+                                    <div class="font-medium">{{ $fakers[6]['users'][0]['name'] }}</div>
+                                    <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                                </div>
+                                <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10" href="">{{ $fakers[6]['products'][0]['name'] }}</a> description</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END: Recent Activities -->
+                <!-- BEGIN: Important Notes -->
+                <div class="col-span-12 md:col-span-6 xl:col-span-12 xxl:col-span-12 xl:col-start-1 xl:row-start-1 xxl:col-start-auto xxl:row-start-auto mt-3">
+                    <div class="intro-x flex items-center h-10">
+                        <h2 class="text-lg font-medium truncate mr-auto">Important Notes</h2>
+                        <button data-carousel="important-notes" data-target="prev" class="tiny-slider-navigator button px-2 border border-gray-400 dark:border-dark-5 flex items-center text-gray-700 dark:text-gray-600 mr-2">
+                            <i data-feather="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button data-carousel="important-notes" data-target="next" class="tiny-slider-navigator button px-2 border border-gray-400 dark:border-dark-5 flex items-center text-gray-700 dark:text-gray-600">
+                            <i data-feather="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="mt-5 intro-x">
+                        <div class="box zoom-in">
+                            <div class="tiny-slider" id="important-notes">
+                                <div class="p-5">
+                                    <div class="text-base font-medium truncate">Lorem Ipsum is simply dummy text</div>
+                                    <div class="text-gray-500 mt-1">20 Hours ago</div>
+                                    <div class="text-gray-600 text-justify mt-1">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</div>
+                                    <div class="font-medium flex mt-5">
+                                        <button type="button" class="button button--sm bg-gray-200 dark:bg-dark-5 text-gray-600 dark:text-gray-300">View Notes</button>
+                                        <button type="button" class="button button--sm border border-gray-300 dark:border-dark-5 text-gray-600 ml-auto">Dismiss</button>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <div class="font-medium truncate">Lorem Ipsum is simply dummy text</div>
+                                    <div class="text-gray-500 mt-1">20 Hours ago</div>
+                                    <div class="text-gray-600 text-justify mt-1">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</div>
+                                    <div class="font-medium flex mt-5">
+                                        <button type="button" class="button button--sm bg-gray-200 dark:bg-dark-5 text-gray-600 dark:text-gray-300">View Notes</button>
+                                        <button type="button" class="button button--sm border border-gray-300 dark:border-dark-5 text-gray-600 ml-auto">Dismiss</button>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <div class="font-medium truncate">Lorem Ipsum is simply dummy text</div>
+                                    <div class="text-gray-500 mt-1">20 Hours ago</div>
+                                    <div class="text-gray-600 text-justify mt-1">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</div>
+                                    <div class="font-medium flex mt-5">
+                                        <button type="button" class="button button--sm bg-gray-200 dark:bg-dark-5 text-gray-600 dark:text-gray-300">View Notes</button>
+                                        <button type="button" class="button button--sm border border-gray-300 dark:border-dark-5 text-gray-600 ml-auto">Dismiss</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END: Important Notes -->
+            </div>
         </div>
     </div>
 @endsection
