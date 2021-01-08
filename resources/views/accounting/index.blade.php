@@ -48,9 +48,9 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
+                                            <div class="flex justify-center items-center">
                                                 <span
-                                                    class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4">Suspended</span>
+                                                    class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended</span>
                                             </div>
                                         </div>
                                     </div>
@@ -90,9 +90,9 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
+                                            <div class="flex justify-center items-center">
                                                 <span
-                                                    class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4">Suspended</span>
+                                                    class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended</span>
                                             </div>
                                         </div>
                                     </div>
@@ -131,9 +131,9 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
+                                            <div class="flex justify-center items-center">
                                                 <span
-                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4">In-progress</span>
+                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress</span>
                                             </div>
                                         </div>
                                     </div>
@@ -171,9 +171,9 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
+                                            <div class="flex justify-center items-center">
                                                 <span
-                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4">In-progress</span>
+                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress</span>
                                             </div>
                                         </div>
                                     </div>
@@ -223,8 +223,8 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
-                                                <span class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4">Suspended</span>
+                                            <div class="flex justify-center items-center">
+                                                <span class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended</span>
                                             </div>
                                         </div>
                                     </div>
@@ -263,9 +263,9 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
+                                            <div class="flex justify-center items-center">
                                                 <span
-                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4">In-progress</span>
+                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress</span>
                                             </div>
                                         </div>
                                     </div>
@@ -315,8 +315,8 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
-                                                <span class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4">Approved</span>
+                                            <div class="flex justify-center items-center">
+                                                <span class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4 text-xs">Approved</span>
                                             </div>
                                         </div>
                                     </div>
@@ -355,8 +355,8 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
-                                                <span class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4">Suspended</span>
+                                            <div class="flex justify-center items-center">
+                                                <span class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended</span>
                                             </div>
                                         </div>
                                     </div>
@@ -406,8 +406,8 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
-                                                <span class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4">Approved</span>
+                                            <div class="flex justify-center items-center">
+                                                <span class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4 text-xs">Approved</span>
                                             </div>
                                         </div>
                                     </div>
@@ -446,9 +446,9 @@
                                                     class="rounded-full border border-white zoom-in tooltip"
                                                     src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                             </div>
-                                            <div class="flex justify-center">
+                                            <div class="flex justify-center items-center">
                                                 <span
-                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4">In-progress</span>
+                                                    class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress</span>
                                             </div>
                                         </div>
                                     </div>
