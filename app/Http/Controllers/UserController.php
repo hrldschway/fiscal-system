@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Gender;
 use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -28,7 +30,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        $genders = ['male', 'female'];
+        $genders = Gender::getValues();
 
         return view ('user.create', compact('genders'));
     }
@@ -42,6 +44,9 @@ class UserController extends Controller
     public function store(UserRequest $request)
     {
         $user = new User($request->validated());
+
+        $user->password = Hash::make($request->password);
+
         $user->save();
 
         return redirect()->route('users.index')->withStatus('User was created!');
@@ -66,7 +71,7 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        $genders = ['male', 'female'];
+        $genders = Gender::getValues();
 
         return view('user.edit', compact('user', 'genders'));
     }
@@ -80,10 +85,9 @@ class UserController extends Controller
      */
     public function update(UserRequest $request, User $user)
     {
-        $user->fill(collect($request->validated())->except('password')->toArray());
-        if($request->password) {
-            $user->password = $request->password;
-        }
+        $user->fill($request->validated());
+
+        $user->password = Hash::make($request->password);
 
         $user->save();
 
