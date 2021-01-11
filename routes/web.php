@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
@@ -46,8 +47,6 @@ Route::middleware('loggedin')->group(function() {
 Route::middleware('auth')->group(function() {
 
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
-
-    Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
 
     Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
     Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
@@ -97,8 +96,17 @@ Route::middleware('auth')->group(function() {
     Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
     Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
-    Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
-    Route::get('accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+
+    Route::name('boards.')->group(function() {
+        Route::get('board/{department}', [BoardController::class, 'show'])->name('show');
+    });
+    
+    Route::get('budget/board', [BoardController::class, 'budget'])->name('budget.board'); 
+
+    Route::get('accounting/board', [BoardController::class, 'accounting'])->name('accounting.board');
+    Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+    
+    Route::get('treasury/board', [BoardController::class, 'treasury'])->name('treasury.board');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
