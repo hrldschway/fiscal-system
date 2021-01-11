@@ -98,15 +98,15 @@ Route::middleware('auth')->group(function() {
 
 
     Route::name('boards.')->group(function() {
-        Route::get('board/{department}', [BoardController::class, 'show'])->name('show');
+        Route::get('boards/{department}', [BoardController::class, 'show'])->name('show');
     });
     
-    Route::get('budget/board', [BoardController::class, 'budget'])->name('budget.board'); 
+    Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget'); 
 
-    Route::get('accounting/board', [BoardController::class, 'accounting'])->name('accounting.board');
+    Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
     Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
     
-    Route::get('treasury/board', [BoardController::class, 'treasury'])->name('treasury.board');
+    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
@@ -117,8 +117,9 @@ Route::middleware('auth')->group(function() {
 
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 
-    Route::get('task', [TaskController::class, 'index'])->name('task.index');
-    Route::get('task/create', [TaskController::class, 'create'])->name('task.create');
+    Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
+    Route::get('tasks/create', [TaskController::class, 'create'])->name('tasks.create');
+    Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
