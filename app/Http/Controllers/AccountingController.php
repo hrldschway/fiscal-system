@@ -10,4 +10,9 @@ class AccountingController extends Controller
     {
         return view('accounting/index');
     }
+
+    public function details()
+    {
+        return view('accounting.details');
+    }
 }

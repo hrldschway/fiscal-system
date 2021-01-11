@@ -261,7 +261,7 @@ class Faker
     public static function fakeState()
     {
         $state = collect([
-            'Active', 'Inactive'
+            'In-progress', 'Suspended', 'Approved'
         ]);
 
         return $state->shuffle();
@@ -284,4 +284,14 @@ class Faker
 
         return $state1->shuffle();
     }
+
+    public static function fakeTransaction()
+    {
+        $transaction = collect([
+            'Cash Advances', 'Salary', 'Fund Transfers to Non-Government Organizations', 'Other Expenditures', 'Extraordinary and Miscellaneous Expenses'
+        ]);
+
+        return $transaction->shuffle();
+    }
+
 }
