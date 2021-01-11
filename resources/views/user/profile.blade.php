@@ -194,9 +194,9 @@
             </div>
             <!-- END: Previous Tasks -->
             <!-- BEGIN: Account Settings -->
-            <div class="intro-y box lg:mt-5">
+            <div class="intro-y box lg:mt-5" id="Account_Settings">
                 <div class="flex items-center p-5 border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto">Display Information</h2>
+                    <h2 class="font-medium text-base mr-auto">Account Settings</h2>
                 </div>
                 <div class="p-5">
                     <div class="grid grid-cols-12 gap-5">
