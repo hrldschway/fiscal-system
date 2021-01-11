@@ -38,6 +38,7 @@
                     <thead>
                         <tr>
                             <th class="text-center whitespace-no-wrap">NAME</th>
+                            <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
                             <th class="text-center whitespace-no-wrap">EMAIL</th>
                             <th class="text-center whitespace-no-wrap">ACTION</th>
 
@@ -47,6 +48,7 @@
                         @foreach ($users as $user)
                         <tr class="intro-x content-center">
                             <td class="text-center">{{ $user->name }}</td>
+                            <td class="text-center">{{ $user->contact_number }}</td>
                             <td class="text-center">{{ $user->email }}</td>
                             <td class="flex justify-center">
                                 <a href="{{ route('users.edit', $user->id) }}">
