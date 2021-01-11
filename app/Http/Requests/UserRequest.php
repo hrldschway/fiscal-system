@@ -26,7 +26,9 @@ class UserRequest extends FormRequest
         return [
             'name' => ['required'],
             'email' => ['required', 'email', 'unique:users,email,' . ($this->isMethod('PUT') ? $this->user->id : null)],
-            'password' => ['bail', 'nullable', 'min:6']
+            'password' => ['bail', 'nullable', 'min:6'],
+            'gender' => ['required'],
+            'active' => ['nullable']
         ];
     }
 }
