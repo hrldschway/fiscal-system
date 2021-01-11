@@ -56,12 +56,13 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
 
-    Route::get('users', [UserController::class, 'index'])->name('users.index');
-    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
-    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::post('users', [UserController::class, 'store'])->name('users.store');
-    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('users', [UserController::class, 'index'])->middleware('can:viewAny,' . User::class)->name('users.index');
+    Route::get('users/create', [UserController::class, 'create'])->middleware('can:create,' . User::class)->name('users.create');
+    Route::get('users/{user}/edit', [UserController::class, 'edit'])->middleware('can:edit,user')->name('users.edit');
+    Route::get('users/{user}', [UserController::class, 'show'])->middleware('can:view,user')->name('users.show');
+    Route::post('users', [UserController::class, 'store'])->middleware('can:create,' . User::class)->name('users.store');
+    Route::put('users/{user}', [UserController::class, 'update'])->middleware('can:update,user')->name('users.update');
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('can:delete,user')->name('users.destroy');
 
     Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
     Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
