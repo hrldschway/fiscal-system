@@ -21,6 +21,7 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\TaskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -107,6 +108,9 @@ Route::middleware('auth')->group(function() {
     Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
+
+    Route::get('task', [TaskController::class, 'index'])->name('task.index');
+    Route::get('task/create', [TaskController::class, 'create'])->name('task.create');
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
