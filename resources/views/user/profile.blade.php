@@ -194,53 +194,44 @@
             </div>
             <!-- END: Previous Tasks -->
             <!-- BEGIN: Account Settings -->
-            <div class="intro-y box mt-5" id="Account_Settings">
-                <div class="flex items-center px-5  border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto py-5">Account Settings</h2>
+            <div class="intro-y box lg:mt-5">
+                <div class="flex items-center p-5 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto">Display Information</h2>
                 </div>
-                <div class="pt-5 mt-5">
-                    <div class="flex flex-col lg:flex-row border-b border-gray-200 dark:border-dark-5 pb-5 -mx-5">
-                        <div class="flex flex-1 px-5 items-center justify-center lg:justify-start">
-                            <div class="pl-5 w-20 h-20 sm:w-24 sm:h-24 flex-none lg:w-32 lg:h-32 image-fit relative">
-                                <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                                    src="https://midone-laravel.left4code.com/dist/images/profile-13.jpg">
-                            </div>
-                            <div class="ml-10">
-                                <button
-                                    class="button w-32 mr-2 mb-2 flex items-center justify-center bg-gray-200 text-gray-600">
-                                    <i data-feather="image" class="w-5 h-5 mr-2"></i> Edit Profile Picture
-                                </button>
+                <div class="p-5">
+                    <div class="grid grid-cols-12 gap-5">
+                        <div class="col-span-12 xl:col-span-4">
+                            <div class="border border-gray-200 dark:border-dark-5 rounded-md p-5">
+                                <div class="w-40 h-40 relative image-fit cursor-pointer zoom-in mx-auto">
+                                    <img class="rounded-md" alt="Midone Tailwind HTML Admin Template" src="https://midone-laravel.left4code.com/dist/images/profile-10.jpg">
+                                    <div class="tooltip w-5 h-5 flex items-center justify-center absolute rounded-full text-white bg-theme-6 right-0 top-0 -mr-2 -mt-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                    </div>
+                                </div>
+                                <div class="w-40 mx-auto cursor-pointer relative mt-5">
+                                    <button type="button" class="button w-full bg-theme-1 text-white">Change Photo</button>
+                                    <input type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+                                </div>
                             </div>
                         </div>
-                        <div
-                            class="mt-6 lg:mt-0 flex-1 dark:text-gray-300 px-5 border-l border-r border-gray-200 dark:border-dark-5 border-t lg:border-t-0 pt-5 lg:pt-0">
-                            <div class="font-medium text-center lg:text-left lg:mt-5">Account Details</div>
-                            <div class="flex flex-col justify-center items-center lg:items-start mt-4">
-                                <div class="flex justify-around py-2">
-                                    <h3 class="font-small text-gray-600 w-40 ">Name: </h3>
-                                    <h3 class="font-small text-gray-600 w-40">askdlasdk </h3>
-                                    <a class="flex items-center text-theme-1 dark:text-theme-10 font-medium" href="">
-                                        <i data-feather="edit" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
-                                    </a>
-                                </div>
-                                <div class="flex justify-around py-2">
-                                    <h3 class="font-small text-gray-600 w-40 ">Email: </h3>
-                                    <h3 class="font-small text-gray-600 w-40">email@email.com </h3>
-                                    <a class="flex items-center text-theme-1 dark:text-theme-10 font-medium" href="">
-                                        <i data-feather="edit" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
-                                    </a>
-                                </div>
-                                <div class="flex justify-around py-2">
-                                    <h3 class="font-small text-gray-600 w-40 ">Contact N0.: </h3>
-                                    <h3 class="font-small text-gray-600 w-40">0965464665 </h3>
-                                    <a class="flex items-center text-theme-1 dark:text-theme-10 font-medium" href="">
-                                        <i data-feather="edit" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
-                                    </a>
-                                </div>
+                        <div class="col-span-12 xl:col-span-8">
+                            <div>
+                                <label> Name</label>
+                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input text">
+                            </div>
+                            <div class="mt-3">
+                                <label> Email</label>
+                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input Email">
+                            </div>
+                            <div class="mt-3">
+                                <label> Contact Number</label>
+                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input Contact Number">
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="button" class="button w-20 bg-theme-1 text-white mt-3">Save</button>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
             <!-- END: Account Settings -->
