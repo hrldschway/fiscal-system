@@ -56,11 +56,11 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-1">Gender:</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Contact Number:</h2>
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ ucwords($user->gender) }}
+                                        {{ $user->contact_number }}
                                     </h2>
                                 </td>
                             </tr>
@@ -72,6 +72,17 @@
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
                                         {{ $user->email }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-1">Gender:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ ucwords($user->gender) }}
                                     </h2>
                                 </td>
                             </tr>
