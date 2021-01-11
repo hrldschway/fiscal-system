@@ -28,7 +28,8 @@ class UserRequest extends FormRequest
             'email' => ['required', 'email', 'unique:users,email,' . ($this->isMethod('PUT') ? $this->user->id : null)],
             'password' => ['bail', 'nullable', 'min:6'],
             'gender' => ['required'],
-            'active' => ['nullable']
+            'active' => ['nullable'],
+            'contact_number' => ['required', 'digits_between:11,13']
         ];
     }
 }
