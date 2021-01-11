@@ -85,9 +85,11 @@ class UserController extends Controller
      */
     public function update(UserRequest $request, User $user)
     {
-        $user->fill($request->validated());
+        $user->fill(collect($request->validated())->except('password')->toArray());
 
-        $user->password = Hash::make($request->password);
+        if($request->password) {
+            $user->password = Hash::make($request->password);
+        }
 
         $user->save();
 
