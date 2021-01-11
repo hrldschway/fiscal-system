@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateObligationRequestsTable extends Migration
+class CreateCardsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateObligationRequestsTable extends Migration
      */
     public function up()
     {
-        Schema::create('obligation_requests', function (Blueprint $table) {
+        Schema::create('cards', function (Blueprint $table) {
             $table->id();
             $table->morphs('payable');
             $table->string('office');
@@ -30,6 +30,6 @@ class CreateObligationRequestsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('obligation_requests');
+        Schema::dropIfExists('cards');
     }
 }
