@@ -55,7 +55,7 @@
     <!-- Password -->
     <div class="mt-3">
         <label for="password" class="text-small text-gray-700">Password</label>
-        <input id="password" type="password" class="input w-full border mt-2 @error('password') is-invalid @enderror" name="password" placeholder="Enter password..." required autofocus>
+        <input id="password" type="password" class="input w-full border mt-2 @error('password') is-invalid @enderror" name="password" placeholder="Enter password..." autofocus>
     </div>
     @error('password')
         <div style="color: red;">{{ $message }}</div>
