@@ -37,6 +37,13 @@ class SideMenu
                         'params' => [],
                         'title' => 'Obligation Request'
                     ],
+
+                    'obligation-request search' => [
+                        'icon' => '',
+                        'route_name' => 'obligationRequests.public',
+                        'params' => [],
+                        'title' => 'Obligation Request Search'
+                    ],
                 ],
             ],
             'accounting' => [
