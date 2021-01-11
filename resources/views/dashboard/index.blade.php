@@ -5,8 +5,8 @@
 @endsection
 
 @section('subcontent')
-    <div class="grid grid-cols-16 ">
-        <div class="col-span-16 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="grid grid-cols-12 ">
+        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <!-- BEGIN: General Report -->
             <div class="col-span-12 mt-8">
                 <div class="intro-y flex items-center h-10">
@@ -96,7 +96,7 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-center whitespace-no-wrap">Responsibility Center</th>
+                                <th class="text-center whitespace-no-wrap zzzzz">Responsibility Center</th>
                                 <th class="text-center whitespace-no-wrap">PPMP</th>
                                 <th class="text-center whitespace-no-wrap">Purchase Request</th>
                                 <th class="text-center whitespace-no-wrap">Purchase Order</th>
