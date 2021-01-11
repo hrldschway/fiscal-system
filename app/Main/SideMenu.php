@@ -29,7 +29,7 @@ class SideMenu
 
                     'board' => [
                         'icon' => '',
-                        'route_name' => 'budget.board',
+                        'route_name' => 'boards.budget',
                         'params' => [],
                         'title' => 'Budget Board'
                     ],
@@ -56,7 +56,7 @@ class SideMenu
                 'sub_menu' => [
                     'accounting' => [
                         'icon' => '',
-                        'route_name' => 'accounting.board',
+                        'route_name' => 'boards.accounting',
                         'params' => [],
                         'title' => 'Accounting Board'
                     ],
@@ -89,7 +89,7 @@ class SideMenu
                 'sub_menu' => [
                     'treasurer' => [
                         'icon' => '',
-                        'route_name' => 'treasury.board',
+                        'route_name' => 'boards.treasury',
                         'params' => [],
                         'title' => 'Accounting Board'
                     ],
@@ -98,9 +98,9 @@ class SideMenu
 
             'task' => [
                 'icon' => 'inbox',
-                'route_name' => 'task.create',
+                'route_name' => 'tasks.create',
                 'params' => [],
-                'title' => 'task'
+                'title' => 'Task'
             ],
 
             'user' => [
