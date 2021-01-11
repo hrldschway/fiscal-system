@@ -85,6 +85,7 @@ Route::middleware('auth')->group(function() {
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
 
     Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligationRequests.index');
+    Route::get('obligation-request/public', [ObligationRequestController::class, 'public'])->name('obligationRequests.public');
     Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligationRequests.create');
     Route::get('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'show'])->name('obligationRequests.show');
     Route::post('obligation-request', [ObligationRequestController::class, 'store'])->name('obligationRequests.store');
