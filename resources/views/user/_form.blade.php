@@ -16,7 +16,6 @@
         
         <div class="col-md-6">
             <select id="gender" class="input w-full border mt-2" name="gender">
-                <option value="">Select Gender</option>
                 @foreach ($genders as $gender)
                     <option value="{{ $gender }}" {{ isset($user) && $user->gender == $gender ? 'selected' : null }}>{{ ucwords($gender) }}</option>
                 @endforeach
@@ -28,6 +27,20 @@
         </div>
     </div>
     <!-- Gender -->
+
+    <!-- Contact Number -->
+    <div class="mt-3">
+        <label class="text-small text-gray-700">Contact No.</label>
+    
+        <div class="col-md-6">
+            <input id="contact_number" type="text" class="input w-full border mt-2 @error('contact_number') is-invalid @enderror" name="contact_number" value="{{ old('contact_number', $user->contact_number ?? null) }}"  placeholder="Contact Number" required autofocus>
+    
+            @error('contact_number')
+                <div style="color: red;">{{ $message }}</div>
+             @enderror
+        </div>
+    </div>
+    <!-- Contact Number -->
 
     <!-- Email -->
     <div class="mt-3">
@@ -42,7 +55,7 @@
     <!-- Password -->
     <div class="mt-3">
         <label for="password" class="text-small text-gray-700">Password</label>
-        <input id="password" type="password" class="input w-full border mt-2 @error('password') is-invalid @enderror" name="password" value="{{ old('password', $user->password ?? null) }}"  placeholder="Enter password..." required autofocus>
+        <input id="password" type="password" class="input w-full border mt-2 @error('password') is-invalid @enderror" name="password" placeholder="Enter password..." required autofocus>
     </div>
     @error('password')
         <div style="color: red;">{{ $message }}</div>
