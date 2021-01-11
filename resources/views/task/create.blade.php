@@ -9,7 +9,7 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <form action="#" method="">
+                <form action="{{ route('tasks.store') }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
                         <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Task Create
                             Form</h2>
