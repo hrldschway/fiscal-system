@@ -66,7 +66,12 @@ class User extends Authenticatable
      */
     public function roles()
     {
-        return $this->belongsToMany(Role::class);
+        return $this->belongsToMany(Role::class)->withTimestamps();
+    }
+
+    public function isRole($role)
+    {
+        return $this->roles()->where('name', $role->value)->exists();
     }
 
     public function isSuperAdmin()
