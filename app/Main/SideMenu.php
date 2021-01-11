@@ -79,6 +79,13 @@ class SideMenu
                 'title' => 'Treasurer'
             ],
 
+            'task' => [
+                'icon' => 'inbox',
+                'route_name' => 'task.create',
+                'params' => [],
+                'title' => 'task'
+            ],
+
             'user' => [
                 'icon' => 'user',
                 'route_name' => 'users.index',
