@@ -45,12 +45,15 @@
                     </thead>
                     <tbody>
                         @foreach ($users as $user)
-                        <tr class="intro-x">
-                            <td class="text-left">{{ $user->name }}</td>
+                        <tr class="intro-x content-center">
+                            <td class="text-center">{{ $user->name }}</td>
                             <td class="text-center">{{ $user->email }}</td>
                             <td class="flex justify-center">
                                 <a href="{{ route('users.edit', $user->id) }}">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                </a>
+                                <a href="{{ route('users.show', $user->id) }}">
+                                    <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <form action="{{ route('users.destroy', $user->id) }}" method="POST">
                                     @csrf
