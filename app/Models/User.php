@@ -61,17 +61,6 @@ class User extends Authenticatable
         }
     }
 
-      /**
-     * Check if user has specified role.
-     *
-     * @param  UserRole $role
-     * @return bool
-     */
-    public function isRole($role)
-    {
-        return $this->roles()->where('name', $role->value)->exists();
-    }
-
     /**
      * The roles that belong to the user.
      */
