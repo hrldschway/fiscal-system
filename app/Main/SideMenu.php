@@ -2,6 +2,8 @@
 
 namespace App\Main;
 
+use App\Enums\Department;
+
 class SideMenu
 {
     /**
@@ -21,21 +23,84 @@ class SideMenu
             ],
             'budget' => [
                 'icon' => 'inbox',
-                'route_name' => 'budget.index',
                 'params' => [],
-                'title' => 'Budget'
+                'title' => 'Budget',
+                'sub_menu' => [
+
+                    'board' => [
+                        'icon' => '',
+                        'route_name' => 'budget.board',
+                        'params' => [],
+                        'title' => 'Budget Board'
+                    ],
+
+                    'responsibility-center' => [
+                        'icon' => '',
+                        'route_name' => 'responsibilityCenters.index',
+                        'params' => [],
+                        'title' => 'Responsibility Center'
+                    ],
+
+                    'obligation-request' => [
+                        'icon' => '',
+                        'route_name' => 'obligationRequests.index',
+                        'params' => [],
+                        'title' => 'Obligation Request'
+                    ],
+                ],
             ],
             'accounting' => [
                 'icon' => 'inbox',
-                'route_name' => 'accounting.index',
                 'params' => [],
-                'title' => 'Accounting'
+                'title' => 'Accounting',
+                'sub_menu' => [
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'accounting.board',
+                        'params' => [],
+                        'title' => 'Accounting Board'
+                    ],
+                    'employee' => [
+                        'icon' => '',
+                        'route_name' => 'employees.index',
+                        'params' => [],
+                        'title' => 'Employee'
+                    ],
+
+                    'creditor' => [
+                        'icon' => '',
+                        'route_name' => 'creditor.index',
+                        'params' => [],
+                        'title' => 'Creditor'
+                    ],
+
+                    'disbursementVoucher' => [
+                        'icon' => '',
+                        'route_name' => 'disbursement_voucher.index',
+                        'params' => [],
+                        'title' => 'Disbursement Voucher'
+                    ],
+                ],
             ],
             'treasurer' => [
                 'icon' => 'inbox',
-                'route_name' => 'treasurer.index',
                 'params' => [],
-                'title' => 'Treasurer'
+                'title' => 'Treasurer',
+                'sub_menu' => [
+                    'treasurer' => [
+                        'icon' => '',
+                        'route_name' => 'treasury.board',
+                        'params' => [],
+                        'title' => 'Accounting Board'
+                    ],
+                ],
+            ],
+
+            'user' => [
+                'icon' => 'user',
+                'route_name' => 'users.index',
+                'params' => [],
+                'title' => 'User'
             ]
         ];
     }

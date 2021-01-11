@@ -108,6 +108,11 @@ class Faker
         return collect([0, 1, 1])->random(1);
     }
 
+    public static function fakeYesNo()
+    {
+        return collect(['Yes', 'No'])->shuffle();
+    }
+
     public static function fakeStocks()
     {
         return collect([
@@ -225,4 +230,68 @@ class Faker
 
         return $foods->shuffle();
     }
+
+    public static function fakeAcronyms()
+    {
+        $acronyms = collect([
+            [ 'name' => 'SBO', 'description' => 'Office if the Sangguniang Bayan', 'type' => 'Office', 'code' => '1021', 'fpp' => 'Legislative Services'],
+            [ 'name' => 'ADMIN', 'description' => 'Office of the Municipal Administration', 'type' => 'Office', 'code' => '1031', 'fpp' => 'General Administration Services'],
+            [ 'name' => 'COA', 'description' => 'Office of the Auditor', 'type' => 'Office', 'code' => '1111', 'fpp' => 'Auditing Services'],
+            [ 'name' => 'ACCTG', 'description' => 'Office of the Municipal Accountant', 'type' => 'Office', 'code' => '1081', 'fpp' => 'Accounting and Internal Audit Services'],
+            [ 'name' => 'ASSESOR', 'description' => 'Office of the Municipal Assessor', 'type' => 'Office', 'code' => '1101', 'fpp' => 'Appraisal and Assessment Services'],
+            [ 'name' => 'ENGINEERING', 'description' => 'Office of the Municipal Engineering', 'type' => 'Office', 'code' => '8751', 'fpp' => 'Engineering Services'],
+            [ 'name' => 'MO', 'description' => 'Office of the Municipal Mayor', 'type' => 'Office', 'code' => '1011', 'fpp' => 'Administration and Supervision Municipal Affairs'],
+            [ 'name' => 'MHO', 'description' => 'Municipal Health Office', 'type' => 'Office', 'code' => '4411', 'fpp' => 'Health Services'],
+            [ 'name' => 'MBO', 'description' => 'Office of the Municipal Budget Officer', 'type' => 'Office', 'code' => '1999', 'fpp' => 'Budget Management Services'],
+            [ 'name' => 'PNP', 'description' => 'Philippine National Police', 'type' => 'Office', 'code' => '1181', 'fpp' => 'Protective Services'],
+        ]);
+
+        return $acronyms->shuffle();
+    }
+
+    public static function fakeAddress()
+    {
+        $address = collect([
+            'Punta Baja', 'Bunog', 'Iraan', 'Canipaan', 'Latud', 'Lansang'
+        ]);
+
+        return $address->shuffle();
+    }
+
+    public static function fakeState()
+    {
+        $state = collect([
+            'In-progress', 'Suspended', 'Approved'
+        ]);
+
+        return $state->shuffle();
+    }
+
+    public static function fakeDepartment()
+    {
+        $department = collect([
+            'Budget', 'Accounting', 'Treasury'
+        ]);
+
+        return $department->shuffle();
+    }
+
+    public static function fakeState1()
+    {
+        $state1 = collect([
+            'In Progress', 'Suspended', 'Completed', 'Send Back to Budget', 'Send Back to Accounting', 'Send Back to Treasury'
+        ]);
+
+        return $state1->shuffle();
+    }
+
+    public static function fakeTransaction()
+    {
+        $transaction = collect([
+            'Cash Advances', 'Salary', 'Fund Transfers to Non-Government Organizations', 'Other Expenditures', 'Extraordinary and Miscellaneous Expenses'
+        ]);
+
+        return $transaction->shuffle();
+    }
+
 }

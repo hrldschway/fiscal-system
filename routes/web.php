@@ -1,13 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\ResponsibilityCenter;
+use App\Models\Employee;
+use App\Models\Creditor;
+use App\Models\ObligationRequest;
+use App\Models\User;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ResponsibilityCenterController;
+use App\Http\Controllers\DisbursementVoucherController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\CreditorController;
+use App\Http\Controllers\ObligationRequestController;
+use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,8 +46,74 @@ Route::middleware('loggedin')->group(function() {
 Route::middleware('auth')->group(function() {
 
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
-    Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
-    Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
+
+    Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
+    Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
+    Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
+    Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
+    Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
+    Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
+    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
+
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
+    Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
+    Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
+    Route::post('employees', [EmployeeController::class, 'store'])->name('employees.store');
+    Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
+    Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+
+    Route::get('creditors', [CreditorController::class, 'index'])->name('creditors.index');
+    Route::get('creditors/create', [CreditorController::class, 'create'])->name('creditors.create');
+    Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('creditors.show');
+    Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('creditors.edit');
+    Route::post('creditors', [CreditorController::class, 'store'])->name('creditors.store');
+    Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
+    Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->name('creditors.destroy');
+
+
+    Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
+    Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
+    Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
+
+    Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligationRequests.index');
+    Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligationRequests.create');
+    Route::get('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'show'])->name('obligationRequests.show');
+    Route::post('obligation-request', [ObligationRequestController::class, 'store'])->name('obligationRequests.store');
+    Route::put('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'update'])->name('obligationRequests.update');
+    Route::get('obligation-request/{obligationRequest}/edit', [ObligationRequestController::class, 'edit'])->name('obligationRequests.edit');
+    Route::delete('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'destroy'])->name('obligationRequests.destroy');
+
+    Route::get('obligation-request-items', [ObligationRequestItemsController::class, 'index'])->name('obligation_request_items.index');
+    Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
+    Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
+
+
+    Route::name('boards.')->group(function() {
+        Route::get('board/{department}', [BoardController::class, 'show'])->name('show');
+    });
+    
+    Route::get('budget/board', [BoardController::class, 'budget'])->name('budget.board'); 
+
+    Route::get('accounting/board', [BoardController::class, 'accounting'])->name('accounting.board');
+    Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+    
+    Route::get('treasury/board', [BoardController::class, 'treasury'])->name('treasury.board');
+
+    Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
+    Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
+
+    Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
+    Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
+    Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
+
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 
     // Templates
