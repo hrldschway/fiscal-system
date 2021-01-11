@@ -1,0 +1,241 @@
+@extends('../layout/' . $layout)
+
+@section('subhead')
+<title>User Profile</title>
+@endsection
+
+@section('subcontent')
+<div class="content">
+    <div class="grid grid-cols-12 gap-6">
+        <!-- BEGIN: Profile Menu -->
+        <div class="col-span-12 lg:col-span-4 xxl:col-span-3 flex lg:block flex-col-reverse">
+            <div class="intro-y box mt-5">
+                <div class="relative flex items-center p-5">
+                    <div class="w-12 h-12 image-fit">
+                        <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
+                            src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
+                    </div>
+                    <div class="ml-4 mr-auto">
+                        <div class="font-medium text-base">Robert De Niro</div>
+                        <div class="text-gray-600">Backend Engineer</div>
+                    </div>
+                </div>
+                <div class="p-5 border-t border-gray-200 dark:border-dark-5">
+                    <a class="flex items-center text-theme-1 dark:text-theme-10 font-medium" href="#Personal_Information">
+                        <i data-feather="activity" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
+                        Personal Information
+                    </a>
+                    <a class="flex items-center mt-5" href="#Assigned_Task">
+                        <i data-feather="list" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
+                        Assigned Cards
+                    </a>
+                    <a class="flex items-center mt-5" href="#Work_Progress">
+                        <i data-feather="bar-chart" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
+                        Work In Progress
+                    </a>
+                    <a class="flex items-center mt-5" href="#Completed_Task">
+                        <i data-feather="rewind" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
+                        Completed Cards
+                    </a>
+                    <a class="flex items-center mt-5" href="#Account_Settings">
+                        <i data-feather="settings" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
+                        Account Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- END: Profile Menu -->
+        <div class="col-span-12 lg:col-span-8 xxl:col-span-9">
+            <!-- BEGIN: Personal Information -->
+            <div class="intro-y box mt-5" id="Personal_Information">
+                <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto">Personal Information</h2>
+                </div>
+                <div class="flex px-5 py-2">
+                    <h3 class="font-small text-gray-600 w-40 ">Name: </h3>
+                    <h3 class="font-small text-gray-600">askdlasdk </h3>
+                </div>
+
+                <div class="flex px-5 py-2">
+                    <h3 class="font-small text-gray-600 w-40">Email: </h3>
+                    <h3 class="font-small text-gray-600">email@email.com </h3>
+                </div>
+
+                <div class="flex px-5 py-2">
+                    <h3 class="font-small text-gray-600 w-40">Contact Number: </h3>
+                    <h3 class="font-small text-gray-600">09112312312 </h3>
+                </div>
+
+                <div class="flex px-5 py-2">
+                    <h3 class="font-small text-gray-600 w-40">Department: </h3>
+                    <h3 class="font-small text-gray-600">Budget Office </h3>
+                </div>
+            </div>
+            <!-- END: Personal Information -->
+            <!-- BEGIN: Assigned Task -->
+            <div class="intro-y box mt-5" id="Assigned_Task">
+                <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto">Assigned Cards</h2>
+                    <button data-carousel="projects" data-target="prev"
+                        class="tiny-slider-navigator button px-2 border relative flex items-center text-gray-700 dark:text-gray-300 mr-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="feather feather-chevron-left w-4 h-4">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button data-carousel="projects" data-target="next"
+                        class="tiny-slider-navigator button px-2 border relative flex items-center text-gray-700 dark:text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="feather feather-chevron-right w-4 h-4">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="tns-outer" id="projects-ow"><button type="button" data-action="stop"><span
+                            class="tns-visually-hidden">stop animation</span>stop</button>
+                    <div class="tns-liveregion tns-visually-hidden" aria-live="polite" aria-atomic="true">slide <span
+                            class="current">3</span> of 3</div>
+                    <div id="projects-mw" class="tns-ovh">
+                        <div class="tns-inner" id="projects-iw">
+                            <div class="tiny-slider py-5  tns-slider tns-carousel tns-subpixel tns-calc tns-horizontal"
+                                id="projects" style="transform: translate3d(-40%, 0px, 0px);">
+                                <div class="px-5 tns-item tns-slide-cloned" aria-hidden="true" tabindex="-1">
+                                    <a href="#">
+                                        <div class="font-medium text-lg">Midone Admin Template</div>
+                                        <div class="text-gray-700 dark:text-gray-600 mt-2">Lorem Ipsum is simply dummy
+                                            text
+                                            of the printing and typesetting industry. Lorem Ipsum has been the
+                                            industry's
+                                            standard dummy text ever since the 1500s.</div>
+                                    </a>
+                                </div>
+                                <div class="px-5 tns-item tns-slide-active" id="projects-item1">
+                                    <a href="#">
+                                        <div class="font-medium text-lg">sadsadasd</div>
+                                        <div class="text-gray-700 dark:text-gray-600 mt-2">Lorem Ipsum is simply dummy
+                                            text
+                                            of the printing and typesetting industry. Lorem Ipsum has been the
+                                            industry's
+                                            standard dummy text ever since the 1500s.</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Assigned Task -->
+            <!-- BEGIN: Work In Progress -->
+            <div class="intro-y box mt-5" id="Work_Progress">
+                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto py-5">Work In Progress</h2>
+                </div>
+                <div class="p-5">
+                    <div class="tab-content">
+                        <div class="tab-content__pane active" id="work-in-progress-new">
+                            <div>
+                                <div class="flex">
+                                    <div class="mr-auto">Pending Cards</div>
+                                    <div>20%</div>
+                                </div>
+                                <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
+                                    <div class="w-1/2 h-full bg-theme-1 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="mt-5">
+                                <div class="flex">
+                                    <div class="mr-auto">Completed Cards</div>
+                                    <div>20</div>
+                                </div>
+                                <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
+                                    <div class="w-1/4 h-full bg-theme-1 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Work In Progress -->
+            <!-- BEGIN: Previous Tasks -->
+            <div class="intro-y box mt-5" id="Completed_Cards">
+                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto py-5">Completed Cards</h2>
+                </div>
+                <div class="p-5">
+                    <div class="tab-content">
+                        <div class="tab-content__pane active" id="latest-tasks-new">
+                            <div class="flex items-center">
+                                <div class="border-l-2 border-theme-1 pl-4">
+                                    <a href="" class="font-medium">Create New Campaign</a>
+                                    <div class="text-gray-600">10:00 AM</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center mt-5">
+                                <div class="border-l-2 border-theme-1 pl-4">
+                                    <a href="" class="font-medium">Meeting With Client</a>
+                                    <div class="text-gray-600">02:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center mt-5">
+                                <div class="border-l-2 border-theme-1 pl-4">
+                                    <a href="" class="font-medium">Create New Repository</a>
+                                    <div class="text-gray-600">04:00 PM</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href=""
+                            class="button w-40 mx-auto justify-center block bg-gray-200 dark:bg-dark-5 dark:text-gray-300 text-gray-600 mt-5">View
+                            More Details</a>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Previous Tasks -->
+            <!-- BEGIN: Account Settings -->
+            <div class="intro-y box lg:mt-5" id="Account_Settings">
+                <div class="flex items-center p-5 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto">Account Settings</h2>
+                </div>
+                <div class="p-5">
+                    <div class="grid grid-cols-12 gap-5">
+                        <div class="col-span-12 xl:col-span-4">
+                            <div class="border border-gray-200 dark:border-dark-5 rounded-md p-5">
+                                <div class="w-40 h-40 relative image-fit cursor-pointer zoom-in mx-auto">
+                                    <img class="rounded-full" alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/blank.png') }}">
+                                    <div class="tooltip w-5 h-5 flex items-center justify-center absolute rounded-full text-white bg-theme-6 right-0 top-0 -mr-2 -mt-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                    </div>
+                                </div>
+                                <div class="w-40 mx-auto cursor-pointer relative mt-5">
+                                    <button type="button" class="button w-full bg-theme-1 text-white">Change Photo</button>
+                                    <input type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-12 xl:col-span-8">
+                            <div>
+                                <label> Name</label>
+                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input text">
+                            </div>
+                            <div class="mt-3">
+                                <label> Email</label>
+                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input Email">
+                            </div>
+                            <div class="mt-3">
+                                <label> Contact Number</label>
+                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input Contact Number">
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="button" class="button w-20 bg-theme-1 text-white mt-3">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Account Settings -->
+        </div>
+    </div>
+</div>
+@endsection

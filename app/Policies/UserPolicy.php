@@ -19,8 +19,7 @@ class UserPolicy
      */
     public function viewAny(User $user)
     {
-        // return $user->isSuperAdmin() || $user->isAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isAdmin();
     }
 
     /**
@@ -32,8 +31,7 @@ class UserPolicy
      */
     public function view(User $user, User $model)
     {
-        // return $user->isSuperAdmin() || $user->isAdmin() || $user->id === $model->id;
-        return true;
+        return $user->isSuperAdmin() || $user->isAdmin() || $user->id === $model->id;
     }
 
     /**

@@ -2,6 +2,8 @@
 
 namespace App\Main;
 
+use App\Enums\Department;
+
 class SideMenu
 {
     /**
@@ -24,6 +26,14 @@ class SideMenu
                 'params' => [],
                 'title' => 'Budget',
                 'sub_menu' => [
+
+                    'board' => [
+                        'icon' => '',
+                        'route_name' => 'budget.board',
+                        'params' => [],
+                        'title' => 'Budget Board'
+                    ],
+
                     'responsibility-center' => [
                         'icon' => '',
                         'route_name' => 'responsibilityCenters.index',
@@ -46,7 +56,7 @@ class SideMenu
                 'sub_menu' => [
                     'accounting' => [
                         'icon' => '',
-                        'route_name' => 'accounting.index',
+                        'route_name' => 'accounting.board',
                         'params' => [],
                         'title' => 'Accounting Board'
                     ],
@@ -74,9 +84,16 @@ class SideMenu
             ],
             'treasurer' => [
                 'icon' => 'inbox',
-                'route_name' => 'treasurer.index',
                 'params' => [],
-                'title' => 'Treasurer'
+                'title' => 'Treasurer',
+                'sub_menu' => [
+                    'treasurer' => [
+                        'icon' => '',
+                        'route_name' => 'treasury.board',
+                        'params' => [],
+                        'title' => 'Accounting Board'
+                    ],
+                ],
             ],
 
             'user' => [

@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\DashboardController;
@@ -46,8 +47,6 @@ Route::middleware('auth')->group(function() {
 
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
 
-    Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
-
     Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
     Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
     Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
@@ -56,13 +55,13 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
 
-    Route::get('users', [UserController::class, 'index'])->middleware('can:viewAny,' . User::class)->name('users.index');
-    Route::get('users/create', [UserController::class, 'create'])->middleware('can:create,' . User::class)->name('users.create');
-    Route::get('users/{user}/edit', [UserController::class, 'edit'])->middleware('can:edit,user')->name('users.edit');
-    Route::get('users/{user}', [UserController::class, 'show'])->middleware('can:view,user')->name('users.show');
-    Route::post('users', [UserController::class, 'store'])->middleware('can:create,' . User::class)->name('users.store');
-    Route::put('users/{user}', [UserController::class, 'update'])->middleware('can:update,user')->name('users.update');
-    Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('can:delete,user')->name('users.destroy');
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::post('users', [UserController::class, 'store'])->name('users.store');
+    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('users/profile', [UserController::class, 'profile'])->name('users.profile');
 
     Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
     Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
@@ -97,8 +96,17 @@ Route::middleware('auth')->group(function() {
     Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
     Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
-    Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
-    Route::get('accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+
+    Route::name('boards.')->group(function() {
+        Route::get('board/{department}', [BoardController::class, 'show'])->name('show');
+    });
+    
+    Route::get('budget/board', [BoardController::class, 'budget'])->name('budget.board'); 
+
+    Route::get('accounting/board', [BoardController::class, 'accounting'])->name('accounting.board');
+    Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+    
+    Route::get('treasury/board', [BoardController::class, 'treasury'])->name('treasury.board');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');

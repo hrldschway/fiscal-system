@@ -107,4 +107,11 @@ class UserController extends Controller
 
         return redirect()->route('users.index')->withStatus('User was deleted!');
     }
+
+    public function profile(Request $request)
+    {
+        $user = $request->user();
+
+        return view('user.profile', compact('user'));
+    }
 }
