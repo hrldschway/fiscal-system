@@ -13,4 +13,9 @@ class Board extends Model
         'name',
         'department'
     ];
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }
