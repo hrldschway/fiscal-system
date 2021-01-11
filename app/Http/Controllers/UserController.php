@@ -28,7 +28,9 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view ('user.create');
+        $genders = ['male', 'female'];
+
+        return view ('user.create', compact('genders'));
     }
 
     /**
@@ -42,7 +44,7 @@ class UserController extends Controller
         $user = new User($request->validated());
         $user->save();
 
-        return redirect()->route('users.index')->withStatus('kjkljkj');
+        return redirect()->route('users.index')->withStatus('User was created!');
     }
 
     /**
@@ -51,9 +53,9 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(User $user)
     {
-        //
+        return view('user.show', compact('user'));
     }
 
     /**
@@ -64,7 +66,9 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        return view('user.edit', compact('user'));
+        $genders = ['male', 'female'];
+
+        return view('user.edit', compact('user', 'genders'));
     }
 
     /**
@@ -83,7 +87,7 @@ class UserController extends Controller
 
         $user->save();
 
-        return redirect()->route('users.index', ['user' => $user->id])->withStatus('User was updated!');
+        return redirect()->route('users.show', compact('user'))->withStatus('User was updated!');
     }
 
     /**
@@ -96,10 +100,6 @@ class UserController extends Controller
     {
         $user->delete();
 
-        $user->save();
-        
-        session()->flash('status', 'User was deleted!');
-
-        return redirect()->route('users.index', ['user' => $user->id])->withStatus('User was deleted!');
+        return redirect()->route('users.index')->withStatus('User was deleted!');
     }
 }
