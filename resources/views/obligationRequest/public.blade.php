@@ -28,9 +28,55 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                 </div>
-                <div class="mt-5 w-3/4 cursor-pointer zoom-in flex self-center bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
-                    <a class="text-lg font-medium text-blue-400" href="#">Mada Luciano</a>
-                    <a class="text-lg font-medium text-blue-400" href="#">123-4567-890</a>
+                <div class="mt-2 p-2 flex self-center flex-col w-3/4 overflow-y-scroll overflow-y-hidden" style="height: 30rem;">
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Mada Luciano</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">123-4567-454</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Raulito Borreros</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">158-3455-254</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Jasper Manglicmot</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">245-4564-321</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Jude Handsome</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">356-4563-453</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Cyrus Barredo</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">546-9485-890</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Fatima Garcia</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">543-3493-890</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Lebron James</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">875-2345-543</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">James Bond</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">234-4785-145</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Ryan Reynolds</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">345-5344-987</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Gerard Butler</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">234-6788-667</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Walter O'Brien</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">658-6783-345</a>
+                    </div>
+                    <div class="mt-2 cursor-pointer bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                        <a class="text-lg font-medium text-blue-400" href="#">Jexi Mobile</a>
+                        <a class="text-lg font-medium text-blue-400" href="#">345-2347-142</a>
+                    </div>
                 </div>
             </div>
         </div>
