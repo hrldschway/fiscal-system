@@ -3,13 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Gender;
+use App\Models\User;
+use App\Models\Role;
+use App\Traits\Attachable;
 use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
-use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
+    use Attachable;
+
     /**
      * Display a listing of the resource.
      *
@@ -113,5 +117,25 @@ class UserController extends Controller
         $user = $request->user();
 
         return view('user.profile', compact('user'));
+    }
+
+    public function attachRole(User $user)
+    {
+        $roles = Role::all('id', 'name');
+
+        return view('user.attach.role', compact('user', 'roles'));
+    }
+
+    public function attachRoleStore(Request $request, User $user) {
+        $this->attach($request, $user, 'Role');
+
+        return redirect()->route(($request->submit === 'Add' ? 'users.show' : 'users.attachRole'), compact('user'))->withStatus('Role was attached to the user.');
+    }
+
+    public function detachRole(User $user, Role $role)
+    {
+        $this->detach($user, $role);
+
+        return redirect()->route('users.show', compact('user'))->withStatus('Role was detached to the user.');
     }
 }

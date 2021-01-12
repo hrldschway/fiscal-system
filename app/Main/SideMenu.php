@@ -47,6 +47,13 @@ class SideMenu
                         'params' => [],
                         'title' => 'Obligation Request'
                     ],
+
+                    'obligation-request search' => [
+                        'icon' => '',
+                        'route_name' => 'obligationRequests.public',
+                        'params' => [],
+                        'title' => 'Obligation Request Search'
+                    ],
                 ],
             ],
             'accounting' => [
@@ -101,6 +108,13 @@ class SideMenu
                 'route_name' => 'tasks.create',
                 'params' => [],
                 'title' => 'Task'
+            ],
+            
+            'FPP' => [
+                'icon' => 'inbox',
+                'route_name' => 'functionProgramProjects.index',
+                'params' => [],
+                'title' => 'FPP'
             ],
 
             'user' => [

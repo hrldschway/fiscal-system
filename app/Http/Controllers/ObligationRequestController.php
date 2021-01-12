@@ -76,4 +76,9 @@ class ObligationRequestController extends Controller
 
         return redirect()->route('obligationRequests.index');
     }
+
+    public function public()
+    {
+        return view('obligationRequest.public');
+    }
 }
