@@ -23,6 +23,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
+use App\Models\Task;
 
 /*
 |--------------------------------------------------------------------------
@@ -118,9 +119,9 @@ Route::middleware('auth')->group(function() {
 
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 
-    Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
-    Route::get('tasks/create', [TaskController::class, 'create'])->name('tasks.create');
-    Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
+    // Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
+    Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('tasks.create');
+    Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('tasks.store');
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
