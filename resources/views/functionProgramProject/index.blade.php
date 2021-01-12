@@ -49,7 +49,9 @@
                                 <a href="{{ route('functionProgramProjects.edit', $functionProgramProject->id) }}">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
-                                <form action="{{ route('functionProgramProjects.destroy', $functionProgramProject->id) }}" method="POST">
+                                <form
+                                    action="{{ route('functionProgramProjects.destroy', $functionProgramProject->id) }}"
+                                    method="POST">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit">
@@ -67,4 +69,6 @@
                 @endif
             </div>
         </div>
-        @endsection
+    </div>
+</div>
+@endsection
