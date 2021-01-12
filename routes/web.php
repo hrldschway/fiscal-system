@@ -22,6 +22,7 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\FunctionProgramProjectController;
 
 /*
 |--------------------------------------------------------------------------
@@ -55,13 +56,19 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
 
-    Route::get('users', [UserController::class, 'index'])->name('users.index');
-    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
-    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::post('users', [UserController::class, 'store'])->name('users.store');
-    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-    Route::get('users/profile', [UserController::class, 'profile'])->name('users.profile');
+    Route::name('users.')->group(function() {
+        Route::get('users', [UserController::class, 'index'])->name('index');
+        Route::get('users/create', [UserController::class, 'create'])->name('create');
+        Route::get('users/profile', [UserController::class, 'profile'])->name('profile');
+        Route::get('users/{user}', [UserController::class, 'show'])->name('show');
+        Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('edit');
+        Route::get('users/{user}/attach-role', [UserController::class, 'attachRole'])->name('attachRole');
+        Route::post('users', [UserController::class, 'store'])->name('store');
+        Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
+        Route::put('users/{user}', [UserController::class, 'update'])->name('update');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
+    });
 
     Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
     Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
@@ -85,6 +92,7 @@ Route::middleware('auth')->group(function() {
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
 
     Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligationRequests.index');
+    Route::get('obligation-request/public', [ObligationRequestController::class, 'public'])->name('obligationRequests.public');
     Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligationRequests.create');
     Route::get('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'show'])->name('obligationRequests.show');
     Route::post('obligation-request', [ObligationRequestController::class, 'store'])->name('obligationRequests.store');
@@ -96,6 +104,12 @@ Route::middleware('auth')->group(function() {
     Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
     Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
+    Route::get('function-program-projects', [FunctionProgramProjectController::class, 'index'])->name('functionProgramProjects.index'); 
+    Route::get('function-program-projects/create', [FunctionProgramProjectController::class, 'create'])->name('functionProgramProjects.create');
+    Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('functionProgramProjects.edit');
+    Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('functionProgramProjects.store');
+    Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
+    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
 
     Route::name('boards.')->group(function() {
         Route::get('board/{department}', [BoardController::class, 'show'])->name('show');
