@@ -19,7 +19,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password',
+        'name', 'email', 'password', 'gender', 'active', 'contact_number'
     ];
 
     /**
@@ -61,23 +61,17 @@ class User extends Authenticatable
         }
     }
 
-      /**
-     * Check if user has specified role.
-     *
-     * @param  UserRole $role
-     * @return bool
-     */
-    public function isRole($role)
-    {
-        return $this->roles()->where('name', $role->value)->exists();
-    }
-
     /**
      * The roles that belong to the user.
      */
     public function roles()
     {
-        return $this->belongsToMany(Role::class);
+        return $this->belongsToMany(Role::class)->withTimestamps();
+    }
+
+    public function isRole($role)
+    {
+        return $this->roles()->where('name', $role->value)->exists();
     }
 
     public function isSuperAdmin()

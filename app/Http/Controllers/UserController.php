@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Gender;
 use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -15,8 +17,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::all()->sortByDesc('id');
-        $users = User::paginate(15);
+        $users = User::orderByDesc('id')->paginate(15);
 
         return view('user.index', compact('users'));
     }
@@ -28,7 +29,9 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view ('user.create');
+        $genders = Gender::getValues();
+
+        return view ('user.create', compact('genders'));
     }
 
     /**
@@ -40,9 +43,12 @@ class UserController extends Controller
     public function store(UserRequest $request)
     {
         $user = new User($request->validated());
+
+        $user->password = Hash::make($request->password);
+
         $user->save();
 
-        return redirect()->route('users.index')->withStatus('kjkljkj');
+        return redirect()->route('users.index')->withStatus('User was created!');
     }
 
     /**
@@ -51,9 +57,9 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(User $user)
     {
-        //
+        return view('user.show', compact('user'));
     }
 
     /**
@@ -64,7 +70,9 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        return view('user.edit', compact('user'));
+        $genders = Gender::getValues();
+
+        return view('user.edit', compact('user', 'genders'));
     }
 
     /**
@@ -77,13 +85,14 @@ class UserController extends Controller
     public function update(UserRequest $request, User $user)
     {
         $user->fill(collect($request->validated())->except('password')->toArray());
+
         if($request->password) {
-            $user->password = $request->password;
+            $user->password = Hash::make($request->password);
         }
 
         $user->save();
 
-        return redirect()->route('users.index', ['user' => $user->id])->withStatus('User was updated!');
+        return redirect()->route('users.show', compact('user'))->withStatus('User was updated!');
     }
 
     /**
@@ -96,10 +105,13 @@ class UserController extends Controller
     {
         $user->delete();
 
-        $user->save();
-        
-        session()->flash('status', 'User was deleted!');
+        return redirect()->route('users.index')->withStatus('User was deleted!');
+    }
 
-        return redirect()->route('users.index', ['user' => $user->id])->withStatus('User was deleted!');
+    public function profile(Request $request)
+    {
+        $user = $request->user();
+
+        return view('user.profile', compact('user'));
     }
 }
