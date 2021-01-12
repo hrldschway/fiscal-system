@@ -55,13 +55,19 @@ Route::middleware('auth')->group(function() {
     Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
 
-    Route::get('users', [UserController::class, 'index'])->name('users.index');
-    Route::get('users/create', [UserController::class, 'create'])->name('users.create');
-    Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::post('users', [UserController::class, 'store'])->name('users.store');
-    Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-    Route::get('users/profile', [UserController::class, 'profile'])->name('users.profile');
+    Route::name('users.')->group(function() {
+        Route::get('users', [UserController::class, 'index'])->name('index');
+        Route::get('users/create', [UserController::class, 'create'])->name('create');
+        Route::get('users/profile', [UserController::class, 'profile'])->name('profile');
+        Route::get('users/{user}', [UserController::class, 'show'])->name('show');
+        Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('edit');
+        Route::get('users/{user}/attach-role', [UserController::class, 'attachRole'])->name('attachRole');
+        Route::post('users', [UserController::class, 'store'])->name('store');
+        Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
+        Route::put('users/{user}', [UserController::class, 'update'])->name('update');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
+    });
 
     Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
     Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
