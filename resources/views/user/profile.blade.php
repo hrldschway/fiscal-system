@@ -16,8 +16,8 @@
                             src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
                     </div>
                     <div class="ml-4 mr-auto">
-                        <div class="font-medium text-base">Robert De Niro</div>
-                        <div class="text-gray-600">Backend Engineer</div>
+                        <div class="font-medium text-base">{{ Auth::user()->name }}</div>
+                        <div class="text-gray-600">@if(Auth::user()->department) {{ Auth::user()->department->name }} @endif</div>
                     </div>
                 </div>
                 <div class="p-5 border-t border-gray-200 dark:border-dark-5">
@@ -53,22 +53,27 @@
                 </div>
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40 ">Name: </h3>
-                    <h3 class="font-small text-gray-600">askdlasdk </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->name }}</h3>
                 </div>
 
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40">Email: </h3>
-                    <h3 class="font-small text-gray-600">email@email.com </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->email }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40">Contact Number: </h3>
-                    <h3 class="font-small text-gray-600">09112312312 </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->contact_number }} </h3>
+                </div>
+
+                <div class="flex px-5 py-2">
+                    <h3 class="font-small text-gray-600 w-40">Gender: </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->gender }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40">Department: </h3>
-                    <h3 class="font-small text-gray-600">Budget Office </h3>
+                    <h3 class="font-small text-gray-600">@if(Auth::user()->department) {{ Auth::user()->department->name }} @endif </h3>
                 </div>
             </div>
             <!-- END: Personal Information -->
