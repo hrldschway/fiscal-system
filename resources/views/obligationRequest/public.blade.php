@@ -2,6 +2,7 @@
 
 @section('head')
     @yield('subhead')
+    <title>Search | Obligation Request</title>
 @endsection
 
 @section('content')
