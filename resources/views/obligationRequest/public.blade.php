@@ -27,7 +27,7 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                 </div>
-                <div class="mt-5 w-3/4 cursor-pointer flex self-center bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
+                <div class="mt-5 w-3/4 cursor-pointer zoom-in flex self-center bg-white hover:bg-gray-300 p-2 rounded-md flex justify-between">
                     <a class="text-lg font-medium text-blue-400" href="#">Mada Luciano</a>
                     <a class="text-lg font-medium text-blue-400" href="#">123-4567-890</a>
                 </div>
