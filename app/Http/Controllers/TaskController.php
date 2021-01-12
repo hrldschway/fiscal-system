@@ -24,8 +24,9 @@ class TaskController extends Controller
     public function store(TaskRequest $request)
     {
         $task  = new Task($request->validated());
+        
         $task->save();
 
-        // return redirect()->route('')->withStatus('Task was added!');
+        return redirect()->route('boards.' . $task->board->department)->withStatus('Task was added!');
     }
 }
