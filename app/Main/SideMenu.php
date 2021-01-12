@@ -91,7 +91,7 @@ class SideMenu
                         'icon' => '',
                         'route_name' => 'boards.treasury',
                         'params' => [],
-                        'title' => 'Accounting Board'
+                        'title' => 'Treasury Board'
                     ],
                 ],
             ],
