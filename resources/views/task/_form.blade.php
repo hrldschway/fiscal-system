@@ -5,13 +5,13 @@
         <label class="text-small text-gray-700">Board</label>
         
         <div class="col-md-6">
-            <select id="board" class="input w-full border mt-2" name="board">
+            <select id="board_id" class="input w-full border mt-2" name="board_id">
                 @foreach ($boards as $board)
-                    <option value="{{ $board }}" {{ isset($board) && $board->name == $board ? 'selected' : null }}>{{ ucwords($board->name) }}</option>
+                    <option value="{{ $board->id }}" {{ isset($task) && $task->board_id == $board->id ? 'selected' : null }}>{{ ucwords($board->name) }}</option>
                 @endforeach
             </select>
     
-            @error('board')
+            @error('board_id')
                 <div style="color: red;">{{ $message }}</div>
             @enderror
         </div>
