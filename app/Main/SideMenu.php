@@ -96,6 +96,13 @@ class SideMenu
                 ],
             ],
 
+            'FPP' => [
+                'icon' => 'inbox',
+                'route_name' => 'functionProgramProjects.index',
+                'params' => [],
+                'title' => 'FPP'
+            ],
+
             'user' => [
                 'icon' => 'user',
                 'route_name' => 'users.index',
