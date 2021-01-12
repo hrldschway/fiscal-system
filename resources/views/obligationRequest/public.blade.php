@@ -9,7 +9,7 @@
     <div class="flex">
         <div class="content">
             @yield('subcontent')
-            <a href="" class="intro-x flex items-center pl-5 pt-4">
+            <a href="{{route('dashboard')}}" class="intro-x flex items-center pl-5 pt-4">
                 <img alt="Midone Tailwind HTML Admin Template" class="w-6" src="{{ asset('dist/images/logo.svg') }}">
                 <span class="hidden xl:block text-blue-600 text-lg ml-3">
                     Fiscal<span class="font-medium">System</span>
