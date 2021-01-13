@@ -108,4 +108,9 @@ class User extends Authenticatable
     {
         return $this->isRole(UserRole::CONTRACTOR());
     }
+
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
+    }
 }
