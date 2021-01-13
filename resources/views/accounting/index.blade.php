@@ -13,7 +13,9 @@
             @foreach ($tasks as $task)
                 <div class="intro-y box pt-3 pl-3 pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
                     <div>
-                        <h2 class="text-left font-bold text-lg text-gray-700">{{ $task->name }}</h2>
+                        <a href="{{ route('tasks.show', $task->id) }}">
+                            <h2 class="text-left font-bold text-lg text-gray-700">{{ $task->name }}</h2>
+                        </a>
                     </div>
                     <div class="overflow-y-auto h-full">
                         <div class="mr-3">
@@ -22,7 +24,7 @@
                                     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                                         <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                                             <div class="ml-3 mr-auto">
-                                                <a href="{{ route("accounting.details")}}" class="font-medium">Office of the
+                                                <a href="{{ route('accountings.details', $task->id) }}" class="font-medium">Office of the
                                                     Sangguniang Bayan </a>
                                                 <div class="text-gray-600 truncate text-sm mt-1">
                                                     <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="">
@@ -64,7 +66,7 @@
                                     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                                         <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                                             <div class="ml-3 mr-auto">
-                                                <a href="{{ route("accounting.details")}}" class="font-medium">Office of the
+                                                <a href="{{ route('accountings.details', $task->id) }}" class="font-medium">Office of the
                                                     Sangguniang Bayan </a>
                                                 <div class="text-gray-600 truncate text-sm mt-1">
                                                     <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="">
