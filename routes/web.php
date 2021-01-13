@@ -13,6 +13,7 @@ use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\DisbursementVoucherController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
 use App\Models\Task;
 use App\Http\Controllers\FunctionProgramProjectController;
+use App\Models\Checklist;
 
 /*
 |--------------------------------------------------------------------------
@@ -120,9 +122,9 @@ Route::middleware('auth')->group(function() {
     Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget'); 
 
     Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
-    Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
     
     Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
+    Route::get('boards/accountings/tasks/{task}/details', [AccountingController::class, 'details'])->name('accountings.details');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
@@ -135,7 +137,14 @@ Route::middleware('auth')->group(function() {
 
     // Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('tasks.create');
+    Route::get('tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
     Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('tasks.store');
+
+    Route::get('checklists/create', [ChecklistController::class, 'create'])->name('checklists.create');
+    Route::get('tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('checklists.edit');
+    Route::post('checklists', [ChecklistController::class, 'store'])->name('checklists.store');
+    Route::put('tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('checklists.update');
+    Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('checklists.destroy');
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
