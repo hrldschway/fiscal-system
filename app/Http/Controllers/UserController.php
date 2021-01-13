@@ -156,9 +156,9 @@ class UserController extends Controller
         return redirect()->route(($request->submit === 'Add' ? 'users.show' : 'users.attachBoard'), compact('user'))->withStatus('Board was attached to the user.');
     }
 
-    public function detachBoard(User $user, Board $role)
+    public function detachBoard(User $user, Board $board)
     {
-        $this->detach($user, $role);
+        $this->detach($user, $board);
 
         return redirect()->route('users.show', compact('user'))->withStatus('Board was detached to the user.');
     }
