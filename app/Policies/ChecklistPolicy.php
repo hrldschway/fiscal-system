@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Models\Checklist;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class ChecklistPolicy
@@ -24,12 +25,12 @@ class ChecklistPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
+     * @param  \App\Models\Checklist  $checklist
      * @return mixed
      */
-    public function view(User $user, User $model)
+    public function view(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin() || $user->isAdmin() || $user->id === $model->id;
+        return $user->isSuperAdmin() || $user->isAdmin();
     }
 
     /**
@@ -48,24 +49,24 @@ class ChecklistPolicy
      * Determine whether the user can view edit form.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
+     * @param  \App\Models\Checklist  $checklist
      * @return mixed
      */
-    public function edit(User $user, User $model)
+    public function edit(User $user, Checklist $checklist)
     {
-        return true; //$user->isSuperAdmin() || ($user->isManager()) || $user->id === $model->id;
+        return true; //$user->isSuperAdmin() || $user->isAdmin();
     }
 
     /**
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
+     * @param  \App\Models\Checklist  $checklist
      * @return mixed
      */
-    public function update(User $user, User $model)
+    public function update(User $user, Checklist $checklist)
     {
-        // return $user->isSuperAdmin() || ($user->isAdmin() && $user->id === $model->id);
+        // return $user->isSuperAdmin() || $user->isAdmin();
         return true;
     }
 
@@ -73,10 +74,10 @@ class ChecklistPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
+     * @param  \App\Models\Checklist  $checklist
      * @return mixed
      */
-    public function delete(User $user, User $model)
+    public function delete(User $user, Checklist $checklist)
     {
         // return $user->isSuperAdmin();
         return true;
@@ -86,10 +87,10 @@ class ChecklistPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
+     * @param  \App\Models\Checklist  $checklist
      * @return mixed
      */
-    public function restore(User $user, User $model)
+    public function restore(User $user, Checklist $checklist)
     {
         // return $user->isSuperAdmin();
         return true;
@@ -99,40 +100,12 @@ class ChecklistPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
+     * @param  \App\Models\Checklist  $checklist
      * @return mixed
      */
-    public function forceDelete(User $user, User $model)
+    public function forceDelete(User $user, Checklist $checklist)
     {
         // return $user->isSuperAdmin();
-        return true;
-    }
-
-    /**
-     * Determine whether the user can attach any role to a user.
-     *
-     * @param \App\Models\User $user
-     * @param \App\Models\User $model
-     * @param \App\Models\Role $role
-     * @return mixed
-     */
-    public function attachRole(User $user, User $model, Role $role)
-    {
-        // Admins can not assign super admins
-        // return $user->isSuperAdmin() || ($user->isAdmin() && !$role->name->is(UserRole::SUPER_ADMIN()));
-        return true;
-    }
-
-    /**
-     * Determine whether the user can attach any role to a user.
-     *
-     * @param \App\Models\User $user
-     * @param \App\Models\User $model
-     * @return mixed
-     */
-    public function attachAnyRole(User $user, User $model)
-    {
-        // return $user->isSuperAdmin() || $user->isAdmin();
         return true;
     }
 }
