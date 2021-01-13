@@ -58,7 +58,6 @@ Route::middleware('auth')->group(function() {
         Route::post('{route}/{id}/profile-photo', [MediaController::class, 'attachProfilePhotoStore'])->name('attachProfilePhotoStore');
 
         Route::delete('{route}/{id}/medias/{document}/detach', [MediaController::class, 'detachMedia'])->name('detachMedia');
-        Route::delete('{route}/{id}/profile-photo/{profilePhoto}/detachProfile', [MediaController::class, 'detachProfilePhoto'])->name('detachProfilePhoto');
     });
 
     Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
