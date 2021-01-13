@@ -6,12 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 
-trait Attachable 
+trait Attachable
 {
     public function attach(Request $request, $model, $relatedModelName, $attachMode = 'multiple')
     {
         $relationship = lcfirst(Str::plural($relatedModelName));
-        
+
         $relatedModelName = strtolower(preg_replace('/(?<!\ )[A-Z]/', '_$0', lcfirst($relatedModelName)));
 
         $validatedData = Validator::make($request->all(), [
@@ -27,12 +27,10 @@ trait Attachable
             ],
         ])->validate();
 
-        // dd($request->all());
-
-        if($attachMode == 'multiple') {
+        if ($attachMode == 'multiple') {
             $model->$relationship()->attach($validatedData["{$relatedModelName}"]);
         } else {
-            $model->$relationship()->sync($validatedData["{$relatedModelName}"]);   
+            $model->$relationship()->sync($validatedData["{$relatedModelName}"]);
         }
     }
 
