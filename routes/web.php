@@ -68,6 +68,9 @@ Route::middleware('auth')->group(function() {
         Route::put('users/{user}', [UserController::class, 'update'])->name('update');
         Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
+        Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->name('attachBoard');
+        Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->name('attachBoardStore');
+        Route::delete('users/{user}/boards/{board}/detach', [UserController::class, 'detachBoard'])->name('detachBoard');
     });
 
     Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
