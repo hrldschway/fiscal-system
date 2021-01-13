@@ -109,6 +109,13 @@ class SideMenu
                 'params' => [],
                 'title' => 'Task'
             ],
+
+            'checklist' => [
+                'icon' => 'inbox',
+                'route_name' => 'checklists.create',
+                'params' => [],
+                'title' => 'Checklist'
+            ],
             
             'FPP' => [
                 'icon' => 'inbox',
