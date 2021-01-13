@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Gender;
 use App\Models\User;
 use App\Models\Role;
+use App\Models\Board;
 use App\Traits\Attachable;
 use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
@@ -137,5 +138,28 @@ class UserController extends Controller
         $this->detach($user, $role);
 
         return redirect()->route('users.show', compact('user'))->withStatus('Role was detached to the user.');
+    }
+
+
+    // Attach Board
+
+    public function attachBoard(User $user)
+    {
+        $boards = Board::all('id', 'name');
+
+        return view('user.attach.board', compact('user', 'boards'));
+    }
+
+    public function attachBoardStore(Request $request, User $user) {
+        $this->attach($request, $user, 'Board');
+
+        return redirect()->route(($request->submit === 'Add' ? 'users.show' : 'users.attachBoard'), compact('user'))->withStatus('Board was attached to the user.');
+    }
+
+    public function detachBoard(User $user, Board $role)
+    {
+        $this->detach($user, $role);
+
+        return redirect()->route('users.show', compact('user'))->withStatus('Board was detached to the user.');
     }
 }
