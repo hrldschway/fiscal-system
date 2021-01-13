@@ -129,4 +129,9 @@ class User extends Authenticatable
     {
         return $this->getMedia('profile-photo');
     }
+
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
+    }
 }

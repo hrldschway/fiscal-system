@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Creditor;
 use App\Models\ObligationRequest;
 use App\Models\User;
+use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
@@ -24,6 +25,7 @@ use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
+use App\Http\Controllers\TaskController;
 
 /*
 |--------------------------------------------------------------------------
