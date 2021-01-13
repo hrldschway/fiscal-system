@@ -22,6 +22,7 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
 
 /*
@@ -48,6 +49,18 @@ Route::middleware('auth')->group(function() {
 
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
 
+    Route::name('medias.')->group(function() {
+        Route::get('{route}/{id}/medias', [MediaController::class, 'show'])->name('show');
+        Route::get('{route}/{id}/medias/attach', [MediaController::class, 'attachMediaForm'])->name('attachMediaForm');
+        Route::get('{route}/{id}/medias/attachProfilePhotoForm', [MediaController::class, 'attachProfilePhotoForm'])->name('attachProfilePhotoForm');
+
+        Route::post('{route}/{id}/document', [MediaController::class, 'attachDocumentStore'])->name('attachDocumentStore');
+        Route::post('{route}/{id}/profile-photo', [MediaController::class, 'attachProfilePhotoStore'])->name('attachProfilePhotoStore');
+
+        Route::delete('{route}/{id}/medias/{document}/detach', [MediaController::class, 'detachMedia'])->name('detachMedia');
+        Route::delete('{route}/{id}/profile-photo/{profilePhoto}/detachProfile', [MediaController::class, 'detachProfilePhoto'])->name('detachProfilePhoto');
+    });
+
     Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
     Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
     Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
@@ -66,6 +79,7 @@ Route::middleware('auth')->group(function() {
         Route::post('users', [UserController::class, 'store'])->name('store');
         Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
         Route::put('users/{user}', [UserController::class, 'update'])->name('update');
+        Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->name('profileUpdate');
         Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
     });
