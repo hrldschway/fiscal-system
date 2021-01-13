@@ -83,6 +83,9 @@ Route::middleware('auth')->group(function() {
         Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->name('profileUpdate');
         Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
+        Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->name('attachBoard');
+        Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->name('attachBoardStore');
+        Route::delete('users/{user}/boards/{board}/detach', [UserController::class, 'detachBoard'])->name('detachBoard');
     });
 
     Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
@@ -127,15 +130,15 @@ Route::middleware('auth')->group(function() {
     Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
 
     Route::name('boards.')->group(function() {
-        Route::get('board/{department}', [BoardController::class, 'show'])->name('show');
+        Route::get('boards/{department}', [BoardController::class, 'show'])->name('show');
     });
     
-    Route::get('budget/board', [BoardController::class, 'budget'])->name('budget.board'); 
+    Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget'); 
 
-    Route::get('accounting/board', [BoardController::class, 'accounting'])->name('accounting.board');
+    Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
     Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
     
-    Route::get('treasury/board', [BoardController::class, 'treasury'])->name('treasury.board');
+    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
@@ -145,6 +148,10 @@ Route::middleware('auth')->group(function() {
     Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
+
+    // Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
+    Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('tasks.create');
+    Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('tasks.store');
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');

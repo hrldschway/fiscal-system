@@ -13,4 +13,14 @@ class Board extends Model
         'name',
         'department'
     ];
+    
+    public function users()
+    {
+        return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }

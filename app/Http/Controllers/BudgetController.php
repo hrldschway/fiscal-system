@@ -8,6 +8,6 @@ class BudgetController extends Controller
 {
     public function index()
     {
-        return view('budget/index');
+        return view('budget.index');
     }
 }
