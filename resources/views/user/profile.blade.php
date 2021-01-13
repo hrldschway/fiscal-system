@@ -37,7 +37,7 @@
                         <i data-feather="bar-chart" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Work In Progress
                     </a>
-                    <a class="flex items-center mt-5" href="#Completed_Task">
+                    <a class="flex items-center mt-5" href="#Completed_Cards">
                         <i data-feather="rewind" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Completed Cards
                     </a>
@@ -167,7 +167,8 @@
                 </div>
             </div>
             <!-- END: Work In Progress -->
-            <!-- BEGIN: Previous Tasks -->
+
+            <!-- BEGIN: Completed Cards -->
             <div class="intro-y box mt-5" id="Completed_Cards">
                 <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
                     <h2 class="font-medium text-base mr-auto py-5">Completed Cards</h2>
@@ -201,7 +202,7 @@
                     </div>
                 </div>
             </div>
-            <!-- END: Previous Tasks -->
+            <!-- END: Completed Cards -->
 
             <!-- BEGIN: Account Settings -->
             <div class="intro-y box lg:mt-5" id="Account_Settings">
