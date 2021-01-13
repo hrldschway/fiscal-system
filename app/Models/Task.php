@@ -18,4 +18,9 @@ class Task extends Model
     {
         return $this->belongsTo(Board::class);
     }
+
+    public function checklists()
+    {
+        return $this->hasMany(Checklist::class);
+    }
 }
