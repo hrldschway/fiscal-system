@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Checklist;
+use App\Models\Task;
 
 class AccountingController extends Controller
 {
@@ -11,8 +13,10 @@ class AccountingController extends Controller
         return view('accounting.index');
     }
 
-    public function details()
+    public function details(Task $task)
     {
-        return view('accounting.details');
+        $checklists = Checklist::where('task_id', $task->id)->get();
+
+        return view('accounting.details', compact('checklists'));
     }
 }
