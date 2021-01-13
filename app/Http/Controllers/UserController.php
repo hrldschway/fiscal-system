@@ -140,9 +140,6 @@ class UserController extends Controller
         return redirect()->route('users.show', compact('user'))->withStatus('Role was detached to the user.');
     }
 
-
-    // Attach Board
-
     public function attachBoard(User $user)
     {
         $boards = Board::all('id', 'name');
