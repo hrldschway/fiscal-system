@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ChecklistRequest;
+use App\Models\Checklist;
+use App\Models\Task;
+use Illuminate\Http\Request;
+
+class ChecklistController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $tasks = Task::all('id', 'name')->sortBy('name');
+
+        return view('checklist.create', compact('tasks'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(ChecklistRequest $request)
+    {
+        $checklist = new Checklist($request->validated());
+        
+        $checklist->save();
+
+        return redirect()->route('checklists.create')->withStatus('Checklist was added!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Checklist  $checklist
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Checklist $checklist)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Checklist  $checklist
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Task $task, Checklist $checklist)
+    {
+        $tasks = Task::all('id', 'name')->sortBy('name');
+
+        return view('checklist.edit', compact('tasks', 'checklist', 'task'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Checklist  $checklist
+     * @return \Illuminate\Http\Response
+     */
+    public function update(ChecklistRequest $request, Task $task, Checklist $checklist)
+    {
+        $checklist->fill($request->validated())->save();
+
+        return redirect()->route('tasks.show', $task->id)->withStatus('Checklist was updated!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\Checklist  $checklist
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Checklist $checklist)
+    {
+        $checklist->delete();
+
+        return redirect()->back();
+    }
+}
