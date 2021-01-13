@@ -12,8 +12,8 @@ use BenSampo\Enum\Enum;
  */
 final class Department extends Enum
 {
-    const BUDGET = 'budget';
-    const ACCOUNTING = 'accounting';
-    const TREASURY = 'treasury';
+    const BUDGET = 'Budget';
+    const ACCOUNTING = 'Accounting';
+    const TREASURY = 'Treasury';
     const MAYORSOFFICE = "Mayor's Office";
 }
