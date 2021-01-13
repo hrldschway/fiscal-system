@@ -18,4 +18,9 @@ class Board extends Model
     {
         return $this->belongsToMany(User::class)->withTimestamps();
     }
+
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }

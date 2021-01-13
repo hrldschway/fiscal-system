@@ -8,7 +8,7 @@ class AccountingController extends Controller
 {
     public function index()
     {
-        return view('accounting/index');
+        return view('accounting.index');
     }
 
     public function details()

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Department;
 use App\Models\Board;
+use App\Models\Task;
 use Illuminate\Http\Request;
 
 class BoardController extends Controller
@@ -18,20 +19,20 @@ class BoardController extends Controller
         //
     }
 
-    public function budget()
-    {
-        return view('budget.index');
-    }
+    // public function budget()
+    // {
+    //     return view('budget.index');
+    // }
 
-    public function accounting()
-    {
-        return view('accounting.index');
-    }
+    // public function accounting()
+    // {
+    //     return view('accounting.index');
+    // }
 
-    public function treasury()
-    {
-        return view('treasury.index');
-    }
+    // public function treasury()
+    // {
+    //     return view('treasury.index');
+    // }
 
     /**
      * Show the form for creating a new resource.
@@ -62,8 +63,12 @@ class BoardController extends Controller
      */
     public function show($department)
     {
+        $tasks = Task::whereHas('board', function ($query) use ($department) {
+            $query->where('department', $department);   
+        })->get();
+        
         // return redirect()->route(strtolower($department) . '.index');
-        return view(strtolower($department) . '.index');
+        return view(strtolower($department) . '.index', compact('tasks'));
     }
 
     /**

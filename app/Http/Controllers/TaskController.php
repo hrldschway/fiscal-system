@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\TaskRequest;
+use App\Models\Board;
+use Illuminate\Http\Request;
+use App\Models\Task;
+
+class TaskController extends Controller
+{
+    public function index()
+    {
+        return view('task/index');
+    }
+
+    public function create()
+    {
+        $boards = Board::all('id', 'name');
+
+        return view('task.create', compact('boards'));
+    }
+
+    public function store(TaskRequest $request)
+    {
+        $task  = new Task($request->validated());
+        
+        $task->save();
+
+        return redirect()->route('boards.' . $task->board->department)->withStatus('Task was added!');
+    }
+}
