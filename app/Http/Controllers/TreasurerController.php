@@ -8,6 +8,6 @@ class TreasurerController extends Controller
 {
     public function index()
     {
-        return view('treasurer/index');
+        return view('treasurer.index');
     }
 }
