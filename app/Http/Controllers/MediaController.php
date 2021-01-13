@@ -25,12 +25,12 @@ class MediaController extends Controller
 
         $model = ("App\Models\\{$modelName}")::find($id);
 
-        return view('document.show', compact('route', 'id', 'model'));
+        return view('media.show', compact('route', 'id', 'model'));
     }
 
     public function attachMediaForm($route, $id)
     {
-        return view('document.attach', compact('route', 'id'));
+        return view('media.attach', compact('route', 'id'));
     }
 
     public function attachMediaStore(Request $request, $route, $id)
@@ -57,10 +57,10 @@ class MediaController extends Controller
 
         $model->attachMedia($media, 'thumbnails');
 
-        return redirect()->route('medias.show', compact('route', 'id'))->withStatus("Document was attached to {$modelName}!");
+        return redirect()->route('medias.show', compact('route', 'id'))->withStatus("Media was attached to {$modelName}!");
     }
 
-    public function detachMedia($route, $id, $document)
+    public function detachMedia($route, $id, $media)
     {
         $end = Str::of($route)->substr(-3);
 
@@ -72,9 +72,9 @@ class MediaController extends Controller
 
         $model = ("App\Models\\{$modelName}")::find($id);
 
-        $model->detachMedia($document);
+        $model->detachMedia($media);
 
-        return redirect()->back()->withStatus("Document was detached to {$modelName}!");
+        return redirect()->back()->withStatus("Media was detached to {$modelName}!");
     }
     
     public function attachProfilePhotoForm($route, $id)
@@ -91,7 +91,7 @@ class MediaController extends Controller
 
         $profilePhoto = $model->profilePhoto()->first();
 
-        return view('document.attach-profile-photo', compact('route', 'id', 'profilePhoto'));
+        return view('media.attach-profile-photo', compact('route', 'id', 'profilePhoto'));
     }
 
     public function attachProfilePhotoStore(Request $request, $route, $id)
