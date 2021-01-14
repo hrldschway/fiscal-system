@@ -29,4 +29,10 @@ class TaskController extends Controller
 
         return redirect()->route('boards.' . strtolower($task->board->department))->withStatus('Task was added!');
     }
+
+    public function edit(Task $task)
+    {
+
+        return view('task.edit', compact('task'));
+    }
 }
