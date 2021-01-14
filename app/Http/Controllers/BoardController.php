@@ -6,6 +6,7 @@ use App\Enums\Department;
 use App\Models\Board;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class BoardController extends Controller
 {
@@ -67,8 +68,9 @@ class BoardController extends Controller
             $query->where('department', $department);   
         })->get();
         
-        // return redirect()->route(strtolower($department) . '.index');
-        return view(strtolower($department) . '.index', compact('tasks'));
+        $board = Board::where('department', DEPARTMENT::{Str::upper($department)}())->first();
+        
+        return view(strtolower($department) . '.index', compact('tasks', 'board'));
     }
 
     /**
