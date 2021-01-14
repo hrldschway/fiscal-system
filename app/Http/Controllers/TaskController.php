@@ -27,6 +27,6 @@ class TaskController extends Controller
         
         $task->save();
 
-        return redirect()->route('boards.' . $task->board->department)->withStatus('Task was added!');
+        return redirect()->route('boards.' . strtolower($task->board->department))->withStatus('Task was added!');
     }
 }
