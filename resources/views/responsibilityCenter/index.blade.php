@@ -37,22 +37,22 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">CODE</th>
-                            <th class="text-center whitespace-no-wrap">TITLE</th>
-                            <th class="text-center whitespace-no-wrap">ACRONYM</th>
-                            <th class="text-center whitespace-no-wrap">TYPE</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">CODE</th>
+                            <th class="text-left whitespace-no-wrap">TITLE</th>
+                            <th class="text-left whitespace-no-wrap">ACRONYM</th>
+                            <th class="text-left whitespace-no-wrap">TYPE</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($responsibilityCenters as $responsibilityCenter)
                         <tr class="intro-x">
-                            <td class="text-center">{{ $responsibilityCenter->code }}</td>
-                            <td class="text-center">{{ $responsibilityCenter->title }}</td>
-                            <td class="text-center">{{ $responsibilityCenter->acronym }}</td>
-                            <td class="text-center">{{ $responsibilityCenter->type }}</td>
-                            <td class="flex justify-center">
-                                    <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}">
+                            <td class="text-left">{{ $responsibilityCenter->code }}</td>
+                            <td class="text-left">{{ $responsibilityCenter->title }}</td>
+                            <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
+                            <td class="text-left">{{ $responsibilityCenter->type }}</td>
+                            <td class="flex justify-end">
+                                    <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}" class="mr-2">
                                         <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                     </a>
                                     <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}">
@@ -61,7 +61,7 @@
                                     <form action="{{ route('responsibilityCenters.destroy', $responsibilityCenter->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit">
+                                        <button type="submit" class="ml-2">
                                             <i data-feather="trash" class="report-box__icon text-theme-11"></i>
                                         </button>
                                     </form>
