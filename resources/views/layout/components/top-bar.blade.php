@@ -137,27 +137,37 @@
 @if(session()->has('status'))
     <div class="rounded-md flex items-center mt-5 px-5 py-4 mb-2 bg-theme-1 text-white"> 
         <i data-feather="alert-circle" class="w-5 h-5 mr-2"></i> {{ session()->get('status') }}
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i> 
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
 
 @if(session()->has('error'))
     <div class="rounded-md flex items-center  mt-5 px-5 py-4 mb-2 bg-theme-6 text-white">
         <i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i> {{ session()->get('error') }}
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i>
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
 
 @if(session()->has('warning'))
     <div class="rounded-md flex items-center mt-5 px-5 py-4 mb-2 bg-theme-12 text-white">
         <i data-feather="alert-circle" class="w-5 h-5 mr-2"></i> {{ session()->get('warning') }} 
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i>
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
 
 @if(session()->has('info'))
     <div class="rounded-md flex items-center mt-5 px-5 py-4 mb-2 border text-gray-700 dark:text-gray-300 dark:border-dark-5"> 
         <i data-feather="alert-octagon" class="w-6 h-6 mr-2"></i> {{ session()->get('info') }}
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i>
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
+
+<script>
+    function closeAlert(event){
+      let element = event.target;
+      while(element.nodeName !== "BUTTON"){
+        element = element.parentNode;
+      }
+      element.parentNode.parentNode.removeChild(element.parentNode);
+    }
+  </script>

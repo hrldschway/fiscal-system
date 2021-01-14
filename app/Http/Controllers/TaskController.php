@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Department;
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
 use Illuminate\Http\Request;
@@ -27,7 +28,11 @@ class TaskController extends Controller
         
         $task->save();
 
-        return redirect()->route('boards.' . strtolower($task->board->department))->withStatus('Task was added!');
+        $department = $task->board->department;
+
+        $office = lcfirst($department);
+
+        return redirect()->route('boards.' . $office)->withStatus('Task was added!');
     }
 
     public function edit(Board $board, Task $task)

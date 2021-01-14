@@ -12,8 +12,12 @@
             <div class="intro-y box mt-5">
                 <div class="relative flex items-center p-5">
                     <div class="w-12 h-12 image-fit">
-                        <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                            src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
+                        <img alt="{{ $user->name }} photo." class="rounded-full"
+                            src="@if($user->profilePhoto()->first()) 
+                                    {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                @else 
+                                    {{ asset('dist/images/blank.png') }} 
+                                @endif">
                     </div>
                     <div class="ml-4 mr-auto">
                         <div class="font-medium text-base">{{ $user->name }}</div>
