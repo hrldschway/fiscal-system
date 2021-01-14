@@ -4,6 +4,10 @@
 <title>Budget</title>
 @endsection
 
+@section('breadcrumbs')
+    <a href="{{ route('boards.budget') }}" class="breadcrumb--active">Budget Board</a>
+@endsection
+
 @section('subcontent')
 <div class="grid grid-cols-12 gap-6 mt-8 h-screen">
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
