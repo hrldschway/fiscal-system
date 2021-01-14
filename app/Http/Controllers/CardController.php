@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CardState;
+use App\Http\Requests\CardRequest;
 use App\Models\AccountCode;
+use App\Models\Board;
 use App\Models\Card;
+use App\Models\Creditor;
+use App\Models\Employee;
 use App\Models\FunctionProgramProject;
 use Illuminate\Http\Request;
 
@@ -24,7 +29,7 @@ class CardController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Board $board)
     {
         $functionProgramProjects = FunctionProgramProject::all('id', 'name');
 
@@ -32,7 +37,15 @@ class CardController extends Controller
 
         $accountGroups = $accountCodes->groupBy('account_group');
 
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups'));
+        $cardStates = CardState::getValues();
+
+        $employees = Employee::all('id', 'name');
+
+        $creditors = Creditor::all('id', 'name')->flatten(1);
+
+        $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
+
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees'));
     }
 
     /**
@@ -41,9 +54,18 @@ class CardController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CardRequest $request, Board $board)
     {
-        //
+        $card = new Card($request->validated());
+        // dd($board);
+
+        $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
+
+        $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
+
+        $card->save();
+
+        return redirect()->route('boards.' . $board->department)->withStatus('Task was added!');
     }
 
     /**
