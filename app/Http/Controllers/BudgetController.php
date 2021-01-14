@@ -10,4 +10,8 @@ class BudgetController extends Controller
     {
         return view('budget.index');
     }
+    public function reviewers()
+    {
+        return view('budget.reviewers');
+    }
 }
