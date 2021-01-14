@@ -134,6 +134,7 @@ Route::middleware('auth')->group(function() {
     });
     
     Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget'); 
+    Route::get('boards/budget/reviewers', [BudgetController::class, 'reviewers'])->name('budget.reviewers');
 
     Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
     Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
@@ -152,6 +153,7 @@ Route::middleware('auth')->group(function() {
     // Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('tasks.create');
     Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('tasks.store');
+    Route::get('tasks/edit', [TaskController::class, 'edit'])->name('tasks.edit');
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
