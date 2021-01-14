@@ -10,6 +10,8 @@ use App\Traits\Attachable;
 use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Optix\Media\MediaUploader;
 
 class UserController extends Controller
 {
@@ -117,7 +119,50 @@ class UserController extends Controller
     {
         $user = $request->user();
 
-        return view('user.profile', compact('user'));
+        $genders = Gender::getValues();
+
+        return view('user.profile', compact('user', 'genders'));
+    }
+    
+    public function profileUpdate(Request $request)
+    {
+        Validator::make($request->all(), [
+            'name' => ['bail', 'required'],
+            'email' => ['bail', 'required', 'email', 'unique:users,email,' . auth()->user()->id],
+            'gender' => ['bail', 'required'],
+            'active' => ['bail', 'required'],
+            'contact_number' => ['required', 'digits_between:11,13']
+        ])->validate();
+
+        $user = auth()->user();
+
+        $user->name = $request->name;
+
+        $user->email = $request->email;
+
+        $user->contact_number = $request->contact_number;
+
+        $user->gender = $request->gender;
+
+        $user->active = $request->active;
+
+        $user->save();
+        
+        if($request->hasFile('photo')) {
+            $file = $request->file('photo');
+        
+            $media = MediaUploader::fromFile($file)->upload();
+        
+            $profilePhoto = $user->profilePhoto()->first();
+
+            if($profilePhoto) $user->detachMedia($profilePhoto);
+
+            $user->attachMedia($media, 'profile-photo');
+
+            $user->attachMedia($media, 'thumbnails');
+        }
+
+        return redirect()->route('dashboard')->withStatus('Profile was updated.');
     }
 
     public function attachRole(User $user)
