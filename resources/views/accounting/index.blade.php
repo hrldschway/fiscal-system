@@ -8,6 +8,12 @@
 <div class="grid grid-cols-12 gap-6 mt-8 h-screen">
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">Accounting Board</h2>
+        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
+            {{-- {{ dd($board) }} --}}
+            <a href=" {{ route('cards.create', $board) }}">
+                <button class="button text-white bg-theme-1 shadow-md mr-2">Add Card</button>
+            </a>
+        </div>
         <div class="flex overflow-x-scroll  h-screen">
             <!-- BEGIN: File Manager Menu -->
             @foreach ($tasks as $task)
