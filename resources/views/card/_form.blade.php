@@ -1,0 +1,107 @@
+ <!-- BEGIN: Form Layout -->
+ <div class="intro-y box p-5">
+    <!-- Office -->
+    <div>
+        <label class="text-small text-gray-700">Office</label>
+
+        <input id="office" type="text" class="input w-full border mt-2 @error('office') is-invalid @enderror" name="office" value="{{ old('office', $card->office ?? null) }}" placeholder="Enter office..." required autofocus>
+    </div>
+
+    @error('office')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+    <!-- Office -->
+
+    <!-- Address -->
+    <div>
+        <label class="text-small text-gray-700">Address</label>
+
+        <input id="address" type="text" class="input w-full border mt-2 @error('address') is-invalid @enderror" name="address" value="{{ old('address', $card->address ?? null) }}" placeholder="Enter address..." required autofocus>
+    </div>
+
+    @error('address')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+    <!-- Address -->
+
+    <!-- Function Program Project -->
+   <div class="mt-3">
+       <label class="text-small text-gray-700">Function Program Project</label>
+       
+       <div class="col-md-6">
+           <select id="function_program_project_id" class="input w-full border mt-2" name="function_program_project_id" class="tail-select w-full @error ('function_program_project_id') @enderror" value="{{ old('function_program_project_id', $card ?? null) }}">
+               @foreach ($functionProgramProjects as $functionProgramProject)
+                   <option value="{{ $functionProgramProject->id }}" {{ isset($card) && $card->function_program_project_id == $functionProgramProject->id ? 'selected' : null }}>{{ ucwords($functionProgramProject->name) }}</option>
+               @endforeach
+           </select>
+   
+           @error('function_program_project_id')
+               <div style="color: red;">{{ $message }}</div>
+           @enderror
+       </div>
+   </div>
+   <!-- Function Program Project --> 
+
+   <!-- Account Code -->
+   <div class="mt-3">
+        <label class="text-small text-gray-700">Account Code</label>
+            <div class="mt-2">
+                <select data-placeholder="Select Account Code" id="account_code_id" name="account_code_id" class="tail-select w-full @error ('account_code_id') is-invalid @enderror" value="{{ old('account_code_id', $card ?? null) }}">
+                    @foreach ($accountGroups as $accountGroup => $accountCodes)
+                        <optgroup label="{{ Str::ucfirst($accountGroup) }}">
+                            @foreach($accountCodes as $accountCode)
+                                <option value="{{ $accountCode->id }}" {{ (isset($card) && $card->account_code_id == $accountCode ? 'selected' : null) }}>
+                                    {{ ucwords($accountCode->code) }}
+                                </option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+        @error('account_code_id')
+            <div style="color: red;">{{ $message }}</div>
+        @enderror
+    <!-- Account Code -->
+
+    <!-- Remarks -->
+    <div class="mt-3">
+        <label for="remarks" class="text-small text-gray-700">Remarks:</label>
+
+        <div class="mt-2">
+            <textarea id="remarks" placeholder="Enter remarks..." class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('remarks') is-invalid @enderror" rows="4" name="remarks" autofocus>{{ old('remarks') }}</textarea>
+
+            @error('remarks')
+                <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+            @enderror
+        </div>
+    </div>
+    <!-- Remarks -->
+
+    <!-- Amount -->
+    <div>
+        <label class="text-small text-gray-700">Amount</label>
+
+        <input id="amount" type="text" class="input w-full border mt-2 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
+    </div>
+
+    @error('amount')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+    <!-- Amount -->
+
+    <!-- State -->
+    <div>
+        <label class="text-small text-gray-700">State</label>
+
+        <input id="state" type="text" class="input w-full border mt-2 @error('state') is-invalid @enderror" name="state" value="{{ old('state', $card->state ?? null) }}" placeholder="Enter state..." required autofocus>
+    </div>
+
+    @error('state')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+    <!-- State -->
+</div>
+<!-- END: Form Layout -->
