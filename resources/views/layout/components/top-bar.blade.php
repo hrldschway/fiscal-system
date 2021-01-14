@@ -105,8 +105,8 @@
             <div class="dropdown-box__content box bg-theme-38 dark:bg-dark-6 text-white">
                 <div class="p-4 border-b border-theme-40 dark:border-dark-3">
                     <div class="font-medium">{{ Auth::user()->name }}</div>
-                    <div class="text-xs text-theme-41 dark:text-gray-600">@if(Auth::user()->boards) {{ Auth::user()->boards->first()->name }} @endif</div>
                 </div>
+
                 <div class="p-2">
                     <a href=" {{ route('users.profile') }} " class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
                         <i data-feather="user" class="w-4 h-4 mr-2"></i> Profile
