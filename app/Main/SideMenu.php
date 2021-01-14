@@ -21,6 +21,7 @@ class SideMenu
                 'params' => [],
                 'title' => 'Dashboard'
             ],
+            
             'budget' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -34,28 +35,15 @@ class SideMenu
                         'title' => 'Budget Board'
                     ],
 
-                    'responsibility-center' => [
-                        'icon' => '',
-                        'route_name' => 'responsibilityCenters.index',
-                        'params' => [],
-                        'title' => 'Responsibility Center'
-                    ],
-
                     'obligation-request' => [
                         'icon' => '',
                         'route_name' => 'obligationRequests.index',
                         'params' => [],
                         'title' => 'Obligation Request'
                     ],
-
-                    'obligation-request search' => [
-                        'icon' => '',
-                        'route_name' => 'obligationRequests.public',
-                        'params' => [],
-                        'title' => 'Obligation Request Search'
-                    ],
                 ],
             ],
+
             'accounting' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -67,28 +55,9 @@ class SideMenu
                         'params' => [],
                         'title' => 'Accounting Board'
                     ],
-                    'employee' => [
-                        'icon' => '',
-                        'route_name' => 'employees.index',
-                        'params' => [],
-                        'title' => 'Employee'
-                    ],
-
-                    'creditor' => [
-                        'icon' => '',
-                        'route_name' => 'creditor.index',
-                        'params' => [],
-                        'title' => 'Creditor'
-                    ],
-
-                    'disbursementVoucher' => [
-                        'icon' => '',
-                        'route_name' => 'disbursement_voucher.index',
-                        'params' => [],
-                        'title' => 'Disbursement Voucher'
-                    ],
                 ],
             ],
+
             'treasurer' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -101,6 +70,34 @@ class SideMenu
                         'title' => 'Treasury Board'
                     ],
                 ],
+            ],
+
+            'creditor' => [
+                'icon' => 'inbox',
+                'route_name' => 'creditor.index',
+                'params' => [],
+                'title' => 'Creditor',
+            ],
+
+            'employee' => [
+                'icon' => 'inbox',
+                'route_name' => 'employees.index',
+                'params' => [],
+                'title' => 'Employee',
+            ],
+
+            'responsibility-center' => [
+                'icon' => 'inbox',
+                'route_name' => 'responsibilityCenters.index',
+                'params' => [],
+                'title' => 'Responsibility Center'
+            ],
+
+            'obligation-request search' => [
+                'icon' => 'inbox',
+                'route_name' => 'obligationRequests.public',
+                'params' => [],
+                'title' => 'Obligation Request Search'
             ],
 
             'task' => [
