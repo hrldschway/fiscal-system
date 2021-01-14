@@ -37,17 +37,17 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">Function Program Project</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">Function Program Project</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($functionProgramProjects as $functionProgramProject)
                         <tr class="intro-x">
-                            <td class="text-center whitespace-no-wrap">{{ $functionProgramProject->name }}</td>
-                            <td class="flex justify-center">
+                            <td class="text-left whitespace-no-wrap">{{ $functionProgramProject->name }}</td>
+                            <td class="flex justify-end">
                                 <a href="{{ route('functionProgramProjects.edit', $functionProgramProject->id) }}">
-                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                    <i data-feather="edit" class="report-box__icon text-theme-11 mr-2"></i>
                                 </a>
                                 <form
                                     action="{{ route('functionProgramProjects.destroy', $functionProgramProject->id) }}"
