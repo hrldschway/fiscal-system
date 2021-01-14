@@ -47,7 +47,15 @@
                     <tbody>
                         @foreach ($users as $user)
                         <tr class="intro-x content-center">
-                            <td class="text-center">{{ $user->name }}</td>
+                            <td>
+                                <img alt="{{ $user->name }} photo." class="inline rounded-full w-6 mr-3"
+                                src="@if($user->profilePhoto()->first()) 
+                                        {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                    @else 
+                                        {{ asset('dist/images/blank.png') }} 
+                                    @endif">
+                                {{ $user->name }}
+                            </td>
                             <td class="text-center">{{ $user->contact_number }}</td>
                             <td class="text-center">{{ $user->email }}</td>
                             <td class="flex justify-center">
