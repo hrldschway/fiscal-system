@@ -37,22 +37,22 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">NAME</th>
-                            <th class="text-center whitespace-no-wrap">ADDRESS</th>
-                            <th class="text-center whitespace-no-wrap">TIN</th>
-                            <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">NAME</th>
+                            <th class="text-left whitespace-no-wrap">ADDRESS</th>
+                            <th class="text-left whitespace-no-wrap">TIN</th>
+                            <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($creditors as $creditor)
                         <tr class="intro-x">
                             <td class="text-left">{{ $creditor->name }}</td>
-                            <td class="text-center">{{ $creditor->address }}</td>
-                            <td class="text-center">{{ $creditor->tin }}</td>
-                            <td class="text-center">{{ $creditor->contact_number }}</td>
-                            <td class="flex justify-center">
-                                <a href="{{ route('creditors.edit', $creditor->id) }}">
+                            <td class="text-left">{{ $creditor->address }}</td>
+                            <td class="text-left">{{ $creditor->tin }}</td>
+                            <td class="text-left">{{ $creditor->contact_number }}</td>
+                            <td class="flex justify-end">
+                                <a href="{{ route('creditors.edit', $creditor->id) }}" class="mr-2">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <a href="{{ route('creditors.show', $creditor->id) }}">
@@ -61,7 +61,7 @@
                                 <form action="{{ route('creditors.destroy', $creditor->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">
+                                    <button type="submit" class="ml-2">
                                         <i data-feather="trash" class="report-box__icon text-theme-11"></i>
                                     </button>
                                 </form>

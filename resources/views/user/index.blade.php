@@ -37,10 +37,10 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">NAME</th>
-                            <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
-                            <th class="text-center whitespace-no-wrap">EMAIL</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">NAME</th>
+                            <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
+                            <th class="text-left whitespace-no-wrap">EMAIL</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
 
                         </tr>
                     </thead>
@@ -68,7 +68,7 @@
                                 <form action="{{ route('users.destroy', $user->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">
+                                    <button type="submit" class="ml-2">
                                         <i data-feather="trash" class="report-box__icon text-theme-11"></i>
                                     </button>
                                 </form>
