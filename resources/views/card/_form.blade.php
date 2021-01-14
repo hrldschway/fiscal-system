@@ -1,10 +1,32 @@
  <!-- BEGIN: Form Layout -->
  <div class="intro-y box p-5">
+     <!-- Payee -->
+   <div class="mt-3">
+    <label class="text-small text-gray-700">Payee</label>
+        <div class="mt-2">
+            <select data-placeholder="Select payee..." id="payeeable" name="payeeable" class="tail-select w-full @error('payeeable') is-invalid @enderror" value="{{ old('payeeable', $card->payeeable ?? null) }}">
+                @foreach ($payees as $payeeType => $values)
+                    <optgroup label="{{ Str::ucfirst($payeeType) }}">
+                        @foreach($values as $payee)
+                            <option value="{{ Str::ucfirst(Str::singular($payeeType)) . ' - ' . $payee->id }}" {{ (isset($card) && $card->payeeable_id == $payee->id ? 'selected' : null) }}>
+                                {{ ucwords($payee->name) }}
+                            </option>
+                        @endforeach
+                    </optgroup>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    @error('account_code_id')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+<!-- Payee -->
+
     <!-- Office -->
     <div>
         <label class="text-small text-gray-700">Office</label>
 
-        <input id="office" type="text" class="input w-full border mt-2 @error('office') is-invalid @enderror" name="office" value="{{ old('office', $card->office ?? null) }}" placeholder="Enter office..." required autofocus>
+        <input id="office" type="text" class="input w-full border mt-2 @error('office') is-invalid @enderror" name="office" value="{{ old('office', $card->office ?? null) }}" placeholder="Enter office..." autofocus>
     </div>
 
     @error('office')
@@ -16,7 +38,7 @@
     <div>
         <label class="text-small text-gray-700">Address</label>
 
-        <input id="address" type="text" class="input w-full border mt-2 @error('address') is-invalid @enderror" name="address" value="{{ old('address', $card->address ?? null) }}" placeholder="Enter address..." required autofocus>
+        <input id="address" type="text" class="input w-full border mt-2 @error('address') is-invalid @enderror" name="address" value="{{ old('address', $card->address ?? null) }}" placeholder="Enter address..." autofocus>
     </div>
 
     @error('address')
@@ -93,15 +115,21 @@
     <!-- Amount -->
 
     <!-- State -->
-    <div>
+    <div class="mt-3">
         <label class="text-small text-gray-700">State</label>
-
-        <input id="state" type="text" class="input w-full border mt-2 @error('state') is-invalid @enderror" name="state" value="{{ old('state', $card->state ?? null) }}" placeholder="Enter state..." required autofocus>
+        
+        <div class="col-md-6">
+            <select id="state" class="input w-full border mt-2" name="state">
+                @foreach ($cardStates as $cardState)
+                    <option value="{{ $cardState }}" {{ isset($card) && $card->state == $cardState ? 'selected' : null }}>{{ ucwords($cardState) }}</option>
+                @endforeach
+            </select>
+    
+            @error('state')
+                <div style="color: red;">{{ $message }}</div>
+            @enderror
+        </div>
     </div>
-
-    @error('state')
-        <div style="color: red;">{{ $message }}</div>
-    @enderror
     <!-- State -->
 </div>
 <!-- END: Form Layout -->
