@@ -12,7 +12,7 @@
             <div class="intro-y box mt-5">
                 <div class="relative flex items-center p-5">
                     <div class="w-12 h-12 image-fit">
-                        <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
+                        <img alt="{{ $user->name }} photo." class="rounded-full"
                             src="@if($user->profilePhoto()->first()) 
                                     {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
                                 @else 
@@ -81,6 +81,7 @@
                 </div>
             </div>
             <!-- END: Personal Information -->
+
             <!-- BEGIN: Assigned Task -->
             <div class="intro-y box mt-5" id="Assigned_Task">
                 <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
@@ -227,7 +228,7 @@
                             <div class="col-span-12 xl:col-span-4 justify-self-center">
                                 <div class="border border-gray-200 dark:border-dark-5 rounded-md p-5">
                                     <div class="w-40 h-40 relative image-fit cursor-pointer zoom-in mx-auto">
-                                        <img class="rounded-full" alt="{{ auth()->user()->name }} photo." 
+                                        <img  id="upload_profile_photo" class="rounded-full" alt="{{ auth()->user()->name }} photo." 
                                              src="@if(auth()->user()->profilePhoto()->first()) 
                                                     {{ Storage::url(auth()->user()->profilePhoto()->first()->id . '/' . auth()->user()->profilePhoto()->first()->file_name) }}
                                                 @else 
@@ -243,7 +244,7 @@
 
                                     <div class="w-40 mx-auto cursor-pointer relative mt-5">
                                         <button type="button" class="button w-full bg-theme-1 text-white">Change Photo</button>
-                                        <input name="photo" type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+                                        <input name="photo" type="file" class="w-full h-full top-0 left-0 absolute opacity-0" accept="image/*" onchange="preview_image(event)">
                                     </div>
                                 </div>
                             </div>
@@ -309,4 +310,18 @@
         </div>
     </div>
 </div>
+
+<script type='text/javascript'>
+    function preview_image(event) 
+    {
+        var reader = new FileReader();
+        reader.onload = function()
+        {
+            var output = document.getElementById('upload_profile_photo');
+            output.src = reader.result;
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
+
 @endsection
