@@ -37,28 +37,28 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">EMPLOYEE NUMBER</th>
-                            <th class="text-center whitespace-no-wrap">NAME</th>
-                            <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
-                            <th class="text-center whitespace-no-wrap">EMAIL</th>
-                            <th class="text-center whitespace-no-wrap">JOB TITLE</th>
-                            <th class="text-center whitespace-no-wrap">JOB STATE</th>
-                            <th class="text-center whitespace-no-wrap">OFFICE</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">EMPLOYEE NUMBER</th>
+                            <th class="text-left whitespace-no-wrap">NAME</th>
+                            <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
+                            <th class="text-left whitespace-no-wrap">EMAIL</th>
+                            <th class="text-left whitespace-no-wrap">JOB TITLE</th>
+                            <th class="text-left whitespace-no-wrap">JOB STATE</th>
+                            <th class="text-left whitespace-no-wrap">OFFICE</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($employees as $employee)
                         <tr class="intro-x">
                             <td class="text-left whitespace-no-wrap">{{ $employee->employee_number }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $employee->name }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $employee->contact_number }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $employee->email }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $employee->job_title }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $employee->job_state }}</td>
-                            <td class="text-center whitespace-no-wrap">{{ $employee->responsibilityCenter->title }}</td>
-                            <td class="flex justify-center">
-                                <a href="{{ route('employees.edit', $employee->id) }}">
+                            <td class="text-left whitespace-no-wrap">{{ $employee->name }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->contact_number }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->email }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->job_title }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->job_state }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->responsibilityCenter->title }}</td>
+                            <td class="flex justify-end">
+                                <a href="{{ route('employees.edit', $employee->id) }}" class="mr-2">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <a href="{{ route('employees.show', $employee->id) }}">
@@ -67,7 +67,7 @@
                                 <form action="{{ route('employees.destroy', $employee->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">
+                                    <button type="submit" class="ml-2">
                                         <i data-feather="trash" class="report-box__icon text-theme-11"></i>
                                     </button>
                                 </form>
