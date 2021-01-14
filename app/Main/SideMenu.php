@@ -97,18 +97,24 @@ class SideMenu
                 ],
             ],
 
-            'creditor' => [
+            'payee' => [
                 'icon' => 'inbox',
-                'route_name' => 'creditor.index',
                 'params' => [],
-                'title' => 'Creditor',
-            ],
-
-            'employee' => [
-                'icon' => 'inbox',
-                'route_name' => 'employees.index',
-                'params' => [],
-                'title' => 'Employee',
+                'title' => 'Payee',
+                'sub_menu' => [
+                    'creditor' => [
+                        'icon' => 'inbox',
+                        'route_name' => 'creditor.index',
+                        'params' => [],
+                        'title' => 'Creditor',
+                    ],
+                    'employee' => [
+                        'icon' => 'inbox',
+                        'route_name' => 'employees.index',
+                        'params' => [],
+                        'title' => 'Employee',
+                    ],
+                ],
             ],
 
             'responsibility-center' => [
