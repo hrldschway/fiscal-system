@@ -143,6 +143,8 @@ Route::middleware('auth')->group(function () {
     Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
     Route::get('boards/treasury/reviewers', [TreasurerController::class, 'reviewers'])->name('treasurer.reviewers');
 
+    Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
+
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
