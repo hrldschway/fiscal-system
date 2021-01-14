@@ -10,6 +10,8 @@ class Card extends Model
     use HasFactory;
 
     protected $fillable = [
+        'payeeable_type',
+        'payeeable_id',
         'office',
         'address',
         'function_program_project_id',
@@ -18,4 +20,14 @@ class Card extends Model
         'amount',
         'state'
     ];
+
+    public function employees()
+    {
+        return $this->morphedByMany(Employee::class, 'payeeable');
+    }
+
+    public function creditors()
+    {
+        return $this->morphedByMany(Creditor::class, 'payeeable');
+    }
 }

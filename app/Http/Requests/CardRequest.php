@@ -26,6 +26,7 @@ class CardRequest extends FormRequest
     public function rules()
     {
         return [
+            'payeeable' => ['bail', 'required'],
             'office' => ['bail', 'nullable'],
             'address' => ['bail', 'nullable'],
             'function_program_project_id' => ['bail', 'required', 'exists:function_program_projects,id'],
