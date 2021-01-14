@@ -37,21 +37,21 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">NAME</th>
-                            <th class="text-center whitespace-no-wrap">CONTACT NUMBER</th>
-                            <th class="text-center whitespace-no-wrap">EMAIL</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">NAME</th>
+                            <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
+                            <th class="text-left whitespace-no-wrap">EMAIL</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
 
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($users as $user)
                         <tr class="intro-x content-center">
-                            <td class="text-center">{{ $user->name }}</td>
-                            <td class="text-center">{{ $user->contact_number }}</td>
-                            <td class="text-center">{{ $user->email }}</td>
-                            <td class="flex justify-center">
-                                <a href="{{ route('users.edit', $user->id) }}">
+                            <td class="text-left">{{ $user->name }}</td>
+                            <td class="text-left">{{ $user->contact_number }}</td>
+                            <td class="text-left">{{ $user->email }}</td>
+                            <td class="text-right flex justify-end">
+                                <a href="{{ route('users.edit', $user->id) }}" class="mr-2">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <a href="{{ route('users.show', $user->id) }}">
@@ -60,7 +60,7 @@
                                 <form action="{{ route('users.destroy', $user->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">
+                                    <button type="submit" class="ml-2">
                                         <i data-feather="trash" class="report-box__icon text-theme-11"></i>
                                     </button>
                                 </form>
