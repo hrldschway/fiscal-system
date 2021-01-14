@@ -72,6 +72,31 @@ class SideMenu
                 ],
             ],
 
+            'administrator' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Administrator',
+                'sub_menu' => [
+                    'board' => [
+                        'icon' => '',
+                        'params' => [],
+                        'title' => 'Board'
+                    ],
+                    'task' => [
+                        'icon' => '',
+                        'route_name' => 'tasks.create',
+                        'params' => [],
+                        'title' => 'Task'
+                    ],
+                    'FPP' => [
+                        'icon' => '',
+                        'route_name' => 'functionProgramProjects.index',
+                        'params' => [],
+                        'title' => 'FPP'
+                    ],
+                ],
+            ],
+
             'creditor' => [
                 'icon' => 'inbox',
                 'route_name' => 'creditor.index',
@@ -98,20 +123,6 @@ class SideMenu
                 'route_name' => 'obligationRequests.public',
                 'params' => [],
                 'title' => 'Obligation Request Search'
-            ],
-
-            'task' => [
-                'icon' => 'inbox',
-                'route_name' => 'tasks.create',
-                'params' => [],
-                'title' => 'Task'
-            ],
-            
-            'FPP' => [
-                'icon' => 'inbox',
-                'route_name' => 'functionProgramProjects.index',
-                'params' => [],
-                'title' => 'FPP'
             ],
 
             'user' => [
