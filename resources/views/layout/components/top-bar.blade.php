@@ -3,8 +3,15 @@
     <!-- BEGIN: Breadcrumb -->
     <div class="-intro-x breadcrumb mr-auto hidden sm:flex">
         <a href="" class="">Application</a>
-        <i data-feather="chevron-right" class="breadcrumb__icon"></i>
-        <a href="" class="breadcrumb--active">Dashboard</a>
+        
+        @if(request()->route()->getName() == 'dashboard')
+            <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+            <a href="{{ route('dashboard') }}" class="breadcrumb--active">Dashboard</a>
+        @else
+            <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+        @endif
+
+        @yield('breadcrumbs')
     </div>
     <!-- END: Breadcrumb -->
     <!-- BEGIN: Search -->
