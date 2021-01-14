@@ -56,10 +56,10 @@
                                     @endif">
                                 {{ $user->name }}
                             </td>
-                            <td class="text-center">{{ $user->contact_number }}</td>
-                            <td class="text-center">{{ $user->email }}</td>
-                            <td class="flex justify-center">
-                                <a href="{{ route('users.edit', $user->id) }}">
+                            <td class="text-left">{{ $user->contact_number }}</td>
+                            <td class="text-left">{{ $user->email }}</td>
+                            <td class="flex justify-end">
+                                <a href="{{ route('users.edit', $user->id) }}" class="mr-2">
                                     <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <a href="{{ route('users.show', $user->id) }}">
