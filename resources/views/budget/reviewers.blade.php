@@ -4,6 +4,10 @@
 <title>Reviewers</title>
 @endsection
 
+@section('breadcrumbs')
+    <a href="{{ route('boards.budget') }}" class="breadcrumb--active">Budget Board</a>
+@endsection
+
 @section('subcontent')
 <div class="intro-y box lg:mt-5">
     <div class="flex items-center px-5 py-5 sm:py-3 border-b border-gray-200 dark:border-dark-5">
