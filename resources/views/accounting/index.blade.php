@@ -22,7 +22,7 @@
                                 <div class="dropdown-box w-56">
                                     <div class="dropdown-box__content box bg-white dark:bg-dark-4 text-black mr-2">
                                         <div class="p-2">
-                                            <a href="{{ route('tasks.edit') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                            <a href="{{ route('tasks.edit', [$board->id, $task->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                 <i data-feather="list" class="w-4 h-4 mr-2"></i> Edit Task
                                             </a>
                                             <a href="{{ route('budget.reviewers') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
