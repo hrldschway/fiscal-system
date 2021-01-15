@@ -52,11 +52,11 @@
                             <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
                             <td class="text-left">{{ $responsibilityCenter->type }}</td>
                             <td class="flex justify-end">
-                                    <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}" class="mr-2">
-                                        <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                                    </a>
-                                    <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}">
+                                    <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}" class="mr-2">
                                         <i data-feather="eye" class="report-box__icon text-theme-11"></i>
+                                    </a>
+                                    <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}">
+                                        <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                     </a>
                                     <form action="{{ route('responsibilityCenters.destroy', $responsibilityCenter->id) }}" method="POST">
                                         @csrf
