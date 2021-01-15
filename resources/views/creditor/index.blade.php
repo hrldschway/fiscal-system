@@ -52,11 +52,11 @@
                             <td class="text-left">{{ $creditor->tin }}</td>
                             <td class="text-left">{{ $creditor->contact_number }}</td>
                             <td class="flex justify-end">
-                                <a href="{{ route('creditors.edit', $creditor->id) }}" class="mr-2">
-                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                                </a>
-                                <a href="{{ route('creditors.show', $creditor->id) }}">
+                                <a href="{{ route('creditors.show', $creditor->id) }}" class="mr-2">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
+                                </a>
+                                <a href="{{ route('creditors.edit', $creditor->id) }}">
+                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <form action="{{ route('creditors.destroy', $creditor->id) }}" method="POST">
                                     @csrf
