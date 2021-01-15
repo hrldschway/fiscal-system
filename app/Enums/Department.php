@@ -15,5 +15,5 @@ final class Department extends Enum
     const BUDGET = 'Budget';
     const ACCOUNTING = 'Accounting';
     const TREASURY = 'Treasury';
-    const MAYORS_OFFICE = "Mayor's Office";
+    const MAYORS_OFFICE = "Mayors Office";
 }
