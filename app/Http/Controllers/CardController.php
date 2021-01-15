@@ -57,7 +57,6 @@ class CardController extends Controller
     public function store(CardRequest $request, Board $board)
     {
         $card = new Card($request->validated());
-        // dd($board);
 
         $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
 
@@ -65,7 +64,7 @@ class CardController extends Controller
 
         $card->save();
 
-        return redirect()->route('boards.' . $board->department)->withStatus('Task was added!');
+        return redirect()->route('boards.' . $board->department)->withStatus('Card was added!');
     }
 
     /**
