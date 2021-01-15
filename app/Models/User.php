@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Enums\UserRole;
+use Optix\Media\HasMedia;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, SoftDeletes;
+    use HasFactory, Notifiable, SoftDeletes, HasMedia;
 
     /**
      * The attributes that are mass assignable.
@@ -107,5 +108,30 @@ class User extends Authenticatable
     public function isContractor()
     {
         return $this->isRole(UserRole::CONTRACTOR());
+    }
+
+    public function registerMediaGroups()
+    {
+        $this->addMediaGroup('thumbnails')->performConversions('thumbnail');
+    }
+
+    public function images()
+    {
+        return $this->getMedia('images');
+    }
+
+    public function thumbnails()
+    {
+        return $this->getMedia('thumbnails');
+    }
+
+    public function profilePhoto()
+    {
+        return $this->getMedia('profile-photo');
+    }
+
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
     }
 }

@@ -10,4 +10,8 @@ class TreasurerController extends Controller
     {
         return view('treasurer.index');
     }
+    public function reviewers()
+    {
+        return view('treasury.reviewers');
+    }
 }

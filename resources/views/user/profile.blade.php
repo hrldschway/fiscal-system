@@ -12,12 +12,16 @@
             <div class="intro-y box mt-5">
                 <div class="relative flex items-center p-5">
                     <div class="w-12 h-12 image-fit">
-                        <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                            src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
+                        <img alt="{{ $user->name }} photo." class="rounded-full"
+                            src="@if($user->profilePhoto()->first()) 
+                                    {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                @else 
+                                    {{ asset('dist/images/blank.png') }} 
+                                @endif">
                     </div>
                     <div class="ml-4 mr-auto">
-                        <div class="font-medium text-base">Robert De Niro</div>
-                        <div class="text-gray-600">Backend Engineer</div>
+                        <div class="font-medium text-base">{{ Auth::user()->name }}</div>
+                        <div class="text-gray-600">@if(Auth::user()->department) {{ Auth::user()->department->name }} @endif</div>
                     </div>
                 </div>
                 <div class="p-5 border-t border-gray-200 dark:border-dark-5">
@@ -33,7 +37,7 @@
                         <i data-feather="bar-chart" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Work In Progress
                     </a>
-                    <a class="flex items-center mt-5" href="#Completed_Task">
+                    <a class="flex items-center mt-5" href="#Completed_Cards">
                         <i data-feather="rewind" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Completed Cards
                     </a>
@@ -53,25 +57,31 @@
                 </div>
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40 ">Name: </h3>
-                    <h3 class="font-small text-gray-600">askdlasdk </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->name }}</h3>
                 </div>
 
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40">Email: </h3>
-                    <h3 class="font-small text-gray-600">email@email.com </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->email }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40">Contact Number: </h3>
-                    <h3 class="font-small text-gray-600">09112312312 </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->contact_number }} </h3>
+                </div>
+
+                <div class="flex px-5 py-2">
+                    <h3 class="font-small text-gray-600 w-40">Gender: </h3>
+                    <h3 class="font-small text-gray-600">{{ Auth::user()->gender }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
                     <h3 class="font-small text-gray-600 w-40">Department: </h3>
-                    <h3 class="font-small text-gray-600">Budget Office </h3>
+                    <h3 class="font-small text-gray-600">@if(Auth::user()->department) {{ Auth::user()->department->name }} @endif </h3>
                 </div>
             </div>
             <!-- END: Personal Information -->
+
             <!-- BEGIN: Assigned Task -->
             <div class="intro-y box mt-5" id="Assigned_Task">
                 <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
@@ -158,7 +168,8 @@
                 </div>
             </div>
             <!-- END: Work In Progress -->
-            <!-- BEGIN: Previous Tasks -->
+
+            <!-- BEGIN: Completed Cards -->
             <div class="intro-y box mt-5" id="Completed_Cards">
                 <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
                     <h2 class="font-medium text-base mr-auto py-5">Completed Cards</h2>
@@ -192,50 +203,125 @@
                     </div>
                 </div>
             </div>
-            <!-- END: Previous Tasks -->
+            <!-- END: Completed Cards -->
+
             <!-- BEGIN: Account Settings -->
             <div class="intro-y box lg:mt-5" id="Account_Settings">
                 <div class="flex items-center p-5 border-b border-gray-200 dark:border-dark-5">
                     <h2 class="font-medium text-base mr-auto">Account Settings</h2>
                 </div>
-                <div class="p-5">
-                    <div class="grid grid-cols-12 gap-5">
-                        <div class="col-span-12 xl:col-span-4">
-                            <div class="border border-gray-200 dark:border-dark-5 rounded-md p-5">
-                                <div class="w-40 h-40 relative image-fit cursor-pointer zoom-in mx-auto">
-                                    <img class="rounded-full" alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/blank.png') }}">
-                                    <div class="tooltip w-5 h-5 flex items-center justify-center absolute rounded-full text-white bg-theme-6 right-0 top-0 -mr-2 -mt-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x w-4 h-4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                
+                @if(auth()->user()->profilePhoto()->first())
+                    <form id="detachProfilePhoto" action="{{ route('medias.detachMedia', ['users', auth()->user()->id, auth()->user()->profilePhoto()->first()->id]) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                    </form>
+                @endif
+
+                <form method="POST" action="{{ route('users.profileUpdate') }}" enctype="multipart/form-data">
+                    @csrf
+
+                    @method('PUT')
+
+                    <div class="p-5">
+                        <div class="grid grid-cols-12 gap-5 justify-items-stretch">
+                            <div class="col-span-12 xl:col-span-4 justify-self-center">
+                                <div class="border border-gray-200 dark:border-dark-5 rounded-md p-5">
+                                    <div class="w-40 h-40 relative image-fit cursor-pointer zoom-in mx-auto">
+                                        <img  id="upload_profile_photo" class="rounded-full" alt="{{ auth()->user()->name }} photo." 
+                                             src="@if(auth()->user()->profilePhoto()->first()) 
+                                                    {{ Storage::url(auth()->user()->profilePhoto()->first()->id . '/' . auth()->user()->profilePhoto()->first()->file_name) }}
+                                                @else 
+                                                    {{ asset('dist/images/blank.png') }} 
+                                                @endif">
+                                    </div>
+
+                                    @if(auth()->user()->profilePhoto()->first())
+                                        <div class="w-40 mx-auto cursor-pointer relative mt-5">
+                                            <button type="submit" form="detachProfilePhoto" class="button w-full bg-theme-6 text-white">Remove Photo</button>
+                                        </div>
+                                    @endif
+
+                                    <div class="w-40 mx-auto cursor-pointer relative mt-5">
+                                        <button type="button" class="button w-full bg-theme-1 text-white">Change Photo</button>
+                                        <input name="photo" type="file" class="w-full h-full top-0 left-0 absolute opacity-0" accept="image/*" onchange="preview_image(event)">
                                     </div>
                                 </div>
-                                <div class="w-40 mx-auto cursor-pointer relative mt-5">
-                                    <button type="button" class="button w-full bg-theme-1 text-white">Change Photo</button>
-                                    <input type="file" class="w-full h-full top-0 left-0 absolute opacity-0">
+                            </div>
+                            <div class="col-span-12 xl:col-span-8">
+                                <div>
+                                    <label> Name</label>
+                                    <input name="name" type="text" class="input w-full border bg-gray-100 mt-2" value="{{ old('name', auth()->user()->name ?? null) }}" placeholder="Name">
+                                    
+                                    @error('name')
+                                        <div class="text-theme-6 mt-2">{{ $message }}</div>
+                                    @enderror
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-span-12 xl:col-span-8">
-                            <div>
-                                <label> Name</label>
-                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input text">
-                            </div>
-                            <div class="mt-3">
-                                <label> Email</label>
-                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input Email">
-                            </div>
-                            <div class="mt-3">
-                                <label> Contact Number</label>
-                                <input type="text" class="input w-full border bg-gray-100 mt-2" placeholder="Input Contact Number">
-                            </div>
-                            <div class="flex justify-end">
-                                <button type="button" class="button w-20 bg-theme-1 text-white mt-3">Save</button>
+
+                                <div class="mt-3">
+                                    <label> Email</label>
+                                    <input name="email" type="email" class="input w-full border bg-gray-100 mt-2" value="{{ old('email', auth()->user()->email ?? null) }}" placeholder="Email">
+
+                                    @error('email')
+                                        <div class="text-theme-6 mt-2">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="mt-3">
+                                    <label> Contact Number</label>
+                                    <input name="contact_number" type="text" class="input w-full border bg-gray-100 mt-2" value="{{ old('contact_number', auth()->user()->contact_number ?? null) }}" placeholder="Contact Number">
+
+                                    @error('contact_number')
+                                        <div class="text-theme-6 mt-2">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="mt-3">
+                                    <label> Gender</label>
+                                    <select name="gender" class="input w-full border bg-gray-100 mt-2">
+                                        @foreach($genders as $gender)
+                                            <option value="{{ $gender }}" {{ auth()->user()->gender == $gender ? 'selected' : null }}>{{ $gender }}</option>
+                                        @endforeach
+                                    </select>
+
+                                    @error('gender')
+                                        <div class="text-theme-6 mt-2">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="mt-3">
+                                    <div class="w-full sm:w-auto flex items-center sm:ml-auto sm:mt-0">
+                                        <div class="mr-3">Active</div>
+                                        <input type="hidden" name="active" value="0">
+                                        <input data-target="#input" name="active" class="input input--switch border" type="checkbox" value="1" @if(old('active', auth()->user()->active ?? 0)) checked @endif>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end">
+                                    <button type="submit" class="button w-20 bg-theme-1 text-white mt-3">Save</button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </form>
             </div>
             <!-- END: Account Settings -->
+
         </div>
     </div>
 </div>
+
+<script type='text/javascript'>
+    function preview_image(event) 
+    {
+        var reader = new FileReader();
+        reader.onload = function()
+        {
+            var output = document.getElementById('upload_profile_photo');
+            output.src = reader.result;
+        }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
+
 @endsection

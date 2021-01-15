@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Enums\Department;
 use App\Models\Board;
+use App\Models\Card;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class BoardController extends Controller
 {
@@ -67,8 +69,13 @@ class BoardController extends Controller
             $query->where('department', $department);   
         })->get();
         
-        // return redirect()->route(strtolower($department) . '.index');
-        return view(strtolower($department) . '.index', compact('tasks'));
+        $board = Board::where('name', DEPARTMENT::{Str::upper($department)}())->first();
+        
+        $board = Board::where('department', DEPARTMENT::{Str::upper($department)}())->first();
+
+        $cards = Card::all();
+        
+        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards'));
     }
 
     /**

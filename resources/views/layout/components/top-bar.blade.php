@@ -2,9 +2,13 @@
 <div class="top-bar">
     <!-- BEGIN: Breadcrumb -->
     <div class="-intro-x breadcrumb mr-auto hidden sm:flex">
-        <a href="" class="">Application</a>
-        <i data-feather="chevron-right" class="breadcrumb__icon"></i>
-        <a href="" class="breadcrumb--active">Dashboard</a>
+        @if(request()->route()->getName() == 'dashboard')
+            <a href="{{ route('dashboard') }}" class="breadcrumb--active">Dashboard</a>
+        @else
+            {{-- <i data-feather="chevron-right" class="breadcrumb__icon"></i> --}}
+        @endif
+
+        @yield('breadcrumbs')
     </div>
     <!-- END: Breadcrumb -->
     <!-- BEGIN: Search -->
@@ -95,14 +99,18 @@
     <!-- BEGIN: Account Menu -->
     <div class="intro-x dropdown w-8 h-8">
         <div class="dropdown-toggle w-8 h-8 rounded-full overflow-hidden shadow-lg image-fit zoom-in">
-            <img alt="Midone Tailwind HTML Admin Template" src="{{ asset('dist/images/' . $fakers[9]['photos'][0]) }}">
+            <img alt="{{ auth()->user()->name }} photo." src="@if(auth()->user()->profilePhoto()->first()) 
+                                                    {{ Storage::url(auth()->user()->profilePhoto()->first()->id . '/conversions/thumbnail/' . auth()->user()->profilePhoto()->first()->file_name) }}
+                                                @else 
+                                                    {{ asset('dist/images/blank.png') }} 
+                                                @endif">
         </div>
         <div class="dropdown-box w-56">
             <div class="dropdown-box__content box bg-theme-38 dark:bg-dark-6 text-white">
                 <div class="p-4 border-b border-theme-40 dark:border-dark-3">
                     <div class="font-medium">{{ Auth::user()->name }}</div>
-                    <div class="text-xs text-theme-41 dark:text-gray-600">@if(Auth::user()->department) {{ Auth::user()->department->name }} @endif</div>
                 </div>
+
                 <div class="p-2">
                     <a href=" {{ route('users.profile') }} " class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
                         <i data-feather="user" class="w-4 h-4 mr-2"></i> Profile
@@ -126,27 +134,37 @@
 @if(session()->has('status'))
     <div class="rounded-md flex items-center mt-5 px-5 py-4 mb-2 bg-theme-1 text-white"> 
         <i data-feather="alert-circle" class="w-5 h-5 mr-2"></i> {{ session()->get('status') }}
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i> 
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
 
 @if(session()->has('error'))
     <div class="rounded-md flex items-center  mt-5 px-5 py-4 mb-2 bg-theme-6 text-white">
         <i data-feather="alert-triangle" class="w-5 h-5 mr-2"></i> {{ session()->get('error') }}
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i>
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
 
 @if(session()->has('warning'))
     <div class="rounded-md flex items-center mt-5 px-5 py-4 mb-2 bg-theme-12 text-white">
         <i data-feather="alert-circle" class="w-5 h-5 mr-2"></i> {{ session()->get('warning') }} 
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i>
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
 
 @if(session()->has('info'))
     <div class="rounded-md flex items-center mt-5 px-5 py-4 mb-2 border text-gray-700 dark:text-gray-300 dark:border-dark-5"> 
         <i data-feather="alert-octagon" class="w-6 h-6 mr-2"></i> {{ session()->get('info') }}
-        <i data-feather="x" class="w-4 h-4 ml-auto"></i>
+        <button class="h-5 w-5 ml-auto" onclick="closeAlert(event)">&times;</button>
     </div>
 @endif
+
+<script>
+    function closeAlert(event){
+      let element = event.target;
+      while(element.nodeName !== "BUTTON"){
+        element = element.parentNode;
+      }
+      element.parentNode.parentNode.removeChild(element.parentNode);
+    }
+  </script>

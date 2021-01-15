@@ -26,4 +26,9 @@ class Creditor extends Model
     {
         return $this->morphMany(ObligationRequest::class, 'payable');
     }
+
+    public function cards()
+    {
+        return $this->morphToMany(Card::class, 'payeeable');
+    }
 }

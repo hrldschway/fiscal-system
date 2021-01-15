@@ -8,12 +8,12 @@ use BenSampo\Enum\Enum;
  * @method static static Budget()
  * @method static static Accounting()
  * @method static static Treasury()
- * @method static static Mayor's Office()
+ * @method static static Mayors Office()
  */
 final class Department extends Enum
 {
-    const BUDGET = 'budget';
-    const ACCOUNTING = 'accounting';
-    const TREASURY = 'treasury';
-    const MAYORSOFFICE = "Mayor's Office";
+    const BUDGET = 'Budget';
+    const ACCOUNTING = 'Accounting';
+    const TREASURY = 'Treasury';
+    const MAYORSOFFICE = "Mayors Office";
 }
