@@ -14,6 +14,7 @@ use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\DisbursementVoucherController;
