@@ -27,7 +27,7 @@
                         </div>
                         <div class="overflow-y-auto h-full">
                             <div class="mr-3">
-                                @if ($board->department == 'budget')
+                                {{-- @if ($board->department == 'budget') --}}
                                     <!-- Cards -->
                                     @foreach ($cards as $card)
                                         <div class="mt-2 pt-3">
@@ -87,7 +87,7 @@
                                         </div>
                                     @endforeach
                                     <!-- Cards -->
-                                @endif
+                                {{-- @endif --}}
                             </div>
                         </div>
                     </div>
