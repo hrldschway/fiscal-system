@@ -10,6 +10,7 @@ use App\Models\Card;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
+use App\Models\Task;
 use Illuminate\Http\Request;
 
 class CardController extends Controller
@@ -73,9 +74,11 @@ class CardController extends Controller
      * @param  \App\Models\Card  $card
      * @return \Illuminate\Http\Response
      */
-    public function show(Card $card)
+    public function show($board, Task $task, Card $card)
     {
-        //
+        $checklists = $task->checklists;
+
+        return view('card.show', compact('card', 'task', 'checklists'));
     }
 
     /**
