@@ -5,9 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="{{ route('boards.treasury') }}" class="breadcrumb--active">Treasury Board</a>
+    <a href="{{ route('boards.treasury') }}" class="breadcrumb__label">Treasury Board</a>
     <i data-feather="chevron-right" class="breadcrumb__icon"></i>
-    <a href="" class="">Reviewers</a>
+    <span class="breadcrumb--active">Reviewers</span>
 @endsection
 
 @section('subcontent')
@@ -16,42 +16,25 @@
         <h2 class="font-medium text-base mr-auto">Reviewers</h2>
     </div>
     <div class="p-5">
-        <div class="relative flex items-center">
-            <div class="w-12 h-12 flex-none image-fit">
-                <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                    src="https://midone-laravel.left4code.com/dist/images/profile-13.jpg">
+        @foreach($reviewers as $reviewer)
+            <div class="relative flex items-center mb-5">
+                <div class="w-12 h-12 flex-none image-fit">
+                    <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
+                        src="@if($reviewer->profilePhoto()->first()) 
+                                {{ Storage::url($reviewer->profilePhoto()->first()->id . '/conversions/thumbnail/' . $reviewer->profilePhoto()->first()->file_name) }}
+                            @else 
+                                {{ asset('dist/images/blank.png') }} 
+                            @endif">
+                </div>
+                <div class="ml-4 mr-auto">
+                    <a href="{{ route('users.show', $reviewer->id) }}" class="font-medium">{{ $reviewer->name }}</a>
+                </div>
+                <div class="font-medium text-gray-700 dark:text-gray-500">
+                    <input type="hidden" name="user[]" value="0">
+                    <input class="input input--switch border" id="user[]" type="checkbox" name="active" value="1" @if(old('user[]', $reviewer->boards()->where('board_id', $board->id)->exists() ?? 0)) checked @endif>
+                </div>
             </div>
-            <div class="ml-4 mr-auto">
-                <a href="" class="font-medium">Christian Bale</a>
-            </div>
-            <div class="font-medium text-gray-700 dark:text-gray-500">
-                <input data-target="#social-media-button" class="show-code input input--switch border" type="checkbox">
-            </div>
-        </div>
-        <div class="relative flex items-center mt-5">
-            <div class="w-12 h-12 flex-none image-fit">
-                <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                    src="https://midone-laravel.left4code.com/dist/images/profile-14.jpg">
-            </div>
-            <div class="ml-4 mr-auto">
-                <a href="" class="font-medium">Christian Bale</a>
-            </div>
-            <div class="font-medium text-gray-700 dark:text-gray-500">
-                <input data-target="#social-media-button" class="show-code input input--switch border" type="checkbox">
-            </div>
-        </div>
-        <div class="relative flex items-center mt-5">
-            <div class="w-12 h-12 flex-none image-fit">
-                <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                    src="https://midone-laravel.left4code.com/dist/images/profile-10.jpg">
-            </div>
-            <div class="ml-4 mr-auto">
-                <a href="" class="font-medium">Robert De Niro</a>
-            </div>
-            <div class="font-medium text-gray-700 dark:text-gray-500">
-                <input data-target="#social-media-button" class="show-code input input--switch border" type="checkbox">
-            </div>
-        </div>
+        @endforeach
     </div>
 </div>
 @endsection

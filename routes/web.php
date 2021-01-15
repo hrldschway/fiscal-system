@@ -16,6 +16,7 @@ use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\CardController;
+use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\DisbursementVoucherController;
@@ -150,6 +151,7 @@ Route::middleware('auth')->group(function () {
     Route::get('boards/treasury/reviewers', [TreasurerController::class, 'reviewers'])->name('treasurer.reviewers');
 
     Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
+    Route::get('boards/mayorsOffice/reviewers', [MayorsOfficeController::class, 'reviewers'])->name('mayorsOffice.reviewers');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
@@ -163,11 +165,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
 
-    // Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
-    Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('tasks.create');
-    Route::get('tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
-    Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
-    Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('tasks.store');
+    Route::name('tasks.')->group(function() {
+        Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
+        Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
+        Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+    });
 
     Route::get('checklists/create', [ChecklistController::class, 'create'])->name('checklists.create');
     Route::get('tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('checklists.edit');
