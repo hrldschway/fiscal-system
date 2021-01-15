@@ -18,7 +18,7 @@ class CreditorPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
       /**
@@ -30,7 +30,7 @@ class CreditorPolicy
      */
     public function view(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
      /**
@@ -41,7 +41,7 @@ class CreditorPolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -53,7 +53,7 @@ class CreditorPolicy
      */
     public function update(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
      /**
@@ -65,7 +65,7 @@ class CreditorPolicy
      */
     public function delete(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -77,7 +77,7 @@ class CreditorPolicy
      */
     public function restore(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
      /**
@@ -89,6 +89,6 @@ class CreditorPolicy
      */
     public function forceDelete(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 }
