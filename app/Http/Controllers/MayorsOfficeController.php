@@ -10,4 +10,13 @@ class MayorsOfficeController extends Controller
     {
         return view('mayorsOffice.index');
     }
+
+    public function reviewers()
+    {
+        $board = Board::where('name', Department::MAYORS_OFFICE())->first();
+
+        $reviewers = User::whereHas('boards', function($query) { $query->where('name', Department::MAYORS_OFFICE()); })->orderBy('name')->get();
+
+        return view('mayorsOffice.reviewers', compact('board', 'reviewers'));
+    }
 }
