@@ -43,7 +43,13 @@ class ChecklistController extends Controller
         
         $checklist->save();
 
-        return redirect()->route('checklists.create')->withStatus('Checklist was added!');
+        $task = $checklist->task;
+
+        $department = $task->board->department;
+
+        $board = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $department));
+
+        return redirect()->route('tasks.show', [$board, $task])->withStatus('Checklist was added!');
     }
 
     /**
@@ -63,11 +69,11 @@ class ChecklistController extends Controller
      * @param  \App\Models\Checklist  $checklist
      * @return \Illuminate\Http\Response
      */
-    public function edit(Task $task, Checklist $checklist)
+    public function edit($board, Task $task, Checklist $checklist)
     {
         $tasks = Task::all('id', 'name')->sortBy('name');
 
-        return view('checklist.edit', compact('tasks', 'checklist', 'task'));
+        return view('checklist.edit', compact('tasks', 'checklist', 'task', 'board'));
     }
 
     /**
@@ -77,11 +83,11 @@ class ChecklistController extends Controller
      * @param  \App\Models\Checklist  $checklist
      * @return \Illuminate\Http\Response
      */
-    public function update(ChecklistRequest $request, Task $task, Checklist $checklist)
+    public function update(ChecklistRequest $request, $board, Task $task, Checklist $checklist)
     {
         $checklist->fill($request->validated())->save();
 
-        return redirect()->route('tasks.show', $task->id)->withStatus('Checklist was updated!');
+        return redirect()->route('tasks.show', [$board, $task->id])->withStatus('Checklist was updated!');
     }
 
     /**
