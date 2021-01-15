@@ -64,7 +64,7 @@ class CardController extends Controller
 
         $card->save();
 
-        return redirect()->route('boards.' . $board->department)->withStatus('Card was added!');
+        return redirect()->route('boards.' . strtolower($board->department))->withStatus('Card was added!');
     }
 
     /**
