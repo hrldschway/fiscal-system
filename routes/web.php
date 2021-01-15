@@ -136,7 +136,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
-    Route::get('boards/budget/reviewers', [BudgetController::class, 'reviewers'])->name('budget.reviewers');
+    Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->name('budget.reviewers');
 
     Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
     Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
@@ -164,6 +164,7 @@ Route::middleware('auth')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
+        Route::post('tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
     });
 

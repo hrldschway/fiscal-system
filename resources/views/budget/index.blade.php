@@ -11,7 +11,7 @@
 @section('subcontent')
 <div class="grid grid-cols-12 gap-6 mt-8 " style="height: 100%">
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
-        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
+        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
             <h2 class="intro-y text-xl font-medium mr-auto mt-2">Budget Board</h2>
             <a href=" {{ route('cards.create', $board) }}">
                 <button class="button text-white bg-theme-1 shadow-md">Add Card</button>
@@ -19,7 +19,7 @@
         </div>
         @if($tasks->isNotEmpty())
             <div class="flex overflow-x-scroll h-screen">
-                <!-- BEGIN: Mayor's Office -->
+                <!-- BEGIN: Budget Board Tasks -->
                 @foreach ($tasks as $task)
                     <div class="intro-y box pt-3 pl-3 pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
                         <div class="border-b border-gray-200 dark:border-dark-5 py-2">
@@ -35,7 +35,7 @@
                                                 <a href="{{ route('tasks.edit', [$board->id, $task->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                     <i data-feather="list" class="w-4 h-4 mr-2"></i> Edit Task
                                                 </a>
-                                                <a href="{{ route('mayorsOffice.reviewers') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                                <a href="{{ route('budget.reviewers', $task->id) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                     <i data-feather="user" class="w-4 h-4 mr-2"></i>Reviewers
                                                 </a>
                                                 <a href="#" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
@@ -136,7 +136,7 @@
                         </div>
                     </div>
                 @endforeach
-                <!-- END: File Manager Menu -->
+                <!-- END: Budget Board Tasks -->
             </div>
         @endif
     </div>
