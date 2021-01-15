@@ -157,6 +157,7 @@ Route::middleware('auth')->group(function () {
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
     Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
+    Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('cards.show');
     Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
@@ -167,15 +168,16 @@ Route::middleware('auth')->group(function () {
 
     Route::name('tasks.')->group(function() {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}', [TaskController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
     });
 
     Route::get('checklists/create', [ChecklistController::class, 'create'])->name('checklists.create');
-    Route::get('tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('checklists.edit');
+    Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('checklists.edit');
     Route::post('checklists', [ChecklistController::class, 'store'])->name('checklists.store');
-    Route::put('tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('checklists.update');
+    Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('checklists.update');
     Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('checklists.destroy');
 
     // Templates
