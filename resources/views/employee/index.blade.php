@@ -58,11 +58,11 @@
                             <td class="text-left whitespace-no-wrap">{{ $employee->job_state }}</td>
                             <td class="text-left whitespace-no-wrap">{{ $employee->responsibilityCenter->title }}</td>
                             <td class="flex justify-end">
-                                <a href="{{ route('employees.edit', $employee->id) }}" class="mr-2">
-                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                                </a>
-                                <a href="{{ route('employees.show', $employee->id) }}">
+                                <a href="{{ route('employees.show', $employee->id) }}" class="mr-2">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
+                                </a>
+                                <a href="{{ route('employees.edit', $employee->id) }}">
+                                    <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <form action="{{ route('employees.destroy', $employee->id) }}" method="POST">
                                     @csrf
