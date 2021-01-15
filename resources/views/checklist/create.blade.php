@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Task</title>
+<title>Checklist</title>
 @endsection
 
 @section('subcontent')
