@@ -148,160 +148,177 @@
             </div>
         </div> --}}
     <!--Begin of Longest OBR-->
-    <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3 xxl:mt-8">
-        <div class="intro-x flex items-center h-10 mt-8">
-            <h2 class="text-lg font-medium truncate mr-5">Longest Running Obligation Request</h2>
-        </div>
-        <div class="box">
-            <div class="mt-5">
-                <div class="intro-x py-1 px-2">
-                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100" >
-                        <div class="flex justify-end">
-                            <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+        <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3 xxl:mt-8">
+            <div class="intro-x flex items-center h-10 mt-8">
+                <h2 class="text-lg font-medium truncate mr-5">Longest Running Obligation Request</h2>
+            </div>
+            <div class="box">
+                <div class="mt-5">
+                    <div class="intro-x py-2 px-2">
+                        <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
+                            <div class="flex justify-end">
+                                <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                            </div>
+                            <div class="ml-4 mr-auto">
+                                <div class="font-medium">OBR Name</div>
+                                <div class="font-medium">Department/Office</div>
+                            </div>
+                            <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                         </div>
-                        <div class="ml-4 mr-auto">
-                            <div class="font-medium">OBR Name</div>
-                            <div class="font-medium">Department/Office</div>
-                        </div>
-                        <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                     </div>
-                </div>
-                <div class="intro-x px-2">
-                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
-                        <div class="flex justify-end">
-                            <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                    <div class="intro-x px-2">
+                        <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
+                            <div class="flex justify-end">
+                                <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                            </div>
+                            <div class="ml-4 mr-auto">
+                                <div class="font-medium">OBR Name</div>
+                                <div class="font-medium">Department/Office</div>
+                            </div>
+                            <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                         </div>
-                        <div class="ml-4 mr-auto">
-                            <div class="font-medium">OBR Name</div>
-                            <div class="font-medium">Department/Office</div>
-                        </div>
-                        <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                     </div>
-                </div>
-                <div class="intro-x px-2">
-                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
-                        <div class="flex justify-end">
-                            <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                    <div class="intro-x px-2">
+                        <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
+                            <div class="flex justify-end">
+                                <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                            </div>
+                            <div class="ml-4 mr-auto">
+                                <div class="font-medium">OBR Name</div>
+                                <div class="font-medium">Department/Office</div>
+                            </div>
+                            <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                         </div>
-                        <div class="ml-4 mr-auto">
-                            <div class="font-medium">OBR Name</div>
-                            <div class="font-medium">Department/Office</div>
-                        </div>
-                        <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                     </div>
-                </div>
-                <div class="intro-x px-2">
-                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
-                        <div class="flex justify-end">
-                            <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                    <div class="intro-x px-2">
+                        <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
+                            <div class="flex justify-end">
+                                <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                            </div>
+                            <div class="ml-4 mr-auto">
+                                <div class="font-medium">OBR Name</div>
+                                <div class="font-medium">Department/Office</div>
+                            </div>
+                            <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                         </div>
-                        <div class="ml-4 mr-auto">
-                            <div class="font-medium">OBR Name</div>
-                            <div class="font-medium">Department/Office</div>
-                        </div>
-                        <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                     </div>
-                </div>
-                <div class="intro-x px-2">
-                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
-                        <div class="flex justify-end">
-                            <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                    <div class="intro-x px-2">
+                        <div class="box px-5 py-3 mb-3 flex items-center zoom-in bg-gray-100">
+                            <div class="flex justify-end">
+                                <i data-feather="alert-circle" class="report-box__icon text-red-600"></i>
+                            </div>
+                            <div class="ml-4 mr-auto">
+                                <div class="font-medium">OBR Name</div>
+                                <div class="font-medium">Department/Office</div>
+                            </div>
+                            <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                         </div>
-                        <div class="ml-4 mr-auto">
-                            <div class="font-medium">OBR Name</div>
-                            <div class="font-medium">Department/Office</div>
-                        </div>
-                        <div class="text-gray-600 text-xs mt-0.5">28 April 2020</div>
                     </div>
-                </div>
-                <div class="p-2">
-                    <a href="" class="intro-x w-full block text-center rounded-md py-3 border border-dotted border-theme-15 dark:border-dark-5 text-theme-16 dark:text-gray-600">View
-                        More
-                    </a>
+                    <div class="p-2">
+                        <a href=""
+                            class="intro-x w-full block text-center rounded-md py-3 border border-dotted border-theme-15 dark:border-dark-5 text-theme-16 dark:text-gray-600">View
+                            More
+                        </a>
+                    </div>
                 </div>
             </div>
+        </div>
+        <!--End of Longest OBR-->
+        <!--Begin of Activities-->
+        <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3">
+            <div class="intro-x flex items-center h-10 mt-8 ">
+                <h2 class="text-lg font-medium truncate mr-5">Activities</h2>
+                <a href="" class="ml-auto text-theme-1 dark:text-theme-10 truncate">See all</a>
+            </div>
+            <div class="box">
+                <div class="report-timeline mt-5 relative p-2">
+                    <div class="intro-x relative flex items-center mb-3">
+                        <div class="report-timeline__image">
+                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                <img alt="Midone Tailwind HTML Admin Template"
+                                    src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
+                            </div>
+                        </div>
+                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                            <div class="flex items-center">
+                                <div class="font-medium">Al Pacino</div>
+                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                            </div>
+                            <div class="text-gray-600 mt-1">Has joined the team</div>
+                        </div>
+                    </div>
+                    <div class="intro-x relative flex items-center mb-3">
+                        <div class="report-timeline__image">
+                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                <img alt="Midone Tailwind HTML Admin Template"
+                                    src="https://midone-laravel.left4code.com/dist/images/profile-2.jpg">
+                            </div>
+                        </div>
+                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                            <div class="flex items-center">
+                                <div class="font-medium">Tom Cruise</div>
+                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                            </div>
+                            <div class="text-gray-600">
+                                <div class="mt-1">Added 3 new photos</div>
+                                <div class="flex mt-2">
+                                    <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
+                                        <img alt="Midone Tailwind HTML Admin Template"
+                                            class="rounded-md border border-white"
+                                            src="https://midone-laravel.left4code.com/dist/images/preview-14.jpg">
+                                    </div>
+                                    <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
+                                        <img alt="Midone Tailwind HTML Admin Template"
+                                            class="rounded-md border border-white"
+                                            src="https://midone-laravel.left4code.com/dist/images/preview-13.jpg">
+                                    </div>
+                                    <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
+                                        <img alt="Midone Tailwind HTML Admin Template"
+                                            class="rounded-md border border-white"
+                                            src="https://midone-laravel.left4code.com/dist/images/preview-9.jpg">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="intro-x text-gray-500 text-xs text-center my-4">12 November</div>
+                    <div class="intro-x relative flex items-center mb-3">
+                        <div class="report-timeline__image">
+                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                <img alt="Midone Tailwind HTML Admin Template"
+                                    src="https://midone-laravel.left4code.com/dist/images/profile-4.jpg">
+                            </div>
+                        </div>
+                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                            <div class="flex items-center">
+                                <div class="font-medium">Nicolas Cage</div>
+                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                            </div>
+                            <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10"
+                                    href="">Sony A7 III</a> price and description</div>
+                        </div>
+                    </div>
+                    <div class="intro-x relative flex items-center mb-3">
+                        <div class="report-timeline__image">
+                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                                <img alt="Midone Tailwind HTML Admin Template"
+                                    src="https://midone-laravel.left4code.com/dist/images/profile-1.jpg">
+                            </div>
+                        </div>
+                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                            <div class="flex items-center">
+                                <div class="font-medium">Kevin Spacey</div>
+                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                            </div>
+                            <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10"
+                                    href="">Dell XPS 13</a> description</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End of Activities-->
         </div>
     </div>
-    <!--End of Longest OBR-->
-    <!--Begin of Activities-->
-    {{-- <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3">
-        <div class="intro-x flex items-center h-10">
-            <h2 class="text-lg font-medium truncate mr-5">Recent Activities</h2>
-            <a href="" class="ml-auto text-theme-1 dark:text-theme-10 truncate">See all</a>
-        </div>
-        <div class="report-timeline mt-5 relative">
-            <div class="intro-x relative flex items-center mb-3">
-                <div class="report-timeline__image">
-                    <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                        <img alt="Midone Tailwind HTML Admin Template" src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
-                    </div>
-                </div>
-                <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
-                    <div class="flex items-center">
-                        <div class="font-medium">Al Pacino</div>
-                        <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
-                    </div>
-                    <div class="text-gray-600 mt-1">Has joined the team</div>
-                </div>
-            </div>
-            <div class="intro-x relative flex items-center mb-3">
-                <div class="report-timeline__image">
-                    <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                        <img alt="Midone Tailwind HTML Admin Template" src="https://midone-laravel.left4code.com/dist/images/profile-2.jpg">
-                    </div>
-                </div>
-                <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
-                    <div class="flex items-center">
-                        <div class="font-medium">Tom Cruise</div>
-                        <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
-                    </div>
-                    <div class="text-gray-600">
-                        <div class="mt-1">Added 3 new photos</div>
-                        <div class="flex mt-2">
-                            <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
-                                <img alt="Midone Tailwind HTML Admin Template" class="rounded-md border border-white" src="https://midone-laravel.left4code.com/dist/images/preview-14.jpg">
-                            </div>
-                            <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
-                                <img alt="Midone Tailwind HTML Admin Template" class="rounded-md border border-white" src="https://midone-laravel.left4code.com/dist/images/preview-13.jpg">
-                            </div>
-                            <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
-                                <img alt="Midone Tailwind HTML Admin Template" class="rounded-md border border-white" src="https://midone-laravel.left4code.com/dist/images/preview-9.jpg">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="intro-x text-gray-500 text-xs text-center my-4">12 November</div>
-            <div class="intro-x relative flex items-center mb-3">
-                <div class="report-timeline__image">
-                    <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                        <img alt="Midone Tailwind HTML Admin Template" src="https://midone-laravel.left4code.com/dist/images/profile-4.jpg">
-                    </div>
-                </div>
-                <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
-                    <div class="flex items-center">
-                        <div class="font-medium">Nicolas Cage</div>
-                        <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
-                    </div>
-                    <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10" href="">Sony A7 III</a> price and description</div>
-                </div>
-            </div>
-            <div class="intro-x relative flex items-center mb-3">
-                <div class="report-timeline__image">
-                    <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                        <img alt="Midone Tailwind HTML Admin Template" src="https://midone-laravel.left4code.com/dist/images/profile-1.jpg">
-                    </div>
-                </div>
-                <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
-                    <div class="flex items-center">
-                        <div class="font-medium">Kevin Spacey</div>
-                        <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
-                    </div>
-                    <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10" href="">Dell XPS 13</a> description</div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    <!--End of Activities-->
 </div>
 @endsection
