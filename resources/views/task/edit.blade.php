@@ -27,8 +27,12 @@
                 <a href="" class="text-theme-6 flex items-center">
                     <i data-feather="trash" class="w-6 h-6 ml-5 mr-2"></i>Delete Task
                 </a>
-                <div class="ml-auto">
-                    <button type="button" class="button w-20 bg-theme-1 text-white ml-auto">Cancel</button>
+                <div class="flex justify-center ml-auto">
+                    <div> 
+                        <a href="{{ route('boards.' . Str::lower($board->name)) }}" class="text-white flex items-center border bg-theme-1 text-white p-3 button mr-2">
+                            Cancel
+                        </a>
+                    </div>
                     <button type="button" class="button w-20 bg-theme-1 text-white ml-auto">Update</button>
                 </div>
             </div>
