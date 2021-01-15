@@ -13,10 +13,10 @@
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">Accounting Board</h2>
         @if($tasks->isNotEmpty())
-            <div class="flex overflow-x-scroll">
-                <!-- BEGIN: File Manager Menu -->
+            <div class="flex overflow-x-scroll h-screen">
+                <!-- BEGIN: Accounting Tasks -->
                 @foreach ($tasks as $task)
-                    <div class="intro-y box pt-3  pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
+                    <div class="intro-y box pt-3 pl-3 pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
                         <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                             <div class="flex justify-between">
                                 <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
@@ -114,11 +114,11 @@
                                                                 </span>
                                                             </div>
                                                         @elseif ($card->state == 'Suspended')
-                                                        <div class="flex justify-center items-center">
-                                                            <span
-                                                                class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended
-                                                            </span>
-                                                        </div>
+                                                            <div class="flex justify-center items-center">
+                                                                <span
+                                                                    class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended
+                                                                </span>
+                                                            </div>
                                                         @endif
                                                     </div>
                                                 </div>
@@ -131,7 +131,7 @@
                         </div>
                     </div>
                 @endforeach
-                <!-- END: File Manager Menu -->
+                <!-- END: Accounting Tasks-->
             </div>
         @endif
     </div>
