@@ -34,4 +34,9 @@ class TaskController extends Controller
 
         return redirect()->route('boards.' . $office)->withStatus('Task was added!');
     }
+
+    public function edit(Board $board, Task $task)
+    {
+        return view('task.edit', compact('board', 'task'));
+    }
 }
