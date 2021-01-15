@@ -65,10 +65,10 @@ class BoardController extends Controller
     public function show($department)
     {
         $tasks = Task::whereHas('board', function ($query) use ($department) {
-            $query->where('department', $department);   
+            $query->where('department', DEPARTMENT::{Str::upper(Str::snake($department))}());   
         })->get();
 
-        $board = Board::where('name', DEPARTMENT::{Str::upper($department)}())->first();
+        $board = Board::where('name', DEPARTMENT::{Str::upper(Str::snake($department))}())->first();
         
         // return redirect()->route(strtolower($department) . '.index');
         return view(strtolower($department) . '.index', compact('tasks', 'board'));

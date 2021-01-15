@@ -29,7 +29,7 @@
                                             <a href="{{ route('tasks.edit', [$board->id, $task->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                 <i data-feather="list" class="w-4 h-4 mr-2"></i> Edit Task
                                             </a>
-                                            <a href="{{ route('treasurer.reviewers') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                            <a href="{{ route('budget.reviewers') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                 <i data-feather="user" class="w-4 h-4 mr-2"></i>Reviewers
                                             </a>
                                             <a href="#" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
