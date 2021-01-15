@@ -18,7 +18,7 @@ class ResponsibilityCenterPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
       /**
@@ -30,7 +30,7 @@ class ResponsibilityCenterPolicy
      */
     public function view(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
      /**
@@ -41,7 +41,7 @@ class ResponsibilityCenterPolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -53,7 +53,7 @@ class ResponsibilityCenterPolicy
      */
     public function update(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
      /**
@@ -65,7 +65,7 @@ class ResponsibilityCenterPolicy
      */
     public function delete(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -77,7 +77,7 @@ class ResponsibilityCenterPolicy
      */
     public function restore(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
      /**
@@ -89,6 +89,6 @@ class ResponsibilityCenterPolicy
      */
     public function forceDelete(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 }
