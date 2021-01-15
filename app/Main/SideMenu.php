@@ -72,6 +72,20 @@ class SideMenu
                 ],
             ],
 
+            'mayorsOffice' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => "Mayor's Office",
+                'sub_menu' => [
+                    'mayorsOffice' => [
+                        'icon' => '',
+                        'route_name' => 'boards.mayorsOffice',
+                        'params' => [],
+                        'title' => "Mayor's Office"
+                    ],
+                ],
+            ],
+
             'administrator' => [
                 'icon' => 'inbox',
                 'params' => [],

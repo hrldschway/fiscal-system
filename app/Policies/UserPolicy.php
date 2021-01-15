@@ -19,7 +19,7 @@ class UserPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isAdmin();
+        return true;
     }
 
     /**
@@ -31,7 +31,7 @@ class UserPolicy
      */
     public function view(User $user, User $model)
     {
-        return $user->isSuperAdmin() || $user->isAdmin() || $user->id === $model->id;
+        return true;
     }
 
     /**
@@ -42,46 +42,22 @@ class UserPolicy
      */
     public function create(User $user)
     {
-        // return $user->isSuperAdmin() || $user->isAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
-    /**
-     * Determine whether the user can view edit form.
-     *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
-     * @return mixed
-     */
     public function edit(User $user, User $model)
     {
-        return true; //$user->isSuperAdmin() || ($user->isManager()) || $user->id === $model->id;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
-    /**
-     * Determine whether the user can update the model.
-     *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
-     * @return mixed
-     */
     public function update(User $user, User $model)
     {
-        // return $user->isSuperAdmin() || ($user->isAdmin() && $user->id === $model->id);
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
-     * @return mixed
-     */
     public function delete(User $user, User $model)
     {
-        // return $user->isSuperAdmin();
-        return true;
+        return $user->isSuperAdmin();
     }
 
     /**
@@ -97,44 +73,18 @@ class UserPolicy
         return true;
     }
 
-    /**
-     * Determine whether the user can permanently delete the model.
-     *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\User  $model
-     * @return mixed
-     */
     public function forceDelete(User $user, User $model)
     {
-        // return $user->isSuperAdmin();
-        return true;
+        return $user->isSuperAdmin();
     }
 
-    /**
-     * Determine whether the user can attach any role to a user.
-     *
-     * @param \App\Models\User $user
-     * @param \App\Models\User $model
-     * @param \App\Models\Role $role
-     * @return mixed
-     */
     public function attachRole(User $user, User $model, Role $role)
     {
-        // Admins can not assign super admins
-        // return $user->isSuperAdmin() || ($user->isAdmin() && !$role->name->is(UserRole::SUPER_ADMIN()));
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
-    /**
-     * Determine whether the user can attach any role to a user.
-     *
-     * @param \App\Models\User $user
-     * @param \App\Models\User $model
-     * @return mixed
-     */
     public function attachAnyRole(User $user, User $model)
     {
-        // return $user->isSuperAdmin() || $user->isAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 }
