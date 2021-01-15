@@ -15,4 +15,9 @@ class AccountingController extends Controller
     {
         return view('accounting.details');
     }
+
+    public function reviewers()
+    {
+        return view('accounting.reviewers');
+    }
 }

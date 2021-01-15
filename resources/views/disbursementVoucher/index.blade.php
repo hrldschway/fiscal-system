@@ -37,27 +37,27 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">ID</th>
-                            <th class="text-center whitespace-no-wrap">AMOUNT</th>
-                            <th class="text-center whitespace-no-wrap">ALLOTMENT OBLIGATED</th>
-                            <th class="text-center whitespace-no-wrap"> DOCUMENT</th>
-                            <th class="text-center whitespace-no-wrap">FUNDS AVAILABLE</th>
-                            <th class="text-center whitespace-no-wrap">STATE</th>
-                            <th class="text-center whitespace-no-wrap">DEPARTMENT</th>
-                            <th class="text-center whitespace-no-wrap">ACTION</th>
+                            <th class="text-left whitespace-no-wrap">ID</th>
+                            <th class="text-left whitespace-no-wrap">AMOUNT</th>
+                            <th class="text-left whitespace-no-wrap">ALLOTMENT OBLIGATED</th>
+                            <th class="text-left whitespace-no-wrap"> DOCUMENT</th>
+                            <th class="text-left whitespace-no-wrap">FUNDS AVAILABLE</th>
+                            <th class="text-left whitespace-no-wrap">STATE</th>
+                            <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (array_slice($fakers, 0, 10) as $faker)
                         <tr class="intro-x">
-                            <td class="text-center">{{ $faker['acronyms'][0]['code'] }}</td>
-                            <td class="text-center">{{ number_format($faker['totals'][0], 2) }}</td>
-                            <td class="text-center">{{ $faker['yesNo'][0] }}</td>
-                            <td class="text-center">{{ $faker['yesNo'][0] }}</td>
-                            <td class="text-center">{{ $faker['yesNo'][0] }}</td>
-                            <td class="text-center">{{ $faker['state1'][0] }}</td>
-                            <td class="text-center">{{ $faker['department'][0] }}</td>
-                            <td class="flex justify-center">
+                            <td class="text-left">{{ $faker['acronyms'][0]['code'] }}</td>
+                            <td class="text-left">{{ number_format($faker['totals'][0], 2) }}</td>
+                            <td class="text-left">{{ $faker['yesNo'][0] }}</td>
+                            <td class="text-left">{{ $faker['yesNo'][0] }}</td>
+                            <td class="text-left">{{ $faker['yesNo'][0] }}</td>
+                            <td class="text-left">{{ $faker['state1'][0] }}</td>
+                            <td class="text-left">{{ $faker['department'][0] }}</td>
+                            <td class="flex justify-end">
                                     <a href="{{ route('disbursement_voucher.show') }}">
                                         <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                     </a>

@@ -12,8 +12,12 @@
             <div class="intro-y box mt-5">
                 <div class="relative flex items-center p-5">
                     <div class="w-12 h-12 image-fit">
-                        <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
-                            src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
+                        <img alt="{{ $user->name }} photo." class="rounded-full"
+                            src="@if($user->profilePhoto()->first()) 
+                                    {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                @else 
+                                    {{ asset('dist/images/blank.png') }} 
+                                @endif">
                     </div>
                     <div class="ml-4 mr-auto">
                         <div class="font-medium text-base">{{ $user->name }}</div>
@@ -230,8 +234,8 @@
                             <table class="table table-report -mt-2">
                                 <thead>
                                     <tr>
-                                        <th class="text-center whitespace-nowrap">NAME</th>
-                                        <th class="text-center whitespace-nowrap">ACTIONS</th>
+                                        <th class="text-left whitespace-nowrap">NAME</th>
+                                        <th class="text-right whitespace-nowrap">ACTIONS</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -240,9 +244,9 @@
                                             @csrf
                                             @method('DELETE')
                                             <tr class="intro-x">
-                                                <td class="text-center">{{ $role->name }}</td>
+                                                <td class="text-left">{{ $role->name }}</td>
                                                 <td class="table-report__action w-56">
-                                                    <div class="flex justify-center items-center">
+                                                    <div class="flex justify-end items-center">
                                                         <button class="flex items-center text-theme-6" data-toggle="modal" data-target="#delete-confirmation-modal"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 w-4 h-4 mr-1"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg> Detach </button>
                                                     </div>
                                                 </td>
@@ -270,8 +274,8 @@
                             <table class="table table-report -mt-2">
                                 <thead>
                                     <tr>
-                                        <th class="text-center whitespace-nowrap">NAME</th>
-                                        <th class="text-center whitespace-nowrap">ACTIONS</th>
+                                        <th class="text-left whitespace-nowrap">NAME</th>
+                                        <th class="text-right whitespace-nowrap">ACTIONS</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -280,9 +284,9 @@
                                             @csrf
                                             @method('DELETE')
                                             <tr class="intro-x">
-                                                <td class="text-center">{{ $board->name }}</td>
+                                                <td class="text-left">{{ $board->name }}</td>
                                                 <td class="table-report__action w-56">
-                                                    <div class="flex justify-center items-center">
+                                                    <div class="flex justify-end items-center">
                                                         <button class="flex items-center text-theme-6" data-toggle="modal" data-target="#delete-confirmation-modal"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 w-4 h-4 mr-1"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg> Detach </button>
                                                     </div>
                                                 </td>

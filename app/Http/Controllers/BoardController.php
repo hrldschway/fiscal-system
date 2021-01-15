@@ -69,8 +69,10 @@ class BoardController extends Controller
             $query->where('department', $department);   
         })->get();
         
+        $board = Board::where('name', DEPARTMENT::{Str::upper($department)}())->first();
+        
         $firstTask = $tasks->first();
-
+        
         $board = Board::where('department', DEPARTMENT::{Str::upper($department)}())->first();
 
         $cards = Card::all();
