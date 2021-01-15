@@ -24,8 +24,8 @@ class TaskRequest extends FormRequest
     public function rules()
     {
         return [
-            'board_id' => ['required', 'exists:boards,id'],
-            'name' => ['required']
+            'board_id' => ['bail', 'required', 'exists:boards,id'],
+            'name' => ['bail', 'required']
         ];
     }
 }
