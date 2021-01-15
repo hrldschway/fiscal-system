@@ -71,13 +71,11 @@ class BoardController extends Controller
         
         $board = Board::where('name', DEPARTMENT::{Str::upper($department)}())->first();
         
-        $firstTask = $tasks->first();
-        
         $board = Board::where('department', DEPARTMENT::{Str::upper($department)}())->first();
 
         $cards = Card::all();
         
-        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards', 'firstTask'));
+        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards'));
     }
 
     /**
