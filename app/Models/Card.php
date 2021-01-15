@@ -30,4 +30,14 @@ class Card extends Model
     {
         return $this->morphedByMany(Creditor::class, 'payeeable');
     }
+
+    public function accountCode()
+    {
+        return $this->belongsTo(AccountCode::class);
+    }
+
+    public function functionProgramProject()
+    {
+        return $this->belongsTo(FunctionProgramProject::class);
+    }
 }
