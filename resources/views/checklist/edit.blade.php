@@ -9,7 +9,7 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('checklists.update',  [$task->id, $checklist->id]) }}"  method="POST">
+                <form action="{{ route('checklists.update',  [$board, $task->id, $checklist->id]) }}"  method="POST">
                     
                 <div class="intro-y flex items-center mt-8">
                     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Edit Checklist</h2>
