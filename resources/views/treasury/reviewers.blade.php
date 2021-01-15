@@ -6,6 +6,8 @@
 
 @section('breadcrumbs')
     <a href="{{ route('boards.treasury') }}" class="breadcrumb--active">Treasury Board</a>
+    <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+    <a href="" class="">Reviewers</a>
 @endsection
 
 @section('subcontent')
