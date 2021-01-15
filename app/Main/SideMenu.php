@@ -102,6 +102,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Task'
                     ],
+                    'checklist' => [
+                        'icon' => '',
+                        'route_name' => 'checklists.create',
+                        'params' => [],
+                        'title' => 'Checklist'
+                    ],
                     'FPP' => [
                         'icon' => '',
                         'route_name' => 'functionProgramProjects.index',
@@ -138,27 +144,18 @@ class SideMenu
                 'title' => 'Responsibility Center'
             ],
 
-            'checklist' => [
+            'obligation-request search' => [
                 'icon' => 'inbox',
-                'route_name' => 'checklists.create',
+                'route_name' => 'obligationRequests.public',
                 'params' => [],
-                'title' => 'Checklist'
+                'title' => 'Obligation Request Search'
             ],
-            
-            'FPP' => [
-                'obligation-request search' => [
-                    'icon' => 'inbox',
-                    'route_name' => 'obligationRequests.public',
-                    'params' => [],
-                    'title' => 'Obligation Request Search'
-                ],
 
-                'user' => [
-                    'icon' => 'user',
-                    'route_name' => 'users.index',
-                    'params' => [],
-                    'title' => 'User'
-                ]
+            'user' => [
+                'icon' => 'user',
+                'route_name' => 'users.index',
+                'params' => [],
+                'title' => 'User'
             ]
         ];
     }
