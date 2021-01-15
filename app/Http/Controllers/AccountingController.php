@@ -9,9 +9,9 @@ use App\Http\Controllers\Controller;
 
 class AccountingController extends Controller
 {
-    public function index()
+    public function index($board)
     {
-        return view('accounting.index');
+        return view('accounting.index', compact('board'));
     }
 
     public function details()

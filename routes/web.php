@@ -14,6 +14,7 @@ use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasurerController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\CardController;
 use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
@@ -149,6 +150,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
+
+    Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
+    Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
     Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');

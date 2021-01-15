@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Department;
 use App\Models\Board;
+use App\Models\Card;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -69,9 +70,10 @@ class BoardController extends Controller
         })->get();
 
         $board = Board::where('name', DEPARTMENT::{Str::upper(Str::snake($department))}())->first();
+
+        $cards = Card::all();
         
-        // return redirect()->route(strtolower($department) . '.index');
-        return view(strtolower($department) . '.index', compact('tasks', 'board'));
+        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards'));
     }
 
     /**

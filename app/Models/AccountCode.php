@@ -14,4 +14,9 @@ class AccountCode extends Model
         'account_group',
         'major_account_group'
     ];
+
+    public function card()
+    {
+        return $this->hasOne(Card::class);
+    }
 }
