@@ -8,7 +8,6 @@ use App\Models\Board;
 use App\Models\Checklist;
 use Illuminate\Http\Request;
 use App\Models\Task;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
@@ -38,13 +37,13 @@ class TaskController extends Controller
         return view('task.edit', compact('board', 'task'));
     }
 
-<<<<<<< HEAD
-    public function show(Task $task)
+    public function show($board, Task $task)
     {
         $checklists = Checklist::where('task_id', $task->id)->paginate(15);
 
-        return view('task.show', compact('checklists', 'task'));
-=======
+        return view('task.show', compact('checklists', 'task', 'board'));
+    }
+
     public function update(Request $request, Board $board, Task $task)
     {
         Validator::make($request->all(), ['name' => ['bail', 'required']])->validate();
@@ -56,6 +55,5 @@ class TaskController extends Controller
         $office = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $board->name));
 
         return redirect()->route('boards.' . $office)->withStatus('Task was updated!');
->>>>>>> 44-create-card
     }
 }
