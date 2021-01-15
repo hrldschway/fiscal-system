@@ -21,14 +21,9 @@ class Card extends Model
         'state'
     ];
 
-    public function employees()
+    public function payeeable()
     {
-        return $this->morphedByMany(Employee::class, 'payeeable');
-    }
-
-    public function creditors()
-    {
-        return $this->morphedByMany(Creditor::class, 'payeeable');
+        return $this->morphTo();
     }
 
     public function accountCode()
