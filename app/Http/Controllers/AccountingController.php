@@ -7,12 +7,16 @@ use App\Models\Board;
 use App\Models\Task;
 use App\Models\User;
 use App\Http\Controllers\Controller;
+use App\Models\Checklist;
+use App\Models\Task;
 
 class AccountingController extends Controller
 {
-    public function details()
+    public function details(Task $task)
     {
-        return view('accounting.details');
+        $checklists = Checklist::where('task_id', $task->id)->get();
+
+        return view('accounting.details', compact('checklists'));
     }
 
     public function reviewers(Task $task)

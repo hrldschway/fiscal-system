@@ -1,11 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Models\ResponsibilityCenter;
-use App\Models\Employee;
-use App\Models\Creditor;
-use App\Models\ObligationRequest;
-use App\Models\User;
 use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
@@ -16,18 +10,18 @@ use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\MayorsOfficeController;
+use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
-use App\Http\Controllers\ObligationRequestController;
-use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
 use App\Http\Controllers\TaskController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -160,10 +154,19 @@ Route::middleware('auth')->group(function () {
 
     Route::name('tasks.')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
+        Route::get('tasks/{task}', [TaskController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
         Route::post('tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+    });
+
+    Route::name('checklists.')->group(function () {
+        Route::get('checklists/create', [ChecklistController::class, 'create'])->name('create');
+        Route::get('tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('edit');
+        Route::post('checklists', [ChecklistController::class, 'store'])->name('store');
+        Route::put('tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('update');
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
     });
 
     // Templates

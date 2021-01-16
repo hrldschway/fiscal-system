@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\Department;
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
+use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -22,7 +22,7 @@ class TaskController extends Controller
     public function store(TaskRequest $request)
     {
         $task  = new Task($request->validated());
-        
+
         $task->save();
 
         $department = $task->board->department;
@@ -52,8 +52,8 @@ class TaskController extends Controller
 
     public function attachUserStore(Request $request, Task $task)
     {
-        foreach($request->users as $key => $value) {
-            if($value == 1 && $task->users()->where('user_id', $key)->doesntExist()) {
+        foreach ($request->users as $key => $value) {
+            if ($value == 1 && $task->users()->where('user_id', $key)->doesntExist()) {
                 $task->users()->attach([$key]);
             } elseif ($value == 0) {
                 $task->users()->detach([$key]);
@@ -61,5 +61,12 @@ class TaskController extends Controller
         }
 
         return redirect()->route('boards.' . lcfirst(Str::studly($task->board->name)))->withStatus('Reviewers was assigned successfully.');
+    }
+
+    public function show(Task $task)
+    {
+        $checklists = Checklist::where('task_id', $task->id)->paginate(15);
+
+        return view('task.show', compact('checklists', 'task'));
     }
 }

@@ -21,7 +21,7 @@ class SideMenu
                 'params' => [],
                 'title' => 'Dashboard'
             ],
-            
+
             'budget' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -138,7 +138,7 @@ class SideMenu
                 'title' => 'Responsibility Center'
             ],
 
-            'obligation-request search' => [
+            'Obligation Requests Public' => [
                 'icon' => 'inbox',
                 'route_name' => 'obligationRequests.public',
                 'params' => [],
