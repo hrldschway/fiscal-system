@@ -20,12 +20,13 @@
                 </div>
             </div>
             <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
-                <button class="button box flex items-center text-gray-700 dark:text-gray-300">
-                    <i data-feather="file-text" class="hidden sm:block w-4 h-4 mr-2"></i> Export to Excel
-                </button>
-                <button class="ml-3 button box flex items-center text-gray-700 dark:text-gray-300">
-                    <i data-feather="file-text" class="hidden sm:block w-4 h-4 mr-2"></i> Export to PDF
-                </button>
+                    <Label>Sort by Date Created: </Label>
+                    <a href="{{ route('cards.index', ['sort' => 'desc'])}}" style="color:black">
+                         <i data-feather="arrow-up" class="report-box__icon text-blue-500"></i> 
+                    </a>
+                    <a href="{{ route('cards.index', ['sort' => 'asc'])}}" style="color:black">
+                          <i data-feather="arrow-down" class="report-box__icon text-blue-500"></i>
+                    </a>         
             </div>
         </div>
         <!-- BEGIN: Weekly Top Products -->
@@ -46,8 +47,8 @@
                         @foreach ($cards as $card)
                             <tr class="intro-x">
                                 <td class="text-left whitespace-no-wrap"></td>
-                                <td class="text-left whitespace-no-wrap"></td>
-                                <td class="text-left whitespace-no-wrap"></td>
+                                <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
+                                <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
                                 <td class="text-left whitespace-no-wrap"></td>
                                 <td class="text-left whitespace-no-wrap"></td>
                                 <td class="flex justify-end">
