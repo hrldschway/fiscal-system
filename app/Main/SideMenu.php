@@ -21,7 +21,7 @@ class SideMenu
                 'params' => [],
                 'title' => 'Dashboard'
             ],
-            
+
             'budget' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -58,10 +58,10 @@ class SideMenu
                 ],
             ],
 
-            'treasurer' => [
+            'treasury' => [
                 'icon' => 'inbox',
                 'params' => [],
-                'title' => 'Treasurer',
+                'title' => 'Treasury',
                 'sub_menu' => [
                     'treasurer' => [
                         'icon' => '',
@@ -150,7 +150,7 @@ class SideMenu
                 'route_name' => 'users.index',
                 'params' => [],
                 'title' => 'User'
-            ]
+            ],
         ];
     }
 }
