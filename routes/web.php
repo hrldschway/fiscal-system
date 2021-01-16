@@ -174,11 +174,14 @@ Route::middleware('auth')->group(function () {
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
     });
 
-    Route::get('checklists/create', [ChecklistController::class, 'create'])->name('checklists.create');
-    Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('checklists.edit');
-    Route::post('checklists', [ChecklistController::class, 'store'])->name('checklists.store');
-    Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('checklists.update');
-    Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('checklists.destroy');
+
+    Route::name('checklists.')->group(function() {
+        Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->name('create');
+        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('edit');
+        Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->name('store');
+        Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('update');
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
+    });
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
