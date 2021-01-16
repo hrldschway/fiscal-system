@@ -15,6 +15,7 @@ use BenSampo\Enum\Enum;
  * @method static static BUDGET_OFFICER()
  * @method static static ACCOUNTING_OFFICER()
  * @method static static TREASURY_OFFICER()
+ * @method static static MAYORS_OFFICE_OFFICER()
  */
 final class UserRole extends Enum
 {
@@ -28,4 +29,5 @@ final class UserRole extends Enum
     const BUDGET_OFFICER = "Budget Officer";
     const ACCOUNTING_OFFICER = "Accounting Officer";
     const TREASURY_OFFICER = "Treasury Officer";
+    const MAYORS_OFFICE_OFFICER = "Mayor's Office Officer";
 }
