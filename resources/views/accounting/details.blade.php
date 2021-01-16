@@ -68,33 +68,18 @@
                         <div class="p-5">
                             <div class="text-lg">Acceptance Criteria:</div>
 
-                            <div
-                                class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
-                                <div class="flex px-5 py-2">
-                                    <div class="flex-none flex items-center">
-                                        <input class="input flex-none border border-gray-500" type="checkbox">
-                                        <div class="ml-3">
-                                            Complete supporting documents
+                            @foreach ($checklists as $checklist)
+                                <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+                                    <div class="flex px-5 py-2">
+                                        <div class="flex-none flex items-center">
+                                            <input class="input flex-none border border-gray-500" type="checkbox">
+                                            <div class="ml-3">
+                                                {{ $checklist->name }}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="flex px-5 py-2">
-                                    <div class="flex-none flex items-center">
-                                        <input class="input flex-none border border-gray-500" type="checkbox">
-                                        <div class="ml-3">
-                                            Complete Signatures
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex px-5 py-2">
-                                    <div class="flex-none flex items-center">
-                                        <input class="input flex-none border border-gray-500" type="checkbox">
-                                        <div class="ml-3">
-                                            No Issue
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
 
                         <div class="px-5">

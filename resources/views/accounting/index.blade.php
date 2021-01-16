@@ -5,7 +5,7 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="" class="breadcrumb--active">Accounting Board</a>
+    <a class="breadcrumb--active">Accounting Board</a>
 @endsection
 
 @section('subcontent')
@@ -33,7 +33,7 @@
                                                 <a href="{{ route('accounting.reviewers', $task->id) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                     <i data-feather="user" class="w-4 h-4 mr-2"></i>Reviewers
                                                 </a>
-                                                <a href="#" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                                <a href="{{ route('tasks.show', [$board, $task]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                     <i data-feather="check-square" class="w-4 h-4 mr-2"></i>Acceptance Criteria List
                                                 </a>
                                             </div>
@@ -71,9 +71,9 @@
                                             <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                                                     <div class="ml-3 mr-auto">
-                                                        <a href="{{ route("accounting.details")}}" class="font-medium">{{ $card->payeeable->name }}</a>
+                                                        <a href="{{ route("cards.show", ['board' => $department, $task, $card]) }}" class="font-medium">{{ $card->payeeable->name }}</a>
                                                         <div class="text-gray-600 truncate text-sm mt-1">
-                                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="">
+                                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="{{ route("cards.show", ['board' => $department, $task, $card]) }}">
                                                                 {{ $card->accountCode->major_account_group }}
                                                             </a>
                                                         </div>
