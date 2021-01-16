@@ -21,7 +21,7 @@
             @foreach($reviewers as $reviewer)
                 <div class="relative flex items-center mb-5">
                     <div class="w-12 h-12 flex-none image-fit">
-                        <img alt="Midone Tailwind HTML Admin Template" class="rounded-full"
+                        <img alt="{{ $reviewer->name }} profile photo." class="rounded-full"
                             src="@if($reviewer->profilePhoto()->first()) 
                                     {{ Storage::url($reviewer->profilePhoto()->first()->id . '/conversions/thumbnail/' . $reviewer->profilePhoto()->first()->file_name) }}
                                 @else 
