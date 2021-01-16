@@ -95,6 +95,11 @@ class User extends Authenticatable
         return $this->isRole(UserRole::TREASURY_OFFICER());
     }
 
+    public function isMayorsOfficeOfficer()
+    {
+        return $this->isRole(UserRole::MAYORS_OFFICE_OFFICER());
+    }
+
     public function isBudgetAdmin()
     {
         return $this->isRole(UserRole::BUDGET_ADMIN());
