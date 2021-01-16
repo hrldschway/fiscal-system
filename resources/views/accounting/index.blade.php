@@ -19,7 +19,7 @@
                     <div class="intro-y box pt-3  pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
                         <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                             <div class="flex justify-between">
-                                <a href="{{ route('tasks.show', ['board' => $department, $task]) }}">
+                                <a href="{{ route('tasks.show', [$board, $task]) }}">
                                     <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
                                 </a>
                                 <div class="intro-x dropdown w-8 h-8">
