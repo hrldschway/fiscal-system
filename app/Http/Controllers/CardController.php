@@ -21,7 +21,9 @@ class CardController extends Controller
      */
     public function index()
     {
-        //
+        $cards = Card::orderByDesc('id')->paginate(15);
+
+        return view('card.index', compact('cards'));
     }
 
     /**
@@ -75,7 +77,7 @@ class CardController extends Controller
      */
     public function show(Card $card)
     {
-        //
+        return view('card.show', compact('card'));
     }
 
     /**
