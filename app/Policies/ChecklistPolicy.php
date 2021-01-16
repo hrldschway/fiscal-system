@@ -18,7 +18,7 @@ class ChecklistPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -30,7 +30,7 @@ class ChecklistPolicy
      */
     public function view(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -41,8 +41,7 @@ class ChecklistPolicy
      */
     public function create(User $user)
     {
-        // return $user->isSuperAdmin() || $user->isAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -54,7 +53,7 @@ class ChecklistPolicy
      */
     public function edit(User $user, Checklist $checklist)
     {
-        return true; //$user->isSuperAdmin() || $user->isAdmin();
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -66,8 +65,7 @@ class ChecklistPolicy
      */
     public function update(User $user, Checklist $checklist)
     {
-        // return $user->isSuperAdmin() || $user->isAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -79,8 +77,7 @@ class ChecklistPolicy
      */
     public function delete(User $user, Checklist $checklist)
     {
-        // return $user->isSuperAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -92,8 +89,7 @@ class ChecklistPolicy
      */
     public function restore(User $user, Checklist $checklist)
     {
-        // return $user->isSuperAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
     }
 
     /**
@@ -105,7 +101,6 @@ class ChecklistPolicy
      */
     public function forceDelete(User $user, Checklist $checklist)
     {
-        // return $user->isSuperAdmin();
-        return true;
+        return $user->isSuperAdmin() || $user->isAdmin();
     }
 }
