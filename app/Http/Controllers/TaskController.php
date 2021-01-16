@@ -37,7 +37,7 @@ class TaskController extends Controller
         return view('task.edit', compact('board', 'task'));
     }
 
-    public function show($board, Task $task)
+    public function show(Board $board, Task $task)
     {
         $checklists = Checklist::where('task_id', $task->id)->paginate(15);
 
