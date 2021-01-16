@@ -33,7 +33,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->office }}
                                     </h2>
                                 </td>
                             </tr>
@@ -44,14 +44,14 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->address }}
                                     </h2>
                                 </td>
                             </tr>
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Responsibility Center</h2>
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Responsibility Center:</h2>
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
@@ -66,7 +66,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->functionProgramProject->name }}
                                     </h2>
                                 </td>
                             </tr>
@@ -77,7 +77,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->accountCode->code }}
                                     </h2>
                                 </td>
                             </tr>
@@ -88,7 +88,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->accountCode->major_account_group }} | {{ $card->remarks }}
                                     </h2>
                                 </td>
                             </tr>
@@ -99,7 +99,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->amount }}
                                     </h2>
                                 </td>
                             </tr>
@@ -110,7 +110,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
+                                        {{ $card->state }}
                                     </h2>
                                 </td>
                             </tr>
