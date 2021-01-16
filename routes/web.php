@@ -136,17 +136,17 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
-    Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->name('budget.reviewers');
+    Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->middleware('can:assignBudgetReviewers,task')->name('budget.reviewers');
 
     Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
     Route::get('boards/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
-    Route::get('boards/accounting/tasks/{task}/reviewers', [AccountingController::class, 'reviewers'])->name('accounting.reviewers');
+    Route::get('boards/accounting/tasks/{task}/reviewers', [AccountingController::class, 'reviewers'])->middleware('can:assignAccountingReviewers,task')->name('accounting.reviewers');
 
     Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
-    Route::get('boards/treasury/tasks/{task}/reviewers', [TreasuryController::class, 'reviewers'])->name('treasury.reviewers');
+    Route::get('boards/treasury/tasks/{task}/reviewers', [TreasuryController::class, 'reviewers'])->middleware('can:assignTreasuryReviewers,task')->name('treasury.reviewers');
 
     Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
-    Route::get('boards/mayorsOffice/tasks/{task}/reviewers', [MayorsOfficeController::class, 'reviewers'])->name('mayorsOffice.reviewers');
+    Route::get('boards/mayorsOffice/tasks/{task}/reviewers', [MayorsOfficeController::class, 'reviewers'])->middleware('can:assignMayorsOfficeReviewers,task')->name('mayorsOffice.reviewers');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
