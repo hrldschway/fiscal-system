@@ -102,12 +102,6 @@ class SideMenu
                         'params' => [],
                         'title' => 'Task'
                     ],
-                    'checklist' => [
-                        'icon' => '',
-                        'route_name' => 'checklists.create',
-                        'params' => [],
-                        'title' => 'Checklist'
-                    ],
                     'FPP' => [
                         'icon' => '',
                         'route_name' => 'functionProgramProjects.index',
