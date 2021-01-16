@@ -30,7 +30,7 @@
                                                 <a href="{{ route('tasks.edit', [$board->id, $task->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                     <i data-feather="list" class="w-4 h-4 mr-2"></i> Edit Task
                                                 </a>
-                                                <a href="{{ route('accounting.reviewers') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                                <a href="{{ route('accounting.reviewers', $task->id) }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
                                                     <i data-feather="user" class="w-4 h-4 mr-2"></i>Reviewers
                                                 </a>
                                                 <a href="#" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
@@ -43,26 +43,22 @@
                             </div>
                             <div class="flex items-left px-3 py-1">
                                 <div class="intro-x flex">
-                                    <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-full border border-white zoom-in tooltip"
-                                            src="https://midone-laravel.left4code.com/dist/images/profile-8.jpg">
-                                    </div>
-                                    <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-full border border-white zoom-in tooltip"
-                                            src="https://midone-laravel.left4code.com/dist/images/profile-1.jpg">
-                                    </div>
-                                    <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-full border border-white zoom-in tooltip"
-                                            src="https://midone-laravel.left4code.com/dist/images/profile-8.jpg">
-                                    </div>
-                                    <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-full border border-white zoom-in tooltip"
-                                            src="https://midone-laravel.left4code.com/dist/images/profile-2.jpg">
-                                    </div>
+                                    @if($task->users->isNotEmpty())
+                                        @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
+                                            <div class="intro-x w-6 h-6 image-fit -mr-2">
+                                                <a href="{{ route('users.show', $user->id) }}">
+                                                    <img alt="{{ $user->name }} profile photo."
+                                                    class="rounded-full border border-white zoom-in tooltip"
+                                                    title="{{ $user->name }}"
+                                                    src="@if($user->profilePhoto()->first()) 
+                                                            {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                                        @else 
+                                                            {{ asset('dist/images/blank.png') }} 
+                                                        @endif">
+                                                </a>
+                                            </div>
+                                        @endforeach
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -86,21 +82,6 @@
                                                 </div>
                                                 <div class="flex items-left px-5 py-3 border-t border-gray-200 dark:border-dark-5">
                                                     <div class="intro-x flex mr-2">
-                                                        <div class="intro-x w-8 h-8 image-fit">
-                                                            <img alt="Midone Tailwind HTML Admin Template"
-                                                                class="rounded-full border border-white zoom-in tooltip"
-                                                                src="https://midone-laravel.left4code.com/dist/images/profile-1.jpg">
-                                                        </div>
-                                                        <div class="intro-x w-8 h-8 image-fit -ml-4">
-                                                            <img alt="Midone Tailwind HTML Admin Template"
-                                                                class="rounded-full border border-white zoom-in tooltip"
-                                                                src="https://midone-laravel.left4code.com/dist/images/profile-8.jpg">
-                                                        </div>
-                                                        <div class="intro-x w-8 h-8 image-fit -ml-4">
-                                                            <img alt="Midone Tailwind HTML Admin Template"
-                                                                class="rounded-full border border-white zoom-in tooltip"
-                                                                src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
-                                                        </div>
                                                         @if ($card->state == 'Approved')
                                                             <div class="flex justify-center items-center">
                                                                 <span
