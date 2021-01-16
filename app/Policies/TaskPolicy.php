@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\Department;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -89,6 +90,26 @@ class TaskPolicy
      */
     public function forceDelete(User $user, Task $task)
     {
-        return $user->isSuperAdmin() || $user->isAdmin();
+        return $user->isSuperAdmin();
+    }
+
+    public function assignBudgetReviewers(User $user, Task $task)
+    {
+        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $task->board->department == Department::BUDGET();
+    }
+
+    public function assignAccountingReviewers(User $user, Task $task)
+    {
+        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $task->board->department == Department::ACCOUNTING();
+    }
+
+    public function assignTreasuryReviewers(User $user, Task $task)
+    {
+        return $user->isSuperAdmin() || $user->isTreasuryOfficer() || $task->board->department == Department::TREASURY();
+    }
+
+    public function assignMayorsOfficeReviewers(User $user, Task $task)
+    {
+        return $user->isSuperAdmin() || $user->isMayorsOfficeOfficer() || $task->board->department == Department::MAYORS_OFFICE();
     }
 }

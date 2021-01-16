@@ -12,7 +12,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\BoardController;
-use App\Http\Controllers\TreasurerController;
+use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\MayorsOfficeController;
@@ -136,17 +136,17 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
-    Route::get('boards/budget/reviewers', [BudgetController::class, 'reviewers'])->name('budget.reviewers');
+    Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->middleware('can:assignBudgetReviewers,task')->name('budget.reviewers');
 
     Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
-    Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
-    Route::get('boards/accounting/reviewers', [AccountingController::class, 'reviewers'])->name('accounting.reviewers');
+    Route::get('boards/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+    Route::get('boards/accounting/tasks/{task}/reviewers', [AccountingController::class, 'reviewers'])->middleware('can:assignAccountingReviewers,task')->name('accounting.reviewers');
 
     Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
-    Route::get('boards/treasury/reviewers', [TreasurerController::class, 'reviewers'])->name('treasurer.reviewers');
+    Route::get('boards/treasury/tasks/{task}/reviewers', [TreasuryController::class, 'reviewers'])->middleware('can:assignTreasuryReviewers,task')->name('treasury.reviewers');
 
     Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
-    Route::get('boards/mayorsOffice/reviewers', [MayorsOfficeController::class, 'reviewers'])->name('mayorsOffice.reviewers');
+    Route::get('boards/mayorsOffice/tasks/{task}/reviewers', [MayorsOfficeController::class, 'reviewers'])->middleware('can:assignMayorsOfficeReviewers,task')->name('mayorsOffice.reviewers');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
@@ -158,12 +158,11 @@ Route::middleware('auth')->group(function () {
     Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
     Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
-    Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
-
-    Route::name('tasks.')->group(function() {
+    Route::name('tasks.')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
+        Route::post('tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
     });
 
