@@ -19,9 +19,13 @@ class CardController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $cards = Card::orderByDesc('id')->paginate(15);
+        $sort = $request->input('sort', 'desc');
+
+        $cards = Card::orderBy('created_at', $sort)->paginate(15);
+
+        $cards->appends( ['sort' => $sort]);
 
         return view('card.index', compact('cards'));
     }
