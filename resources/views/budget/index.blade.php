@@ -82,9 +82,9 @@
                                             <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                                                     <div class="ml-3 mr-auto">
-                                                        <a href="{{ route("cards.show", ['board' => $department, $task, $card])}}" class="font-medium">{{ $card->office }} </a>
+                                                        <a href="{{ route("cards.show", ['board' => $department, $task, $card]) }}" class="font-medium">{{ $card->office }} </a>
                                                         <div class="text-gray-600 truncate text-sm mt-1">
-                                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="">
+                                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="{{ route("cards.show", ['board' => $department, $task, $card]) }}">
                                                                 {{ $card->accountCode->major_account_group }}
                                                             </a>
                                                         </div>
