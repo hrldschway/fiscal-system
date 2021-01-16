@@ -13,8 +13,8 @@
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">Accounting Board</h2>
         @if($tasks->isNotEmpty())
-            <div class="flex overflow-x-scroll h-screen">
-                <!-- BEGIN: Accounting Tasks -->
+            <div class="flex overflow-x-scroll">
+                <!-- BEGIN: Budget Board Tasks -->
                 @foreach ($tasks as $task)
                     <div class="intro-y box pt-3 pl-3 pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
                         <div class="border-b border-gray-200 dark:border-dark-5 py-2">
@@ -45,25 +45,25 @@
                                 <div class="intro-x flex">
                                     @if($task->users->isNotEmpty())
                                         @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
-                                            <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                                <a href="{{ route('users.show', $user->id) }}">
-                                                    <img alt="{{ $user->name }} profile photo."
-                                                    class="rounded-full border border-white zoom-in tooltip"
-                                                    title="{{ $user->name }}"
-                                                    src="@if($user->profilePhoto()->first()) 
-                                                            {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
-                                                        @else 
-                                                            {{ asset('dist/images/blank.png') }} 
-                                                        @endif">
-                                                </a>
-                                            </div>
+                                        <div class="intro-x w-6 h-6 image-fit -mr-2">
+                                            <a href="{{ route('users.show', $user->id) }}">
+                                                <img alt="{{ $user->name }} profile photo."
+                                                class="rounded-full border border-white zoom-in tooltip"
+                                                title="{{ $user->name }}"
+                                                src="@if($user->profilePhoto()->first()) 
+                                                        {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                                    @else 
+                                                        {{ asset('dist/images/blank.png') }} 
+                                                    @endif">
+                                            </a>
+                                        </div>
                                         @endforeach
                                     @endif
                                 </div>
                             </div>
                         </div>
-                        <div class="overflow-y-auto h-full">
-                            <div class="mr-3">
+                        <div class="overflow-y-auto h-screen">
+                            <div class="mr-3 pl-3">
                                 <!-- Cards -->
                                 @foreach ($cards as $card)
                                     <div class="mt-2 pt-3">
@@ -71,7 +71,7 @@
                                             <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                                                     <div class="ml-3 mr-auto">
-                                                        <a href="{{ route("accounting.details")}}" class="font-medium">{{ $card->office }} </a>
+                                                        <a href="{{ route("accounting.details")}}" class="font-medium">{{ $card->payeeable->name }}</a>
                                                         <div class="text-gray-600 truncate text-sm mt-1">
                                                             <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="">
                                                                 {{ $card->accountCode->major_account_group }}
@@ -112,7 +112,7 @@
                         </div>
                     </div>
                 @endforeach
-                <!-- END: Accounting Tasks-->
+                <!-- END: Budget Board Tasks -->
             </div>
         @endif
     </div>
