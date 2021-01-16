@@ -24,8 +24,7 @@ class ChecklistRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => ['required'],
-            'task_id' => ['required', 'exists:tasks,id']
+            'name' => ['bail', 'required'],
         ];
     }
 }

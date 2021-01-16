@@ -37,6 +37,13 @@ class TaskController extends Controller
         return view('task.edit', compact('board', 'task'));
     }
 
+    public function show(Board $board, Task $task)
+    {
+        $checklists = Checklist::where('task_id', $task->id)->paginate(15);
+
+        return view('task.show', compact('checklists', 'task', 'board'));
+    }
+
     public function update(Request $request, Board $board, Task $task)
     {
         Validator::make($request->all(), ['name' => ['bail', 'required']])->validate();
@@ -61,12 +68,5 @@ class TaskController extends Controller
         }
 
         return redirect()->route('boards.' . lcfirst(Str::studly($task->board->name)))->withStatus('Reviewers was assigned successfully.');
-    }
-
-    public function show(Task $task)
-    {
-        $checklists = Checklist::where('task_id', $task->id)->paginate(15);
-
-        return view('task.show', compact('checklists', 'task'));
     }
 }

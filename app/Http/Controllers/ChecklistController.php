@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ChecklistRequest;
+use App\Models\Board;
 use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -24,11 +25,9 @@ class ChecklistController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Board $board, Task $task)
     {
-        $tasks = Task::all('id', 'name')->sortBy('name');
-
-        return view('checklist.create', compact('tasks'));
+        return view('checklist.create', compact('board', 'task'));
     }
 
     /**
@@ -37,13 +36,15 @@ class ChecklistController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(ChecklistRequest $request)
+    public function store(ChecklistRequest $request, Board $board, Task $task)
     {
         $checklist = new Checklist($request->validated());
-        
+
+        $checklist->task()->associate($task->id);
+
         $checklist->save();
 
-        return redirect()->route('checklists.create')->withStatus('Checklist was added!');
+        return redirect()->route('tasks.show', [$board, $task])->withStatus('Acceptance criteria was added!');
     }
 
     /**
@@ -63,11 +64,11 @@ class ChecklistController extends Controller
      * @param  \App\Models\Checklist  $checklist
      * @return \Illuminate\Http\Response
      */
-    public function edit(Task $task, Checklist $checklist)
+    public function edit($board, Task $task, Checklist $checklist)
     {
         $tasks = Task::all('id', 'name')->sortBy('name');
 
-        return view('checklist.edit', compact('tasks', 'checklist', 'task'));
+        return view('checklist.edit', compact('tasks', 'checklist', 'task', 'board'));
     }
 
     /**
@@ -77,11 +78,11 @@ class ChecklistController extends Controller
      * @param  \App\Models\Checklist  $checklist
      * @return \Illuminate\Http\Response
      */
-    public function update(ChecklistRequest $request, Task $task, Checklist $checklist)
+    public function update(ChecklistRequest $request, $board, Task $task, Checklist $checklist)
     {
         $checklist->fill($request->validated())->save();
 
-        return redirect()->route('tasks.show', $task->id)->withStatus('Checklist was updated!');
+        return redirect()->route('tasks.show', [$board, $task])->withStatus('Acceptance criteria was updated!');
     }
 
     /**
@@ -94,6 +95,6 @@ class ChecklistController extends Controller
     {
         $checklist->delete();
 
-        return redirect()->back();
+        return redirect()->back()->withStatus('Acceptance criteria was deleted!');
     }
 }

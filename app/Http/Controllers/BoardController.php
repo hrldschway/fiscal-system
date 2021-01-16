@@ -70,10 +70,10 @@ class BoardController extends Controller
         })->get();
 
         $board = Board::where('name', DEPARTMENT::{Str::upper(Str::snake($department))}())->first();
-
+        
         $cards = Card::all();
         
-        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards'));
+        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards', 'department'));
     }
 
     /**

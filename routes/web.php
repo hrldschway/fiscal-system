@@ -130,12 +130,14 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
+    Route::get('boards/accounting/tasks/{task}/details', [AccountingController::class, 'details'])->name('budget.details');
     Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->middleware('can:assignBudgetReviewers,task')->name('budget.reviewers');
 
     Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
-    Route::get('boards/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
-    Route::get('boards/accounting/tasks/{task}/reviewers', [AccountingController::class, 'reviewers'])->middleware('can:assignAccountingReviewers,task')->name('accounting.reviewers');
+    Route::get('boards/accounting/tasks/{task}/details', [AccountingController::class, 'details'])->name('accounting.details');
+    Route::get('boards/accounting/reviewers', [AccountingController::class, 'reviewers'])->middleware('can:assignAccountingReviewers,task')->name('accounting.reviewers');
 
+    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
     Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
     Route::get('boards/treasury/tasks/{task}/reviewers', [TreasuryController::class, 'reviewers'])->middleware('can:assignTreasuryReviewers,task')->name('treasury.reviewers');
 
@@ -146,6 +148,7 @@ Route::middleware('auth')->group(function () {
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
     Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
+    Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('cards.show');
     Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
@@ -154,7 +157,7 @@ Route::middleware('auth')->group(function () {
 
     Route::name('tasks.')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
-        Route::get('tasks/{task}', [TaskController::class, 'show'])->name('show');
+        Route::get('boards/{board}/tasks/{task}', [TaskController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
         Route::post('tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
@@ -162,10 +165,10 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('checklists.')->group(function () {
-        Route::get('checklists/create', [ChecklistController::class, 'create'])->name('create');
-        Route::get('tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('edit');
-        Route::post('checklists', [ChecklistController::class, 'store'])->name('store');
-        Route::put('tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('update');
+        Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->name('create');
+        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('edit');
+        Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->name('store');
+        Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('update');
         Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
     });
 

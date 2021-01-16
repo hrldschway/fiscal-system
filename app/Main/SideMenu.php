@@ -58,10 +58,10 @@ class SideMenu
                 ],
             ],
 
-            'treasurer' => [
+            'treasury' => [
                 'icon' => 'inbox',
                 'params' => [],
-                'title' => 'Treasurer',
+                'title' => 'Treasury',
                 'sub_menu' => [
                     'treasurer' => [
                         'icon' => '',
@@ -138,7 +138,7 @@ class SideMenu
                 'title' => 'Responsibility Center'
             ],
 
-            'Obligation Requests Public' => [
+            'obligation-request search' => [
                 'icon' => 'inbox',
                 'route_name' => 'obligationRequests.public',
                 'params' => [],
@@ -150,7 +150,7 @@ class SideMenu
                 'route_name' => 'users.index',
                 'params' => [],
                 'title' => 'User'
-            ]
+            ],
         ];
     }
 }
