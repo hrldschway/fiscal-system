@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ChecklistRequest;
+use App\Models\Board;
 use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -24,11 +25,9 @@ class ChecklistController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Board $board, Task $task)
     {
-        $tasks = Task::all('id', 'name')->sortBy('name');
-
-        return view('checklist.create', compact('tasks'));
+        return view('checklist.create', compact('board', 'task'));
     }
 
     /**
@@ -37,19 +36,17 @@ class ChecklistController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(ChecklistRequest $request)
+    public function store(ChecklistRequest $request, Board $board, Task $task)
     {
         $checklist = new Checklist($request->validated());
         
         $checklist->save();
 
-        $task = $checklist->task;
-
         $department = $task->board->department;
 
-        $board = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $department));
+        // $board = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $department));
 
-        return redirect()->route('tasks.show', [$board, $task])->withStatus('Checklist was added!');
+        return redirect()->route('tasks.show', [$board, $task])->withStatus('Acceptance criteria was added!');
     }
 
     /**
@@ -87,7 +84,7 @@ class ChecklistController extends Controller
     {
         $checklist->fill($request->validated())->save();
 
-        return redirect()->route('tasks.show', [$board, $task->id])->withStatus('Checklist was updated!');
+        return redirect()->route('tasks.show', [$board, $task])->withStatus('Acceptance criteria was updated!');
     }
 
     /**
@@ -100,6 +97,6 @@ class ChecklistController extends Controller
     {
         $checklist->delete();
 
-        return redirect()->back();
+        return redirect()->back()->withStatus('Acceptance criteria was deleted!');
     }
 }
