@@ -50,6 +50,6 @@ class Employee extends Model
 
     public function cards()
     {
-        return $this->morphToMany(Card::class, 'payeeable');
+        return $this->morphMany(Card::class, 'payeeable');
     }
 }

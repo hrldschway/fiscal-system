@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Enums\Department;
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
-use App\Models\Task;
+use App\Models\Checklist;
 use Illuminate\Http\Request;
+use App\Models\Task;
 use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
@@ -34,6 +35,13 @@ class TaskController extends Controller
     public function edit(Board $board, Task $task)
     {
         return view('task.edit', compact('board', 'task'));
+    }
+
+    public function show(Board $board, Task $task)
+    {
+        $checklists = Checklist::where('task_id', $task->id)->paginate(15);
+
+        return view('task.show', compact('checklists', 'task', 'board'));
     }
 
     public function update(Request $request, Board $board, Task $task)

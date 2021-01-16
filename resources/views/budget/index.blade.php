@@ -24,7 +24,9 @@
                     <div class="intro-y box pt-3 pl-3 pb-10 mt-6 mr-5 w-full" style="background-color: #CFDDE7">
                         <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                             <div class="flex justify-between">
-                                <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
+                                <a href="{{ route('tasks.show', [$board, $task]) }}">
+                                    <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
+                                </a>
                                 <div class="intro-x dropdown w-8 h-8">
                                     <div class="dropdown-toggle">
                                         <i data-feather="settings" class="w-6 h-6 mr-2"></i>
@@ -80,9 +82,9 @@
                                             <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                                                     <div class="ml-3 mr-auto">
-                                                        <a href="{{ route("accounting.details")}}" class="font-medium">{{ $card->office }} </a>
+                                                        <a href="{{ route("cards.show", ['board' => $department, $task, $card]) }}" class="font-medium">{{ $card->office }} </a>
                                                         <div class="text-gray-600 truncate text-sm mt-1">
-                                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="">
+                                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="{{ route("cards.show", ['board' => $department, $task, $card]) }}">
                                                                 {{ $card->accountCode->major_account_group }}
                                                             </a>
                                                         </div>
