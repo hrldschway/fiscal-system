@@ -23,4 +23,9 @@ class Task extends Model
     {
         return $this->hasMany(Checklist::class);
     }
+
+    public function cards()
+    {
+        return $this->belongsToMany(Card::class)->withTimestamps();
+    }
 }
