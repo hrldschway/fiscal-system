@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Checklist;
 use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
@@ -166,7 +167,7 @@ Route::middleware('auth')->group(function () {
 
     Route::name('checklists.')->group(function () {
         Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
-        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->name('edit');
+        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
         Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
