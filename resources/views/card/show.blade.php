@@ -18,22 +18,26 @@
                     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                         <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                             <div class="mr-auto">
-                                <div class="flex justify-between">
-                                    <div class="font-medium">Payee:</div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Payee:</div>
                                     <div class="font-medium">{{ $card->payeeable->name }}</div>
                                 </div>
-                                <div class="flex justify-between">
-                                    <div class="font-medium">Office:</div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Office:</div>
                                     <div class="font-medium">{{ $card->office }}</div>
                                 </div>
-                                <div class="mt-1 flex justify-between">
-                                    <div class="font-medium mr-5">Transaction Type:</div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Remarks:</div>
+                                    <div class="font-medium">{{ $card->remarks }}</div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Transaction Type:</div>
                                     <div class="font-medium">
                                         {{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}
                                     </div>
                                 </div>
-                                <div class="mt-1 flex justify-between">
-                                    <div class="font-medium mr-5">Amount:</div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Amount:</div>
                                     <div class="font-medium">
                                         PHP {{ number_format($card->amount, 2) }}
                                     </div>
