@@ -232,87 +232,65 @@
                 <a href="" class="ml-auto text-theme-1 dark:text-theme-10 truncate">See all</a>
             </div>
             <div class="box">
-                <div class="report-timeline mt-5 relative p-2">
+                <div class="mt-5 relative p-2">
                     <div class="intro-x relative flex items-center mb-3">
-                        <div class="report-timeline__image">
-                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                                <img alt="Midone Tailwind HTML Admin Template"
-                                    src="https://midone-laravel.left4code.com/dist/images/profile-9.jpg">
-                            </div>
+                        <div class=" ">
+                            <i data-feather="info" class="report-box__icon text-green-600"></i>
                         </div>
                         <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
                             <div class="flex items-center">
-                                <div class="font-medium">Al Pacino</div>
+                                <div class="font-medium">OBR Name/ Payee</div>
                                 <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
                             </div>
-                            <div class="text-gray-600 mt-1">Has joined the team</div>
+                            <div class="text-gray-600 mt-1">Has Created</div>
                         </div>
                     </div>
                     <div class="intro-x relative flex items-center mb-3">
-                        <div class="report-timeline__image">
-                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                                <img alt="Midone Tailwind HTML Admin Template"
-                                    src="https://midone-laravel.left4code.com/dist/images/profile-2.jpg">
-                            </div>
+                        <div class=" ">
+                            <i data-feather="info" class="report-box__icon text-green-600"></i>
                         </div>
                         <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
                             <div class="flex items-center">
-                                <div class="font-medium">Tom Cruise</div>
+                                <div class="font-medium">OBR Name/ Payee</div>
                                 <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
                             </div>
-                            <div class="text-gray-600">
-                                <div class="mt-1">Added 3 new photos</div>
-                                <div class="flex mt-2">
-                                    <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-md border border-white"
-                                            src="https://midone-laravel.left4code.com/dist/images/preview-14.jpg">
-                                    </div>
-                                    <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-md border border-white"
-                                            src="https://midone-laravel.left4code.com/dist/images/preview-13.jpg">
-                                    </div>
-                                    <div class="tooltip w-8 h-8 image-fit mr-1 zoom-in">
-                                        <img alt="Midone Tailwind HTML Admin Template"
-                                            class="rounded-md border border-white"
-                                            src="https://midone-laravel.left4code.com/dist/images/preview-9.jpg">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="intro-x text-gray-500 text-xs text-center my-4">12 November</div>
-                    <div class="intro-x relative flex items-center mb-3">
-                        <div class="report-timeline__image">
-                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                                <img alt="Midone Tailwind HTML Admin Template"
-                                    src="https://midone-laravel.left4code.com/dist/images/profile-4.jpg">
-                            </div>
-                        </div>
-                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
-                            <div class="flex items-center">
-                                <div class="font-medium">Nicolas Cage</div>
-                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
-                            </div>
-                            <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10"
-                                    href="">Sony A7 III</a> price and description</div>
+                            <div class="text-gray-600 mt-1">Has Created</div>
                         </div>
                     </div>
                     <div class="intro-x relative flex items-center mb-3">
-                        <div class="report-timeline__image">
-                            <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                                <img alt="Midone Tailwind HTML Admin Template"
-                                    src="https://midone-laravel.left4code.com/dist/images/profile-1.jpg">
-                            </div>
+                        <div class=" ">
+                            <i data-feather="info" class="report-box__icon text-green-600"></i>
                         </div>
                         <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
                             <div class="flex items-center">
-                                <div class="font-medium">Kevin Spacey</div>
+                                <div class="font-medium">OBR Name/ Payee</div>
                                 <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
                             </div>
-                            <div class="text-gray-600 mt-1">Has changed <a class="text-theme-1 dark:text-theme-10"
-                                    href="">Dell XPS 13</a> description</div>
+                            <div class="text-gray-600 mt-1">Has Created</div>
+                        </div>
+                    </div>
+                    <div class="intro-x relative flex items-center mb-3">
+                        <div class=" ">
+                            <i data-feather="info" class="report-box__icon text-green-600"></i>
+                        </div>
+                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                            <div class="flex items-center">
+                                <div class="font-medium">OBR Name/ Payee</div>
+                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                            </div>
+                            <div class="text-gray-600 mt-1">Has Forwarded in Accounting Office</div>
+                        </div>
+                    </div>
+                    <div class="intro-x relative flex items-center mb-3">
+                        <div class=" ">
+                            <i data-feather="info" class="report-box__icon text-green-600"></i>
+                        </div>
+                        <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                            <div class="flex items-center">
+                                <div class="font-medium">OBR Name/ Payee</div>
+                                <div class="text-xs text-gray-500 ml-auto">07:00 PM</div>
+                            </div>
+                            <div class="text-gray-600 mt-1">Waiting for approval</div>
                         </div>
                     </div>
                 </div>
