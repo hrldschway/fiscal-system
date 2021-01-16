@@ -2,6 +2,8 @@
 
 namespace App\Main;
 
+use App\Enums\Department;
+
 class SideMenu
 {
     /**
@@ -19,23 +21,135 @@ class SideMenu
                 'params' => [],
                 'title' => 'Dashboard'
             ],
+            
             'budget' => [
                 'icon' => 'inbox',
-                'route_name' => 'budget.index',
                 'params' => [],
-                'title' => 'Budget'
+                'title' => 'Budget',
+                'sub_menu' => [
+
+                    'board' => [
+                        'icon' => '',
+                        'route_name' => 'boards.budget',
+                        'params' => [],
+                        'title' => 'Budget Board'
+                    ],
+
+                    'obligation-request' => [
+                        'icon' => '',
+                        'route_name' => 'obligationRequests.index',
+                        'params' => [],
+                        'title' => 'Obligation Request'
+                    ],
+                ],
             ],
+
             'accounting' => [
                 'icon' => 'inbox',
-                'route_name' => 'accounting.index',
                 'params' => [],
-                'title' => 'Accounting'
+                'title' => 'Accounting',
+                'sub_menu' => [
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'boards.accounting',
+                        'params' => [],
+                        'title' => 'Accounting Board'
+                    ],
+                ],
             ],
+
             'treasurer' => [
                 'icon' => 'inbox',
-                'route_name' => 'treasurer.index',
                 'params' => [],
-                'title' => 'Treasurer'
+                'title' => 'Treasurer',
+                'sub_menu' => [
+                    'treasurer' => [
+                        'icon' => '',
+                        'route_name' => 'boards.treasury',
+                        'params' => [],
+                        'title' => 'Treasury Board'
+                    ],
+                ],
+            ],
+
+            'mayorsOffice' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => "Mayor's Office",
+                'sub_menu' => [
+                    'mayorsOffice' => [
+                        'icon' => '',
+                        'route_name' => 'boards.mayorsOffice',
+                        'params' => [],
+                        'title' => "Mayor's Office"
+                    ],
+                ],
+            ],
+
+            'administrator' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Administrator',
+                'sub_menu' => [
+                    'board' => [
+                        'icon' => '',
+                        'params' => [],
+                        'title' => 'Board'
+                    ],
+                    'task' => [
+                        'icon' => '',
+                        'route_name' => 'tasks.create',
+                        'params' => [],
+                        'title' => 'Task'
+                    ],
+                    'FPP' => [
+                        'icon' => '',
+                        'route_name' => 'functionProgramProjects.index',
+                        'params' => [],
+                        'title' => 'FPP'
+                    ],
+                ],
+            ],
+
+            'payee' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Payee',
+                'sub_menu' => [
+                    'creditor' => [
+                        'icon' => 'inbox',
+                        'route_name' => 'creditor.index',
+                        'params' => [],
+                        'title' => 'Creditor',
+                    ],
+                    'employee' => [
+                        'icon' => 'inbox',
+                        'route_name' => 'employees.index',
+                        'params' => [],
+                        'title' => 'Employee',
+                    ],
+                ],
+            ],
+
+            'responsibility-center' => [
+                'icon' => 'inbox',
+                'route_name' => 'responsibilityCenters.index',
+                'params' => [],
+                'title' => 'Responsibility Center'
+            ],
+
+            'obligation-request search' => [
+                'icon' => 'inbox',
+                'route_name' => 'obligationRequests.public',
+                'params' => [],
+                'title' => 'Obligation Request Search'
+            ],
+
+            'user' => [
+                'icon' => 'user',
+                'route_name' => 'users.index',
+                'params' => [],
+                'title' => 'User'
             ]
         ];
     }

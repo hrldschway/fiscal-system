@@ -2,12 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Department;
+use App\Models\Board;
+use App\Models\Task;
+use App\Models\User;
 use App\Http\Controllers\Controller;
 
 class AccountingController extends Controller
 {
-    public function index()
+    public function details()
     {
-        return view('accounting/index');
+        return view('accounting.details');
+    }
+
+    public function reviewers(Task $task)
+    {
+        $board = Board::where('name', Department::ACCOUNTING())->first();
+
+        $reviewers = User::whereHas('boards', function ($query) {
+            $query->where('name', Department::ACCOUNTING());
+        })->orderBy('name')->get();
+
+        return view('accounting.reviewers', compact('task', 'board', 'reviewers'));
     }
 }

@@ -1,13 +1,33 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\ResponsibilityCenter;
+use App\Models\Employee;
+use App\Models\Creditor;
+use App\Models\ObligationRequest;
+use App\Models\User;
+use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
-use App\Http\Controllers\TreasurerController;
+use App\Http\Controllers\BoardController;
+use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\CardController;
+use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ResponsibilityCenterController;
+use App\Http\Controllers\DisbursementVoucherController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\CreditorController;
+use App\Http\Controllers\ObligationRequestController;
+use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\MediaController;
+use App\Http\Controllers\FunctionProgramProjectController;
+use App\Http\Controllers\TaskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,19 +42,129 @@ use App\Http\Controllers\DashboardController;
 
 Route::get('dark-mode-switcher', [DarkModeController::class, 'switch'])->name('dark-mode-switcher');
 
-Route::middleware('loggedin')->group(function() {
+Route::middleware('loggedin')->group(function () {
     Route::get('login', [AuthController::class, 'loginView'])->name('login-view');
     Route::post('login', [AuthController::class, 'login'])->name('login');
     Route::get('register', [AuthController::class, 'registerView'])->name('register-view');
     Route::post('register', [AuthController::class, 'register'])->name('register');
 });
 
-Route::middleware('auth')->group(function() {
+Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
-    Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
-    Route::get('accounting', [AccountingController::class, 'index'])->name('accounting.index');
-    Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
+
+    Route::name('medias.')->group(function () {
+        Route::get('{route}/{id}/medias', [MediaController::class, 'show'])->name('show');
+        Route::get('{route}/{id}/medias/attach', [MediaController::class, 'attachMediaForm'])->name('attachMediaForm');
+        Route::get('{route}/{id}/medias/attachProfilePhotoForm', [MediaController::class, 'attachProfilePhotoForm'])->name('attachProfilePhotoForm');
+
+        Route::post('{route}/{id}/document', [MediaController::class, 'attachDocumentStore'])->name('attachDocumentStore');
+        Route::post('{route}/{id}/profile-photo', [MediaController::class, 'attachProfilePhotoStore'])->name('attachProfilePhotoStore');
+
+        Route::delete('{route}/{id}/medias/{document}/detach', [MediaController::class, 'detachMedia'])->name('detachMedia');
+    });
+
+    Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
+    Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
+    Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
+    Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
+    Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
+    Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
+    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
+
+    Route::name('users.')->group(function () {
+        Route::get('users', [UserController::class, 'index'])->name('index');
+        Route::get('users/create', [UserController::class, 'create'])->name('create');
+        Route::get('users/profile', [UserController::class, 'profile'])->name('profile');
+        Route::get('users/{user}', [UserController::class, 'show'])->name('show');
+        Route::get('users/{user}/edit', [UserController::class, 'edit'])->name('edit');
+        Route::get('users/{user}/attach-role', [UserController::class, 'attachRole'])->name('attachRole');
+        Route::post('users', [UserController::class, 'store'])->name('store');
+        Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
+        Route::put('users/{user}', [UserController::class, 'update'])->name('update');
+        Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->name('profileUpdate');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
+        Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->name('attachBoard');
+        Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->name('attachBoardStore');
+        Route::delete('users/{user}/boards/{board}/detach', [UserController::class, 'detachBoard'])->name('detachBoard');
+    });
+
+    Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
+    Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
+    Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
+    Route::post('employees', [EmployeeController::class, 'store'])->name('employees.store');
+    Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
+    Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+
+    Route::get('creditors', [CreditorController::class, 'index'])->name('creditors.index');
+    Route::get('creditors/create', [CreditorController::class, 'create'])->name('creditors.create');
+    Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('creditors.show');
+    Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('creditors.edit');
+    Route::post('creditors', [CreditorController::class, 'store'])->name('creditors.store');
+    Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
+    Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->name('creditors.destroy');
+
+
+    Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
+    Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
+    Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
+
+    Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligationRequests.index');
+    Route::get('obligation-request/public', [ObligationRequestController::class, 'public'])->name('obligationRequests.public');
+    Route::get('obligation-request/create', [ObligationRequestController::class, 'create'])->name('obligationRequests.create');
+    Route::get('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'show'])->name('obligationRequests.show');
+    Route::post('obligation-request', [ObligationRequestController::class, 'store'])->name('obligationRequests.store');
+    Route::put('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'update'])->name('obligationRequests.update');
+    Route::get('obligation-request/{obligationRequest}/edit', [ObligationRequestController::class, 'edit'])->name('obligationRequests.edit');
+    Route::delete('obligation-request/{obligationRequest}', [ObligationRequestController::class, 'destroy'])->name('obligationRequests.destroy');
+
+    Route::get('obligation-request-items', [ObligationRequestItemsController::class, 'index'])->name('obligation_request_items.index');
+    Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
+    Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
+
+    Route::get('function-program-projects', [FunctionProgramProjectController::class, 'index'])->name('functionProgramProjects.index');
+    Route::get('function-program-projects/create', [FunctionProgramProjectController::class, 'create'])->name('functionProgramProjects.create');
+    Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('functionProgramProjects.edit');
+    Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('functionProgramProjects.store');
+    Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
+    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
+
+    Route::name('boards.')->group(function () {
+        Route::get('boards/{department}', [BoardController::class, 'show'])->name('show');
+    });
+
+    Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
+    Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->middleware('can:assignBudgetReviewers,task')->name('budget.reviewers');
+
+    Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
+    Route::get('boards/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
+    Route::get('boards/accounting/tasks/{task}/reviewers', [AccountingController::class, 'reviewers'])->middleware('can:assignAccountingReviewers,task')->name('accounting.reviewers');
+
+    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
+    Route::get('boards/treasury/tasks/{task}/reviewers', [TreasuryController::class, 'reviewers'])->middleware('can:assignTreasuryReviewers,task')->name('treasury.reviewers');
+
+    Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
+    Route::get('boards/mayorsOffice/tasks/{task}/reviewers', [MayorsOfficeController::class, 'reviewers'])->middleware('can:assignMayorsOfficeReviewers,task')->name('mayorsOffice.reviewers');
+
+    Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
+    Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
+
+    Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
+    Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
+
+    Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
+    Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
+    Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
+
+    Route::name('tasks.')->group(function () {
+        Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
+        Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
+        Route::post('tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
+        Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+    });
 
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
@@ -93,4 +223,3 @@ Route::middleware('auth')->group(function() {
     Route::get('slider-page', [PageController::class, 'slider'])->name('slider');
     Route::get('image-zoom-page', [PageController::class, 'imageZoom'])->name('image-zoom');
 });
-
