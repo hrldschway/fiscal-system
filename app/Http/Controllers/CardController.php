@@ -16,16 +16,6 @@ use Illuminate\Http\Request;
 class CardController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -57,6 +47,8 @@ class CardController extends Controller
      */
     public function store(CardRequest $request, Board $board)
     {
+        $task = $board->tasks()->first();
+
         $card = new Card($request->validated());
 
         $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
@@ -65,7 +57,9 @@ class CardController extends Controller
 
         $card->save();
 
-        return redirect()->route('boards.' . strtolower($board->department))->withStatus('Card was added!');
+        $task->cards()->attach($card->id);
+
+        return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
 
     /**
@@ -79,39 +73,5 @@ class CardController extends Controller
         $checklists = $task->checklists;
 
         return view('card.show', compact('card', 'task', 'checklists'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Card $card)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Card $card)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Card $card)
-    {
-        //
     }
 }
