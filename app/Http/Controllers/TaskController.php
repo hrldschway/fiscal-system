@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
+use App\Models\User;
 use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -37,11 +38,11 @@ class TaskController extends Controller
         return view('task.edit', compact('board', 'task'));
     }
 
-    public function show(Board $board, Task $task)
+    public function checklist(Board $board, Task $task)
     {
         $checklists = Checklist::where('task_id', $task->id)->paginate(15);
 
-        return view('task.show', compact('checklists', 'task', 'board'));
+        return view('task.checklist', compact('checklists', 'task', 'board'));
     }
 
     public function update(Request $request, Board $board, Task $task)
@@ -52,12 +53,10 @@ class TaskController extends Controller
 
         $task->save();
 
-        $office = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $board->name));
-
-        return redirect()->route('boards.' . $office)->withStatus('Task was updated!');
+        return redirect()->route('boards.board', $board->id)->withStatus('Task was updated!');
     }
 
-    public function attachUserStore(Request $request, Task $task)
+    public function attachUserStore(Request $request, Board $board, Task $task)
     {
         foreach ($request->users as $key => $value) {
             if ($value == 1 && $task->users()->where('user_id', $key)->doesntExist()) {
@@ -67,6 +66,15 @@ class TaskController extends Controller
             }
         }
 
-        return redirect()->route('boards.' . lcfirst(Str::studly($task->board->name)))->withStatus('Reviewers was assigned successfully.');
+        return redirect()->route('boards.board', $board->id)->withStatus('Reviewers was assigned successfully.');
+    }
+
+    public function reviewers(Board $board, Task $task)
+    {
+        $reviewers = User::whereHas('boards', function ($query) use ($board){
+            $query->where('id', $board->id);
+        })->orderBy('name')->get();
+
+        return view('task.reviewers', compact('task', 'board', 'reviewers'));
     }
 }
