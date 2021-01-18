@@ -11,16 +11,6 @@ use Illuminate\Http\Request;
 class ChecklistController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -44,18 +34,7 @@ class ChecklistController extends Controller
 
         $checklist->save();
 
-        return redirect()->route('tasks.show', [$board, $task])->withStatus('Acceptance criteria was added!');
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Checklist  $checklist
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Checklist $checklist)
-    {
-        //
+        return redirect()->route('tasks.checklist', [$board->id, $task->id])->withStatus('Acceptance criteria was added!');
     }
 
     /**
@@ -78,11 +57,11 @@ class ChecklistController extends Controller
      * @param  \App\Models\Checklist  $checklist
      * @return \Illuminate\Http\Response
      */
-    public function update(ChecklistRequest $request, $board, Task $task, Checklist $checklist)
+    public function update(ChecklistRequest $request, Board $board, Task $task, Checklist $checklist)
     {
         $checklist->fill($request->validated())->save();
 
-        return redirect()->route('tasks.show', [$board, $task])->withStatus('Acceptance criteria was updated!');
+        return redirect()->route('tasks.checklist', [$board->id, $task->id])->withStatus('Acceptance criteria was updated!');
     }
 
     /**
