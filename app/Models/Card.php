@@ -35,4 +35,9 @@ class Card extends Model
     {
         return $this->belongsTo(FunctionProgramProject::class);
     }
+
+    public function tasks()
+    {
+        return $this->belongsToMany(Task::class)->withTimestamps();
+    }
 }
