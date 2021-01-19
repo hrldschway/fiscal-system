@@ -93,6 +93,39 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="flex justify-end">
+                                <i data-feather="clipboard" class="report-box__icon text-green-600"></i>
+                            </div>
+                            <div class="text-3xl font-bold leading-8 mt-6">45</div>
+                            <div class="text-base text-gray-600 mt-1">Total Accounting Payroll</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="flex justify-end">
+                                <i data-feather="book" class="report-box__icon text-yellow-400"></i>
+                            </div>
+                            <div class="text-3xl font-bold leading-8 mt-6">29</div>
+                            <div class="text-base text-gray-600 mt-1">Total Accounting Disbursement Voucher</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 sm:col-span-6 xl:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="flex justify-end">
+                                <i data-feather="dollar-sign" class="report-box__icon text-blue-600"></i>
+                            </div>
+                            <div class="text-3xl font-bold leading-8 mt-6">23</div>
+                            <div class="text-base text-gray-600 mt-1">Total Treasury Paid/Check Issued</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <!-- END: General Report -->
@@ -149,7 +182,7 @@
         </div> --}}
     <!--Begin of Longest OBR-->
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-        <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3 xxl:mt-8">
+        <div class="col-span-10 md:col-span-6 xl:col-span-4 xxl:col-span-12 mt-3 xxl:mt-8">
             <div class="intro-x flex items-center h-10 mt-8">
                 <h2 class="text-lg font-medium truncate mr-5">Longest Running Obligation Request</h2>
             </div>
@@ -295,8 +328,114 @@
                     </div>
                 </div>
             </div>
-            <!--End of Activities-->
         </div>
+
+        <!--End of Activities-->
+        <!--Begin of Schedule-->
+        <div class="col-span-12 md:col-span-6 xl:col-span-4 xxl:col-span-12" style="margin-top: 2.75rem;">
+            <div class="intro-x flex items-center h-10">
+                <h2 class="text-lg font-medium truncate mr-5">Schedules</h2>
+                <a href="" class="ml-auto text-theme-1 dark:text-theme-10 truncate flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-plus w-4 h-4 mr-1">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg> Add New Schedules
+                </a>
+            </div>
+            <div class="mt-5">
+                <div class="intro-x box">
+                    <div class="p-5">
+                        <div class="flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="feather feather-chevron-left w-5 h-5 text-gray-600">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            <div class="font-medium text-base mx-auto">April</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="feather feather-chevron-right w-5 h-5 text-gray-600">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="grid grid-cols-7 gap-4 mt-5 text-center">
+                            <div class="font-medium">Su</div>
+                            <div class="font-medium">Mo</div>
+                            <div class="font-medium">Tu</div>
+                            <div class="font-medium">We</div>
+                            <div class="font-medium">Th</div>
+                            <div class="font-medium">Fr</div>
+                            <div class="font-medium">Sa</div>
+                            <div class="py-1 rounded relative text-gray-600">29</div>
+                            <div class="py-1 rounded relative text-gray-600">30</div>
+                            <div class="py-1 rounded relative text-gray-600">31</div>
+                            <div class="py-1 rounded relative">1</div>
+                            <div class="py-1 rounded relative">2</div>
+                            <div class="py-1 rounded relative">3</div>
+                            <div class="py-1 rounded relative">4</div>
+                            <div class="py-1 rounded relative">5</div>
+                            <div class="py-1 bg-theme-18 dark:bg-theme-9 rounded relative">6</div>
+                            <div class="py-1 rounded relative">7</div>
+                            <div class="py-1 bg-theme-1 dark:bg-theme-1 text-white rounded relative">8</div>
+                            <div class="py-1 rounded relative">9</div>
+                            <div class="py-1 rounded relative">10</div>
+                            <div class="py-1 rounded relative">11</div>
+                            <div class="py-1 rounded relative">12</div>
+                            <div class="py-1 rounded relative">13</div>
+                            <div class="py-1 rounded relative">14</div>
+                            <div class="py-1 rounded relative">15</div>
+                            <div class="py-1 rounded relative">16</div>
+                            <div class="py-1 rounded relative">17</div>
+                            <div class="py-1 rounded relative">18</div>
+                            <div class="py-1 rounded relative">19</div>
+                            <div class="py-1 rounded relative">20</div>
+                            <div class="py-1 rounded relative">21</div>
+                            <div class="py-1 rounded relative">22</div>
+                            <div class="py-1 bg-theme-17 dark:bg-theme-11 rounded relative">23</div>
+                            <div class="py-1 rounded relative">24</div>
+                            <div class="py-1 rounded relative">25</div>
+                            <div class="py-1 rounded relative">26</div>
+                            <div class="py-1 bg-theme-14 dark:bg-theme-12 rounded relative">27</div>
+                            <div class="py-1 rounded relative">28</div>
+                            <div class="py-1 rounded relative">29</div>
+                            <div class="py-1 rounded relative">30</div>
+                            <div class="py-1 rounded relative text-gray-600">1</div>
+                            <div class="py-1 rounded relative text-gray-600">2</div>
+                            <div class="py-1 rounded relative text-gray-600">3</div>
+                            <div class="py-1 rounded relative text-gray-600">4</div>
+                            <div class="py-1 rounded relative text-gray-600">5</div>
+                            <div class="py-1 rounded relative text-gray-600">6</div>
+                            <div class="py-1 rounded relative text-gray-600">7</div>
+                            <div class="py-1 rounded relative text-gray-600">8</div>
+                            <div class="py-1 rounded relative text-gray-600">9</div>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 p-5">
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-theme-11 rounded-full mr-3"></div>
+                            <span class="truncate">UI/UX Workshop</span>
+                            <div class="h-px flex-1 border border-r border-dashed border-gray-300 mx-3 xl:hidden"></div>
+                            <span class="font-medium xl:ml-auto">23th</span>
+                        </div>
+                        <div class="flex items-center mt-4">
+                            <div class="w-2 h-2 bg-theme-1 dark:bg-theme-10 rounded-full mr-3"></div>
+                            <span class="truncate">VueJs Frontend Development</span>
+                            <div class="h-px flex-1 border border-r border-dashed border-gray-300 mx-3 xl:hidden"></div>
+                            <span class="font-medium xl:ml-auto">10th</span>
+                        </div>
+                        <div class="flex items-center mt-4">
+                            <div class="w-2 h-2 bg-theme-12 rounded-full mr-3"></div>
+                            <span class="truncate">Laravel Rest API</span>
+                            <div class="h-px flex-1 border border-r border-dashed border-gray-300 mx-3 xl:hidden"></div>
+                            <span class="font-medium xl:ml-auto">31th</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End of Schedule-->
     </div>
 </div>
 @endsection
