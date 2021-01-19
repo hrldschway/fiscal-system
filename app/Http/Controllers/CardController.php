@@ -11,6 +11,7 @@ use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
 use App\Models\Task;
+use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
 
 class CardController extends Controller
@@ -34,9 +35,11 @@ class CardController extends Controller
 
         $creditors = Creditor::all('id', 'name')->flatten(1);
 
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'code');
+
         $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
 
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees'));
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
     }
 
     /**
