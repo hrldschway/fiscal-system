@@ -38,7 +38,7 @@ class SideMenu
                     'obligation-request' => [
                         'icon' => '',
                         'route_name' => 'cards.index',
-                        'params' => [],
+                        'params' => ['state' => 'All'],
                         'title' => 'Obligation Request'
                     ],
                 ],
