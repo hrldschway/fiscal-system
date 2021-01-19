@@ -10,6 +10,7 @@ use App\Models\Card;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
+use COM;
 use Illuminate\Http\Request;
 
 class CardController extends Controller
@@ -17,17 +18,29 @@ class CardController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index(Request $request, $state = 'all')
     {
         $sort = $request->input('sort', 'desc');
 
-        $cards = Card::orderBy('created_at', $sort)->paginate(15);
+        $state = ucwords(str_replace('-', ' ', $state));
+        
+        $cardStates = CardState::getValues();
 
-        $cards->appends( ['sort' => $sort]);
+        if(!in_array($state, array_merge(['All'], $cardStates))) return abort(404);
+        
+        $cards = Card::whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
+            $query->where('name', 'LIKE', '%' . $request->searchQuery . '%');
+            })->when(in_array($state, $cardStates), function($query) use($state) {
+                    $query->whereState($state);
+                })->orderBy('created_at', $sort)->paginate(15);
+        
+        
+        $cards->appends(['state' => $state, 'searchQuery' => $request->searchQuery, 'sort' => $sort]);
 
-        return view('card.index', compact('cards'));
+        return view('card.index', compact( 'state','cards'));
     }
 
     /**
