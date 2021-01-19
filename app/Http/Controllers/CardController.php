@@ -74,4 +74,17 @@ class CardController extends Controller
 
         return view('card.show', compact('card', 'task', 'checklists'));
     }
+
+    public function attachChecklist(Request $request, Board $board, Task $task, Card $card)
+    {
+        foreach ($request->checklists as $key => $value) {
+            if ($value == 1 && $card->checklists()->where('checklist_id', $key)->doesntExist()) {
+                $card->checklists()->attach([$key]);
+            } elseif ($value == 0) {
+                $card->checklists()->detach([$key]);
+            }
+        }
+
+        return redirect()->route('cards.show', compact('board', 'task', 'card'));
+    }
 }
