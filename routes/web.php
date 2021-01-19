@@ -101,7 +101,6 @@ Route::middleware('auth')->group(function () {
     Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
     Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->name('creditors.destroy');
 
-
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
@@ -126,25 +125,9 @@ Route::middleware('auth')->group(function () {
     Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
     Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
 
-    Route::name('boards.')->group(function () {
-        Route::get('boards/{department}', [BoardController::class, 'show'])->name('show');
-    });
-
-    Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
-    Route::get('boards/accounting/tasks/{task}/details', [AccountingController::class, 'details'])->name('budget.details');
-    Route::get('boards/budget/tasks/{task}/reviewers', [BudgetController::class, 'reviewers'])->middleware('can:assignBudgetReviewers,task')->name('budget.reviewers');
-
-    Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
-    Route::get('boards/accounting/tasks/{task}/details', [AccountingController::class, 'details'])->name('accounting.details');
-    Route::get('boards/accounting/reviewers', [AccountingController::class, 'reviewers'])->middleware('can:assignAccountingReviewers,task')->name('accounting.reviewers');
-
-    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
-    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
-    Route::get('boards/treasury/tasks/{task}/reviewers', [TreasuryController::class, 'reviewers'])->middleware('can:assignTreasuryReviewers,task')->name('treasury.reviewers');
-
-    Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
-    Route::get('boards/mayorsOffice/tasks/{task}/reviewers', [MayorsOfficeController::class, 'reviewers'])->middleware('can:assignMayorsOfficeReviewers,task')->name('mayorsOffice.reviewers');
-
+    Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
+    Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
+    
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
@@ -158,10 +141,11 @@ Route::middleware('auth')->group(function () {
 
     Route::name('tasks.')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
-        Route::get('boards/{board}/tasks/{task}', [TaskController::class, 'show'])->name('show');
+        Route::get('boards/{board}/tasks/{task}/reviewers', [TaskController::class, 'reviewers'])->name('reviewers');
+        Route::get('boards/{board}/tasks/{task}/checklist', [TaskController::class, 'checklist'])->name('checklist');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
+        Route::post('boards/{board}/tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
-        Route::post('tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
     });
 

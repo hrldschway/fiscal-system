@@ -5,9 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="{{ route('boards.' . lcfirst(Str::studly($board->name))) }}" class="breadcrumb__label">{{ $board->name }}</a>
+    <a href="{{ route('boards.board', $board->id) }}" class="breadcrumb__label breadcrumb--active">{{ $board->name }}</a>
     <i data-feather="chevron-right" class="breadcrumb__icon"></i>
-    <span class="breadcrumb--active">{{ $task->name }}</span>
+    <span class="breadcrumb">{{ $task->name }}</span>
 @endsection
 
 @section('subcontent')
