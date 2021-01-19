@@ -10,25 +10,51 @@
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-gray-700 dark:text-gray-300">
-                    <input type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
+                    <form action="" method="GET">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <input type="text" name="searchQuery" class="input w-56 box pr-10 placeholder-theme-13" value="{{ request()->searchQuery }}" placeholder="Search...">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                    class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+
+                                <input type="hidden" name="state" value="{{ $state }}">
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
+
+            <div class="intro-y box col-span-12 lg:col-span-6 ml-5">
+                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
+                    <h2 class="font-medium text-base mr-auto">Filter</h2>
+                    <div class="dropdown ml-auto sm:hidden">
+                        <a class="dropdown-toggle w-5 h-5 block">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                        </a>
+                    </div>
+                    @foreach($cardStates as $cardState)
+                        <div class="nav-tabs ml-auto hidden sm:flex">
+                            <a data-toggle="tab" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">{{ $cardState }}</a>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
             <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
                     <Label>Sort by Date Created: </Label>
-                    <a href="{{ route('cards.index', ['sort' => 'desc'])}}" style="color:black">
+                    <a href="{{ route('cards.index', ['state' => $state, 'sort' => 'desc'])}}" style="color:black">
                          <i data-feather="arrow-up" class="report-box__icon text-blue-500"></i> 
                     </a>
-                    <a href="{{ route('cards.index', ['sort' => 'asc'])}}" style="color:black">
+                    <a href="{{ route('cards.index', ['state' => $state, 'sort' => 'asc'])}}" style="color:black">
                           <i data-feather="arrow-down" class="report-box__icon text-blue-500"></i>
                     </a>         
             </div>
         </div>
+
         <!-- BEGIN: Weekly Top Products -->
         <div class="col-span-12 mt-6">
             <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
@@ -46,7 +72,7 @@
                     <tbody>
                         @foreach ($cards as $card)
                             <tr class="intro-x">
-                                <td class="text-left whitespace-no-wrap"></td>
+                                <td class="text-left whitespace-no-wrap">{{ $card->payeeable->name }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
                                 <td class="text-left whitespace-no-wrap"></td>
