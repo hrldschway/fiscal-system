@@ -157,6 +157,10 @@ Route::middleware('auth')->group(function () {
         Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
     });
 
+    Route::name('cards.')->group(function () {
+        Route::post('tasks/{task}/cards/{card}/move-to-task', [CardController::class, 'moveToTask'])->name('moveToTask');
+    });
+
     // Templates
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('admin-dashboard', [PageController::class, 'dashboard'])->name('admin-dashboard');
