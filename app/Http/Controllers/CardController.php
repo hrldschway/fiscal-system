@@ -78,7 +78,7 @@ class CardController extends Controller
     public function moveToTask(Task $task, Card $card) {
         
         $card->tasks()->detach();
-        $response = $task->cards()->attach($card);
+        $task->cards()->attach($card);
         return response()->json(["status"=> "success"]);
     }
 }
