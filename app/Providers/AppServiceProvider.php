@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\CardState;
 use Illuminate\Support\Facades\Schema;
 use Intervention\Image\Image;
 use Optix\Media\Facades\Conversion;
@@ -31,5 +32,8 @@ class AppServiceProvider extends ServiceProvider
         Conversion::register('thumbnail', function (Image $image) {
             return $image->fit(150, 150);
         });
+
+        view()->share('cardStates', array_merge(['ALL' => 'All'], collect(CardState::getKeys())->combine(CardState::getValues())->toArray()));
+
     }
 }
