@@ -26,11 +26,9 @@ class TaskController extends Controller
 
         $task->save();
 
-        $department = $task->board->department;
+        $board = Board::find($request->board_id);
 
-        $office = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $department));
-
-        return redirect()->route('boards.' . $office)->withStatus('Task was added!');
+        return redirect()->route('boards.board', $board)->withStatus('Task was added!');
     }
 
     public function edit(Board $board, Task $task)
