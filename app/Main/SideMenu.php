@@ -23,7 +23,7 @@ class SideMenu
             ],
 
             'boards' => [
-                'icon' => 'board',
+                'icon' => 'archive',
                 'route_name' => 'boards.index',
                 'params' => [],
                 'title' => 'Boards'
