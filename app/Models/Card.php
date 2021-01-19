@@ -31,6 +31,11 @@ class Card extends Model
         return $this->belongsTo(AccountCode::class);
     }
 
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
+    }
+
     public function functionProgramProject()
     {
         return $this->belongsTo(FunctionProgramProject::class);
