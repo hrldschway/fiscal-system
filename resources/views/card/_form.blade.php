@@ -23,7 +23,7 @@
 <!-- Payee -->
 
     <!-- Office -->
-    <div>
+    <div class="mt-3">
         <label class="text-small text-gray-700">Office</label>
 
         <input id="office" type="text" class="input w-full border mt-2 @error('office') is-invalid @enderror" name="office" value="{{ old('office', $card->office ?? null) }}" placeholder="Enter office..." autofocus>
@@ -35,7 +35,7 @@
     <!-- Office -->
 
     <!-- Address -->
-    <div>
+    <div class="mt-3">
         <label class="text-small text-gray-700">Address</label>
 
         <input id="address" type="text" class="input w-full border mt-2 @error('address') is-invalid @enderror" name="address" value="{{ old('address', $card->address ?? null) }}" placeholder="Enter address..." autofocus>
