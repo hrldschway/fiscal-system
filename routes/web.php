@@ -151,9 +151,9 @@ Route::middleware('auth')->group(function () {
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
+    Route::get('cards/state/{state}', [CardController::class, 'index'])->name('cards.index');
     Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
     Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
-    Route::get('cards', [CardController::class, 'index'])->name('cards.index');
     Route::get('cards/{card}', [CardController::class, 'show'])->name('cards.show');
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
