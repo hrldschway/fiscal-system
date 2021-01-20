@@ -12,6 +12,9 @@
         <div class="intro-y box p-3 mt-6 mr-5">
             <div>
                 <h2 class="text-left font-bold text-lg ">Transaction Details</h2>
+                <a href="{{ route('medias.show', ['cards', $card->id]) }}" class="btn btn-white font-weight-bolder no-printme m-1">
+                    View Documents
+                </a>
             </div>
             <div class="border-t border-gray-200 dark:border-dark-5 mt-5 pt-5">
                 <div class="intro-y col-span-12 md:col-span-6 lg:col-span-4">
@@ -91,25 +94,19 @@
 
                         <div class="p-5">
                             <div class="text-lg">Acceptance Criteria:</div>
-                            <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
-                            {{-- <form method="POST" action="{{ route('cards.attachChecklist', [$task->board, $task, $card])}}">
-                                @csrf
-                                @foreach ($checklists as $checklist)
-                                    <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
-                                        <div class="flex px-5 py-2">
-                                            <div class="flex-none flex items-center">
-                                                <input type="hidden" name="checklists[{{ $checklist->id }}]" value="0">
-                                                <input id="checklists[{{ $checklist->id }}]" name="checklists[{{ $checklist->id }}]" value="1" class="input flex-none border border-gray-500" type="checkbox"  @if(old('checklists[{{ $checklist->id }}]', $checklist->cards()->where('card_id', $card->id)->exists() ?? 0)) checked @endif>
-                                                <label for="checklists[{{ $checklist->id }}]" class="ml-3">
-                                                    {{ $checklist->name }}
-                                                </label>
+
+                            @foreach ($checklists as $checklist)
+                                <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+                                    <div class="flex px-5 py-2">
+                                        <div class="flex-none flex items-center">
+                                            <input class="input flex-none border border-gray-500" type="checkbox">
+                                            <div class="ml-3">
+                                                {{ $checklist->name }}
                                             </div>
                                         </div>
                                     </div>
-                                @endforeach
-
-                                <button type="submit" class="button w-24 bg-theme-1 text-white mt-3">Save</button>
-                            </form> --}}
+                                </div>
+                            @endforeach
                         </div>
 
                         <div class="px-5">
