@@ -25,15 +25,15 @@ class MediaController extends Controller
 
         $model = ("App\Models\\{$modelName}")::find($id);
 
-        return view('media.show', compact('route', 'id', 'model'));
+        return view('document.show', compact('route', 'id', 'model'));
     }
 
     public function attachMediaForm($route, $id)
     {
-        return view('media.attach', compact('route', 'id'));
+        return view('document.attach', compact('route', 'id'));
     }
 
-    public function attachMediaStore(Request $request, $route, $id)
+    public function attachDocumentStore(Request $request, $route, $id)
     {
         Validator::make($request->all(), [
             'image' => ['bail', 'required', 'image']
