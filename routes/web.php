@@ -135,7 +135,6 @@ Route::middleware('auth')->group(function () {
     Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
     Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('cards.show');
     Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
-    Route::get('cards/{card}', [CardController::class, 'details'])->name('cards.details');
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
     Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
