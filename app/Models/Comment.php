@@ -10,8 +10,11 @@ class Comment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'card_id',
-        'user_id',
         'message'
     ];
+
+    public function commentable()
+    {
+        return $this->morphTo();
+    }
 }
