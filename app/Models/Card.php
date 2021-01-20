@@ -16,6 +16,7 @@ class Card extends Model
         'address',
         'function_program_project_id',
         'account_code_id',
+        'responsibility_center_id',
         'remarks',
         'amount',
         'state'
