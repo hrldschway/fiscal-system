@@ -81,6 +81,13 @@ class SideMenu
                 'title' => 'Responsibility Center'
             ],
 
+            'obligation-request' => [
+                'icon' => 'inbox',
+                'route_name' => 'cards.index',
+                'params' => ['state' => 'All'],
+                'title' => 'Obligation Request'
+            ],
+
             'obligation-request search' => [
                 'icon' => 'inbox',
                 'route_name' => 'obligationRequests.public',
