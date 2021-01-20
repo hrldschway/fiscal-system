@@ -91,19 +91,25 @@
 
                         <div class="p-5">
                             <div class="text-lg">Acceptance Criteria:</div>
-
-                            @foreach ($checklists as $checklist)
-                                <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
-                                    <div class="flex px-5 py-2">
-                                        <div class="flex-none flex items-center">
-                                            <input class="input flex-none border border-gray-500" type="checkbox">
-                                            <div class="ml-3">
-                                                {{ $checklist->name }}
+                            <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
+                            {{-- <form method="POST" action="{{ route('cards.attachChecklist', [$task->board, $task, $card])}}">
+                                @csrf
+                                @foreach ($checklists as $checklist)
+                                    <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+                                        <div class="flex px-5 py-2">
+                                            <div class="flex-none flex items-center">
+                                                <input type="hidden" name="checklists[{{ $checklist->id }}]" value="0">
+                                                <input id="checklists[{{ $checklist->id }}]" name="checklists[{{ $checklist->id }}]" value="1" class="input flex-none border border-gray-500" type="checkbox"  @if(old('checklists[{{ $checklist->id }}]', $checklist->cards()->where('card_id', $card->id)->exists() ?? 0)) checked @endif>
+                                                <label for="checklists[{{ $checklist->id }}]" class="ml-3">
+                                                    {{ $checklist->name }}
+                                                </label>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
+                                @endforeach
+
+                                <button type="submit" class="button w-24 bg-theme-1 text-white mt-3">Save</button>
+                            </form> --}}
                         </div>
 
                         <div class="px-5">

@@ -102,4 +102,11 @@ class CardController extends Controller
 
         return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
+
+    public function moveToTask(Task $task, Card $card)
+    {
+        $card->tasks()->detach();
+        $task->cards()->attach($card);
+        return response()->json(["status" => "success"]);
+    }
 }
