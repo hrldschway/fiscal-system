@@ -37,8 +37,8 @@
                         </a>
                     </div>
                     @foreach($cardStates as $cardState)
-                        <div class="nav-tabs ml-auto hidden sm:flex">
-                            <a data-toggle="tab" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">{{ $cardState }}</a>
+                        <div class="pos__tabs nav-tabs ml-auto sm:flex">
+                            <a data-toggle="tab" data-target="{{ $cardState }}" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">{{ $cardState }}</a>
                         </div>
                     @endforeach
                 </div>
@@ -76,7 +76,9 @@
                                 <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
                                 @foreach ($card->tasks as $task)
-                                <td class="text-left whitespace-no-wrap">{{ $task->board->department }}</td>
+                                <td class="text-left whitespace-no-wrap">
+                                    <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="{{ route('boards.board', $task->board->id) }}">{{ $task->board->department }}</a>
+                                </td>
                                 <td class="text-left whitespace-no-wrap">{{ $task->name }}</td>
                                     <td class="flex justify-end">
                                         <a href="{{ route('cards.show', [$task->board, $task, $card]) }}" class="mr-2">
