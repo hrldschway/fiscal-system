@@ -134,7 +134,10 @@ Route::middleware('auth')->group(function () {
     Route::name('cards.')->group(function () {
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
     });
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
