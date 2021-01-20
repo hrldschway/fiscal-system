@@ -102,9 +102,4 @@ class CardController extends Controller
 
         return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
-
-    public function details(Card $card)
-    {
-        return view('card.show', compact('card'));
-    }
 }
