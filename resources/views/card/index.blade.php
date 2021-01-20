@@ -30,7 +30,7 @@
 
             <div class="intro-y box col-span-12 lg:col-span-6 ml-5">
                 <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto">Filter</h2>
+                    <h2 class="font-medium text-base mr-2">Filter</h2>
                     <div class="dropdown ml-auto sm:hidden">
                         <a class="dropdown-toggle w-5 h-5 block">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
@@ -38,7 +38,7 @@
                     </div>
                     @foreach($cardStates as $cardState)
                         <div class="pos__tabs nav-tabs ml-auto sm:flex">
-                            <a data-toggle="tab" data-target="{{ $cardState }}" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">{{ $cardState }}</a>
+                            <a data-toggle="tab" data-target="{{ $cardState }}" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md @if($cardState == $state) active @endif ">{{ $cardState }}</a>
                         </div>
                     @endforeach
                 </div>
