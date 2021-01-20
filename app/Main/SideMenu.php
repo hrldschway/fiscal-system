@@ -51,12 +51,6 @@ class SideMenu
                         'params' => [],
                         'title' => 'FPP'
                     ],
-                    'obligation-request' => [
-                        'icon' => '',
-                        'route_name' => 'cards.index',
-                        'params' => ['state' => 'All'],
-                        'title' => 'Obligation Request'
-                    ],
                 ],
             ],
 
@@ -85,6 +79,13 @@ class SideMenu
                 'route_name' => 'responsibilityCenters.index',
                 'params' => [],
                 'title' => 'Responsibility Center'
+            ],
+
+            'obligation-request' => [
+                'icon' => 'inbox',
+                'route_name' => 'cards.index',
+                'params' => ['state' => 'All'],
+                'title' => 'Obligation Request'
             ],
 
             'obligation-request search' => [
