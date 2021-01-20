@@ -1,0 +1,13 @@
+<div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+    @foreach ($checklists as $checklist)
+        <div class="flex px-5 py-2">
+            <div class="flex-none flex items-center">
+                <input type="checkbox" wire:model="completedChecklists.{{ $checklist->id }}" id="checklists.{{ $checklist->id }}" class="input flex-none border border-gray-500" value="{{ $checklist->id }}"/>
+
+                <label for="checklists.{{ $checklist->id }}" class="ml-3">
+                    {{ $checklist->name }}
+                </label>
+            </div>
+        </div>
+    @endforeach
+</div>

@@ -127,13 +127,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
-    
+
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
-    Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('cards.create');
-    Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('cards.show');
-    Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('cards.store');
+    Route::name('cards.')->group(function () {
+        Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
+        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+    });
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
     Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');

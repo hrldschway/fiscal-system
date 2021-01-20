@@ -40,4 +40,9 @@ class Card extends Model
     {
         return $this->belongsToMany(Task::class)->withTimestamps();
     }
+
+    public function checklists()
+    {
+        return $this->belongsToMany(Checklist::class)->withTimestamps();
+    }
 }
