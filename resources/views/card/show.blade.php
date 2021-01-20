@@ -1,146 +1,144 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Obligation Request Details</title>
+<title>{{ $task->board->name }}</title>
 @endsection
+
 @section('subcontent')
-<div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Obligation Request Details</h2>
-</div>
+<div class="grid grid-cols-12 gap-6 mt-8">
+    <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
+        <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $task->name }}</h2>
+        <!-- BEGIN: File Manager Menu -->
+        <div class="intro-y box p-3 mt-6 mr-5">
+            <div>
+                <h2 class="text-left font-bold text-lg ">Transaction Details</h2>
+            </div>
+            <div class="border-t border-gray-200 dark:border-dark-5 mt-5 pt-5">
+                <div class="intro-y col-span-12 md:col-span-6 lg:col-span-4">
+                    <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
+                        <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
+                            <div class="mr-auto">
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Payee:</div>
+                                    <div class="font-medium">{{ $card->payeeable->name }}</div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Office:</div>
+                                    <div class="font-medium">{{ $card->office }}</div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Remarks:</div>
+                                    <div class="font-medium">{{ $card->remarks }}</div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Transaction Type:</div>
+                                    <div class="font-medium">
+                                        {{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}
+                                    </div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Amount:</div>
+                                    <div class="font-medium">
+                                        PHP {{ number_format($card->amount, 2) }}
+                                    </div>
+                                </div>
+                                <div class="font-medium mt-5">Running Day: <span class="text-red-500">{{ number_format(Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now())) }} days <span>
+                                </div>
+                                <div class="font-medium">Office Running Day: <span class="text-red-500">3 days </span>
+                                </div>
+                                <div class="font-medium">Stage Running Day: <span class="text-red-500">2 days </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-left px-5 py-3 border-t border-gray-200 dark:border-dark-5">
+                            <div class="intro-x flex mr-2">
+                                <div class="intro-x w-8 h-8 image-fit">
+                                    <img alt="Midone Tailwind HTML Admin Template"
+                                        class="rounded-full border border-white zoom-in tooltip"
+                                        src="https://midone-laravel.left4code.com/dist/images/profile-1.jpg">
+                                </div>
+                                <div class="intro-x w-8 h-8 image-fit -ml-4">
+                                    <img alt="Midone Tailwind HTML Admin Template"
+                                        class="rounded-full border border-white zoom-in tooltip"
+                                        src="https://midone-laravel.left4code.com/dist/images/profile-8.jpg">
+                                </div>
+                                <div class="intro-x w-8 h-8 image-fit -ml-4">
+                                    <img alt="Midone Tailwind HTML Admin Template"
+                                        class="rounded-full border border-white zoom-in tooltip"
+                                        src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
+                                </div>
+                                @if ($card->state == 'Approved')
+                                    <div class="flex justify-center items-center">
+                                        <span
+                                            class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4 text-xs">Approved
+                                        </span>
+                                    </div>
+                                @elseif ($card->state == 'In Progress')
+                                    <div class="flex justify-center items-center">
+                                        <span
+                                            class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress
+                                        </span>
+                                    </div>
+                                @elseif ($card->state == 'Suspended')
+                                    <div class="flex justify-center items-center">
+                                        <span
+                                            class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended
+                                        </span>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
 
-<div class="grid grid-cols-16 gap-6 mt-5">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-        <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
-            <div class="report-box">
-                <div class="box p-5">
-                    <table
-                        class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
-                        <tbody>
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Payee:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                       
-                                    </h2>
-                                </td>
-                            </tr>
+                        <div class="p-5">
+                            <div class="text-lg">Acceptance Criteria:</div>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->office }}
-                                    </h2>
-                                </td>
-                            </tr>
+                            @foreach ($checklists as $checklist)
+                                <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+                                    <div class="flex px-5 py-2">
+                                        <div class="flex-none flex items-center">
+                                            <input class="input flex-none border border-gray-500" type="checkbox">
+                                            <div class="ml-3">
+                                                {{ $checklist->name }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->address }}
-                                    </h2>
-                                </td>
-                            </tr>
+                        <div class="px-5">
+                            <a href="comment" class="text-lg mr-3">Comment</a>
+                            <a href="history" class="text-lg">History</a>
+                        </div>
+                        <div class="mt-3 px-5 pb-5" id="comment ">
+                            <label>Comment</label>
+                            <div class="ck ck-content ck-editor__editable ck-rounded-corners ck-editor__editable_inline ck-blurred"
+                                lang="en" dir="ltr" role="textbox" aria-label="Rich Text Editor, main"
+                                contenteditable="true" spellcheck="false">
+                                <p>Add Comment</p>
+                            </div>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Responsibility Center:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
-                                    </h2>
-                                </td>
-                            </tr>
+                            <button type="button" class="button w-24 bg-theme-1 text-white mt-3">Comment</button>
+                        </div>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Function Program Project:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->functionProgramProject->name }}
-                                    </h2>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Account Code:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->accountCode->code }}
-                                    </h2>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Remarks:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->accountCode->major_account_group }} | {{ $card->remarks }}
-                                    </h2>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Amount:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->amount }}
-                                    </h2>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">State:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $card->state }}
-                                    </h2>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Department:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
-                                    </h2>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Task:</h2>
-                                </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        
-                                    </h2>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                        <div id="history"> 
+                            <div class="intro-y box p-5 mt-6">
+                                <label>History</label>
+                                <div class="border-t border-gray-200 dark:border-dark-5 mt-5 pt-5">
+                                    <a href="" class="flex items-center px-3 py-2 rounded-md">
+                                        <div class="w-2 h-2 bg-theme-11 rounded-full mr-3"></div> Accepted from Budget Office: December 10, 2020
+                                    </a>
+                                    <a href="" class="flex items-center px-3 py-2 mt-2 rounded-md">
+                                        <div class="w-2 h-2 bg-theme-9 rounded-full mr-3"></div> Reviewed by Receiver Officer: December 11, 2020
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+<!-- END: File Manager Menu -->
 @endsection

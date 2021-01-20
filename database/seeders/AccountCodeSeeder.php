@@ -14,7 +14,7 @@ class AccountCodeSeeder extends Seeder
      */
     public function run()
     {
-        \App\Models\AccountCode::insert([
+        AccountCode::insert([
             [
                 'id' => '1',
                 'code' => '1-01',

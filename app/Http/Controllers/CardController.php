@@ -10,7 +10,7 @@ use App\Models\Card;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
-use COM;
+use App\Models\Task;
 use Illuminate\Http\Request;
 
 class CardController extends Controller
@@ -75,6 +75,8 @@ class CardController extends Controller
      */
     public function store(CardRequest $request, Board $board)
     {
+        $task = $board->tasks()->first();
+
         $card = new Card($request->validated());
 
         $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
@@ -83,7 +85,9 @@ class CardController extends Controller
 
         $card->save();
 
-        return redirect()->route('boards.' . strtolower($board->department))->withStatus('Card was added!');
+        $task->cards()->attach($card->id);
+
+        return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
 
     /**
@@ -92,42 +96,15 @@ class CardController extends Controller
      * @param  \App\Models\Card  $card
      * @return \Illuminate\Http\Response
      */
-    public function show(Card $card)
+    public function show(Board $board, Task $task, Card $card)
+    {
+        $checklists = $task->checklists;
+
+        return view('card.show', compact('card', 'task', 'checklists', 'board'));
+    }
+
+    public function details(Card $card)
     {
         return view('card.show', compact('card'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Card $card)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Card $card)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Card $card)
-    {
-        //
     }
 }
