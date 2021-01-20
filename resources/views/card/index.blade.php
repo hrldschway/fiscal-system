@@ -75,13 +75,15 @@
                                 <td class="text-left whitespace-no-wrap">{{ $card->payeeable->name }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
-                                <td class="text-left whitespace-no-wrap"></td>
-                                <td class="text-left whitespace-no-wrap"></td>
-                                <td class="flex justify-end">
-                                    <a href="{{ route('cards.show', $card->id) }}" class="mr-2">
-                                        <i data-feather="eye" class="report-box__icon text-theme-11"></i>
-                                    </a>
-                                </td>
+                                @foreach ($card->tasks as $task)
+                                <td class="text-left whitespace-no-wrap">{{ $task->board->department }}</td>
+                                <td class="text-left whitespace-no-wrap">{{ $task->name }}</td>
+                                    <td class="flex justify-end">
+                                        <a href="{{ route('cards.show', [$task->board, $task, $card]) }}" class="mr-2">
+                                            <i data-feather="eye" class="report-box__icon text-theme-11"></i>
+                                        </a>
+                                    </td>
+                                @endforeach
                             </tr>
                         @endforeach
                     </tbody>
