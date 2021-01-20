@@ -5,13 +5,31 @@
 @endsection
 
 @section('subcontent')
-<div class="grid grid-cols-12 gap-6 mt-8">
-    <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
-        <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $task->name }}</h2>
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
+        <div class="intro-y flex items-center h-10">
+            <h2 class="text-lg font-medium truncate ml-3">
+                {{ $task->name }}
+            </h2>
+            @if($card->state == App\Enums\CardState::INPROGRESS())
+                <div class="ml-auto mr-5 flex">
+                    @if($card->state != App\Enums\CardState::APPROVED())
+                        <a href="{{ route('cards.approve', [$task->board, $task->id, $card->id]) }}" class="flex button bg-theme-1 text-white dark:text-theme-10 mr-3 droplet">
+                            <i data-feather="check-circle" class="w-5 h-5 mr-2"></i> Approve
+                        </a>
+                    @endif
+                    @if($card->state != App\Enums\CardState::SUSPENDED() && $card->state != App\Enums\CardState::APPROVED())
+                        <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex button bg-theme-6 text-white dark:text-theme-10">
+                            <i data-feather="x-circle" class="w-5 h-5 mr-2"></i> Reject
+                        </a>
+                    @endif
+                </div>
+            @endif
+        </div>
         <!-- BEGIN: File Manager Menu -->
         <div class="intro-y box p-3 mt-6 mr-5">
             <div>
-                <h2 class="text-left font-bold text-lg ">Transaction Details</h2>
+                <h2 class="text-left font-bold text-lg mt-3 ml-3">Transaction Details</h2>
             </div>
             <div class="border-t border-gray-200 dark:border-dark-5 mt-5 pt-5">
                 <div class="intro-y col-span-12 md:col-span-6 lg:col-span-4">
