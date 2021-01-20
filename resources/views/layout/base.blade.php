@@ -20,5 +20,5 @@
 <!-- END: Head -->
 
 @yield('body')
-@livewireScripts
+@livewireScripts()
 </html>
