@@ -127,15 +127,14 @@ Route::middleware('auth')->group(function () {
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
-    
+
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
-    Route::name('cards.')->group(function() {
+    Route::name('cards.')->group(function () {
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
-        Route::post('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'attachChecklist'])->name('attachChecklist');
     });
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
@@ -158,6 +157,10 @@ Route::middleware('auth')->group(function () {
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
         Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('cards.')->group(function () {
+        Route::post('tasks/{task}/cards/{card}/move-to-task', [CardController::class, 'moveToTask'])->name('moveToTask');
     });
 
     // Templates
