@@ -5,10 +5,10 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="{{ route('boards.' . lcfirst(Str::studly($board->name))) }}" class="breadcrumb">{{ $board->name }} Board</a>
+    <a href="{{ route('boards.board', $board->id) }}" class="breadcrumb--active">{{ $board->name }} Board</a>
     <i data-feather="chevron-right" class="breadcrumb__icon"></i>
 
-    <a class="breadcrumb--active">{{ $task->name }}</a>
+    <a class="breadcrumb">{{ $task->name }}</a>
 @endsection
 
 @section('subcontent')
@@ -36,7 +36,7 @@
                     </a>
                     <div class="flex justify-center ml-auto">
                         <div> 
-                            <a href="{{ route('boards.' . lcfirst(Str::studly($board->name))) }}" class="text-white flex items-center border bg-theme-1 text-white p-3 button mr-2">
+                            <a href="{{ route('boards.board', $board->id) }}" class="text-white flex items-center border bg-theme-1 text-white p-3 button mr-2">
                                 Cancel
                             </a>
                         </div>

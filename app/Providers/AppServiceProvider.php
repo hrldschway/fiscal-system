@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\CardState;
 use Illuminate\Support\Facades\Schema;
 use Intervention\Image\Image;
 use Optix\Media\Facades\Conversion;
@@ -36,5 +37,7 @@ class AppServiceProvider extends ServiceProvider
         $charts->register([
             \App\Charts\GeneralChart::class
         ]);
+
+        view()->share('cardStates', array_merge(['ALL' => 'All'], collect(CardState::getKeys())->combine(CardState::getValues())->toArray()));
     }
 }

@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Card extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'payeeable_type',
+        'payeeable_id',
+        'office',
+        'address',
+        'function_program_project_id',
+        'account_code_id',
+        'responsibility_center_id',
+        'remarks',
+        'amount',
+        'state'
+
+    ];
+
+    public function payeeable()
+    {
+        return $this->morphTo();
+    }
+
+    public function accountCode()
+    {
+        return $this->belongsTo(AccountCode::class);
+    }
+
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
+    }
+
+    public function functionProgramProject()
+    {
+        return $this->belongsTo(FunctionProgramProject::class);
+    }
+
+    public function tasks()
+    {
+        return $this->belongsToMany(Task::class)->withTimestamps();
+    }
+
+    public function checklists()
+    {
+        return $this->belongsToMany(Checklist::class)->withTimestamps();
+    }
+}

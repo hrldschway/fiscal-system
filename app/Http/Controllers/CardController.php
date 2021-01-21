@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\CardState;
+use App\Http\Requests\CardRequest;
+use App\Models\AccountCode;
+use App\Models\Board;
+use App\Models\Card;
+use App\Models\Creditor;
+use App\Models\Employee;
+use App\Models\FunctionProgramProject;
+use App\Models\Task;
+use App\Models\ResponsibilityCenter;
+use Illuminate\Http\Request;
+
+class CardController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request, $state = 'all')
+    {
+        $sort = $request->input('sort', 'desc');
+
+        $state = ucwords(str_replace('-', ' ', $state));
+        
+        $cardStates = CardState::getValues();
+
+        if(!in_array($state, array_merge(['All'], $cardStates))) return abort(404);
+        
+        $cards = Card::whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
+            $query->where('name', 'LIKE', '%' . $request->searchQuery . '%');
+            })->when(in_array($state, $cardStates), function($query) use($state) {
+                    $query->whereState($state);
+                })->orderBy('created_at', $sort)->paginate(15);
+        
+        
+        $cards->appends(['state' => $state, 'searchQuery' => $request->searchQuery, 'sort' => $sort]);
+
+        return view('card.index', compact( 'state','cards'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Board $board)
+    {
+        $functionProgramProjects = FunctionProgramProject::all('id', 'name');
+
+        $accountCodes = AccountCode::all('id', 'code', 'account_group', 'major_account_group');
+
+        $accountGroups = $accountCodes->groupBy('account_group');
+
+        $cardStates = CardState::getValues();
+
+        $employees = Employee::all('id', 'name');
+
+        $creditors = Creditor::all('id', 'name')->flatten(1);
+
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'code');
+
+        $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
+
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(CardRequest $request, Board $board)
+    {
+        $task = $board->tasks()->first();
+
+        $card = new Card($request->validated());
+
+        $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
+
+        $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
+
+        $card->save();
+
+        $task->cards()->attach($card->id);
+
+        return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Card  $card
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Board $board, Task $task, Card $card)
+    {
+        $checklists = $task->checklists;
+
+        return view('card.show', compact('card', 'task', 'checklists', 'board'));
+    }
+
+    public function moveToTask(Task $task, Card $card)
+    {
+        $card->tasks()->detach();
+        $task->cards()->attach($card);
+        return response()->json(["status" => "success"]);
+    }
+}

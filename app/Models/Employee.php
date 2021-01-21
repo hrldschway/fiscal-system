@@ -38,13 +38,8 @@ class Employee extends Model
         return $this->belongsTo(ResponsibilityCenter::class);
     }
 
-    /**
-     * Get all of the obligation request for the employee.
-     * 
-     * @return object|null
-     */
-    public function obligationRequests()
+    public function cards()
     {
-        return $this->morphMany(ObligationRequest::class, 'payable');
+        return $this->morphMany(Card::class, 'payeeable');
     }
 }

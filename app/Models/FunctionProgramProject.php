@@ -12,4 +12,9 @@ class FunctionProgramProject extends Model
     protected $fillable = [
         'name',
     ];
+
+    public function card()
+    {
+        return $this->hasOne(Card::class);
+    }
 }

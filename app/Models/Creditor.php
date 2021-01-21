@@ -17,13 +17,8 @@ class Creditor extends Model
         'representative_name'
     ];
 
-    /**
-     * Get all of the obligation request for the creditor.
-     * 
-     * @return object|null
-     */
-    public function obligationRequests()
+    public function cards()
     {
-        return $this->morphMany(ObligationRequest::class, 'payable');
+        return $this->morphMany(Card::class, 'payeeable');
     }
 }

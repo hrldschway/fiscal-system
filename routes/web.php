@@ -1,32 +1,28 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Models\ResponsibilityCenter;
-use App\Models\Employee;
-use App\Models\Creditor;
-use App\Models\ObligationRequest;
-use App\Models\User;
+use App\Models\Checklist;
 use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\BoardController;
-use App\Http\Controllers\TreasurerController;
+use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\CardController;
 use App\Http\Controllers\MayorsOfficeController;
+use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
 use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
-use App\Http\Controllers\ObligationRequestController;
-use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
 use App\Http\Controllers\TaskController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -105,7 +101,6 @@ Route::middleware('auth')->group(function () {
     Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
     Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->name('creditors.destroy');
 
-
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
@@ -130,37 +125,43 @@ Route::middleware('auth')->group(function () {
     Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
     Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
 
-    Route::name('boards.')->group(function () {
-        Route::get('boards/{department}', [BoardController::class, 'show'])->name('show');
-    });
-
-    Route::get('boards/budget', [BoardController::class, 'budget'])->name('boards.budget');
-    Route::get('boards/budget/reviewers', [BudgetController::class, 'reviewers'])->name('budget.reviewers');
-
-    Route::get('boards/accounting', [BoardController::class, 'accounting'])->name('boards.accounting');
-    Route::get('board/accounting/details', [AccountingController::class, 'details'])->name('accounting.details');
-    Route::get('boards/accounting/reviewers', [AccountingController::class, 'reviewers'])->name('accounting.reviewers');
-
-    Route::get('boards/treasury', [BoardController::class, 'treasury'])->name('boards.treasury');
-    Route::get('boards/treasury/reviewers', [TreasurerController::class, 'reviewers'])->name('treasurer.reviewers');
-
-    Route::get('boards/mayorsOffice', [BoardController::class, 'mayorsOffice'])->name('boards.mayorsOffice');
-    Route::get('boards/mayorsOffice/reviewers', [MayorsOfficeController::class, 'reviewers'])->name('mayorsOffice.reviewers');
+    Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
+    Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
+
+    Route::name('cards.')->group(function () {
+        Route::get('cards/state/{state}', [CardController::class, 'index'])->name('index');
+        Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
+        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+    });
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
     Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
     Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
-    Route::get('treasurer', [TreasurerController::class, 'index'])->name('treasurer.index');
-
-    Route::name('tasks.')->group(function() {
+    Route::name('tasks.')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}/reviewers', [TaskController::class, 'reviewers'])->name('reviewers');
+        Route::get('boards/{board}/tasks/{task}/checklist', [TaskController::class, 'checklist'])->name('checklist');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
+        Route::post('boards/{board}/tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+    });
+
+    Route::name('checklists.')->group(function () {
+        Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
+        Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
+        Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('cards.')->group(function () {
+        Route::post('tasks/{task}/cards/{card}/move-to-task', [CardController::class, 'moveToTask'])->name('moveToTask');
     });
 
     // Templates

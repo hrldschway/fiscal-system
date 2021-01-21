@@ -95,6 +95,11 @@ class User extends Authenticatable
         return $this->isRole(UserRole::TREASURY_OFFICER());
     }
 
+    public function isMayorsOfficeOfficer()
+    {
+        return $this->isRole(UserRole::MAYORS_OFFICE_OFFICER());
+    }
+
     public function isBudgetAdmin()
     {
         return $this->isRole(UserRole::BUDGET_ADMIN());
@@ -148,5 +153,10 @@ class User extends Authenticatable
     public function boards()
     {
         return $this->belongsToMany(Board::class)->withTimestamps();
+    }
+
+    public function tasks()
+    {
+        return $this->belongsToMany(Task::class)->withTimestamps();
     }
 }

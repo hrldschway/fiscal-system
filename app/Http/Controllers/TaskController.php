@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\Department;
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
+use App\Models\User;
+use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
@@ -21,19 +23,24 @@ class TaskController extends Controller
     public function store(TaskRequest $request)
     {
         $task  = new Task($request->validated());
-        
+
         $task->save();
 
-        $department = $task->board->department;
+        $board = Board::find($request->board_id);
 
-        $office = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $department));
-
-        return redirect()->route('boards.' . $office)->withStatus('Task was added!');
+        return redirect()->route('boards.board', $board)->withStatus('Task was added!');
     }
 
     public function edit(Board $board, Task $task)
     {
         return view('task.edit', compact('board', 'task'));
+    }
+
+    public function checklist(Board $board, Task $task)
+    {
+        $checklists = Checklist::where('task_id', $task->id)->paginate(15);
+
+        return view('task.checklist', compact('checklists', 'task', 'board'));
     }
 
     public function update(Request $request, Board $board, Task $task)
@@ -44,8 +51,28 @@ class TaskController extends Controller
 
         $task->save();
 
-        $office = lcfirst(preg_replace("/[^a-zA-Z]+/", "", $board->name));
+        return redirect()->route('boards.board', $board->id)->withStatus('Task was updated!');
+    }
 
-        return redirect()->route('boards.' . $office)->withStatus('Task was updated!');
+    public function attachUserStore(Request $request, Board $board, Task $task)
+    {
+        foreach ($request->users as $key => $value) {
+            if ($value == 1 && $task->users()->where('user_id', $key)->doesntExist()) {
+                $task->users()->attach([$key]);
+            } elseif ($value == 0) {
+                $task->users()->detach([$key]);
+            }
+        }
+
+        return redirect()->route('boards.board', $board->id)->withStatus('Reviewers was assigned successfully.');
+    }
+
+    public function reviewers(Board $board, Task $task)
+    {
+        $reviewers = User::whereHas('boards', function ($query) use ($board){
+            $query->where('id', $board->id);
+        })->orderBy('name')->get();
+
+        return view('task.reviewers', compact('task', 'board', 'reviewers'));
     }
 }

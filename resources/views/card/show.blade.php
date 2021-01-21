@@ -1,13 +1,13 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Accounting Board Details</title>
+<title>{{ $task->board->name }}</title>
 @endsection
 
 @section('subcontent')
 <div class="grid grid-cols-12 gap-6 mt-8">
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
-        <h2 class="intro-y text-xl font-medium mr-auto mt-2">Accounting Board</h2>
+        <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $task->name }}</h2>
         <!-- BEGIN: File Manager Menu -->
         <div class="intro-y box p-3 mt-6 mr-5">
             <div>
@@ -18,23 +18,37 @@
                     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
                         <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
                             <div class="mr-auto">
-                                <div class="flex justify-between">
-                                    <div class="font-medium">Payee:</div>
-                                    <div class="font-medium">Office of the Sangguniang Bayan </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Payee:</div>
+                                    <div class="font-medium">{{ $card->payeeable->name }}</div>
                                 </div>
-                                <div class="mt-1 flex justify-between">
-                                    <div class="font-medium mr-5">Transaction Type:</div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Office:</div>
+                                    <div class="font-medium">{{ $card->office }}</div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Responsibility Center:</div>
+                                    @if($card->responsibilityCenter)
+                                        <div class="font-medium">{{ $card->responsibilityCenter->code }}</div>
+                                    @endif
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Remarks:</div>
+                                    <div class="font-medium">{{ $card->remarks }}</div>
+                                </div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Transaction Type:</div>
                                     <div class="font-medium">
-                                        Extraordinary and Miscellaneous Expenses
+                                        {{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}
                                     </div>
                                 </div>
-                                <div class="mt-1 flex justify-between">
-                                    <div class="font-medium mr-5">Amount:</div>
+                                <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Amount:</div>
                                     <div class="font-medium">
-                                        PHP 300,000.00
+                                        PHP {{ number_format($card->amount, 2) }}
                                     </div>
                                 </div>
-                                <div class="font-medium mt-5">Running Day: <span class="text-red-500">5 days <span>
+                                <div class="font-medium mt-5">Running Day: <span class="text-red-500">{{ number_format(Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now())) }} days <span>
                                 </div>
                                 <div class="font-medium">Office Running Day: <span class="text-red-500">3 days </span>
                                 </div>
@@ -59,42 +73,49 @@
                                         class="rounded-full border border-white zoom-in tooltip"
                                         src="https://midone-laravel.left4code.com/dist/images/profile-15.jpg">
                                 </div>
-                                <div>
-                                    <span class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4">Suspended</span>
-                                </div>
+                                @if ($card->state == 'Approved')
+                                    <div class="flex justify-center items-center">
+                                        <span
+                                            class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4 text-xs">Approved
+                                        </span>
+                                    </div>
+                                @elseif ($card->state == 'In Progress')
+                                    <div class="flex justify-center items-center">
+                                        <span
+                                            class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress
+                                        </span>
+                                    </div>
+                                @elseif ($card->state == 'Suspended')
+                                    <div class="flex justify-center items-center">
+                                        <span
+                                            class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended
+                                        </span>
+                                    </div>
+                                @endif
                             </div>
                         </div>
 
                         <div class="p-5">
                             <div class="text-lg">Acceptance Criteria:</div>
+                            <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
+                            {{-- <form method="POST" action="{{ route('cards.attachChecklist', [$task->board, $task, $card])}}">
+                                @csrf
+                                @foreach ($checklists as $checklist)
+                                    <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+                                        <div class="flex px-5 py-2">
+                                            <div class="flex-none flex items-center">
+                                                <input type="hidden" name="checklists[{{ $checklist->id }}]" value="0">
+                                                <input id="checklists[{{ $checklist->id }}]" name="checklists[{{ $checklist->id }}]" value="1" class="input flex-none border border-gray-500" type="checkbox"  @if(old('checklists[{{ $checklist->id }}]', $checklist->cards()->where('card_id', $card->id)->exists() ?? 0)) checked @endif>
+                                                <label for="checklists[{{ $checklist->id }}]" class="ml-3">
+                                                    {{ $checklist->name }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
 
-                            <div
-                                class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
-                                <div class="flex px-5 py-2">
-                                    <div class="flex-none flex items-center">
-                                        <input class="input flex-none border border-gray-500" type="checkbox">
-                                        <div class="ml-3">
-                                            Complete supporting documents
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex px-5 py-2">
-                                    <div class="flex-none flex items-center">
-                                        <input class="input flex-none border border-gray-500" type="checkbox">
-                                        <div class="ml-3">
-                                            Complete Signatures
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex px-5 py-2">
-                                    <div class="flex-none flex items-center">
-                                        <input class="input flex-none border border-gray-500" type="checkbox">
-                                        <div class="ml-3">
-                                            No Issue
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                <button type="submit" class="button w-24 bg-theme-1 text-white mt-3">Save</button>
+                            </form> --}}
                         </div>
 
                         <div class="px-5">
@@ -131,8 +152,5 @@
         </div>
     </div>
 </div>
-</div>
 <!-- END: File Manager Menu -->
-</div>
-</div>
 @endsection
