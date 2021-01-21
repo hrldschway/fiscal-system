@@ -97,11 +97,26 @@ class CardController extends Controller
 
         $comment = new Comment();
         $comment->message = $request->message;
+        $comment->user_id = $request->user()->id;
         $card->comments()->save($comment);
 
         $card->state = CardState::SUSPENDED();
         $card->save();
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The obligation request was successfully suspended.');
+    }
+
+    public function addComment(Request $request, Board $board, Task $task, Card $card)
+    {
+        Validator::make($request->all(), [
+            'message' => ['bail', 'required']
+        ], ['message.required' => 'Please leave a comment.'])->validate();
+
+        $comment = new Comment();
+        $comment->message = $request->message;
+        $comment->user_id = $request->user()->id;
+        $card->comments()->save($comment);
+
+        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The comment was added to obligation request.');
     }
 }
