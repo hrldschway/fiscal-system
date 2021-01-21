@@ -132,7 +132,9 @@ Route::middleware('auth')->group(function () {
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
     Route::name('cards.')->group(function () {
+        Route::get('obligation-requests/public/search', [CardController::class, 'public'])->name('public');
         Route::get('cards/state/{state}', [CardController::class, 'index'])->name('index');
+        Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
