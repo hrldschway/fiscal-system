@@ -13,7 +13,6 @@
             <h3 class="card-label text-lg text-gray-700 font-medium leading-none mt-3">
                 Documents
             </h3>
-            <!--begin::Button-->
             <div class="card-toolbar">
                 <a href="{{ route('medias.attachMediaForm', [$route, $id]) }}">
                     <button class="button text-white bg-theme-1 shadow-md mr-2 flex justify-between">
@@ -21,46 +20,48 @@
                         Attach Document
                     </button>
                 </a>
-                <!-- <a href="" class="btn btn-primary font-weight-bolder m-2 flex items-center">
-    
-                   <h3 class="text-lg text-gray-700 font-lg leading-none mt-3"> Attach Document </h3>
-                </a> -->
-                <!--end::Button-->
             </div>
         </div>
     </div>
-
-    <div class="card-body">
-        <div class="intro-y grid grid-cols-12 gap-3 sm:gap-6 mt-5">
+    <div class="intro-y grid grid-cols-12 gap-3 sm:gap-6 mt-5">
+        @if($model->images()->isNotEmpty())
+            @foreach($model->images() as $image)
             <div class="intro-y col-span-6 sm:col-span-4 md:col-span-3 xxl:col-span-2">
                 <div class="file box rounded-md px-5 pt-8 pb-5 px-3 sm:px-5 relative zoom-in">
-                    @if($model->images()->isNotEmpty())
-                    <h3 class="text-center mb-4">Images</h3>
+                    <a href="{{ Storage::url('/' . $image->id . '/' . $image->file_name) }}"
+                        class="w-3/5 file__icon file__icon--image mx-auto">
+                        <div class="file__icon--image__preview image-fit">
 
-                    <div class="row">
-                        @foreach($model->images() as $image)
-                        <div class="col-md-3">
-                            <div class="card-image">
-                                <img class="object-contain"
-                                    style="max-height: 200px; min-height: 200px; object-fit: cover;"
-                                    src="{{ Storage::url('/' . $image->id . '/' . $image->file_name) }}"
-                                    alt="{{ class_basename($model) . ' ' . $model->id }} image.">
+                            @php
+                                $extension = pathinfo(storage_path($image->file_name), PATHINFO_EXTENSION);
+                            @endphp
 
-                                <div class="card-body text-center">
-                                    <a href="{{ route('medias.detachMedia', [$route, $model->id, $image->id])}}"
-                                        class="btn btn-sm btn-danger font-weight-bolder m-2">
-                                        <i class="icon-xl la la-remove"></i>
-                                        Remove
-                                    </a>
+                            <img src="@if(strpos($image->mime_type, 'image') !== false) {{ Storage::url('/' . $image->id . '/' . $image->file_name) }} @else {{ asset('dist/images/file-storage.png') }} @endif" alt="{{ class_basename($model) . ' ' . $model->id }} image.">
+                            @if ($extension == 'docx' || $extension == 'doc')
+                                <div class="file__icon__file-name" style="margin-top: 3rem; color: #000; font-weight: 600">
+                                    DOC
                                 </div>
-                            </div>
+                            @elseif ($extension == 'pdf')
+                                <div class="file__icon__file-name" style="margin-top: 3rem; color: #000; font-weight: 600">
+                                    PDF
+                                </div>
+                            @elseif ($extension == 'zip')
+                                <div class="file__icon__file-name" style="margin-top: 3rem; color: #000; font-weight: 600">
+                                    ZIP
+                                </div>
+                            @endif
                         </div>
-                        @endforeach
-                    </div>
-                    @endif
+                    </a>
+                    <a href="{{ Storage::url('/' . $image->id . '/' . $image->file_name) }}" class="block font-medium mt-4 text-center truncate">
+                        {{ $image->file_name }}
+                    </a>
+                    <a href="{{ route('medias.detachMedia', [$route, $model->id, $image->id]) }}">
+                        <div class="w-5 h-5 flex items-center justify-center absolute rounded-full text-white bg-theme-6 right-0 top-0 -mr-2 -mt-2" data-feather="x"></div>
+                    </a>
                 </div>
             </div>
-        </div>
+            @endforeach
+        @endif
     </div>
 </div>
 {{-- End Documents --}}
