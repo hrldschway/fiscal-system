@@ -20,6 +20,10 @@
                     <div class="p-5" id="input-state">
                         <label>Message</label>
                         <textarea name="message" class="input w-full border border-theme-8 mt-2" cols="6" rows="6">{{ old('message') }}</textarea>
+                        
+                        @error('message')
+                            <div class="text-theme-6">{{ $message }}</div>
+                        @enderror
                     </div>
                     
                     <div class="text-right mr-5">
