@@ -129,11 +129,12 @@
                                         <i data-feather="message-circle" class="w-5 h-5 absolute my-auto inset-y-0 ml-6 left-0 text-gray-600"></i> 
                                         <textarea name="message" value="{{ old('message') }}" class="input w-full bg-gray-200 pl-16 py-6 placeholder-theme-13 resize-none" rows="1" placeholder="Post a comment..."></textarea>
                                     </div>
+
                                     @error('message')
-                                        <div style="color: red;">{{ $message }}</div>
+                                        <div class="text-theme-6 mt-2">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <input type="submit" class="button w-24 bg-theme-1 text-white mt-3 float-right" value="Comment">
+                                <input type="submit" class="button w-24 bg-theme-1 text-white mt-3" value="Comment">
                             </form>
                             <div class="intro-y mt-5 pb-10">
                                 @foreach($card->comments as $comment)
@@ -151,7 +152,7 @@
                                                     <a href="{{ route('users.show', $comment->user->id) }}" class="font-medium">{{ $comment->user->name }}</a>
                                                 </div>
                                                 <div class="text-gray-600 text-xs sm:text-sm">{{ \Carbon\Carbon::createFromTimeStamp(strtotime($comment->created_at))->diffForHumans() }}</div>
-                                                <div class="mt-2">{{ $comment->message }}</div>
+                                                <div class="mt-2">{!! nl2br($comment->message) !!}</div>
                                             </div>
                                         </div>
                                     </div>
