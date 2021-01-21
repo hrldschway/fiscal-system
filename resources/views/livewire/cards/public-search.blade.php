@@ -40,21 +40,25 @@
                                         @if($card->tasks()->first()) {{ $card->tasks()->first()->board->name }} @endif
                                     </td>
                                     <td class="border-b whitespace-nowrap">
-                                        @if($card->tasks()->first())
-                                            @foreach($card->tasks()->first()->users()->orderBy('name')->take(5)->get() as $user)
-                                                <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                                    <a href="{{ route('users.show', $user->id) }}">
-                                                        <img alt="{{ $user->name }} profile photo."
-                                                            class="rounded-full border border-white zoom-in tooltip"
-                                                            title="{{ $user->name }}" src="@if($user->profilePhoto()->first()) 
-                                                                {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
-                                                            @else 
-                                                                {{ asset('dist/images/blank.png') }} 
-                                                            @endif">
-                                                    </a>
-                                                </div>
-                                            @endforeach
-                                        @endif
+                                        <div class="flex items-left px-3 py-1">
+                                            <div class="intro-x flex">
+                                                @if($card->tasks()->first())
+                                                    @foreach($card->tasks()->first()->users()->orderBy('name')->take(5)->get() as $user)
+                                                        <div class="intro-x w-6 h-6 image-fit -mr-2">
+                                                            <a href="{{ route('users.show', $user->id) }}">
+                                                                <img alt="{{ $user->name }} profile photo."
+                                                                    class="rounded-full border border-white zoom-in tooltip"
+                                                                    title="{{ $user->name }}" src="@if($user->profilePhoto()->first()) 
+                                                                        {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                                                    @else 
+                                                                        {{ asset('dist/images/blank.png') }} 
+                                                                    @endif">
+                                                            </a>
+                                                        </div>
+                                                    @endforeach
+                                                @endif
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="border-b whitespace-nowrap">@money($card->amount ?? 0, 'PHP')</td>
                                     <td class="border-b whitespace-nowrap">{{ $card->state }}</td>
