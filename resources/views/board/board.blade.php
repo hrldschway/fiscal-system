@@ -90,7 +90,7 @@
                                                 {{ $card->accountCode->major_account_group }}
                                             </a>
                                         </div>
-                                        <span>Office Running Days: 2 days</span>
+                                        <span>Office Running Days: {{ number_format(Carbon\Carbon::parse($task->board->created_at)->diffInDays(Carbon\Carbon::now())) }}</span>
                                     </div>
                                 </div>
                                 <div class="flex items-left py-3 border-t border-gray-200 dark:border-dark-5">
