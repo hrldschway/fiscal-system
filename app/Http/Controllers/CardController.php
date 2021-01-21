@@ -12,11 +12,40 @@ use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
 use App\Models\Task;
+use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 class CardController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request, $state = 'all')
+    {
+        $sort = $request->input('sort', 'desc');
+
+        $state = ucwords(str_replace('-', ' ', $state));
+        
+        $cardStates = CardState::getValues();
+
+        if(!in_array($state, array_merge(['All'], $cardStates))) return abort(404);
+        
+        $cards = Card::whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
+            $query->where('name', 'LIKE', '%' . $request->searchQuery . '%');
+            })->when(in_array($state, $cardStates), function($query) use($state) {
+                    $query->whereState($state);
+                })->orderBy('created_at', $sort)->paginate(15);
+        
+        
+        $cards->appends(['state' => $state, 'searchQuery' => $request->searchQuery, 'sort' => $sort]);
+
+        return view('card.index', compact( 'state','cards'));
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -36,9 +65,11 @@ class CardController extends Controller
 
         $creditors = Creditor::all('id', 'name')->flatten(1);
 
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'code');
+
         $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
 
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees'));
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
     }
 
     /**
@@ -70,11 +101,11 @@ class CardController extends Controller
      * @param  \App\Models\Card  $card
      * @return \Illuminate\Http\Response
      */
-    public function show($board, Task $task, Card $card)
+    public function show(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
 
-        return view('card.show', compact('card', 'task', 'checklists'));
+        return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
 
     public function moveToTask(Task $task, Card $card)

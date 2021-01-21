@@ -20,6 +20,7 @@ class Card extends Model
         'remarks',
         'amount',
         'state'
+
     ];
 
     public function payeeable()

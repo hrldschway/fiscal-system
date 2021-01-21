@@ -40,6 +40,12 @@
                                     <div class="font-medium">{{ $card->office }}</div>
                                 </div>
                                 <div class="flex px-5 py-2">
+                                    <div class="font-medium w-40">Responsibility Center:</div>
+                                    @if($card->responsibilityCenter)
+                                        <div class="font-medium">{{ $card->responsibilityCenter->code }}</div>
+                                    @endif
+                                </div>
+                                <div class="flex px-5 py-2">
                                     <div class="font-medium w-40">Remarks:</div>
                                     <div class="font-medium">{{ $card->remarks }}</div>
                                 </div>
