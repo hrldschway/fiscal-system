@@ -86,9 +86,17 @@ class CardController extends Controller
 
         $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
 
-        $card->save();
+        // $card->save();
 
         $task->cards()->attach($card->id);
+
+        $card->timeTrackers()->attach($card);
+
+        $task->timeTrackers()->attach($task->id);
+
+        $board->timeTrackers()->attach($board->id);
+
+        dd($card);
 
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
@@ -110,6 +118,10 @@ class CardController extends Controller
     {
         $card->tasks()->detach();
         $task->cards()->attach($card);
+        $card->timeTrackers()->attach($card);
+        $task->timeTrackers()->attach($task);
+        $board = $task->board;
+        $board->timeTrackers()->attach($board);
         return response()->json(["status" => "success"]);
     }
 }
