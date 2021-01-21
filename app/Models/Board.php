@@ -23,4 +23,9 @@ class Board extends Model
     {
         return $this->hasMany(Task::class);
     }
+
+    public function cards()
+    {
+        return $this->hasManyThrough('App\Models\Card', 'App\Models\Task');
+    }
 }
