@@ -112,4 +112,18 @@ class CardController extends Controller
         $task->cards()->attach($card);
         return response()->json(["status" => "success"]);
     }
+
+    public function public(Request $request)
+    {
+        $cards = Card::paginate(15);
+
+        $cards->appends(['searchQuery' => $request->searchQuery]);
+
+        return view('card.public', compact('cards'));
+    }
+
+    public function showPublic(Card $card)
+    {
+        return view('card.showPublic', compact('card'));
+    }
 }
