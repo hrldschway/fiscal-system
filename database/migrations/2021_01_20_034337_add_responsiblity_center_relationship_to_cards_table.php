@@ -14,7 +14,7 @@ class AddResponsiblityCenterRelationshipToCardsTable extends Migration
     public function up()
     {
         Schema::table('cards', function (Blueprint $table) {
-            $table->unsignedInteger('responsibility_center_id')->nullable()->constrained()->after('account_code_id');
+            $table->unsignedBigInteger('responsibility_center_id')->nullable()->constrained()->after('account_code_id');
             $table->foreign('responsibility_center_id')->references('id')->on('responsibility_centers')->onDelete('cascade');
         });
     }
