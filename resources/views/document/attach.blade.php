@@ -17,8 +17,8 @@
                     <div class="p-5">
                         @csrf 
                         <div>
-                            <label class="text-small text-gray-700">Image</label>
-                            <input class="input w-full border mt-2" type="file" name="image" accept="image/*">
+                            <label class="text-small text-gray-700">File</label>
+                            <input class="input w-full border mt-2" type="file" name="image">
                         </div>
 
                         @error('image')
