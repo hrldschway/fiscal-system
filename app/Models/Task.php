@@ -33,4 +33,9 @@ class Task extends Model
     {
         return $this->belongsToMany(Card::class)->withTimestamps();
     }
+
+    public function timeTrackers()
+    {
+        return $this->hasMany(TimeTracker::class)->withTimestamps();
+    }
 }

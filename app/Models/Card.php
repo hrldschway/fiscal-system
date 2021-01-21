@@ -52,4 +52,9 @@ class Card extends Model
     {
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
+
+    public function timeTrackers()
+    {
+        return $this->hasMany(TimeTracker::class)->withTimestamps();
+    }
 }
