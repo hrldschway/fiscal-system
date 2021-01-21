@@ -28,7 +28,7 @@
                             <div class="flex justify-end">
                                 <i data-feather="clipboard" class="report-box__icon text-theme-10"></i>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">100</div>
+                            <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsInProgressCount }}</div>
                             <div class="text-base text-gray-600 mt-1">In-Progress</div>
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                             <div class="flex justify-end">
                                 <i data-feather="book-open" class="report-box__icon text-theme-11"></i>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">25</div>
+                            <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
                             <div class="text-base text-gray-600 mt-1">Suspended</div>
                         </div>
                     </div>
@@ -54,7 +54,11 @@
                                 <i data-feather="clipboard" class="report-box__icon text-theme-10"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
-                                {{ $budget->cards->count() }}
+                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                @foreach($budget->tasks as $task)
+                                <?php $totalDepartmentCards += $task->cards->count() ?>
+                                @endforeach
+                                {{ $totalDepartmentCards }}
                             </div>
                             <div class="text-base text-gray-600 mt-1">Budget</div>
                         </div>
@@ -66,7 +70,13 @@
                             <div class="flex justify-end">
                                 <i data-feather="book-open" class="report-box__icon text-theme-11"></i>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">25</div>
+                            <div class="text-3xl font-bold leading-8 mt-6">
+                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                @foreach($accounting->tasks as $task)
+                                <?php $totalDepartmentCards += $task->cards->count() ?>
+                                @endforeach
+                                {{ $totalDepartmentCards }}
+                            </div>
                             <div class="text-base text-gray-600 mt-1">Accounting</div>
                         </div>
                     </div>
@@ -77,7 +87,13 @@
                             <div class="flex justify-end">
                                 <i data-feather="tablet" class="report-box__icon text-theme-10"></i>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">25</div>
+                            <div class="text-3xl font-bold leading-8 mt-6">
+                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                @foreach($treasury->tasks as $task)
+                                <?php $totalDepartmentCards += $task->cards->count() ?>
+                                @endforeach
+                                {{ $totalDepartmentCards }}
+                            </div>
                             <div class="text-base text-gray-600 mt-1">Treasury</div>
                         </div>
                     </div>
@@ -88,7 +104,13 @@
                             <div class="flex justify-end">
                                 <i data-feather="tablet" class="report-box__icon text-theme-10"></i>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">25</div>
+                            <div class="text-3xl font-bold leading-8 mt-6">
+                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                @foreach($mayorsOffice->tasks as $task)
+                                <?php $totalDepartmentCards += $task->cards->count() ?>
+                                @endforeach
+                                {{ $totalDepartmentCards }}
+                            </div>
                             <div class="text-base text-gray-600 mt-1">Mayor's Office</div>
                         </div>
                     </div>
