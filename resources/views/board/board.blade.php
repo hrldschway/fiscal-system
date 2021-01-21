@@ -10,21 +10,20 @@
 
 @section('subcontent')
 
-<div class="w-full h-screen font-sans mt-10">
+<div class="w-full h-full font-sans mt-10">
+    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
+        <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
+        @if ($board->id == "1")
+            <a href=" {{ route('cards.create', $board) }}">
+                <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
+            </a>
+        @endif
+    </div>
 
-        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
-            <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
-            @if ($board->id == "1")
-                <a href=" {{ route('cards.create', $board) }}">
-                    <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
-                </a>
-            @endif
-        </div>
-
-    <div class="flex px-4 pb-8 items-start overflow-x-scroll">
+    <div class="flex overflow-x-scroll">
         @foreach ($tasks as $task)
-        <div class="flex-none w-1/3 px-4">
-            <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 mr-3d" style="background:#fff; width:350px; height:700px">
+        <div class="flex-none w-1/3 mx-3">
+            <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 mr-3" style="background:#fff; width:350px; height:700px">
                 <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                     <div class="flex justify-between">
                         <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>

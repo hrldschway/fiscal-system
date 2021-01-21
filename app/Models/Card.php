@@ -52,4 +52,9 @@ class Card extends Model
     {
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
+
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'commentable');
+    }
 }

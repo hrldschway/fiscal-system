@@ -5,13 +5,26 @@
 @endsection
 
 @section('subcontent')
-<div class="grid grid-cols-12 gap-6 mt-8">
-    <div class="col-span-12 lg:col-span-12 xxl:col-span-12">
-        <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $task->name }}</h2>
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
+        <div class="intro-y flex items-center h-10">
+            <h2 class="text-lg font-medium truncate ml-3">
+                {{ $task->name }}
+            </h2>
+            @if($card->state == App\Enums\CardState::INPROGRESS())
+                <div class="ml-auto mr-5 flex">
+                    @if($card->state != App\Enums\CardState::SUSPENDED() && $card->state != App\Enums\CardState::APPROVED())
+                        <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex button bg-theme-6 text-white dark:text-theme-10">
+                            <i data-feather="x-circle" class="w-5 h-5 mr-2"></i> Suspend
+                        </a>
+                    @endif
+                </div>
+            @endif
+        </div>
         <!-- BEGIN: File Manager Menu -->
         <div class="intro-y box p-3 mt-6 mr-5">
             <div>
-                <h2 class="text-left font-bold text-lg ">Transaction Details</h2>
+                <h2 class="text-left font-bold text-lg mt-3 ml-3">Transaction Details</h2>
             </div>
             <div class="border-t border-gray-200 dark:border-dark-5 mt-5 pt-5">
                 <div class="intro-y col-span-12 md:col-span-6 lg:col-span-4">
@@ -98,39 +111,54 @@
                         <div class="p-5">
                             <div class="text-lg">Acceptance Criteria:</div>
                             <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
-                            {{-- <form method="POST" action="{{ route('cards.attachChecklist', [$task->board, $task, $card])}}">
+                        </div>
+
+                        <div class="px-5">
+                            <div class="pos__tabs nav-tabs ml-auto sm:flex w-25">
+                                <a data-toggle="tab" data-target="#comment" href="#comment" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">Comments</a>
+                                <a data-toggle="tab" data-target="#history" href="#history" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">History</a>
+                            </div>
+                        </div>
+                        <div class="mt-3 px-5 pb-5" id="comment" style="display: block; opacity: 1">
+                            <!-- BEGIN: Comments -->
+                            <form action="{{ route('cards.addComment', [$task->board, $task, $card]) }}" method="POST">
                                 @csrf
-                                @foreach ($checklists as $checklist)
-                                    <div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
-                                        <div class="flex px-5 py-2">
-                                            <div class="flex-none flex items-center">
-                                                <input type="hidden" name="checklists[{{ $checklist->id }}]" value="0">
-                                                <input id="checklists[{{ $checklist->id }}]" name="checklists[{{ $checklist->id }}]" value="1" class="input flex-none border border-gray-500" type="checkbox"  @if(old('checklists[{{ $checklist->id }}]', $checklist->cards()->where('card_id', $card->id)->exists() ?? 0)) checked @endif>
-                                                <label for="checklists[{{ $checklist->id }}]" class="ml-3">
-                                                    {{ $checklist->name }}
-                                                </label>
+                                <div class="intro-y mt-5 pt-5 border-t border-gray-200 dark:border-dark-5">
+                                    <div class="text-base sm:text-lg font-medium">{{ $card->comments->count() }} @if($card->comments->count() > 1) Comments @else Comment @endif</div>
+                                    <div class="news__input relative mt-5">
+                                        <i data-feather="message-circle" class="w-5 h-5 absolute my-auto inset-y-0 ml-6 left-0 text-gray-600"></i> 
+                                        <textarea name="message" value="{{ old('message') }}" class="input w-full bg-gray-200 pl-16 py-6 placeholder-theme-13 resize-none" rows="1" placeholder="Post a comment..."></textarea>
+                                    </div>
+
+                                    @error('message')
+                                        <div class="text-theme-6 mt-2">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <input type="submit" class="button w-24 bg-theme-1 text-white mt-3" value="Comment">
+                            </form>
+                            <div class="intro-y mt-5 pb-10">
+                                @foreach($card->comments as $comment)
+                                    <div class="pt-5">
+                                        <div class="flex">
+                                            <div class="w-10 h-10 sm:w-12 sm:h-12 flex-none image-fit">
+                                                <img alt="{{ $comment->user->name }} profile photo." class="rounded-full" src="@if($comment->user->profilePhoto()->first()) 
+                                            {{ Storage::url($comment->user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $comment->user->profilePhoto()->first()->file_name) }}
+                                                    @else 
+                                                        {{ asset('dist/images/blank.png') }} 
+                                                    @endif">
+                                            </div>
+                                            <div class="ml-3 flex-1">
+                                                <div class="flex items-center">
+                                                    <a href="{{ route('users.show', $comment->user->id) }}" class="font-medium">{{ $comment->user->name }}</a>
+                                                </div>
+                                                <div class="text-gray-600 text-xs sm:text-sm">{{ \Carbon\Carbon::createFromTimeStamp(strtotime($comment->created_at))->diffForHumans() }}</div>
+                                                <div class="mt-2">{!! nl2br($comment->message) !!}</div>
                                             </div>
                                         </div>
                                     </div>
                                 @endforeach
-
-                                <button type="submit" class="button w-24 bg-theme-1 text-white mt-3">Save</button>
-                            </form> --}}
-                        </div>
-
-                        <div class="px-5">
-                            <a href="comment" class="text-lg mr-3">Comment</a>
-                            <a href="history" class="text-lg">History</a>
-                        </div>
-                        <div class="mt-3 px-5 pb-5" id="comment ">
-                            <label>Comment</label>
-                            <div class="ck ck-content ck-editor__editable ck-rounded-corners ck-editor__editable_inline ck-blurred"
-                                lang="en" dir="ltr" role="textbox" aria-label="Rich Text Editor, main"
-                                contenteditable="true" spellcheck="false">
-                                <p>Add Comment</p>
                             </div>
-
-                            <button type="button" class="button w-24 bg-theme-1 text-white mt-3">Comment</button>
+                            <!-- END: Comments -->
                         </div>
 
                         <div id="history"> 
