@@ -5,6 +5,13 @@
 <title>Show Documents</title>
 
 @endsection
+
+@section('breadcrumbs')
+    @foreach ($model->tasks as $task)
+        <a href="{{ route('cards.show', [$task->board, $task, $model]) }}" class="breadcrumb--active">{{ $model->payeeable->name }} Card</a>
+    @endforeach
+@endsection
+
 @section('subcontent')
 {{-- Documents --}}
 <div class="card col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
