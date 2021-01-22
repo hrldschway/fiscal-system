@@ -14,7 +14,18 @@ class BoardController extends Controller
     public function index(Request $request)
     {
         $boards = $request->user()->boards;
-        return view('board.index', compact('boards'));
+
+        $assignedCards = [];
+        
+        foreach($boards as $board) {
+            $cardsCount = 0;
+            foreach($board->tasks as $task) {
+                $cardsCount += $task->cards->count();
+            }
+            $assignedCards[$board->name] = $cardsCount;
+        }
+
+        return view('board.index', compact('assignedCards', 'boards'));
     }
 
     public function board(Board $board)
@@ -24,5 +35,16 @@ class BoardController extends Controller
         })->get();
 
         return view('board.board', compact('tasks', 'board'));
+    }
+
+    public function boardUser(Request $request, Board $board)
+    {
+        foreach ($request->users as $key => $value) {
+            if ($value == 1 && $board->users()->where('user_id', $key)->doesntExist()) {
+                $board->users()->attach([$key]);
+            } elseif ($value == 0) {
+                $board->users()->detach([$key]);
+            }
+        }
     }
 }
