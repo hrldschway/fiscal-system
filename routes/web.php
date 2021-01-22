@@ -132,10 +132,15 @@ Route::middleware('auth')->group(function () {
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
     Route::name('cards.')->group(function () {
+        Route::get('obligation-requests/public/search', [CardController::class, 'public'])->name('public');
         Route::get('cards/state/{state}', [CardController::class, 'index'])->name('index');
+        Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
     });
 
     Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
@@ -162,6 +167,7 @@ Route::middleware('auth')->group(function () {
 
     Route::name('cards.')->group(function () {
         Route::post('tasks/{task}/cards/{card}/move-to-task', [CardController::class, 'moveToTask'])->name('moveToTask');
+        Route::post('/boards/{board}/tasks/{task}/cards/{card}/comment', [CardController::class, 'addComment'])->name('addComment');
     });
 
     // Templates

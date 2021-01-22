@@ -90,7 +90,7 @@ class SideMenu
 
             'obligation-request search' => [
                 'icon' => 'inbox',
-                'route_name' => 'obligationRequests.public',
+                'route_name' => 'cards.public',
                 'params' => [],
                 'title' => 'Obligation Request Search'
             ],

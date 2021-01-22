@@ -59,7 +59,7 @@
                             <td class="text-left">{{ $user->contact_number }}</td>
                             <td class="text-left">{{ $user->email }}</td>
                             <td class="flex justify-end">
-                                <a href="{{ route('users.show', $user->id) }}"  class="mr-2">
+                                <a href="{{ route('users.show', $user->id) }}" class="mr-2">
                                     <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                 </a>
                                 <a href="{{ route('users.edit', $user->id) }}">
@@ -72,7 +72,6 @@
                                         <i data-feather="trash" class="report-box__icon text-theme-11"></i>
                                     </button>
                                 </form>
-
                             </td>
                             @endforeach
                     </tbody>

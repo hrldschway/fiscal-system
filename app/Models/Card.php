@@ -57,4 +57,9 @@ class Card extends Model
     {
         return $this->hasMany(TimeTracker::class);
     }
+    
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'commentable');
+    }
 }
