@@ -24,8 +24,8 @@ class Board extends Model
         return $this->hasMany(Task::class);
     }
 
-    public function timeTrackers()
+    public function cards()
     {
-        return $this->hasMany(TimeTracker::class);
+        return $this->belongsToMany(Card::class)->withTimestamps();
     }
 }
