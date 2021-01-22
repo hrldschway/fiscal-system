@@ -93,10 +93,7 @@ class CardController extends Controller
 
         $task->cards()->attach($card->id);
 
-        $timeTrackers = new TimeTracker();
-        $timeTrackers->board()->associate($board)
-                        ->task()->associate($task)
-                        ->card()->associate($card)->save();
+        $board->cards()->attach($card->id);
 
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
@@ -118,12 +115,6 @@ class CardController extends Controller
     {
         $card->tasks()->detach();
         $task->cards()->attach($card);
-
-        $board = $task->board;
-        $timeTrackers = new TimeTracker();
-        $timeTrackers->board()->associate($board)
-                        ->task()->associate($task)
-                        ->card()->associate($card)->save();
 
         return response()->json(["status" => "success"]);
     }
