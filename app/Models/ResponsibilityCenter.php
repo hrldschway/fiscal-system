@@ -26,4 +26,9 @@ class ResponsibilityCenter extends Model
     {
         return $this->hasOne(Employee::class);
     }
+
+    public function card()
+    {
+        return $this->hasOne(Card::class);
+    }
 }

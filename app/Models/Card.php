@@ -17,9 +17,11 @@ class Card extends Model
         'address',
         'function_program_project_id',
         'account_code_id',
+        'responsibility_center_id',
         'remarks',
         'amount',
         'state'
+
     ];
 
     public function payeeable()
@@ -30,6 +32,11 @@ class Card extends Model
     public function accountCode()
     {
         return $this->belongsTo(AccountCode::class);
+    }
+
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
     }
 
     public function functionProgramProject()
@@ -50,5 +57,10 @@ class Card extends Model
     public function images()
     {
         return $this->getMedia('images');
+    }
+    
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'commentable');
     }
 }
