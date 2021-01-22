@@ -22,7 +22,7 @@
 
     <div class="flex overflow-x-scroll">
         @foreach ($tasks as $task)
-        <div class="flex-none w-1/3 mx-3">
+        <div class="flex-none w-1/3 mx-3" id="task-{{ $task->id }}">
             <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 mr-3" style="background:#fff; width:350px; height:700px">
                 <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                     <div class="flex justify-between">
@@ -75,7 +75,7 @@
                 <div class="text-sm mt-2 connectedSortable task-list" data-task-id="{{ $task->id }}"
                     style="min-height:300px; overflow-y:auto; height: 600px;">
                     @foreach ($task->cards as $card)
-                    <div class="mt-2 pt-1 card" data-card-id="{{ $card->id }}"
+                    <div class="mt-2 pt-1 card" id="card-{{ $card->id }}" data-card-id="{{ $card->id }}"
                         data-url="{{ route('cards.moveToTask', [$task->id, $card->id]) }}">
                         <div class="col-span-12 md:col-span-6 lg:col-span-4 ">
                             <div class="col-span-12 md:col-span-6 xl:col-span-4 box mb-5">

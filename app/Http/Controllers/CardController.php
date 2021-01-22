@@ -11,6 +11,7 @@ use App\Models\Comment;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
+use App\Models\History;
 use App\Models\Task;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
@@ -92,6 +93,22 @@ class CardController extends Controller
 
         $task->cards()->attach($card->id);
 
+        $history = new History();
+        $history->board_id = $board->id;
+        $history->card_id = $card->id;
+        $history->task_id = $task->id;
+        $history->user_id = $request->user()->id;
+        $history->description = 'created a new card-' . $card->id;
+        $history->save();
+
+        $history = new History();
+        $history->board_id = $board->id;
+        $history->card_id = $card->id;
+        $history->task_id = $task->id;
+        $history->user_id = $request->user()->id;
+        $history->description = 'moved the obligation request to task-' . $task->id;
+        $history->save();
+
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
 
@@ -110,8 +127,18 @@ class CardController extends Controller
 
     public function moveToTask(Task $task, Card $card)
     {
+        $board = $task->board;
         $card->tasks()->detach();
         $task->cards()->attach($card);
+        
+        $history = new History();
+        $history->board_id = $board->id;
+        $history->card_id = $card->id;
+        $history->task_id = $task->id;
+        $history->user_id = auth()->user()->id;
+        $history->description = 'moved the obligation request to task-' . $task->id;
+        $history->save();
+
         return response()->json(["status" => "success"]);
     }
 
@@ -147,6 +174,14 @@ class CardController extends Controller
 
         $card->state = CardState::SUSPENDED();
         $card->save();
+        
+        $history = new History();
+        $history->board_id = $board->id;
+        $history->card_id = $card->id;
+        $history->task_id = $task->id;
+        $history->user_id = $request->user()->id;
+        $history->description = CardState::SUSPENDED() . ' the obligation request with comment-' . $comment->id;
+        $history->save();
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The obligation request was successfully suspended.');
     }
@@ -161,6 +196,14 @@ class CardController extends Controller
         $comment->message = $request->message;
         $comment->user_id = $request->user()->id;
         $card->comments()->save($comment);
+        
+        $history = new History();
+        $history->board_id = $board->id;
+        $history->card_id = $card->id;
+        $history->task_id = $task->id;
+        $history->user_id = $request->user()->id;
+        $history->description = 'added a comment-'. $comment->id;
+        $history->save();
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The comment was added to obligation request.');
     }
