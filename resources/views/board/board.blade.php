@@ -89,7 +89,9 @@
                                                 {{ $card->accountCode->major_account_group }}
                                             </a>
                                         </div>
-                                        <span>Office Running Days: {{ number_format(Carbon\Carbon::parse($card->timeTrackers->first()->opening_at)->diffInDays(Carbon\Carbon::now())) }} </span>
+                                        @foreach ($card->boards as $board)
+                                            <span>Board Running Days: {{ number_format(Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now())) }} </span>
+                                        @endforeach
                                     </div>
                                 </div>
                                 <div class="flex items-left py-3 border-t border-gray-200 dark:border-dark-5">
