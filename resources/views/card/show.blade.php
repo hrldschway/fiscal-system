@@ -50,9 +50,9 @@
                                 </div>
                                 <div class="font-medium mt-5">Running Day: <span class="text-red-500">{{ number_format(Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now())) }} days <span>
                                 </div>
-                                <div class="font-medium">Office Running Day: <span class="text-red-500">3 days </span>
+                                <div class="font-medium">Office Running Day: <span class="text-red-500">{{ number_format(Carbon\Carbon::parse($card->timeTrackers->first()->opening_at)->diffInDays(Carbon\Carbon::now())) }} days </span>
                                 </div>
-                                <div class="font-medium">Stage Running Day: <span class="text-red-500">2 days </span>
+                                <div class="font-medium">Stage Running Day: <span class="text-red-500">{{ number_format(Carbon\Carbon::parse($card->timeTrackers->last()->opening_at)->diffInDays(Carbon\Carbon::now())) }} days </span>
                                 </div>
                             </div>
                         </div>
