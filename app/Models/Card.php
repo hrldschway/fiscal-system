@@ -54,11 +54,6 @@ class Card extends Model
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
 
-    public function timeTrackers()
-    {
-        return $this->hasMany(TimeTracker::class);
-    }
-    
     public function images()
     {
         return $this->getMedia('images');
@@ -67,5 +62,10 @@ class Card extends Model
     public function comments()
     {
         return $this->morphMany(Comment::class, 'commentable');
+    }
+
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
     }
 }
