@@ -18,4 +18,9 @@ class Checklist extends Model
     {
         return $this->belongsTo(Task::class);
     }
+
+    public function cards()
+    {
+        return $this->belongsToMany(Card::class)->withTimestamps();
+    }
 }

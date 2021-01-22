@@ -3,11 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Board;
+use App\Models\Card;
+use App\Enums\Department;
+use App\Enums\CardState;
 
 class DashboardController extends Controller
 {
     public function dashboard()
     {
-        return view('dashboard/index');
+        $budget = Board::where('department', Department::BUDGET)->first();
+        $accounting = Board::where('department', Department::ACCOUNTING)->first();
+        $treasury = Board::where('department', Department::TREASURY)->first();
+        $mayorsOffice = Board::where('department', Department::MAYORS_OFFICE)->first();
+
+        $cardsInProgressCount = Card::where('state', CardState::INPROGRESS)->count();
+        $cardsSuspendedCount = Card::where('state', CardState::SUSPENDED)->count();
+
+        return view('dashboard/index', compact('budget', 'accounting', 'treasury', 'mayorsOffice', 'cardsInProgressCount', 'cardsSuspendedCount'));
     }
 }
