@@ -26,6 +26,6 @@ class Board extends Model
 
     public function timeTrackers()
     {
-        return $this->hasMany(TimeTracker::class)->withTimestamps();
+        return $this->hasMany(TimeTracker::class);
     }
 }
