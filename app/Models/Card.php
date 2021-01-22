@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Optix\Media\HasMedia;
 
 class Card extends Model
 {
-    use HasFactory;
+    use HasFactory, HasMedia;
 
     protected $fillable = [
         'payeeable_type',
@@ -56,6 +57,11 @@ class Card extends Model
     public function timeTrackers()
     {
         return $this->hasMany(TimeTracker::class);
+    }
+    
+    public function images()
+    {
+        return $this->getMedia('images');
     }
     
     public function comments()
