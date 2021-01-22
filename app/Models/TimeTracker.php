@@ -14,12 +14,12 @@ class TimeTracker extends Model
 
     protected $fillable = ['department_id', 'task_id', 'card_id'];
 
-    public function cards()
+    public function card()
     {
         return $this->belongsTo(Card::class);
     }
 
-    public function tasks()
+    public function task()
     {
         return $this->belongsTo(Task::class);
     }
