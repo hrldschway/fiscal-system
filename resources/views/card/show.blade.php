@@ -23,8 +23,16 @@
         </div>
         <!-- BEGIN: File Manager Menu -->
         <div class="intro-y box p-3 mt-6 mr-5">
-            <div>
-                <h2 class="text-left font-bold text-lg mt-3 ml-3">Transaction Details</h2>
+            <div class="card-title box p-5 flex justify-between">
+                <h2 class="text-left font-bold text-lg ">Transaction Details</h2>
+                <div class="card-toolbar">
+                    <a href="{{ route('medias.show', ['cards', $card->id]) }}">
+                        <button class="button text-white bg-theme-1 shadow-md mr-2 flex justify-between">
+                            <i data-feather="eye" class="w-5 h-5 mr-1 font-large text-white"></i>
+                            View Documents
+                        </button>
+                    </a>
+                </div>
             </div>
             <div class="border-t border-gray-200 dark:border-dark-5 mt-5 pt-5">
                 <div class="intro-y col-span-12 md:col-span-6 lg:col-span-4">

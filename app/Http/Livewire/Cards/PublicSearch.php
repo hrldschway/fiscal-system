@@ -23,9 +23,13 @@ class PublicSearch extends Component
     public function render()
     {
         return view('livewire.cards.public-search', [
-            'cards' => Card::whereHasMorph('payeeable', 
-                [Creditor::class, Employee::class], function ($query) {
-                    $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
+            'cards' => Card::where(function($query) {
+                    $query->where('amount', $this->searchQuery)
+                        ->orWhere('state', $this->searchQuery)
+                        ->orWhereHasMorph('payeeable', 
+                        [Creditor::class, Employee::class], function ($query) {
+                            $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
+                        });
                 })->get()
         ]);
     }
