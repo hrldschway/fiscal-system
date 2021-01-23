@@ -92,6 +92,8 @@ class CardController extends Controller
 
         $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
 
+        $card->reference_number = date('Y-m-d') . '-';
+
         $card->save();
 
         $task->cards()->attach($card->id);
