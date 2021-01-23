@@ -14,6 +14,11 @@ class Board extends Model
         'department'
     ];
     
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class)->withTimestamps();

@@ -11,13 +11,17 @@ use App\Models\Comment;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\FunctionProgramProject;
+use App\Models\History;
 use App\Models\Task;
 use App\Models\ResponsibilityCenter;
+use App\Traits\Historable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 class CardController extends Controller
 {
+    use Historable;
+
     /**
      * Display a listing of the resource.
      *
@@ -92,6 +96,8 @@ class CardController extends Controller
 
         $task->cards()->attach($card->id);
 
+        $this->createHistories(['card', 'task'], $board, $task, $card);
+
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
 
@@ -110,8 +116,12 @@ class CardController extends Controller
 
     public function moveToTask(Task $task, Card $card)
     {
+        $board = $task->board;
         $card->tasks()->detach();
         $task->cards()->attach($card);
+
+        $this->createHistories(['task'], $board, $task, $card);
+
         return response()->json(["status" => "success"]);
     }
 
@@ -148,6 +158,8 @@ class CardController extends Controller
         $card->state = CardState::SUSPENDED();
         $card->save();
 
+        $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The obligation request was successfully suspended.');
     }
 
@@ -161,6 +173,8 @@ class CardController extends Controller
         $comment->message = $request->message;
         $comment->user_id = $request->user()->id;
         $card->comments()->save($comment);
+        
+        $this->createHistories(['comment'], $board, $task, $card, $comment->id);
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The comment was added to obligation request.');
     }

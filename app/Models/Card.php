@@ -63,4 +63,9 @@ class Card extends Model
     {
         return $this->morphMany(Comment::class, 'commentable');
     }
+
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
 }
