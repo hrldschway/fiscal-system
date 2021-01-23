@@ -9,11 +9,11 @@
     <div class="flex">
         <!-- BEGIN: Side Menu -->
         <nav class="side-nav">
-            <a href="" class="intro-x flex items-center pl-5 pt-4">
-                <img alt="Midone Tailwind HTML Admin Template" class="w-6" src="{{ asset('dist/images/logo.svg') }}">
-                <span class="hidden xl:block text-white text-lg ml-3">
+            <a href="" class="intro-x flex items-center justify-center pt-4">
+                <img alt="Midone Tailwind HTML Admin Template" class="w-60 h-30" src="{{ asset('dist/images/final-fiscal-logo.png') }}">
+                {{-- <span class="hidden xl:block text-white text-lg ml-3">
                     Fiscal<span class="font-medium">System</span>
-                </span>
+                </span> --}}
             </a>
             <div class="side-nav__devider my-6"></div>
             <ul>
