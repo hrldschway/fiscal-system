@@ -90,7 +90,7 @@
                                             </a>
                                         </div>
                                         @foreach ($card->boards as $board)
-                                            <span>Board Running Days: {{ number_format(Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now())) }} </span>
+                                            <span>Board Running Days: {{ Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span>
                                         @endforeach
                                     </div>
                                 </div>
