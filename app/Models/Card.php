@@ -68,4 +68,9 @@ class Card extends Model
     {
         return $this->belongsToMany(Board::class)->withTimestamps();
     }
+    
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
 }

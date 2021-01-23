@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Reject Obligation Request</title>
+    <title>Suspend Obligation Request</title>
 @endsection
 
 @section('subcontent')
