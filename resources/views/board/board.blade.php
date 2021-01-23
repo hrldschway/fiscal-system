@@ -22,8 +22,8 @@
 
     <div class="flex overflow-x-scroll">
         @foreach ($tasks as $task)
-        <div class="flex-none w-1/3 px-4">
-            <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 pb-5 mr-3"  style="background:#cfdde7; width:350px;">
+        <div class="flex flex-row gap-5 w-1/3 px-4">
+            <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 pb-5 h-auto"  style="background:#cfdde7; width:350px;">
                 <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                     <div class="flex justify-between">
                         <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
