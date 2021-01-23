@@ -64,6 +64,11 @@ class Card extends Model
         return $this->morphMany(Comment::class, 'commentable');
     }
 
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
+    }
+    
     public function histories()
     {
         return $this->hasMany(History::class);

@@ -1,4 +1,4 @@
-@extends('../layout/' . $layout)
+ @extends('../layout/' . $layout)
 
 @section('subhead')
 <title>{{ $task->board->name }}</title>
@@ -69,12 +69,49 @@
                                         @money($card->amount ?? 0, 'PHP')
                                     </div>
                                 </div>
-                                <div class="font-medium mt-5">Running Day: <span class="text-red-500">{{ number_format(Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now())) }} days <span>
+                                <div class="font-medium mt-5">Running Day: 
+                                    <span class="text-red-500">
+                                        @if ($card->state == 'Approved')
+                                            {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) }}
+                                            @if (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) == 1)
+                                                day
+                                            @else
+                                                days 
+                                            @endif
+                                        @else
+                                            {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) }}
+                                            @if (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
+                                                day
+                                            @else
+                                                days 
+                                            @endif
+                                        @endif
+                                    <span>
                                 </div>
-                                <div class="font-medium">Office Running Day: <span class="text-red-500">3 days </span>
-                                </div>
-                                <div class="font-medium">Stage Running Day: <span class="text-red-500">2 days </span>
-                                </div>
+                                @foreach ($card->boards as $board)
+                                    <div class="font-medium">Board Running Day: 
+                                        <span class="text-red-500">
+                                            {{ Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
+                                            @if (Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
+                                                day
+                                            @else
+                                                days 
+                                            @endif
+                                        </span>
+                                    </div>
+                                @endforeach
+                                @foreach ($card->tasks as $task)
+                                    <div class="font-medium">Task Running Day: 
+                                        <span class="text-red-500">
+                                            {{ Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
+                                            @if (Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
+                                                day
+                                            @else
+                                                days 
+                                            @endif
+                                        </span>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                         <div class="flex items-left px-5 py-3 border-t border-gray-200 dark:border-dark-5">
