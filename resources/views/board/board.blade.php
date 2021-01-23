@@ -14,16 +14,17 @@
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
         @if ($board->id == "1")
-            <a href=" {{ route('cards.create', $board) }}">
-                <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
-            </a>
+        <a href=" {{ route('cards.create', $board) }}">
+            <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
+        </a>
         @endif
     </div>
 
     <div class="flex overflow-x-scroll">
         @foreach ($tasks as $task)
-        <div class="flex-none w-1/3 pr-8" id="task-{{ $task->id }}">
-            <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 pb-5 mr-3"  style="background:#cfdde7; width:350px;">
+        <div class="flex flex-row gap-5 w-1/3 px-4" id="task-{{ $task->id }}">
+            <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 pb-5 h-auto"
+                style="background:#cfdde7; width:350px;">
                 <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                     <div class="flex justify-between">
                         <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
@@ -53,22 +54,22 @@
                         </div>
                     </div>
                     <div class="flex items-left px-3 py-1">
-                        <div class="intro-x flex">
-                            <div class="intro-x w-6 h-6 image-fit -mr-2">
+                        <div class="intro-x flex items-left">
                             @if($task->users->isNotEmpty())
                             @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
-                                <a href="{{ route('users.show', $user->id) }}">
+                            <div class="intro-x w-6 h-6 image-fit -mr-2">
+                                <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
                                     <img alt="{{ $user->name }} profile photo."
                                         class="rounded-full border border-white zoom-in tooltip"
                                         title="{{ $user->name }}" src="@if($user->profilePhoto()->first()) 
-                                            {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
-                                        @else 
-                                            {{ asset('dist/images/blank.png') }} 
-                                        @endif">
+                                    {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
+                                @else 
+                                    {{ asset('dist/images/blank.png') }} 
+                                @endif">
                                 </a>
-                                @endforeach
-                                @endif
                             </div>
+                            @endforeach
+                            @endif
                         </div>
                     </div>
                 </div>
