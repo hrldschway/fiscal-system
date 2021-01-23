@@ -17,7 +17,7 @@
         <div class="flex justify-between flex-col">
             <div class="flex justify-between flex-col">
                 <a href="{{ route('boards.board', $board->id) }}" class="flex justify-self-end font-semibold text-white"
-                    style="font-size: 2rem; padding: 0 10px; background-color: rgb(34, 33, 33); border-radius: 10px;">{{ $board->name }}
+                    style="font-size: 2rem; text-shadow: 2px 2px 3px #292929;">{{ $board->name }}
                     Board</a>
                 <div class="intro-x flex items-left mt-20">
                     @if($board->users->isNotEmpty())
@@ -53,7 +53,7 @@
     </div>
     <div class="w-full">
         <div class="w-full flex justify-between text-md">
-            <div class="mr-auto font-semibold text-gray-600" style="padding: 0 5px; background-color: rgb(34, 33, 33); border-radius: 5px;">Progress</div>
+            <div class="mr-auto font-semibold text-gray-600" style="padding: 0 5px; background-color: rgb(34, 33, 33); border-radius: 2px;">Progress</div>
             <div class="text-gray-800 font-bold">20%</div>
         </div>
         <div class="w-full h-2 mt-1 bg-gray-400 dark:bg-dark-1 rounded-full" style="width: 100%">
