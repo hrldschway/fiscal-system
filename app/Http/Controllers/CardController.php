@@ -97,7 +97,12 @@ class CardController extends Controller
         $task->cards()->attach($card->id);
 
         $board->cards()->attach($card->id);
+        
         $this->createHistories(['card', 'task'], $board, $task, $card);
+
+        $card->reference_number = date('Y-m-d') . '-' . $card->id;
+
+        $card->save();
 
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
