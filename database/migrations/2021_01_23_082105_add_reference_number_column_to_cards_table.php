@@ -14,7 +14,7 @@ class AddReferenceNumberColumnToCardsTable extends Migration
     public function up()
     {
         Schema::table('cards', function (Blueprint $table) {
-            $table->string('reference_number')->nullable()->after('payeeable_id');
+            $table->string('reference_number')->after('payeeable_id');
         });
     }
 
