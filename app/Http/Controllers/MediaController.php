@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Media;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Optix\Media\MediaUploader;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
@@ -25,18 +26,18 @@ class MediaController extends Controller
 
         $model = ("App\Models\\{$modelName}")::find($id);
 
-        return view('media.show', compact('route', 'id', 'model'));
+        return view('document.show', compact('route', 'id', 'model'));
     }
 
     public function attachMediaForm($route, $id)
     {
-        return view('media.attach', compact('route', 'id'));
+        return view('document.attach', compact('route', 'id'));
     }
 
-    public function attachMediaStore(Request $request, $route, $id)
+    public function attachDocumentStore(Request $request, $route, $id)
     {
         Validator::make($request->all(), [
-            'image' => ['bail', 'required', 'image']
+            'image' => ['bail', 'required', 'mimes:jpeg,png,jpg,zip,pdf,docx,doc,gif']
         ])->validate();
 
         $file = $request->file('image');
@@ -71,6 +72,12 @@ class MediaController extends Controller
         }
 
         $model = ("App\Models\\{$modelName}")::find($id);
+
+        $media = Media::find($media);
+
+        $media->deleted_at = Carbon::now();
+
+        $media->save();
 
         $model->detachMedia($media);
 

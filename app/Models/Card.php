@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Optix\Media\HasMedia;
 
 class Card extends Model
 {
-    use HasFactory;
+    use HasFactory, HasMedia;
 
     protected $fillable = [
         'payeeable_type',
@@ -53,8 +54,18 @@ class Card extends Model
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
 
+    public function images()
+    {
+        return $this->getMedia('images');
+    }
+    
     public function comments()
     {
         return $this->morphMany(Comment::class, 'commentable');
+    }
+
+    public function histories()
+    {
+        return $this->hasMany(History::class);
     }
 }
