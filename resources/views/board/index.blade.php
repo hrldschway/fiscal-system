@@ -53,8 +53,8 @@
     </div>
     <div class="w-full">
         <div class="w-full flex justify-between text-md">
-            <div class="mr-auto font-semibold text-gray-600" style="padding: 0 5px; background-color: rgb(34, 33, 33); border-radius: 2px;">Progress</div>
-            <div class="text-gray-800 font-bold">20%</div>
+            <div class="mr-auto font-semibold text-white" style="text-shadow: 1px 1px 2px #292929">Progress</div>
+            <div class="font-bold text-white" style="text-shadow: 1px 1px 2px #292929">20%</div>
         </div>
         <div class="w-full h-2 mt-1 bg-gray-400 dark:bg-dark-1 rounded-full" style="width: 100%">
             <div class="w-1/4 h-full bg-theme-1 dark:bg-theme-10 rounded-full "></div>
