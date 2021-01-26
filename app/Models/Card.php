@@ -20,7 +20,6 @@ class Card extends Model
         'responsibility_center_id',
         'remarks',
         'amount',
-        'state'
 
     ];
 
