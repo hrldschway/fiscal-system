@@ -102,7 +102,7 @@ class CardController extends Controller
         
         $this->createHistories(['card', 'task'], $board, $task, $card);
 
-        $card->reference_number = date('Y-m-d') . '-' . $card->id;
+        $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
 
         $card->save();
 
