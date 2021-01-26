@@ -136,6 +136,7 @@ Route::middleware('auth')->group(function () {
         Route::get('cards/state/{state}', [CardController::class, 'index'])->name('index');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/timeline', [CardController::class, 'timeline'])->name('timeline');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
