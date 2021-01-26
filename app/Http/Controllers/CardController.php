@@ -179,4 +179,11 @@ class CardController extends Controller
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The comment was added to obligation request.');
     }
+
+    public function timeline(Board $board, Task $task, Card $card, History $history) 
+    {
+        $tasks = Task::all();
+
+        return view('card.timeline', [$board, $task, $card, $history], compact('board', 'tasks', 'card', 'history'));
+    }
 }
