@@ -92,12 +92,19 @@ class CardController extends Controller
 
         $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
 
+        $card->reference_number = date('Y-m-d') . '-';
+
         $card->save();
 
         $task->cards()->attach($card->id);
 
         $board->cards()->attach($card->id);
+        
         $this->createHistories(['card', 'task'], $board, $task, $card);
+
+        $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
+
+        $card->save();
 
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
