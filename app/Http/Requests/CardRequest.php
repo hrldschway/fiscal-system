@@ -34,11 +34,6 @@ class CardRequest extends FormRequest
             'account_code_id' => ['bail', 'required', 'exists:account_codes,id'],
             'remarks' => ['bail', 'nullable'],
             'amount' => ['bail', 'required', 'numeric'],
-            'state' => [
-                'bail',
-                'required',
-                new EnumValue(CardState::class)
-            ]
         ];
     }
 }
