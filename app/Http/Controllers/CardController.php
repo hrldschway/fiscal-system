@@ -7,6 +7,7 @@ use App\Http\Requests\CardRequest;
 use App\Models\AccountCode;
 use App\Models\Board;
 use App\Models\Card;
+use App\Models\Checklist;
 use App\Models\Comment;
 use App\Models\Creditor;
 use App\Models\Employee;
@@ -180,10 +181,10 @@ class CardController extends Controller
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The comment was added to obligation request.');
     }
 
-    public function timeline(Board $board, Task $task, Card $card, History $history) 
+    public function timeline(Board $board, Task $task, Card $card, History $history, Checklist $checklist) 
     {
         $tasks = Task::all();
 
-        return view('card.timeline', [$board, $task, $card, $history], compact('board', 'tasks', 'card', 'history'));
+        return view('card.timeline', [$board, $task, $card, $history, $checklist], compact('board', 'tasks', 'card', 'history', 'checklist'));
     }
 }
