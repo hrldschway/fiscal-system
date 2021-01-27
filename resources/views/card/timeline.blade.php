@@ -14,7 +14,7 @@
     <ul class="list-none m-0 p-0">   
         @foreach($card->tasks as $task)
             <li class="mb-8">
-                    <div class="flex items-center mb-1">
+                    <div class="flex items-center mb-5">
                         <div class="bg-gray-500 rounded-full h-8 w-8"></div>
                         <div class="flex flex-col">
                             <div class="flex-1 ml-4 font-medium">{{ date('F j, Y H:iA', strtotime($board->created_at)) }}</div>
@@ -23,6 +23,17 @@
                             <div class="flex-1 ml-4">Last Date Moved: <span class="font-medium">{{ date('F j, Y H:iA', strtotime($task->pivot->updated_at)) }}</span></div>
                         </div>
                     </div>
+
+                    <div class="flex items-center mb-5">
+                    <div class="bg-gray-500 rounded-full h-8 w-8"></div>
+                    <div class="flex flex-col">
+                        <div class="flex-1 ml-4 font-medium">Checklists</div>
+                        @foreach($task->checklists as $checklist)
+                            <div class="flex-1 ml-4"> {{ $checklist->name }} </div>
+                        @endforeach
+                    </div>
+                    </div>
+      
 
                     {{-- @foreach($card->histories()->orderBy('id', 'ASC')->get() as $history)
                     <div class=" px-5 py-3 ml-5 flex-1 ">
