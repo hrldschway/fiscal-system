@@ -1,7 +1,7 @@
- <!-- BEGIN: Form Layout -->
- <div class="intro-y box p-5">
-     <!-- Payee -->
-   <div class="mt-3">
+<!-- BEGIN: Form Layout -->
+<div class="intro-y box p-5">
+    <!-- Payee -->
+    <div class="mt-3">
     <label class="text-small text-gray-700">Payee</label>
         <div class="mt-2">
             <select data-placeholder="Select payee..." id="payeeable" name="payeeable" class="tail-select w-full @error('payeeable') is-invalid @enderror" value="{{ old('payeeable', $card->payeeable ?? null) }}">
@@ -20,10 +20,10 @@
     @error('account_code_id')
         <div style="color: red;">{{ $message }}</div>
     @enderror
-<!-- Payee -->
+    <!-- Payee -->
 
     <!-- Office -->
-    <div>
+    <div class="mt-3">
         <label class="text-small text-gray-700">Office</label>
 
         <input id="office" type="text" class="input w-full border mt-2 @error('office') is-invalid @enderror" name="office" value="{{ old('office', $card->office ?? null) }}" placeholder="Enter office..." autofocus>
@@ -35,7 +35,7 @@
     <!-- Office -->
 
     <!-- Address -->
-    <div>
+    <div class="mt-3">
         <label class="text-small text-gray-700">Address</label>
 
         <input id="address" type="text" class="input w-full border mt-2 @error('address') is-invalid @enderror" name="address" value="{{ old('address', $card->address ?? null) }}" placeholder="Enter address..." autofocus>
@@ -46,26 +46,43 @@
     @enderror
     <!-- Address -->
 
-    <!-- Function Program Project -->
-   <div class="mt-3">
-       <label class="text-small text-gray-700">Function Program Project</label>
-       
-       <div class="col-md-6">
-           <select id="function_program_project_id" class="input w-full border mt-2" name="function_program_project_id" class="tail-select w-full @error ('function_program_project_id') @enderror" value="{{ old('function_program_project_id', $card ?? null) }}">
-               @foreach ($functionProgramProjects as $functionProgramProject)
-                   <option value="{{ $functionProgramProject->id }}" {{ isset($card) && $card->function_program_project_id == $functionProgramProject->id ? 'selected' : null }}>{{ ucwords($functionProgramProject->name) }}</option>
-               @endforeach
-           </select>
-   
-           @error('function_program_project_id')
-               <div style="color: red;">{{ $message }}</div>
-           @enderror
-       </div>
-   </div>
-   <!-- Function Program Project --> 
+    <!-- Responsibility Center -->
+    <div class="mt-3">
+        <label class="text-small text-gray-700">Responsibility Center</label>
+        <div class="mt-2">
+            <select data-placeholder="Select grade" id="responsibility_center_id" name="responsibility_center_id"
+                class="tail-select w-full @error('responsibility_center_id') is-invalid @enderror">
+                @foreach ($responsibilityCenters as $responsibilityCenter)
+                    <option value="{{ $responsibilityCenter->id }}" 
+                        {{ (isset($card) && $card->responsibilityCenter_id == $responsibilityCenter->id ? 'selected' : null) }}>
+                        {{ ucwords($responsibilityCenter->code) }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    <!-- Responsibility Center -->
 
-   <!-- Account Code -->
-   <div class="mt-3">
+    <!-- Function Program Project -->
+    <div class="mt-3">
+        <label class="text-small text-gray-700">Function Program Project</label>
+
+        <div class="mt-2">
+            <select id="function_program_project_id" name="function_program_project_id" class="tail-select w-full @error ('function_program_project_id') @enderror" value="{{ old('function_program_project_id', $card ?? null) }}">
+                @foreach ($functionProgramProjects as $functionProgramProject)
+                    <option value="{{ $functionProgramProject->id }}" {{ isset($card) && $card->function_program_project_id == $functionProgramProject->id ? 'selected' : null }}>{{ ucwords($functionProgramProject->name) }}</option>
+                @endforeach
+            </select>
+    
+            @error('function_program_project_id')
+                <div style="color: red;">{{ $message }}</div>
+            @enderror
+        </div>
+    </div>
+    <!-- Function Program Project --> 
+
+    <!-- Account Code -->
+    <div class="mt-3">
         <label class="text-small text-gray-700">Account Code</label>
             <div class="mt-2">
                 <select data-placeholder="Select Account Code" id="account_code_id" name="account_code_id" class="tail-select w-full @error ('account_code_id') is-invalid @enderror" value="{{ old('account_code_id', $card ?? null) }}">
@@ -86,6 +103,18 @@
         @enderror
     <!-- Account Code -->
 
+    <!-- Amount -->
+    <div class="mt-3">
+        <label class="text-small text-gray-700">Amount</label>
+
+        <input id="amount" type="text" class="input w-full border mt-2 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
+    </div>
+
+    @error('amount')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+    <!-- Amount -->
+
     <!-- Remarks -->
     <div class="mt-3">
         <label for="remarks" class="text-small text-gray-700">Remarks:</label>
@@ -101,35 +130,5 @@
         </div>
     </div>
     <!-- Remarks -->
-
-    <!-- Amount -->
-    <div>
-        <label class="text-small text-gray-700">Amount</label>
-
-        <input id="amount" type="text" class="input w-full border mt-2 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
-    </div>
-
-    @error('amount')
-        <div style="color: red;">{{ $message }}</div>
-    @enderror
-    <!-- Amount -->
-
-    <!-- State -->
-    <div class="mt-3">
-        <label class="text-small text-gray-700">State</label>
-        
-        <div class="col-md-6">
-            <select id="state" class="input w-full border mt-2" name="state">
-                @foreach ($cardStates as $cardState)
-                    <option value="{{ $cardState }}" {{ isset($card) && $card->state == $cardState ? 'selected' : null }}>{{ ucwords($cardState) }}</option>
-                @endforeach
-            </select>
-    
-            @error('state')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-    </div>
-    <!-- State -->
 </div>
 <!-- END: Form Layout -->

@@ -18,14 +18,24 @@ class Task extends Model
     {
         return $this->belongsTo(Board::class);
     }
+    
+    public function cards()
+    {
+        return $this->belongsToMany(Card::class)->withTimestamps();
+    }
+    
+    public function checklists()
+    {
+        return $this->hasMany(Checklist::class);
+    }
+
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
 
     public function users()
     {
         return $this->belongsToMany(User::class)->withTimestamps();
-    }
-
-    public function checklists()
-    {
-        return $this->hasMany(Checklist::class);
     }
 }

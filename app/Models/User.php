@@ -159,4 +159,14 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Task::class)->withTimestamps();
     }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
 }

@@ -22,68 +22,11 @@ class SideMenu
                 'title' => 'Dashboard'
             ],
 
-            'budget' => [
-                'icon' => 'inbox',
+            'boards' => [
+                'icon' => 'archive',
+                'route_name' => 'boards.index',
                 'params' => [],
-                'title' => 'Budget',
-                'sub_menu' => [
-
-                    'board' => [
-                        'icon' => '',
-                        'route_name' => 'boards.budget',
-                        'params' => [],
-                        'title' => 'Budget Board'
-                    ],
-
-                    'obligation-request' => [
-                        'icon' => '',
-                        'route_name' => 'obligationRequests.index',
-                        'params' => [],
-                        'title' => 'Obligation Request'
-                    ],
-                ],
-            ],
-
-            'accounting' => [
-                'icon' => 'inbox',
-                'params' => [],
-                'title' => 'Accounting',
-                'sub_menu' => [
-                    'accounting' => [
-                        'icon' => '',
-                        'route_name' => 'boards.accounting',
-                        'params' => [],
-                        'title' => 'Accounting Board'
-                    ],
-                ],
-            ],
-
-            'treasury' => [
-                'icon' => 'inbox',
-                'params' => [],
-                'title' => 'Treasury',
-                'sub_menu' => [
-                    'treasurer' => [
-                        'icon' => '',
-                        'route_name' => 'boards.treasury',
-                        'params' => [],
-                        'title' => 'Treasury Board'
-                    ],
-                ],
-            ],
-
-            'mayorsOffice' => [
-                'icon' => 'inbox',
-                'params' => [],
-                'title' => "Mayor's Office",
-                'sub_menu' => [
-                    'mayorsOffice' => [
-                        'icon' => '',
-                        'route_name' => 'boards.mayorsOffice',
-                        'params' => [],
-                        'title' => "Mayor's Office"
-                    ],
-                ],
+                'title' => 'Boards'
             ],
 
             'administrator' => [
@@ -138,9 +81,16 @@ class SideMenu
                 'title' => 'Responsibility Center'
             ],
 
+            'obligation-request' => [
+                'icon' => 'inbox',
+                'route_name' => 'cards.index',
+                'params' => ['state' => 'All'],
+                'title' => 'Obligation Request'
+            ],
+
             'obligation-request search' => [
                 'icon' => 'inbox',
-                'route_name' => 'obligationRequests.public',
+                'route_name' => 'cards.public',
                 'params' => [],
                 'title' => 'Obligation Request Search'
             ],

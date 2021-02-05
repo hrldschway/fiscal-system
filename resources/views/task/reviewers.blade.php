@@ -5,9 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="{{ route('boards.treasury') }}" class="breadcrumb__label">Treasury Board</a>
+    <a href="{{ route('boards.board', $board->id) }}" class="breadcrumb_label breadcrumb--active">{{ $board->name }} Board</a>
     <i data-feather="chevron-right" class="breadcrumb__icon"></i>
-    <span class="breadcrumb--active">Reviewers</span>
+    <span class="breadcrumb">Reviewers</span>
 @endsection
 
 @section('subcontent')
@@ -16,7 +16,7 @@
         <h2 class="font-medium text-base mr-auto">Reviewers</h2>
     </div>
     <div class="p-5">
-        <form method="POST" action="{{ route('tasks.attachUserStore', [$task->id]) }}">
+        <form method="POST" action="{{ route('tasks.attachUserStore', [$board->id, $task->id]) }}">
             @csrf
             @foreach($reviewers as $reviewer)
                 <div class="relative flex items-center mb-5">

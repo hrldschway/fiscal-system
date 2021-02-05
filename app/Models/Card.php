@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Optix\Media\HasMedia;
 
 class Card extends Model
 {
-    use HasFactory;
+    use HasFactory, HasMedia;
 
     protected $fillable = [
         'payeeable_type',
@@ -16,9 +17,10 @@ class Card extends Model
         'address',
         'function_program_project_id',
         'account_code_id',
+        'responsibility_center_id',
         'remarks',
         'amount',
-        'state'
+
     ];
 
     public function payeeable()
@@ -31,8 +33,43 @@ class Card extends Model
         return $this->belongsTo(AccountCode::class);
     }
 
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
+    }
+
     public function functionProgramProject()
     {
         return $this->belongsTo(FunctionProgramProject::class);
+    }
+
+    public function tasks()
+    {
+        return $this->belongsToMany(Task::class)->withTimestamps();
+    }
+
+    public function checklists()
+    {
+        return $this->belongsToMany(Checklist::class)->withTimestamps();
+    }
+
+    public function images()
+    {
+        return $this->getMedia('images');
+    }
+    
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'commentable');
+    }
+
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
+    }
+    
+    public function histories()
+    {
+        return $this->hasMany(History::class);
     }
 }

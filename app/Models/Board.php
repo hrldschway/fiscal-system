@@ -14,6 +14,11 @@ class Board extends Model
         'department'
     ];
     
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class)->withTimestamps();
@@ -22,5 +27,10 @@ class Board extends Model
     public function tasks()
     {
         return $this->hasMany(Task::class);
+    }
+
+    public function cards()
+    {
+        return $this->belongsToMany(Card::class)->withTimestamps();
     }
 }

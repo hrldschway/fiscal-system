@@ -4,109 +4,61 @@ namespace App\Http\Controllers;
 
 use App\Enums\Department;
 use App\Models\Board;
-use App\Models\Card;
+use App\Models\User;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class BoardController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $boards = $request->user()->boards;
+
+        $assignedCards = [];
+        $progress = [];
+
+        foreach($boards as $board) {
+            $cardsCount = 0;
+            $totalChecklists = 0;
+            $totalCheckedChecklist = 0;
+            foreach($board->tasks as $task) {
+                $cardsCount += $task->cards->count();
+                $totalChecklists += $task->checklists->count();
+                foreach($task->checklists as $checklist) {
+                    $totalCheckedChecklist += $checklist->cards->count();
+                }
+            }
+            $assignedCards[$board->name] = $cardsCount;
+            $totalCardsChecklists = $cardsCount * $totalChecklists;
+            if($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
+                $progress[$board->name] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
+            } else {
+                $progress[$board->name] = 0;
+            }
+        }
+        // dd($progress);
+
+        return view('board.index', compact('assignedCards', 'boards', 'progress'));
     }
 
-    // public function budget()
-    // {
-    //     return view('budget.index');
-    // }
-
-    // public function accounting()
-    // {
-    //     return view('accounting.index');
-    // }
-
-    // public function treasury()
-    // {
-    //     return view('treasury.index');
-    // }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function board(Board $board)
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Board  $board
-     * @return \Illuminate\Http\Response
-     */
-    public function show($department)
-    {
-        $tasks = Task::whereHas('board', function ($query) use ($department) {
-            $query->where('department', DEPARTMENT::{Str::upper(Str::snake($department))}());   
+        $tasks = Task::whereHas('board', function ($query) use ($board) {
+            $query->where('id', $board->id);   
         })->get();
 
-        $board = Board::where('name', DEPARTMENT::{Str::upper(Str::snake($department))}())->first();
-        
-        $cards = Card::all();
-        
-        return view(strtolower($department) . '.index', compact('tasks', 'board', 'cards', 'department'));
+        return view('board.board', compact('tasks', 'board'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Board  $board
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Board $board)
+    public function boardUser(Request $request, Board $board)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Board  $board
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Board $board)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Board  $board
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Board $board)
-    {
-        //
+        foreach ($request->users as $key => $value) {
+            if ($value == 1 && $board->users()->where('user_id', $key)->doesntExist()) {
+                $board->users()->attach([$key]);
+            } elseif ($value == 0) {
+                $board->users()->detach([$key]);
+            }
+        }
     }
 }
