@@ -93,18 +93,10 @@
                     <td>
                         @if ($card->state == 'Approved')
                             {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) }}
-                            @if (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) == 1) ? "day":"days" }}
                         @else
                             {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            @if (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day":"days" }}
                         @endif
                     </td>
                 </tr>
@@ -113,11 +105,7 @@
                     <td>
                         @foreach ($card->boards as $board)
                             {{ Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            @if (Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day":"days" }}
                         @endforeach
                     </td>
                 </tr>
@@ -126,11 +114,7 @@
                     <td>
                         @foreach ($card->tasks as $task)
                             {{ Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            @if (Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day" : "days" }}
                         @endforeach
                     </td>
                 </tr>
@@ -159,19 +143,15 @@
             @endforeach
         </div>
     </div>
-
-   
-    
-    
 </div>
 
 <div class="grid grid-cols-12 gap-6">
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
         <div class="intro-y mr-5">
-                <div class="pos__tabs nav-tabs justify-center flex">
-                    <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
-                    <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
-                </div>
+            <div class="pos__tabs nav-tabs justify-center flex">
+                <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
+                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
+            </div>
         </div>
         <div class="tab-content">
             <div class="tab-content__pane active" id="comment">
@@ -183,7 +163,4 @@
         </div>
     </div>
 </div>
-
-
-
 @endsection
