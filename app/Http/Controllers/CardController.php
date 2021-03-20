@@ -126,6 +126,10 @@ class CardController extends Controller
 
     public function moveToTask(Task $task, Card $card)
     {
+        if ($card->state == 'Suspended') {
+            return response()->json(["status" => "error"]);
+        }
+
         $board = $task->board;
         $card->tasks()->detach();
         $task->cards()->attach($card);

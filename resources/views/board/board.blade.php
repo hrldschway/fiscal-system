@@ -76,8 +76,10 @@
                 <div class="text-sm pt-2 connectedSortable task-list" data-task-id="{{ $task->id }}"
                     style="min-height:300px; overflow-y:auto; height: 600px;">
                     @foreach ($task->cards as $card)
-                    <div class="p-2 card" id="card-{{ $card->id }}" data-card-id="{{ $card->id }}"
-                        data-url="{{ route('cards.moveToTask', [$task->id, $card->id]) }}">
+                    <div class="p-2 card" id="card-{{ $card->id }}" 
+                        data-card-id="{{ $card->id }}"
+                        data-url="{{ route('cards.moveToTask', [$task->id, $card->id]) }}"
+                        data-state="{{ $card->state }}">
                         <div class="col-span-12 md:col-span-6 lg:col-span-4 ">
                             <div class="col-span-12 md:col-span-6 xl:col-span-4 box">
                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 py-3">
@@ -144,26 +146,17 @@
             }
         });
 
-
-        $(".task-list").sortable({
+        $(".connectedSortable").sortable({
             connectWith: ".connectedSortable",
-        });
-
-        $(".task-list").droppable({
-            accept: ".card",
-            drop: function (e, ui) {
-                var dropped = ui.draggable;
-                var __this = $(this);
-                console.log('card-id', dropped.data('card-id'));
-                console.log('task-id', __this.data('task-id'));
-
-                __this.append(dropped.clone().removeAttr('style').removeClass("item").addClass(
-                    "item-container").data('task-id', __this.data('task-id')));
-                dropped.remove();
+            stop: function (event, ui) {
+                var __this = ui.item;
+                if (__this.data('state') === "Suspended") {
+                    return false;
+                }
 
                 $.ajax({
                     type: "POST",
-                    url: "/tasks/" + __this.data('task-id') + "/cards/" + dropped.data(
+                    url: "/tasks/" + __this.parents('.task-list').data('task-id') + "/cards/" + __this.data(
                         'card-id') + "/move-to-task",
                     data: [],
                     dataType: 'json',
@@ -174,9 +167,10 @@
                         console.log(data);
                     }
                 });
-
-            }
+            },
+            
         });
+
     });
 
 </script>

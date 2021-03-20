@@ -23,4 +23,11 @@ class Checklist extends Model
     {
         return $this->belongsToMany(Card::class)->withTimestamps();
     }
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class)
+                    ->using(ChecklistUser::class)
+                    ->withTimestamps();
+    }
 }
