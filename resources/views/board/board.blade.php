@@ -41,12 +41,11 @@
                                         </a>
                                         <a href="{{ route('tasks.reviewers', [$board->id, $task->id]) }}"
                                             class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
-                                            <i data-feather="user" class="w-4 h-4 mr-2"></i>Reviewers
+                                            <i data-feather="user" class="w-4 h-4 mr-2"></i> Reviewers
                                         </a>
                                         <a href="{{ route('tasks.checklist', [$board, $task]) }}"
                                             class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
-                                            <i data-feather="check-square" class="w-4 h-4 mr-2"></i>Acceptance Criteria
-                                            List
+                                            <i data-feather="check-square" class="w-4 h-4 mr-2"></i> Checklist
                                         </a>
                                     </div>
                                 </div>

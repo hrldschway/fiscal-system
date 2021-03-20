@@ -17,6 +17,7 @@ use App\Models\ResponsibilityCenter;
 use App\Traits\Historable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use App\Enums\Department;
 
 class CardController extends Controller
 {
@@ -184,8 +185,9 @@ class CardController extends Controller
         $card->state = CardState::APPROVED();
         $card->save();
         
-        // Todo: add to history
-        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+        $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+
+        $this->createHistories(['card', 'task'], $board, $task, $card);
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as Approved.');
     }
@@ -203,12 +205,31 @@ class CardController extends Controller
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
-        // $card->state = CardState::APPROVED();
-        // $card->save();
+        // Todo: redirect to success message
 
-        // Todo: add to history
-        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+        switch($board->name) {
+            case Department::BUDGET:
+                $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
+                break;
+            case Department::ACCOUNTING:
+                $nextBoard = Board::where('name', Department::TREASURY)->first();
+                break;
+            case Department::TREASURY:
+                $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
+                break;
+        }
 
+        if ($board->name !== Department::MAYORS_OFFICE) {
+            $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+
+            $nextTask = $nextBoard->tasks()->first();
+            $nextTask->cards()->attach($card->id);
+
+            $nextBoard->cards()->attach($card->id);
+
+            $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
+        }
+        
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully sent to Next Board.');
     }
 

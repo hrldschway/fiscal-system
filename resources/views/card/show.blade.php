@@ -34,33 +34,46 @@
             </div>
         </div>
         <div class="dropdown ml-3">
-            <a href="javascript:;" class="dropdown-toggle w-5 h-5 text-gray-500 dark:text-gray-300">
-                <i data-feather="settings" class="w-4 h-4"></i>
-            </a>
-            {{-- Todo: move to scss --}}
-            <div class="dropdown-box" style="width: 250px">
-                <div class="dropdown-box__content box dark:bg-dark-2 p-2">
-                    @if ($card->state !== "Suspended")
-                        <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
-                        </a>
-                    @endif
-                    @if ($card->state !== "Approved")
-                        <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
-                        </a>
-                    @endif
-                    @if ($card->state !== "In Progress")
-                        <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
-                        </a>
-                    @endif
-                    
-                    <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                        <i data-feather="mail" class="w-4 h-4 mr-2"></i> Send to Accounting Board
-                    </a>
+            @if ($card->state !== "Approved")
+                <a href="javascript:;" class="dropdown-toggle w-5 h-5 text-gray-500 dark:text-gray-300">
+                    <i data-feather="settings" class="w-4 h-4"></i>
+                </a>
+                {{-- Todo: move to scss --}}
+                <div class="dropdown-box" style="width: 250px">
+                    <div class="dropdown-box__content box dark:bg-dark-2 p-2">
+                        @if ($card->state !== "Suspended")
+                            <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
+                            </a>
+                        @endif
+                        @if ($card->state !== "In Progress")
+                            <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
+                            </a>
+                        @endif
+                        
+                        @if ($board->tasks->last()->id == $task->id && $board->name != "Mayors Office")
+                            <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
+
+                                @if ($board->name == "Budget")
+                                    Send to Accounting Board
+                                @elseif ($board->name == "Accounting")
+                                    Send to Treasury Board
+                                @elseif ($board->name == "Treasury")
+                                    Send to Mayor's Office
+                                @endif
+                            </a>
+                        @endif
+
+                        @if ($card->state !== "Approved" && $board->name == "Mayors Office")
+                            <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
+                            </a>
+                        @endif
+                    </div>
                 </div>
-            </div>
+            @endif
         </div>
     </div>
     <div class="p-5">
