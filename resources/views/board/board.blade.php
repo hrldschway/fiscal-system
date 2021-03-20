@@ -69,7 +69,7 @@
                 </div>
                 <div class="text-sm pt-2 connectedSortable task-list" data-task-id="{{ $task->id }}" style="min-height:300px; overflow-y:auto; height: 600px;">
                     @foreach ($task->cards as $card)
-                    <div class="p-2 card" id="card-{{ $card->id }}"  data-card-id="{{ $card->id }}" data-url="{{ route('cards.moveToTask', [$task->id, $card->id]) }}" data-state="{{ $card->state }}" data-checklist="{{ $card->isChecklistCompleted($task) ? "YES" : "NO" }}">
+                    <div class="p-2 card" id="card-{{ $card->id }}" data-board-id="{{ $board->id }}" data-card-id="{{ $card->id }}" data-state="{{ $card->state }}" data-checklist="{{ $card->isChecklistCompleted($task) ? "YES" : "NO" }}">
                         <div class="col-span-12 md:col-span-6 lg:col-span-4 ">
                             <div class="col-span-12 md:col-span-6 xl:col-span-4 box">
                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 py-3">
@@ -84,7 +84,7 @@
                                         </div>
                                         {{-- Todo: proper aging --}}
                                         {{-- @foreach ($card->boards as $board) --}}
-                                            <span>Age: {{ Carbon\Carbon::parse($card->boards->where('id', 2)->first()->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span>
+                                            {{-- <span>Age: {{ Carbon\Carbon::parse($card->boards->where('id', 2)->first()->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span> --}}
                                         {{-- @endforeach --}}
                                     </div>
                                 </div>
@@ -131,20 +131,20 @@
                 fromTask = ui.item.parents('.task-list').data('task-id');
             },
             stop: function (event, ui) {
-                var __this = ui.item;
+                var __card = ui.item;
                 
-                if (__this.data('state') === "Suspended" || __this.data('checklist') === "NO") {
+                if (__card.data('state') === "Suspended" || __card.data('checklist') === "NO") {
                     alert("You can't move this card because either this card is suspended or checklist is incomplete.");
                     return false;
                 }
 
                 $.ajax({
                     type: "POST",
-                    url: "/tasks/" + __this.parents('.task-list').data('task-id') + "/cards/" + __this.data('card-id') + "/move-to-task",
+                    url: "/tasks/" + __card.parents('.task-list').data('task-id') + "/cards/" + __card.data('card-id') + "/move-to-task",
                     data: [],
                     dataType: 'json',
                     success: function (data) {
-                        console.log(data)
+                        
                     },
                     error: function (data) {
                         console.log(data);
@@ -154,36 +154,9 @@
             
         });
 
-        // Reference
-        // $(".task-list").droppable({
-        //     accept: ".card",
-        //     drop: function (e, ui) {
-        //         var dropped = ui.draggable;
-        //         var __this = $(this);
-        //         console.log('card-id', dropped.data('card-id'));
-        //         console.log('task-id', __this.data('task-id'));
-
-        //         __this.append(dropped.clone().removeAttr('style').removeClass("item").addClass(
-        //             "item-container").data('task-id', __this.data('task-id')));
-        //         dropped.remove();
-
-        //         $.ajax({
-        //             type: "POST",
-        //             url: "/tasks/" + __this.data('task-id') + "/cards/" + dropped.data(
-        //                 'card-id') + "/move-to-task",
-        //             data: [],
-        //             dataType: 'json',
-        //             success: function (data) {
-        //                 console.log(data)
-        //             },
-        //             error: function (data) {
-        //                 console.log(data);
-        //             }
-        //         });
-
-        //     }
-        // });
-
+        $(document).on('click', '.card', function(){
+            window.location = "/boards/"+$(this).data('board-id')+"/tasks/"+$(this).parents('.task-list').data('task-id')+"/cards/"+$(this).data('card-id');
+        });
     });
 
 </script>
