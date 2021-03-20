@@ -34,33 +34,46 @@
             </div>
         </div>
         <div class="dropdown ml-3">
-            <a href="javascript:;" class="dropdown-toggle w-5 h-5 text-gray-500 dark:text-gray-300">
-                <i data-feather="settings" class="w-4 h-4"></i>
-            </a>
-            {{-- Todo: move to scss --}}
-            <div class="dropdown-box" style="width: 250px">
-                <div class="dropdown-box__content box dark:bg-dark-2 p-2">
-                    @if ($card->state !== "Suspended")
-                        <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
-                        </a>
-                    @endif
-                    @if ($card->state !== "Approved")
-                        <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
-                        </a>
-                    @endif
-                    @if ($card->state !== "In Progress")
-                        <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
-                        </a>
-                    @endif
-                    
-                    <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                        <i data-feather="mail" class="w-4 h-4 mr-2"></i> Send to Accounting Board
-                    </a>
+            @if ($card->state !== "Approved")
+                <a href="javascript:;" class="dropdown-toggle w-5 h-5 text-gray-500 dark:text-gray-300">
+                    <i data-feather="settings" class="w-4 h-4"></i>
+                </a>
+                {{-- Todo: move to scss --}}
+                <div class="dropdown-box" style="width: 250px">
+                    <div class="dropdown-box__content box dark:bg-dark-2 p-2">
+                        @if ($card->state !== "Suspended")
+                            <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
+                            </a>
+                        @endif
+                        @if ($card->state !== "In Progress")
+                            <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
+                            </a>
+                        @endif
+                        
+                        @if ($board->tasks->last()->id == $task->id && $board->name != "Mayors Office")
+                            <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
+
+                                @if ($board->name == "Budget")
+                                    Send to Accounting Board
+                                @elseif ($board->name == "Accounting")
+                                    Send to Treasury Board
+                                @elseif ($board->name == "Treasury")
+                                    Send to Mayor's Office
+                                @endif
+                            </a>
+                        @endif
+
+                        @if ($card->state !== "Approved" && $board->name == "Mayors Office")
+                            <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
+                            </a>
+                        @endif
+                    </div>
                 </div>
-            </div>
+            @endif
         </div>
     </div>
     <div class="p-5">
@@ -93,18 +106,10 @@
                     <td>
                         @if ($card->state == 'Approved')
                             {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) }}
-                            @if (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) == 1) ? "day":"days" }}
                         @else
                             {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            @if (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day":"days" }}
                         @endif
                     </td>
                 </tr>
@@ -113,11 +118,7 @@
                     <td>
                         @foreach ($card->boards as $board)
                             {{ Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            @if (Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day":"days" }}
                         @endforeach
                     </td>
                 </tr>
@@ -126,27 +127,22 @@
                     <td>
                         @foreach ($card->tasks as $task)
                             {{ Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            @if (Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1)
-                                day
-                            @else
-                                days 
-                            @endif
+                            {{ (Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day" : "days" }}
                         @endforeach
                     </td>
                 </tr>
             </tbody>
         </table>
-
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
-        <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900">Checklist</div>
+        <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
     </div>
+    <div class="clearfix"></div>
     <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
-        <div class="clearfix">
-            <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
-        </div>
+        <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
     </div>
+
     <div class="flex items-center px-5 py-3 border-t border-gray-200 dark:border-dark-5">
         <div class="intro-x flex mr-3">
             @foreach ($task->users as $user)
@@ -159,19 +155,15 @@
             @endforeach
         </div>
     </div>
-
-   
-    
-    
 </div>
 
 <div class="grid grid-cols-12 gap-6">
     <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
         <div class="intro-y mr-5">
-                <div class="pos__tabs nav-tabs justify-center flex">
-                    <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
-                    <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
-                </div>
+            <div class="pos__tabs nav-tabs justify-center flex">
+                <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
+                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
+            </div>
         </div>
         <div class="tab-content">
             <div class="tab-content__pane active" id="comment">
@@ -183,7 +175,4 @@
         </div>
     </div>
 </div>
-
-
-
 @endsection

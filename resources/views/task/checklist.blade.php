@@ -17,14 +17,6 @@
             <a href=" {{ route('checklists.create', [$board, $task->id]) }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Checklist</button>
             </a>
-            <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
-                <button class="button box flex items-center text-gray-700 dark:text-gray-300">
-                    <i data-feather="file-text" class="hidden sm:block w-4 h-4 mr-2"></i> Export to Excel
-                </button>
-                <button class="ml-3 button box flex items-center text-gray-700 dark:text-gray-300">
-                    <i data-feather="file-text" class="hidden sm:block w-4 h-4 mr-2"></i> Export to PDF
-                </button>
-            </div>
         </div>
         <!-- BEGIN: Weekly Top Products -->
         <div class="col-span-12 mt-6">
@@ -33,7 +25,7 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-left whitespace-no-wrap">Acceptance Criteria</th>
+                            <th class="text-left whitespace-no-wrap">Checklist</th>
                             <th class="text-center whitespace-no-wrap text-right">Action</th>
                         </tr>
                     </thead>

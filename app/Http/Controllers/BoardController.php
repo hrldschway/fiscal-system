@@ -37,8 +37,6 @@ class BoardController extends Controller
                 $progress[$board->name] = 0;
             }
         }
-        // dd($progress);
-
         return view('board.index', compact('assignedCards', 'boards', 'progress'));
     }
 
