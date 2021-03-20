@@ -148,6 +148,11 @@
 
         $(".connectedSortable").sortable({
             connectWith: ".connectedSortable",
+            change: function (event, ui) {
+                var __this = ui.item;
+                $(".overflow-x-scroll").scrollLeft( $(".overflow-x-scroll").width() -  __this.offset().left);
+                // todo: scroll to left or right
+            },
             stop: function (event, ui) {
                 var __this = ui.item;
                 if (__this.data('state') === "Suspended") {
