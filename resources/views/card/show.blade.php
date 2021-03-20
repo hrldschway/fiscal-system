@@ -14,19 +14,7 @@
 
 @section('subcontent')
 
-<div class="intro-y flex items-center h-10">
-    @if($card->state == App\Enums\CardState::INPROGRESS())
-        <div class="ml-auto mr-5 flex">
-            @if($card->state != App\Enums\CardState::SUSPENDED() && $card->state != App\Enums\CardState::APPROVED())
-                <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex button bg-theme-6 text-white dark:text-theme-10">
-                    <i data-feather="x-circle" class="w-5 h-5 mr-2"></i> Suspend
-                </a>
-            @endif
-        </div>
-    @endif
-</div>
-
-<div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box">
+<div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mt-5">
     <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
         <div class="w-10 h-10 flex-none image-fit">
             <img class="rounded-full" src="{{ asset('dist/images/profile-1.jpg') }}">
@@ -47,21 +35,28 @@
         </div>
         <div class="dropdown ml-3">
             <a href="javascript:;" class="dropdown-toggle w-5 h-5 text-gray-500 dark:text-gray-300">
-                <i data-feather="more-vertical" class="w-4 h-4"></i>
+                <i data-feather="settings" class="w-4 h-4"></i>
             </a>
             {{-- Todo: move to scss --}}
             <div class="dropdown-box" style="width: 250px">
                 <div class="dropdown-box__content box dark:bg-dark-2 p-2">
-                    <a href="" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                        <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
-                    </a>
-                    <a href="" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                        <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
-                    </a>
-                    <a href="" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                        <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
-                    </a>
-                    <a href="" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                    @if ($card->state !== "Suspended")
+                        <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                            <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
+                        </a>
+                    @endif
+                    @if ($card->state !== "Approved")
+                        <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                            <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
+                        </a>
+                    @endif
+                    @if ($card->state !== "In Progress")
+                        <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                            <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
+                        </a>
+                    @endif
+                    
+                    <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                         <i data-feather="mail" class="w-4 h-4 mr-2"></i> Send to Accounting Board
                     </a>
                 </div>
@@ -165,30 +160,29 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-12 gap-6">
-        <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
-            <div class="intro-y mr-5">
-                <div class="box p-2">
-                    <div class="pos__tabs nav-tabs justify-center flex">
-                        <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
-                        <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
-                    </div>
-                </div>
-            </div>
-            <div class="tab-content">
-                <div class="tab-content__pane active" id="comment">
-                    @include('card.comment')
-                </div>
-                <div class="tab-content__pane" id="history">
-                    @include('card.history')
-                </div>
-            </div>
-        </div>
-    </div>
+   
     
     
 </div>
 
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
+        <div class="intro-y mr-5">
+                <div class="pos__tabs nav-tabs justify-center flex">
+                    <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
+                    <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
+                </div>
+        </div>
+        <div class="tab-content">
+            <div class="tab-content__pane active" id="comment">
+                @include('card.comment')
+            </div>
+            <div class="tab-content__pane" id="history">
+                @include('card.history')
+            </div>
+        </div>
+    </div>
+</div>
 
 
 
