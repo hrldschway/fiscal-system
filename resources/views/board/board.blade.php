@@ -78,10 +78,6 @@
                                         <div class="text-gray-600 truncate text-sm mt-1">
                                             {{ $card->accountCode->major_account_group }}
                                         </div>
-                                        {{-- Todo: proper aging --}}
-                                        {{-- @foreach ($card->boards as $board) --}}
-                                            {{-- <span>Age: {{ Carbon\Carbon::parse($card->boards->where('id', 2)->first()->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span> --}}
-                                        {{-- @endforeach --}}
                                     </div>
                                 </div>
                                 <div class="flex items-left py-3 border-t border-gray-200 dark:border-dark-5">
