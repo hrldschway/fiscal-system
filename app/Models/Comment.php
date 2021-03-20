@@ -10,7 +10,8 @@ class Comment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'message'
+        'message',
+        'checklist_id'
     ];
 
     public function commentable()
@@ -21,5 +22,10 @@ class Comment extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function checklist()
+    {
+        return $this->belongsTo(Checklist::class);
     }
 }

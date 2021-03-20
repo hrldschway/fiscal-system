@@ -30,4 +30,9 @@ class Checklist extends Model
                     ->using(ChecklistUser::class)
                     ->withTimestamps();
     }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

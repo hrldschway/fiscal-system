@@ -17,6 +17,22 @@
                             Comment
                         </h2>
                     </div>
+
+                    
+                    <div class="p-5">
+                        <label class="text-small text-gray-700">Amount</label>
+                        <select class="input border w-full mt-2" name="checklist">
+                            <option value="">Select Checklist</option>
+                            @foreach ($task->checklists as $checklist)
+                                <option value="{{ $checklist->id }}">{{ $checklist->name }}</option>
+                            @endforeach
+                        </select>
+
+                        @error('checklist')
+                            <div class="text-theme-6">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="p-5" id="input-state">
                         <label>Message</label>
                         <textarea name="message" class="input w-full border border-theme-8 mt-2" cols="6" rows="6">{{ old('message') }}</textarea>

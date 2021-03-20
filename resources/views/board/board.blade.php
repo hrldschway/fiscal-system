@@ -176,6 +176,36 @@
             
         });
 
+        // Reference
+        // $(".task-list").droppable({
+        //     accept: ".card",
+        //     drop: function (e, ui) {
+        //         var dropped = ui.draggable;
+        //         var __this = $(this);
+        //         console.log('card-id', dropped.data('card-id'));
+        //         console.log('task-id', __this.data('task-id'));
+
+        //         __this.append(dropped.clone().removeAttr('style').removeClass("item").addClass(
+        //             "item-container").data('task-id', __this.data('task-id')));
+        //         dropped.remove();
+
+        //         $.ajax({
+        //             type: "POST",
+        //             url: "/tasks/" + __this.data('task-id') + "/cards/" + dropped.data(
+        //                 'card-id') + "/move-to-task",
+        //             data: [],
+        //             dataType: 'json',
+        //             success: function (data) {
+        //                 console.log(data)
+        //             },
+        //             error: function (data) {
+        //                 console.log(data);
+        //             }
+        //         });
+
+        //     }
+        // });
+
     });
 
 </script>

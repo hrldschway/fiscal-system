@@ -29,17 +29,17 @@ trait Historable {
             $history->task_id = $task->id;
             $history->user_id = auth()->user()->id;
             if($historyType == 'card') {
-                $history->description = 'created a new card-' . $card->id;
+                $history->description = 'Created a new card-' . $card->id;
             } elseif($historyType == 'task') {
-                $history->description = 'moved the obligation request to task-' . $task->id;
+                $history->description = 'Moved the obligation request to task-' . $task->id;
             } elseif($historyType == 'comment' && $comment) {
-                $history->description = 'added a comment-'. $comment->id;
+                $history->description = 'Added a comment-'. $comment->id;
             } elseif($historyType == 'suspended-comment' && $comment) {
-                $history->description = strtolower(CardState::SUSPENDED()) . ' the obligation request with comment-' . $comment->id;
+                $history->description = strtoupper(CardState::SUSPENDED()) . ' the obligation request with comment-' . $comment->id;
             } elseif($historyType == 'checklist-complete' && $checklist) {
-                $history->description = 'marked the checklist-' . $checklist->id . ' as completed.';
+                $history->description = 'Marked the checklist-' . $checklist->id . ' as completed.';
             } elseif($historyType == 'checklist-incomplete' && $checklist) {
-                $history->description = 'marked the checklist-' . $checklist->id . ' as incomplete.';
+                $history->description = 'Marked the checklist-' . $checklist->id . ' as incomplete.';
             }
             $history->save();
         }

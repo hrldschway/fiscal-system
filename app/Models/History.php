@@ -44,7 +44,7 @@ class History extends Model
         if(strpos($value, 'checklist-') !== false) {
             $checklistId = $this->extractId($value, strpos($value, 'checklist-'));
             $checklist = Checklist::find($checklistId);
-            $checklistLink = '<a class="px-2 py-1 rounded-full bg-theme-1 text-white mr-1" href="#checklist-' . $checklist->id . '">acceptance criteria</a>';
+            $checklistLink = "<span class='font-medium'>$checklist->name</span> of <span class='font-medium'>" . $checklist->task->name . "</span> of <span class='font-medium'>" . $checklist->task->board->name . "</span>";
             $value = str_replace('checklist-' . $checklistId, $checklistLink, $value);
         }
 
