@@ -1,12 +1,6 @@
 <!-- BEGIN: Comments -->
 <div class="col-span-12 md:col-span-6 xl:col-span-6 xxl:col-span-12">
     <div class="intro-y box p-3 mt-6 mr-5">
-        <div class="intro-x flex items-center h-10">
-            <h2 class="text-lg font-medium truncate mr-5">
-                Comment
-            </h2>
-        </div>
-
         <form action="{{ route('cards.addComment', [$task->board, $task, $card]) }}" method="POST">
             @csrf
                 <div class="news__input relative">
@@ -21,6 +15,8 @@
         </form>
 
         <div class="clearfix"></div>
+    </div>
+        
         <div class="report-timeline mt-5 relative">
             @foreach($card->comments as $comment)
                 <div class="intro-x relative flex items-center mb-3" id="comment-{{ $comment->id }}">
@@ -48,6 +44,6 @@
                 </div>
             @endforeach
         </div>
-    </div>
+    
 </div>
 <!-- END: Comments -->
