@@ -222,8 +222,7 @@ class CardController extends Controller
 
         if ($board->name !== Department::MAYORS_OFFICE) {
             // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
-            $card->tasks()->detach();
-            $task->cards()->attach($card);
+            $task->cards()->detach();
 
             $nextTask = $nextBoard->tasks()->first();
             $nextTask->cards()->attach($card->id);
@@ -233,7 +232,7 @@ class CardController extends Controller
             $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
         }
         
-        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully sent to Next Board.');
+        return redirect()->route('boards.completed', [$board, $card]);
     }
 
     public function addComment(Request $request, Board $board, Task $task, Card $card)

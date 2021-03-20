@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Department;
 use App\Models\Board;
+use App\Models\Card;
 use App\Models\User;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -58,5 +59,10 @@ class BoardController extends Controller
                 $board->users()->detach([$key]);
             }
         }
+    }
+
+    public function completed(Board $board, Card $card)
+    {
+        return view('board.completed', compact('board', 'card'));
     }
 }
