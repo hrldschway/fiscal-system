@@ -120,17 +120,16 @@
                 </tr>
             </tbody>
         </table>
-
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
-        <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900">Checklist</div>
+        <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
     </div>
+    <div class="clearfix"></div>
     <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
-        <div class="clearfix">
-            <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
-        </div>
+        <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
     </div>
+
     <div class="flex items-center px-5 py-3 border-t border-gray-200 dark:border-dark-5">
         <div class="intro-x flex mr-3">
             @foreach ($task->users as $user)
