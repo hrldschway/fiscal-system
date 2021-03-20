@@ -8,7 +8,6 @@ use App\Models\Task;
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use App\Models\Checklist;
-use App\Models\Task;
 
 class AccountingController extends Controller
 {

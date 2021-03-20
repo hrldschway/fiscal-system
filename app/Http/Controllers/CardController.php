@@ -161,11 +161,13 @@ class CardController extends Controller
     public function suspend(Request $request, Board $board, Task $task, Card $card)
     {
         Validator::make($request->all(), [
-            'message' => ['bail', 'required']
+            'message' => ['bail', 'required'],
+            'checklist' => ['bail', 'required']
         ])->validate();
 
         $comment = new Comment();
         $comment->message = $request->message;
+        $comment->checklist_id = $request->checklist;
         $comment->user_id = $request->user()->id;
         $card->comments()->save($comment);
 
