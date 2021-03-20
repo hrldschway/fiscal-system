@@ -103,6 +103,18 @@
         @enderror
     <!-- Account Code -->
 
+    <!-- Amount -->
+    <div class="mt-3">
+        <label class="text-small text-gray-700">Amount</label>
+
+        <input id="amount" type="text" class="input w-full border mt-2 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
+    </div>
+
+    @error('amount')
+        <div style="color: red;">{{ $message }}</div>
+    @enderror
+    <!-- Amount -->
+
     <!-- Remarks -->
     <div class="mt-3">
         <label for="remarks" class="text-small text-gray-700">Remarks:</label>
@@ -118,35 +130,5 @@
         </div>
     </div>
     <!-- Remarks -->
-
-    <!-- Amount -->
-    <div>
-        <label class="text-small text-gray-700">Amount</label>
-
-        <input id="amount" type="text" class="input w-full border mt-2 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
-    </div>
-
-    @error('amount')
-        <div style="color: red;">{{ $message }}</div>
-    @enderror
-    <!-- Amount -->
-
-    <!-- State -->
-    <div class="mt-3">
-        <label class="text-small text-gray-700">State</label>
-        
-        <div class="col-md-6">
-            <select id="state" class="input w-full border mt-2" name="state">
-                @foreach ($cardStates as $cardState)
-                    <option value="{{ $cardState }}" {{ isset($card) && $card->state == $cardState ? 'selected' : null }}>{{ ucwords($cardState) }}</option>
-                @endforeach
-            </select>
-    
-            @error('state')
-                <div style="color: red;">{{ $message }}</div>
-            @enderror
-        </div>
-    </div>
-    <!-- State -->
 </div>
 <!-- END: Form Layout -->

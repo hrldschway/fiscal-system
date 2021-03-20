@@ -33,14 +33,14 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace-no-wrap">Acceptance Criteria</th>
+                            <th class="text-left whitespace-no-wrap">Acceptance Criteria</th>
                             <th class="text-center whitespace-no-wrap text-right">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($checklists as $checklist)
                         <tr class="intro-x">
-                            <td class="text-center">{{ $checklist->name }}</td>
+                            <td class="text-left">{{ $checklist->name }}</td>
                             <td class="flex justify-end">
                                     <a href="{{ route('checklists.edit', [$board, $task->id, $checklist->id]) }}">
                                         <i data-feather="edit" class="report-box__icon text-theme-11"></i>

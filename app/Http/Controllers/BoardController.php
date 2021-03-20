@@ -16,16 +16,30 @@ class BoardController extends Controller
         $boards = $request->user()->boards;
 
         $assignedCards = [];
-        
+        $progress = [];
+
         foreach($boards as $board) {
             $cardsCount = 0;
+            $totalChecklists = 0;
+            $totalCheckedChecklist = 0;
             foreach($board->tasks as $task) {
                 $cardsCount += $task->cards->count();
+                $totalChecklists += $task->checklists->count();
+                foreach($task->checklists as $checklist) {
+                    $totalCheckedChecklist += $checklist->cards->count();
+                }
             }
             $assignedCards[$board->name] = $cardsCount;
+            $totalCardsChecklists = $cardsCount * $totalChecklists;
+            if($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
+                $progress[$board->name] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
+            } else {
+                $progress[$board->name] = 0;
+            }
         }
+        // dd($progress);
 
-        return view('board.index', compact('assignedCards', 'boards'));
+        return view('board.index', compact('assignedCards', 'boards', 'progress'));
     }
 
     public function board(Board $board)
