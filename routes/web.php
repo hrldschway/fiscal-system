@@ -127,6 +127,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
+    Route::get('boards/{board}/cards/{card}/completed', [BoardController::class, 'completed'])->name('boards.completed');
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
