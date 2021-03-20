@@ -176,7 +176,40 @@ class CardController extends Controller
 
         $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
 
-        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The obligation request was successfully suspended.');
+        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as suspended.');
+    }
+
+    public function approved(Request $request, Board $board, Task $task, Card $card)
+    {
+        $card->state = CardState::APPROVED();
+        $card->save();
+        
+        // Todo: add to history
+        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+
+        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as Approved.');
+    }
+
+    public function inProgress(Request $request, Board $board, Task $task, Card $card)
+    {
+        $card->state = CardState::INPROGRESS();
+        $card->save();
+        
+        // Todo: add to history
+        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+
+        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as In-Progess.');
+    }
+
+    public function nextBoard(Request $request, Board $board, Task $task, Card $card)
+    {
+        // $card->state = CardState::APPROVED();
+        // $card->save();
+
+        // Todo: add to history
+        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+
+        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully sent to Next Board.');
     }
 
     public function addComment(Request $request, Board $board, Task $task, Card $card)
