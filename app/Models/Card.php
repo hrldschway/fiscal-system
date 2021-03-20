@@ -72,4 +72,13 @@ class Card extends Model
     {
         return $this->hasMany(History::class);
     }
+
+    public function isChecklistCompleted(Task $task)
+    {
+        $totalChecklist = 0;
+        foreach ($this->checklists as $checklist) {
+            $totalChecklist += $checklist->task()->where('id', $task->id)->first() ? 1 : 0;
+        }
+        return $totalChecklist == $task->checklists->count();
+    }
 }

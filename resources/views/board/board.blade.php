@@ -55,30 +55,21 @@
                     <div class="flex items-left px-3 py-1">
                         <div class="intro-x flex items-left">
                             @if($task->users->isNotEmpty())
-                            @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
-                            <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
-                                    <img alt="{{ $user->name }} profile photo."
-                                        class="rounded-full border border-white zoom-in tooltip"
-                                        title="{{ $user->name }}" src="@if($user->profilePhoto()->first()) 
-                                    {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
-                                @else 
-                                    {{ asset('dist/images/blank.png') }} 
-                                @endif">
-                                </a>
-                            </div>
-                            @endforeach
+                                @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
+                                    <div class="intro-x w-6 h-6 image-fit -mr-2">
+                                        @php $avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/blank.png'); @endphp
+                                        <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
+                                            <img alt="{{ $user->name }} profile photo" class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
+                                        </a>
+                                    </div>
+                                @endforeach
                             @endif
                         </div>
                     </div>
                 </div>
-                <div class="text-sm pt-2 connectedSortable task-list" data-task-id="{{ $task->id }}"
-                    style="min-height:300px; overflow-y:auto; height: 600px;">
+                <div class="text-sm pt-2 connectedSortable task-list" data-task-id="{{ $task->id }}" style="min-height:300px; overflow-y:auto; height: 600px;">
                     @foreach ($task->cards as $card)
-                    <div class="p-2 card" id="card-{{ $card->id }}" 
-                        data-card-id="{{ $card->id }}"
-                        data-url="{{ route('cards.moveToTask', [$task->id, $card->id]) }}"
-                        data-state="{{ $card->state }}">
+                    <div class="p-2 card" id="card-{{ $card->id }}"  data-card-id="{{ $card->id }}" data-url="{{ route('cards.moveToTask', [$task->id, $card->id]) }}" data-state="{{ $card->state }}" data-checklist="{{ $card->isChecklistCompleted($task) ? "YES" : "NO" }}">
                         <div class="col-span-12 md:col-span-6 lg:col-span-4 ">
                             <div class="col-span-12 md:col-span-6 xl:col-span-4 box">
                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 py-3">
@@ -91,31 +82,15 @@
                                                 {{ $card->accountCode->major_account_group }}
                                             </a>
                                         </div>
-                                        @foreach ($card->boards as $board)
-                                            <span>Board Running Days: {{ Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span>
-                                        @endforeach
+                                        {{-- Todo: proper aging --}}
+                                        {{-- @foreach ($card->boards as $board) --}}
+                                            <span>Age: {{ Carbon\Carbon::parse($card->boards->where('id', 2)->first()->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span>
+                                        {{-- @endforeach --}}
                                     </div>
                                 </div>
                                 <div class="flex items-left py-3 border-t border-gray-200 dark:border-dark-5">
                                     <div class="intro-x flex mr-2">
-                                        @if ($card->state == 'Approved')
-                                        <div class="flex justify-center items-center">
-                                            <span
-                                                class="px-2 py-1 rounded-full bg-theme-1 text-white ml-4 text-xs">Approved</span>
-                                        </div>
-                                        @elseif ($card->state == 'In Progress')
-                                        <div class="flex justify-center items-center">
-                                            <span
-                                                class="px-2 py-1 rounded-full bg-theme-9 text-white ml-4 text-xs">In-progress
-                                            </span>
-                                        </div>
-                                        @elseif ($card->state == 'Suspended')
-                                        <div class="flex justify-center items-center">
-                                            <span
-                                                class="px-2 py-1 rounded-full bg-theme-6 text-white ml-4 text-xs">Suspended
-                                            </span>
-                                        </div>
-                                        @endif
+                                        <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white ml-4 text-xs">{{ $card->state }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -138,7 +113,7 @@
 
 <script>
     $(function () {
-
+        var fromTask = "";
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
@@ -148,20 +123,24 @@
         $(".connectedSortable").sortable({
             connectWith: ".connectedSortable",
             change: function (event, ui) {
-                var __this = ui.item;
-                $(".overflow-x-scroll").scrollLeft( $(".overflow-x-scroll").width() -  __this.offset().left);
+                var __this = ui.item.data();
+                // $(".overflow-x-scroll").scrollLeft( $(".overflow-x-scroll").width() -  __this.offset().left);
                 // todo: scroll to left or right
+            },
+            start: function(event, ui){
+                fromTask = ui.item.parents('.task-list').data('task-id');
             },
             stop: function (event, ui) {
                 var __this = ui.item;
-                if (__this.data('state') === "Suspended") {
+                
+                if (__this.data('state') === "Suspended" || __this.data('checklist') === "NO") {
+                    alert("You can't move this card because either this card is suspended or checklist is incomplete.");
                     return false;
                 }
 
                 $.ajax({
                     type: "POST",
-                    url: "/tasks/" + __this.parents('.task-list').data('task-id') + "/cards/" + __this.data(
-                        'card-id') + "/move-to-task",
+                    url: "/tasks/" + __this.parents('.task-list').data('task-id') + "/cards/" + __this.data('card-id') + "/move-to-task",
                     data: [],
                     dataType: 'json',
                     success: function (data) {

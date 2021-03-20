@@ -128,10 +128,11 @@ class CardController extends Controller
     public function moveToTask(Task $task, Card $card)
     {
         if ($card->state == 'Suspended') {
-            return response()->json(["status" => "error"]);
+            return response()->json(["message" => "You can't move this card because either this card is suspended or checklist is incomplete."]);
         }
 
         $board = $task->board;
+
         $card->tasks()->detach();
         $task->cards()->attach($card);
 
@@ -220,7 +221,9 @@ class CardController extends Controller
         }
 
         if ($board->name !== Department::MAYORS_OFFICE) {
-            $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+            // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+            $card->tasks()->detach();
+            $task->cards()->attach($card);
 
             $nextTask = $nextBoard->tasks()->first();
             $nextTask->cards()->attach($card->id);
