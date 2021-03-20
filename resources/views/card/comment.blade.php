@@ -25,25 +25,25 @@
             @foreach($card->comments as $comment)
                 <div class="intro-x relative flex items-center mb-3" id="comment-{{ $comment->id }}">
                     <div class="report-timeline__image">
-                    <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
-                        <img alt="{{ $comment->user->name }} profile photo." class="rounded-full" src="@if($comment->user->profilePhoto()->first()) 
-                        {{ Storage::url($comment->user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $comment->user->profilePhoto()->first()->file_name) }}
-                                @else 
-                                    {{ asset('dist/images/blank.png') }} 
-                                @endif">
-                    </div>
-                    </div>
-                    <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
-                    <div class="flex items-center">
-                        <div class="font-medium">{{ $comment->user->name }}</div>
-                        <div class="text-xs text-gray-500 ml-auto">
-                            {{ \Carbon\Carbon::createFromTimeStamp(strtotime($comment->created_at))->diffForHumans() }}
+                        <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
+                            <img alt="{{ $comment->user->name }} profile photo." class="rounded-full" src="@if($comment->user->profilePhoto()->first()) 
+                            {{ Storage::url($comment->user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $comment->user->profilePhoto()->first()->file_name) }}
+                                    @else 
+                                        {{ asset('dist/images/blank.png') }} 
+                                    @endif">
                         </div>
                     </div>
-                    <div class="text-gray-600 mt-1">
-                        <p>{!! $comment->checklist ? '<b>Checklist:</b>'.$comment->checklist->name.'':"" !!}</p>
-                        <p>{!! nl2br($comment->message) !!}</p>
-                    </div>
+                    <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
+                        <div class="flex items-center">
+                            <div class="font-medium">{{ $comment->user->name }}</div>
+                            <div class="text-xs text-gray-500 ml-auto">
+                                {{ \Carbon\Carbon::createFromTimeStamp(strtotime($comment->created_at))->diffForHumans() }}
+                            </div>
+                        </div>
+                        <div class="text-gray-600 mt-1">
+                            <p>{!! $comment->checklist ? '<b>Checklist:</b>'.$comment->checklist->name.'':"" !!}</p>
+                            <p>{!! nl2br($comment->message) !!}</p>
+                        </div>
                     </div>
                 </div>
             @endforeach
