@@ -20,7 +20,8 @@
             <img class="rounded-full" src="{{ asset('dist/images/profile-1.jpg') }}">
         </div>
         <div class="ml-3 mr-auto">
-            <a href="" class="font-medium">{{ $card->payeeable->name }} 
+            <a href="" class="font-medium">
+                {{ $card->payeeable->name }} 
                 <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white ml-4 text-xs">{{ $card->state }}</span>
             </a>
             <div class="flex text-gray-600 truncate text-xs mt-1">
@@ -52,7 +53,7 @@
                             </a>
                         @endif
                         
-                        @if ($board->tasks->last()->id == $task->id && $board->name != "Mayors Office")
+                        @if ($board->tasks->last()->id == $task->id && $board->name != "Mayors Office" && $card->isChecklistCompleted($task))
                             <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
 
@@ -66,7 +67,7 @@
                             </a>
                         @endif
 
-                        @if ($card->state !== "Approved" && $board->name == "Mayors Office")
+                        @if ($card->state !== "Approved" && $board->name == "Mayors Office" && $card->isChecklistCompleted($task))
                             <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
                             </a>
