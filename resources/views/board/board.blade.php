@@ -74,18 +74,10 @@
                             <div class="col-span-12 md:col-span-6 xl:col-span-4 box">
                                 <div class="flex items-center border-b border-gray-200 dark:border-dark-5 py-3">
                                     <div class="ml-3 mr-auto">
-                                        <a href="{{ route("cards.show", ['board' => $board, $task, $card]) }}"
-                                            class="font-medium">{{ $card->payeeable->name }} </a>
+                                        <a href="#" class="font-medium card-details">{{ $card->payeeable->name }} </a>
                                         <div class="text-gray-600 truncate text-sm mt-1">
-                                            <a class="text-theme-1 dark:text-theme-10 inline-block truncate"
-                                                href="{{ route("cards.show", ['board' => $board, $task, $card]) }}">
-                                                {{ $card->accountCode->major_account_group }}
-                                            </a>
+                                            {{ $card->accountCode->major_account_group }}
                                         </div>
-                                        {{-- Todo: proper aging --}}
-                                        {{-- @foreach ($card->boards as $board) --}}
-                                            {{-- <span>Age: {{ Carbon\Carbon::parse($card->boards->where('id', 2)->first()->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }} </span> --}}
-                                        {{-- @endforeach --}}
                                     </div>
                                 </div>
                                 <div class="flex items-left py-3 border-t border-gray-200 dark:border-dark-5">
@@ -154,8 +146,8 @@
             
         });
 
-        $(document).on('click', '.card', function(){
-            window.location = "/boards/"+$(this).data('board-id')+"/tasks/"+$(this).parents('.task-list').data('task-id')+"/cards/"+$(this).data('card-id');
+        $(document).on('click', '.card-details', function(){
+            window.location = "/boards/"+$(this).parents('.card').data('board-id')+"/tasks/"+$(this).parents('.card').parents('.task-list').data('task-id')+"/cards/"+$(this).parents('.card').data('card-id');
         });
     });
 
