@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateBoardRunningDaysTable extends Migration
+class CreateCardTaskRunningDaysTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,15 @@ class CreateBoardRunningDaysTable extends Migration
      */
     public function up()
     {
-        Schema::create('board_running_days', function (Blueprint $table) {
+        Schema::create('card_task_running_days', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('board_id');
+            $table->unsignedBigInteger('task_id');
             $table->unsignedBigInteger('card_id');
             $table->dateTime('starts_at');
-            $table->dateTime('ends_at');
+            $table->dateTime('ends_at')->nullable();
             $table->timestamps();
 
-            $table->foreign('board_id')->references('id')->on('boards')->onDelete('cascade');
+            $table->foreign('task_id')->references('id')->on('tasks')->onDelete('cascade');
             $table->foreign('card_id')->references('id')->on('cards')->onDelete('cascade');
         });
     }
@@ -33,6 +33,6 @@ class CreateBoardRunningDaysTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('board_running_days');
+        Schema::dropIfExists('card_task_running_days');
     }
 }

@@ -68,27 +68,7 @@
                     </div>
                 </div>
                 <div class="text-sm pt-2 connectedSortable task-list" data-task-id="{{ $task->id }}" style="min-height:300px; overflow-y:auto; height: 600px;">
-                    @foreach ($task->cards as $card)
-                    <div class="p-2 card" id="card-{{ $card->id }}" data-board-id="{{ $board->id }}" data-card-id="{{ $card->id }}" data-state="{{ $card->state }}" data-checklist="{{ $card->isChecklistCompleted($task) ? "YES" : "NO" }}">
-                        <div class="col-span-12 md:col-span-6 lg:col-span-4 ">
-                            <div class="col-span-12 md:col-span-6 xl:col-span-4 box">
-                                <div class="flex items-center border-b border-gray-200 dark:border-dark-5 py-3">
-                                    <div class="ml-3 mr-auto">
-                                        <a href="#" class="font-medium card-details">{{ $card->payeeable->name }} </a>
-                                        <div class="text-gray-600 truncate text-sm mt-1">
-                                            {{ $card->accountCode->major_account_group }}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flex items-left py-3 border-t border-gray-200 dark:border-dark-5">
-                                    <div class="intro-x flex mr-2">
-                                        <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white ml-4 text-xs">{{ $card->state }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach
+                    @include('board.cards')
                 </div>
             </div>
         </div>

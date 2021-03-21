@@ -38,4 +38,9 @@ class Task extends Model
     {
         return $this->belongsToMany(User::class)->withTimestamps();
     }
+
+    public function cardTaskRunningDays()
+    {
+        return $this->hasMany(CardTaskRunningDay::class);
+    }
 }
