@@ -190,7 +190,7 @@ class CardController extends Controller
 
         $this->createHistories(['card', 'task'], $board, $task, $card);
 
-        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as Approved.');
+        return redirect()->route('boards.completed', [$board, $card]);
     }
 
     public function inProgress(Request $request, Board $board, Task $task, Card $card)
