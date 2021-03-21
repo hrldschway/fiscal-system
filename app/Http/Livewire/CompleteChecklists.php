@@ -4,6 +4,7 @@ namespace App\Http\Livewire;
 
 use App\Traits\Historable;
 use App\Models\History;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class CompleteChecklists extends Component
@@ -20,9 +21,13 @@ class CompleteChecklists extends Component
 
     public $completedChecklists = [];
 
+    public $isReviewer = false;
+
     public function mount()
     {
         $this->completedChecklists = $this->card->checklists()->pluck('id', 'id')->toArray();
+
+        $this->isReviewer = $this->task->users()->wherePivot('user_id', Auth::user()->id)->exists();
     }
 
     public function updatedCompletedChecklists()
