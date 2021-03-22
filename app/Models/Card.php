@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Optix\Media\HasMedia;
+use App\Traits\RunningDay;
+use Carbon\Carbon;
 
 class Card extends Model
 {
@@ -80,5 +82,35 @@ class Card extends Model
             $totalChecklist += $checklist->task()->where('id', $task->id)->first() ? 1 : 0;
         }
         return $totalChecklist == $task->checklists->count();
+    }
+
+    public function cardBoardRunningDay(Board $board)
+    {
+        return CardBoardRunningDay::where('board_id', $board->id)->where('card_id', $this->id)->first();
+    }
+
+    public function cardTaskRunningDay(Task $task)
+    {
+        return CardTaskRunningDay::where('task_id', $task->id)->where('card_id', $this->id)->first();
+    }
+
+    public function runningDiffInDays($startsAt, $endsAt)
+    {
+        $startsAt = Carbon::parse($startsAt);
+        $endsAt = Carbon::parse($endsAt);
+
+        $numberofDays = $startsAt->diffInDays($endsAt);
+
+        $text = " days";
+
+        if ($numberofDays == 1) {
+            $text = "day";
+        }
+        
+
+        return [
+            "days" => $numberofDays,
+            "text" => $text
+        ];
     }
 }

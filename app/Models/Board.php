@@ -33,4 +33,9 @@ class Board extends Model
     {
         return $this->belongsToMany(Card::class)->withTimestamps();
     }
+
+    public function cardBoardRunningDays()
+    {
+        return $this->hasMany(CardBoardRunningDay::class);
+    }
 }

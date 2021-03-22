@@ -102,38 +102,10 @@
                     <td class="font-medium">Amount</td>
                     <td>@money($card->amount ?? 0, 'PHP')</td>
                 </tr>
-                <tr>
-                    <td class="font-medium">Running Day</td>
-                    <td>
-                        @if ($card->state == 'Approved')
-                            {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) }}
-                            {{ (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::parse($card->updated_at)) == 1) ? "day":"days" }}
-                        @else
-                            {{ Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            {{ (Carbon\Carbon::parse($card->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day":"days" }}
-                        @endif
-                    </td>
-                </tr>
-                <tr>
-                    <td class="font-medium">Board Running Day</td>
-                    <td>
-                        @foreach ($card->boards as $board)
-                            {{ Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            {{ (Carbon\Carbon::parse($board->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day":"days" }}
-                        @endforeach
-                    </td>
-                </tr>
-                <tr>
-                    <td class="font-medium">Task Running Day</td>
-                    <td>
-                        @foreach ($card->tasks as $task)
-                            {{ Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) }}
-                            {{ (Carbon\Carbon::parse($task->pivot->created_at)->diffInDays(Carbon\Carbon::now()) == 1) ? "day" : "days" }}
-                        @endforeach
-                    </td>
-                </tr>
             </tbody>
         </table>
+
+        
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
@@ -159,7 +131,7 @@
 </div>
 
 <div class="grid grid-cols-12 gap-6">
-    <div class="col-span-12 lg:col-span-12 xxl:col-span-12 mt-8">
+    <div class="col-span-8 lg:col-span-8 xxl:col-span-8 mt-8">
         <div class="intro-y mr-5">
             <div class="pos__tabs nav-tabs justify-center flex">
                 <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
@@ -173,6 +145,45 @@
             <div class="tab-content__pane" id="history">
                 @include('card.history')
             </div>
+        </div>
+    </div>
+
+    <div class="col-span-4 lg:col-span-4 xxl:col-span-4 mt-8">
+        <div class="intro-x flex items-center h-10">
+            <h2 class="text-lg font-medium truncate mr-5">Progress monitoring in days</h2>
+        </div>
+
+        <div class="mt-5">
+            @if ($card->cardBoardRunningDay($board))
+                <div class="intro-x">
+                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
+                        <div class="ml-4 mr-auto">
+                            <div class="font-medium">{{ $card->cardBoardRunningDay($board)->board->name }}'s Board</div>
+                        </div>
+                        <div class="text-theme-9">
+                            @php $cardNumberOfDays = $card->runningDiffInDays($card->cardBoardRunningDay($board)->starts_at, (!$card->cardBoardRunningDay($board)->ends_at) ? now() : $card->cardBoardRunningDay($board)->ends_at); @endphp
+                            {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            @if ($card->cardTaskRunningDay($task))
+                @php
+                    $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay($task)->starts_at, (!$card->cardTaskRunningDay($task)->ends_at) ? now() : $card->cardTaskRunningDay($task)->ends_at);
+                @endphp
+
+                <div class="intro-x">
+                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
+                        <div class="ml-4 mr-auto">
+                            <div class="font-medium">{{ $card->cardTaskRunningDay($task)->task->name }}</div>
+                        </div>
+                        <div class="text-theme-9">
+                            {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 </div>

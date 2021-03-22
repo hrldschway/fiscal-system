@@ -18,10 +18,11 @@ use App\Traits\Historable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
+use App\Traits\RunningDay;
 
 class CardController extends Controller
 {
-    use Historable;
+    use Historable, RunningDay;
 
     /**
      * Display a listing of the resource.
@@ -88,26 +89,26 @@ class CardController extends Controller
         $task = $board->tasks()->first();
 
         $card = new Card($request->validated());
-
         $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
-
         $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
-
         $card->state = CardState::INPROGRESS;
-        
+        // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
         $card->reference_number = date('Y-m-d') . '-';
-
         $card->save();
 
         $task->cards()->attach($card->id);
 
-        $board->cards()->attach($card->id);
+        // Todo: drop board_card pivot table
+        // $board->cards()->attach($card->id);
         
         $this->createHistories(['card', 'task'], $board, $task, $card);
 
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
 
         $card->save();
+
+        $this->boardRunningDay($board, $card, "start");
+        $this->taskRunningDay($task, $card, "start");
 
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
@@ -125,7 +126,7 @@ class CardController extends Controller
         return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
 
-    public function moveToTask(Task $task, Card $card)
+    public function moveToTask(Request $request, Task $task, Card $card)
     {
         if ($card->state == 'Suspended') {
             return response()->json(["message" => "You can't move this card because either this card is suspended or checklist is incomplete."]);
@@ -137,6 +138,10 @@ class CardController extends Controller
         $task->cards()->attach($card);
 
         $this->createHistories(['task'], $board, $task, $card);
+
+        $fromTask = Task::find($request->fromTaskId);
+        $this->taskRunningDay($fromTask, $card, "end");
+        $this->taskRunningDay($task, $card, "start");
 
         return response()->json(["status" => "success"]);
     }
@@ -186,9 +191,13 @@ class CardController extends Controller
         $card->state = CardState::APPROVED();
         $card->save();
         
-        $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+        // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+        $card->tasks()->detach();
 
         $this->createHistories(['card', 'task'], $board, $task, $card);
+        
+        $this->boardRunningDay($board, $card, "end");
+        $this->taskRunningDay($task, $card, "end");
 
         return redirect()->route('boards.completed', [$board, $card]);
     }
@@ -221,8 +230,7 @@ class CardController extends Controller
         }
 
         if ($board->name !== Department::MAYORS_OFFICE) {
-            // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
-            $task->cards()->detach();
+            $card->tasks()->detach();
 
             $nextTask = $nextBoard->tasks()->first();
             $nextTask->cards()->attach($card->id);
@@ -230,6 +238,11 @@ class CardController extends Controller
             $nextBoard->cards()->attach($card->id);
 
             $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
+
+            $this->boardRunningDay($board, $card, "end");
+            $this->boardRunningDay($nextBoard, $card, "start");
+            $this->taskRunningDay($task, $card, "end");
+            $this->taskRunningDay($nextTask, $card, "start");
         }
         
         return redirect()->route('boards.completed', [$board, $card]);
