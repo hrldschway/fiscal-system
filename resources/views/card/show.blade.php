@@ -153,33 +153,36 @@
             <h2 class="text-lg font-medium truncate mr-5">Progress monitoring in days</h2>
         </div>
 
-        @if ($card->cardBoardRunningDay)
         <div class="mt-5">
-            <div class="intro-x">
-                <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
-                    <div class="ml-4 mr-auto">
-                        <div class="font-medium">{{ $card->cardBoardRunningDay->board->name }}'s Board</div>
-                    </div>
-                    <div class="text-theme-9">
-                        @php $cardNumberOfDays = $card->runningDiffInDays($card->cardBoardRunningDay->starts_at, (!$card->cardBoardRunningDay->ends_at) ? now() : $card->cardBoardRunningDay->ends_at); @endphp
-                        {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+            @if ($card->cardBoardRunningDay($board))
+                <div class="intro-x">
+                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
+                        <div class="ml-4 mr-auto">
+                            <div class="font-medium">{{ $card->cardBoardRunningDay($board)->board->name }}'s Board</div>
+                        </div>
+                        <div class="text-theme-9">
+                            @php $cardNumberOfDays = $card->runningDiffInDays($card->cardBoardRunningDay($board)->starts_at, (!$card->cardBoardRunningDay($board)->ends_at) ? now() : $card->cardBoardRunningDay($board)->ends_at); @endphp
+                            {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+                        </div>
                     </div>
                 </div>
-            </div>
             @endif
 
-            @if ($card->cardTaskRunningDay)
-            <div class="intro-x">
-                <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
-                    <div class="ml-4 mr-auto">
-                        <div class="font-medium">{{ $card->cardTaskRunningDay->task->name }}</div>
-                    </div>
-                    <div class="text-theme-9">
-                        @php $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay->starts_at, (!$card->cardTaskRunningDay->ends_at) ? now() : $card->cardTaskRunningDay->ends_at); @endphp
-                        {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+            @if ($card->cardTaskRunningDay($task))
+                @php
+                    $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay($task)->starts_at, (!$card->cardTaskRunningDay($task)->ends_at) ? now() : $card->cardTaskRunningDay($task)->ends_at);
+                @endphp
+
+                <div class="intro-x">
+                    <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
+                        <div class="ml-4 mr-auto">
+                            <div class="font-medium">{{ $card->cardTaskRunningDay($task)->task->name }}</div>
+                        </div>
+                        <div class="text-theme-9">
+                            {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+                        </div>
                     </div>
                 </div>
-            </div>
             @endif
         </div>
     </div>

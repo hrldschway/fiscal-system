@@ -8,8 +8,8 @@
                 <a href="javascript:;" class="font-medium">{{ $card->payeeable->name }}</a>
                 <div class="flex text-gray-600 truncate text-xs mt-0.5">
                     <span class="text-theme-1 dark:text-theme-10 inline-block truncate">{{ $card->state }}</span> 
-                    @if ($card->cardTaskRunningDay)
-                        @php $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay->starts_at, (!$card->cardTaskRunningDay->ends_at) ? now() : $card->cardTaskRunningDay->ends_at); @endphp
+                    @if ($card->cardTaskRunningDay($task))
+                        @php $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay($task)->starts_at, (!$card->cardTaskRunningDay($task)->ends_at) ? now() : $card->cardTaskRunningDay($task)->ends_at); @endphp
                         <span class="mx-1">•</span> {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
                     @endif
                 </div>

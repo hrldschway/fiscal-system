@@ -84,14 +84,14 @@ class Card extends Model
         return $totalChecklist == $task->checklists->count();
     }
 
-    public function cardBoardRunningDay()
+    public function cardBoardRunningDay(Board $board)
     {
-        return $this->hasOne(CardBoardRunningDay::class);
+        return CardBoardRunningDay::where('board_id', $board->id)->where('card_id', $this->id)->first();
     }
 
-    public function cardTaskRunningDay()
+    public function cardTaskRunningDay(Task $task)
     {
-        return $this->hasOne(CardTaskRunningDay::class);
+        return CardTaskRunningDay::where('task_id', $task->id)->where('card_id', $this->id)->first();
     }
 
     public function runningDiffInDays($startsAt, $endsAt)

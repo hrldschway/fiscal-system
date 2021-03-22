@@ -126,7 +126,7 @@ class CardController extends Controller
         return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
 
-    public function moveToTask(Task $task, Card $card)
+    public function moveToTask(Request $request, Task $task, Card $card)
     {
         if ($card->state == 'Suspended') {
             return response()->json(["message" => "You can't move this card because either this card is suspended or checklist is incomplete."]);
@@ -138,6 +138,10 @@ class CardController extends Controller
         $task->cards()->attach($card);
 
         $this->createHistories(['task'], $board, $task, $card);
+
+        $fromTask = Task::find($request->fromTaskId);
+        $this->taskRunningDay($fromTask, $card, "end");
+        $this->taskRunningDay($task, $card, "start");
 
         return response()->json(["status" => "success"]);
     }
@@ -191,8 +195,9 @@ class CardController extends Controller
         $card->tasks()->detach();
 
         $this->createHistories(['card', 'task'], $board, $task, $card);
-
+        
         $this->boardRunningDay($board, $card, "end");
+        $this->taskRunningDay($task, $card, "end");
 
         return redirect()->route('boards.completed', [$board, $card]);
     }
@@ -233,6 +238,11 @@ class CardController extends Controller
             $nextBoard->cards()->attach($card->id);
 
             $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
+
+            $this->boardRunningDay($board, $card, "end");
+            $this->boardRunningDay($nextBoard, $card, "start");
+            $this->taskRunningDay($task, $card, "end");
+            $this->taskRunningDay($nextTask, $card, "start");
         }
         
         return redirect()->route('boards.completed', [$board, $card]);

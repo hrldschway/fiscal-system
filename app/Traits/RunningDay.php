@@ -37,6 +37,11 @@ trait RunningDay
     public function taskRunningDay(Task $task, Card $card, $action = null){
         switch ($action) {
             case "start":
+                $cardTaskRunningDay = CardTaskRunningDay::where('task_id', $task->id)->where('card_id', $card->id)->first();
+                if ($cardTaskRunningDay) {
+                    return false;
+                }
+
                 $cardTaskRunningDay = new CardTaskRunningDay;
                 $cardTaskRunningDay->task_id = $task->id;
                 $cardTaskRunningDay->card_id = $card->id;
@@ -44,8 +49,8 @@ trait RunningDay
                 $cardTaskRunningDay->save();
                 break;
             case "end":
-                $cardTaskRunningDay = CardTaskRunningDay::where('board_id', $task->id)->where('card_id', $card->id)->whereNull('ends_at')->first();
-                if (!$cardTaskRunningDay) {
+                $cardTaskRunningDay = CardTaskRunningDay::where('task_id', $task->id)->where('card_id', $card->id)->whereNull('ends_at')->first();
+                if ($cardTaskRunningDay) {
                     return false;
                 }
 
