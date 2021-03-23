@@ -81,7 +81,7 @@
                                 </td>
                                 <td class="text-left whitespace-no-wrap">{{ $task->name }}</td>
                                     <td class="flex justify-end">
-                                        <a href="{{ route('cards.show', [$task->board, $task, $card]) }}" class="mr-2">
+                                        <a href="{{ route('cards.trails', [$task->board, $task, $card]) }}" class="mr-2">
                                             <i data-feather="eye" class="report-box__icon text-theme-11"></i>
                                         </a>
                                     </td>
