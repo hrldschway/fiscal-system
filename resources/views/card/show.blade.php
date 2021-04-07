@@ -143,7 +143,9 @@
                 @include('card.comment')
             </div>
             <div class="tab-content__pane" id="history">
+                <div class="mt-6">
                 @include('card.history')
+                </div>
             </div>
         </div>
     </div>
