@@ -126,6 +126,19 @@ class CardController extends Controller
         return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
 
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Card  $card
+     * @return \Illuminate\Http\Response
+     */
+    public function trails(Board $board, Task $task, Card $card)
+    {
+        $checklists = $task->checklists;
+
+        return view('card.trails', compact('card', 'task', 'checklists', 'board'));
+    }
+
     public function moveToTask(Request $request, Task $task, Card $card)
     {
         if ($card->state == 'Suspended') {

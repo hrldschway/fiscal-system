@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Cards;
 
 use App\Models\Card;
+use App\Models\Checklist;
 use App\Models\Creditor;
 use App\Models\Employee;
 use Livewire\Component;
@@ -11,26 +12,35 @@ class PublicSearch extends Component
 {
     public $searchQuery;
 
+    public $totalChecklist = 0;
+
     protected $updatesQueryString = [
         'search' => ['except' => '']
     ];
 
     public function mount()
     {
+        $this->totalChecklist = Checklist::count();
+        
         $this->searchQuery = request()->query('searchQuery', $this->searchQuery);
     }
 
     public function render()
     {
-        return view('livewire.cards.public-search', [
-            'cards' => Card::where(function($query) {
-                    $query->where('amount', $this->searchQuery)
-                        ->orWhere('state', $this->searchQuery)
-                        ->orWhereHasMorph('payeeable', 
-                        [Creditor::class, Employee::class], function ($query) {
-                            $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
-                        });
-                })->get()
-        ]);
+        $cards = [];
+
+        if (!empty($this->searchQuery)) {
+            $cards = Card::where(function($query) {
+                $query->where('amount', $this->searchQuery)
+                    ->orWhereHasMorph('payeeable', 
+                    [Creditor::class, Employee::class], function ($query) {
+                        $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
+                    });
+            })
+            ->where('state', '<>', 'Approved')
+            ->get();
+        }
+
+        return view('livewire.cards.public-search', ['cards' => $cards]);
     }
 }
