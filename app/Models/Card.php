@@ -45,6 +45,11 @@ class Card extends Model
         return $this->belongsTo(FunctionProgramProject::class);
     }
 
+    public function boards()
+    {
+        return $this->belongsToMany(Board::class)->withTimestamps();
+    }
+
     public function tasks()
     {
         return $this->belongsToMany(Task::class)->withTimestamps();
@@ -65,11 +70,6 @@ class Card extends Model
         return $this->morphMany(Comment::class, 'commentable')->orderByDesc('id');
     }
 
-    public function boards()
-    {
-        return $this->belongsToMany(Board::class)->withTimestamps();
-    }
-    
     public function histories()
     {
         return $this->hasMany(History::class);
