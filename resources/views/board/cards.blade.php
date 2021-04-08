@@ -26,7 +26,7 @@
         <div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
             <div class="w-full flex text-gray-600 text-xs sm:text-sm">
                 <div class="mr-2">
-                    OBR #: <span class="font-medium">UIUSDJ</span>
+                    OBR #: <span class="font-medium">{{ $card->obligation_number }}</span>
                 </div>
             </div>
         </div>

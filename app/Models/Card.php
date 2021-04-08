@@ -22,7 +22,7 @@ class Card extends Model
         'responsibility_center_id',
         'remarks',
         'amount',
-
+        'obligation_number',
     ];
 
     public function payeeable()
