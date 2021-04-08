@@ -63,9 +63,9 @@
                         <tr>
                             <th class="text-left whitespace-no-wrap">PAYEE</th>
                             <th class="text-left whitespace-no-wrap">AMOUNT</th>
-                            <th class="text-left whitespace-no-wrap">STATE</th>
                             <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
                             <th class="text-left whitespace-no-wrap">TASK</th>
+                            <th class="text-left whitespace-no-wrap">STATE</th>
                             <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
@@ -74,18 +74,22 @@
                             <tr class="intro-x">
                                 <td class="text-left whitespace-no-wrap">{{ $card->payeeable->name }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
-                                <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
-                                @foreach ($card->tasks as $task)
                                 <td class="text-left whitespace-no-wrap">
-                                    <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="{{ route('boards.board', $task->board->id) }}">{{ $task->board->department }}</a>
+                                    <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
                                 </td>
-                                <td class="text-left whitespace-no-wrap">{{ $task->name }}</td>
-                                    <td class="flex justify-end">
-                                        <a href="{{ route('cards.trails', [$task->board, $task, $card]) }}" class="mr-2">
+                                <td class="text-left whitespace-no-wrap">
+                                    {{ $card->tasks->first()->name ?? "" }}
+                                </td>
+                                <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
+                                <td class="flex justify-end whitespace-no-wrap">
+                                    @if ($card->tasks->first())
+                                        <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
                                             <i data-feather="eye" class="report-box__icon text-theme-11"></i>
-                                        </a>
-                                    </td>
-                                @endforeach
+                                        </a>  
+                                    @endif
+                                    &nbsp;
+                                </td>
+                                
                             </tr>
                         @endforeach
                     </tbody>
