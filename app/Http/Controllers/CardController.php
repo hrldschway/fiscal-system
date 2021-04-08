@@ -97,9 +97,7 @@ class CardController extends Controller
         $card->save();
 
         $task->cards()->attach($card->id);
-
-        // Todo: drop board_card pivot table
-        // $board->cards()->attach($card->id);
+        $board->cards()->attach($card->id);
         
         $this->createHistories(['card', 'task'], $board, $task, $card);
 
@@ -204,9 +202,8 @@ class CardController extends Controller
         $card->state = CardState::APPROVED();
         $card->save();
         
-        // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
-        $card->tasks()->detach();
-
+        $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+        
         $this->createHistories(['card', 'task'], $board, $task, $card);
         
         $this->boardRunningDay($board, $card, "end");
@@ -243,6 +240,7 @@ class CardController extends Controller
         }
 
         if ($board->name !== Department::MAYORS_OFFICE) {
+            $card->boards()->detach();
             $card->tasks()->detach();
 
             $nextTask = $nextBoard->tasks()->first();
