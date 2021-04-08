@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Task</title>
+<title>Create Obligation Request</title>
 @endsection
 
 @section('subcontent')

@@ -225,8 +225,6 @@ class CardController extends Controller
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
-        // Todo: redirect to success message
-
         switch($board->name) {
             case Department::BUDGET:
                 $nextBoard = Board::where('name', Department::ACCOUNTING)->first();

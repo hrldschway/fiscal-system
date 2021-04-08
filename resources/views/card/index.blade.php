@@ -61,6 +61,7 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
+                            <th class="text-left whitespace-no-wrap">OBR #</th>
                             <th class="text-left whitespace-no-wrap">PAYEE</th>
                             <th class="text-left whitespace-no-wrap">AMOUNT</th>
                             <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
@@ -72,6 +73,7 @@
                     <tbody>
                         @foreach ($cards as $card)
                             <tr class="intro-x">
+                                <td class="text-left whitespace-no-wrap">{{ $card->obligation_number }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->payeeable->name }}</td>
                                 <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
                                 <td class="text-left whitespace-no-wrap">

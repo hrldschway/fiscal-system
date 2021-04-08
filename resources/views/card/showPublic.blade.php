@@ -32,6 +32,13 @@
         
                 <div class="flex items-center mb-3">
                     <div class="border-l-2 pl-4">
+                        <span class="font-medium">Obligation Request Number</span>
+                        <div class="text-gray-600">{{ $card->obligation_number }}</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center mb-3">
+                    <div class="border-l-2 pl-4">
                         <span class="font-medium">Responsibility Center</span>
                         <div class="text-gray-600">
                             @if($card->responsibilityCenter)
