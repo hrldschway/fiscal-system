@@ -39,9 +39,7 @@
                 </div>
                 <div class="flex justify-end mt-4">
                     @if ($task->cards->isEmpty())
-                        <button form="deleteTask" type="submit" class="ml-2 text-theme-6 flex items-center">
-                            <i data-feather="trash" class="w-6 h-6 ml-5 mr-2"></i>Delete Task
-                        </button>
+                      @livewire('task.delete-task', ['taskId' => $task->id])
                     @endif
                     <div class="flex justify-center ml-auto">
                         <div> 
