@@ -30,6 +30,7 @@
                     <thead>
                         <tr>
                             <th class="text-left whitespace-no-wrap">Task</th>
+                            <th class="text-left whitespace-no-wrap">Board</th>
                             <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
@@ -37,6 +38,7 @@
                         @foreach ($tasks as $task)
                         <tr class="intro-x">
                             <td class="text-left whitespace-no-wrap">{{ $task->name }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $task->board->name }}</td>
                             <td class="flex justify-end">
                                 <a href="{{ route('tasks.edit', [$task->board->id, $task->id]) }}">
                                     <i data-feather="edit" class="report-box__icon text-theme-11 mr-2"></i>
