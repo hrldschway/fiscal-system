@@ -13,6 +13,13 @@ use Illuminate\Support\Facades\Validator;
 
 class TaskController extends Controller
 {
+    public function index()
+    {
+        $tasks = Task::latest()->paginate(15);
+
+        return view('task.index', compact('tasks'));
+    }
+
     public function create()
     {
         $boards = Board::all('id', 'name');
