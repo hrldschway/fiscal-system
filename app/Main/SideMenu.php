@@ -41,7 +41,7 @@ class SideMenu
                     ],
                     'task' => [
                         'icon' => '',
-                        'route_name' => 'tasks.create',
+                        'route_name' => 'tasks.index',
                         'params' => [],
                         'title' => 'Task'
                     ],
