@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
+use App\Models\Card;
 use App\Models\User;
 use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
+
+use function GuzzleHttp\Promise\all;
 
 class TaskController extends Controller
 {
@@ -38,9 +41,11 @@ class TaskController extends Controller
         return redirect()->route('boards.board', $board)->withStatus('Task was added!');
     }
 
-    public function edit(Board $board, Task $task)
+    public function edit(Board $board, Task $task, Card $card)
     {
-        return view('task.edit', compact('board', 'task'));
+        // $task = Task::where('card_id', $card->id)->get();
+
+        return view('task.edit', compact('board', 'task', 'card'));
     }
 
     public function checklist(Board $board, Task $task)
@@ -81,5 +86,12 @@ class TaskController extends Controller
         })->orderBy('name')->get();
 
         return view('task.reviewers', compact('task', 'board', 'reviewers'));
+    }
+
+    public function destroy(Task $task)
+    {
+        $task->delete();
+
+        return redirect()->route('tasks.index')->withStatus('Task was deleted.');
     }
 }
