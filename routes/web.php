@@ -165,6 +165,8 @@ Route::middleware('auth')->group(function () {
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
 
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+
+        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('destroy');
     });
 
     Route::name('checklists.')->group(function () {
