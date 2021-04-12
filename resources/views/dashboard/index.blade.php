@@ -6,19 +6,11 @@
 
 @section('subcontent')
 <div class="grid grid-cols-12 ">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
         <!-- BEGIN: General Report -->
         <div class="col-span-12 mt-8">
             <div class="intro-y flex items-center h-10">
                 <h2 class="text-lg font-medium truncate mr-5">General Report</h2>
-            </div>
-
-            <div class="col-span-12 intro-y">
-                <div class="report-box zoom-in">
-                    <div class="box p-5">
-                        <div id="general_chart" style="height: 300px;"></div>
-                    </div>
-                </div>
             </div>
 
             <div class="grid grid-cols-12 gap-6 mt-5">
@@ -29,7 +21,7 @@
                                 <i data-feather="clipboard" class="report-box__icon text-theme-10"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsInProgressCount }}</div>
-                            <div class="text-base text-gray-600 mt-1">In-Progress</div>
+                            <div class="text-base text-gray-600 mt-1">In-Progress Cards</div>
                         </div>
                     </div>
                 </div>
@@ -40,7 +32,7 @@
                                 <i data-feather="book-open" class="report-box__icon text-theme-11"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
-                            <div class="text-base text-gray-600 mt-1">Suspended</div>
+                            <div class="text-base text-gray-600 mt-1">Suspended Cards</div>
                         </div>
                     </div>
                 </div>
@@ -60,7 +52,7 @@
                                 @endforeach
                                 {{ $totalDepartmentCards }}
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Budget</div>
+                            <div class="text-base text-gray-600 mt-1">Cards in Budget</div>
                         </div>
                     </div>
                 </div>
@@ -77,7 +69,7 @@
                                 @endforeach
                                 {{ $totalDepartmentCards }}
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Accounting</div>
+                            <div class="text-base text-gray-600 mt-1">Cards in Accounting</div>
                         </div>
                     </div>
                 </div>
@@ -94,7 +86,7 @@
                                 @endforeach
                                 {{ $totalDepartmentCards }}
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Treasury</div>
+                            <div class="text-base text-gray-600 mt-1">Cards in Treasury</div>
                         </div>
                     </div>
                 </div>
@@ -111,11 +103,20 @@
                                 @endforeach
                                 {{ $totalDepartmentCards }}
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Mayor's Office</div>
+                            <div class="text-base text-gray-600 mt-1">Cards in Mayor's Office</div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <div class="col-span-12 intro-y mt-10">
+                <div class="report-box zoom-in">
+                    <div class="box p-5">
+                        <div id="general_chart" style="height: 350px;"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
         <!-- END: General Report -->
     </div>
@@ -135,6 +136,9 @@
         hooks: new ChartisanHooks()
         .legend()
         .colors()
+        .datasets([
+            { type: 'pie' }
+        ])
         .tooltip()
     });
 </script>
