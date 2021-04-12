@@ -23,14 +23,13 @@
     <div class="flex overflow-x-scroll">
         @foreach ($tasks as $task)
             <div class="flex flex-row gap-5 w-1/3 px-4" id="task-{{ $task->id }}">
-                <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 pb-5 h-auto"
-                    style="background:#cfdde7; width:350px;">
+                <div class="rounded bg-success-light overflox-y-scroll flex-no-shrink p-2 pb-5 h-auto" style="background:#cfdde7; width:350px;">
                     <div class="border-b border-gray-200 dark:border-dark-5 py-2">
                         <div class="flex justify-between">
-                            <h2 class="text-left font-bold text-lg text-gray-700 pl-3">{{ $task->name }}</h2>
+                            <span class="text-left font-bold text-md text-gray-700 pl-3">{{ $task->name }} ({{ $task->cards->count() }})</span>
                             <div class="intro-x dropdown w-8 h-8">
                                 <div class="dropdown-toggle">
-                                    <i data-feather="settings" class="w-6 h-6 mr-2"></i>
+                                    <i data-feather="menu" class="w-6 h-6 mr-2"></i>
                                 </div>
                                 <div class="dropdown-box w-56">
                                     <div class="dropdown-box__content box bg-white dark:bg-dark-4 text-black mr-2">

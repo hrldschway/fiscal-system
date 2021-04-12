@@ -18,7 +18,7 @@
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
-                                <i data-feather="clipboard" class="report-box__icon text-theme-10"></i>
+                                <i data-feather="play" class="report-box__icon text-theme-10"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsInProgressCount }}</div>
                             <div class="text-base text-gray-600 mt-1">In-Progress Cards</div>
@@ -29,7 +29,7 @@
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
-                                <i data-feather="book-open" class="report-box__icon text-theme-11"></i>
+                                <i data-feather="alert-triangle" class="report-box__icon text-theme-11"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
                             <div class="text-base text-gray-600 mt-1">Suspended Cards</div>
@@ -43,7 +43,7 @@
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
-                                <i data-feather="clipboard" class="report-box__icon text-theme-10"></i>
+                                <i data-feather="file-text" class="report-box__icon text-theme-10"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
@@ -60,7 +60,7 @@
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
-                                <i data-feather="book-open" class="report-box__icon text-theme-11"></i>
+                                <i data-feather="file-text" class="report-box__icon text-theme-11"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
@@ -77,7 +77,7 @@
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
-                                <i data-feather="tablet" class="report-box__icon text-theme-10"></i>
+                                <i data-feather="file-text" class="report-box__icon text-theme-12"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
@@ -94,7 +94,7 @@
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
-                                <i data-feather="tablet" class="report-box__icon text-theme-10"></i>
+                                <i data-feather="file-text" class="report-box__icon text-theme-13"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
