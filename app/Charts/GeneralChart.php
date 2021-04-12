@@ -7,9 +7,7 @@ namespace App\Charts;
 use Chartisan\PHP\Chartisan;
 use ConsoleTVs\Charts\BaseChart;
 use Illuminate\Http\Request;
-use App\Models\Board;
 use App\Models\Card;
-use App\Enums\Department;
 use App\Enums\CardState;
 
 class GeneralChart extends BaseChart
@@ -23,7 +21,7 @@ class GeneralChart extends BaseChart
     {
         $inProgressCount = Card::where('state', CardState::INPROGRESS)->count();
         $suspendedCount = Card::where('state', CardState::SUSPENDED)->count();
-        
+
         return Chartisan::build()
             ->labels(['In-Progress', 'Suspended'])
             ->dataset('Sample', [$inProgressCount, $suspendedCount]);
