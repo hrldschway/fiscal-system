@@ -1,5 +1,5 @@
     <!-- BEGIN: Form Layout -->
-    <div class="intro-y box p-5">
+    
         <div>
             <label class="text-small text-gray-700">Code</label>
             <input type="text" id="code" name="code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" class="input w-full border mt-2" placeholder="Input text">
@@ -38,7 +38,5 @@
         <div style="color: red;">{{ $message }}</div>
         @enderror
 
-
-    </div>
     <!-- END: Form Layout -->
 
