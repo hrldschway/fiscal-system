@@ -32,6 +32,8 @@ class CardController extends Controller
      */
     public function index(Request $request, $state = 'all')
     {
+        $filter = $request->filter;
+
         $sort = $request->input('sort', 'desc');
 
         $state = ucwords(str_replace('-', ' ', $state));
@@ -40,16 +42,16 @@ class CardController extends Controller
 
         if(!in_array($state, array_merge(['All'], $cardStates))) return abort(404);
         
-        $cards = Card::whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
+        $cards = Card::filterByDate($filter)->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
             $query->where('name', 'LIKE', '%' . $request->searchQuery . '%');
             })->when(in_array($state, $cardStates), function($query) use($state) {
                     $query->whereState($state);
                 })->orderBy('created_at', $sort)->paginate(15);
         
         
-        $cards->appends(['state' => $state, 'searchQuery' => $request->searchQuery, 'sort' => $sort]);
+        $cards->appends(['filter' => $request->filter, 'state' => $state, 'searchQuery' => $request->searchQuery, 'sort' => $sort]);
 
-        return view('card.index', compact( 'state','cards'));
+        return view('card.index', compact( 'state','cards', 'filter'));
     }
 
     /**

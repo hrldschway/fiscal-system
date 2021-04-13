@@ -44,6 +44,22 @@
                 </div>
             </div>
 
+            <x-date-filter :filter="request()->filter"/>
+
+            {{-- <div class="intro-y box col-span-12 lg:col-span-6 ml-5 p-2">
+                <div class="sm:ml-auto mt-3 sm:mt-0 relative text-gray-700 dark:text-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar w-4 h-4 z-10 absolute my-auto inset-y-0 ml-3 left-0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <input type="text" class="datepicker form-control sm:w-56 box pl-10">
+                    @if(request()->start){{ date('M j', strtotime(request()->start)) . ' - ' }}@endif @if(request()->end){{ date('M j', strtotime(request()->end)) }}@endif
+                </div>
+            </div> --}}
+  
+
+            {{-- <div class="ml-2 mt-3 text-gray-700 dark:text-gray-300" style=" height: 30px !important">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar w-4 h-4 z-10 absolute my-auto inset-y-0 ml-3 left-0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <input type="text" class="datepicker form-control sm:w-56 box pl-10">
+            </div> --}}
+
             <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
                     <Label>Sort by Date Created: </Label>
                     <a href="{{ route('cards.index', ['state' => $state, 'sort' => 'desc'])}}" style="color:black">
@@ -105,4 +121,5 @@
         </div>
     </div>
 </div>
+
 @endsection
