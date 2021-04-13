@@ -41,7 +41,8 @@ class CardController extends Controller
         if(!in_array($state, array_merge(['All'], $cardStates))) return abort(404);
         
         $cards = Card::whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
-            $query->where('name', 'LIKE', '%' . $request->searchQuery . '%');
+            $query->where('name', 'LIKE', '%' . $request->searchQuery . '%')
+            ->orWhere('obligation_number', 'LIKE', '%' . $request->searchQuery . '%');
             })->when(in_array($state, $cardStates), function($query) use($state) {
                     $query->whereState($state);
                 })->orderBy('created_at', $sort)->paginate(15);
