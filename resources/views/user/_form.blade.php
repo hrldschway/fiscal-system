@@ -1,5 +1,5 @@
 <!-- BEGIN: Form Layout -->
-<div class="intro-y box p-5">
+
     <!-- Name -->
     <div>
         <label class="text-small text-gray-700">Name</label>
@@ -77,5 +77,5 @@
             </div>
         </div>
     <!-- Active -->
-</div>
+    
 <!-- END: Form Layout -->
