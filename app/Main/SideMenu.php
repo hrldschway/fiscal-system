@@ -34,11 +34,6 @@ class SideMenu
                 'params' => [],
                 'title' => 'Administrator',
                 'sub_menu' => [
-                    'board' => [
-                        'icon' => '',
-                        'params' => [],
-                        'title' => 'Board'
-                    ],
                     'task' => [
                         'icon' => '',
                         'route_name' => 'tasks.index',
