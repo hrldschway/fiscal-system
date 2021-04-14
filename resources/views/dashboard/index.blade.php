@@ -139,6 +139,7 @@
         .datasets([
             { type: 'pie' }
         ])
+        .axis(false)
         .tooltip()
     });
 </script>
