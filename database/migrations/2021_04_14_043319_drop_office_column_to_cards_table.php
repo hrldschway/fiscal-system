@@ -27,8 +27,8 @@ class DropOfficeColumnToCardsTable extends Migration
     public function down()
     {
         Schema::table('cards', function (Blueprint $table) {
-            $table->string('office')->after('reference_number');
-            $table->string('address')->after('office');
+            $table->string('office')->nullable()->after('reference_number');
+            $table->string('address')->nullable()->after('office');
         });
     }
 }
