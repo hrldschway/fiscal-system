@@ -17,4 +17,11 @@ class FunctionProgramProject extends Model
     {
         return $this->hasOne(Card::class);
     }
+
+    public function scopeSearchFunctionProgramProjects($query, $searchQuery = '')
+    {
+        return $query->where(function ($query) use ($searchQuery) {
+            $query->where('name', 'LIKE', '%' . $searchQuery . '%');
+        });
+    }
 }
