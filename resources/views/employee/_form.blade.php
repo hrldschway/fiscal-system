@@ -34,14 +34,25 @@
         @enderror
 
         <div class="mt-3">
+            <label class="text-small text-gray-700">Office</label>
+            <input type="text" id="office" value="{{ old('office', $employee->office ?? null) }}" name="office" class="input w-full border mt-2" placeholder="Enter office">
+        </div>
+        @error('office')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
+
+        <div class="mt-3">
             <label class="text-small text-gray-700">Address</label>
-            <input type="text" id="address" value="{{ old('adress', $employee->address ?? null) }}" name="address" class="input w-full border mt-2" placeholder="Enter address">
+            <input type="text" id="address" value="{{ old('address', $employee->address ?? null) }}" name="address" class="input w-full border mt-2" placeholder="Enter address">
         </div>
         @error('address')
         <div style="color: red;">{{ $message }}</div>
         @enderror
 
-        <div class="mt-3">
+   
+    </div>
+    <div class="ml-10">
+        <div>
             <label class="text-small text-gray-700">Gender</label>
             <div class="mt-2">
                 <select data-placeholder="Select gender" id="gender" name="gender" class="tail-select w-full">
@@ -54,9 +65,8 @@
         @error('gender')
         <div style="color: red;">{{ $message }}</div>
         @enderror
-    </div>
-    <div class="ml-10">
-         <div>
+
+         <div class="mt-3">
             <label class="text-small text-gray-700">Job Title</label>
             <input type="text" id="job_title" value="{{ old('job_title', $employee->job_title ?? null) }}" name="job_title" class="input w-full border mt-2" placeholder="Enter job title">
         </div>

@@ -9,6 +9,14 @@
             @enderror
 
             <div class="mt-3">
+                <label class="text-small text-gray-700">Office</label>
+                <input type="text" id="office" value="{{ old('office', $creditor->office ?? null) }}" name="office" class="input w-full border mt-2" placeholder="Enter office">
+            </div>
+            @error('office')
+            <div style="color: red;">{{ $message }}</div>
+            @enderror
+
+            <div class="mt-3">
                 <label class="text-small text-gray-700">Address</label>
                 <input type="text" id="address" value="{{ old('address', $creditor->address ?? null) }}" name="address" class="input w-full border mt-2" placeholder="Enter address">
             </div>
