@@ -18,7 +18,7 @@ class Index extends Component
     public function render()
     {
         $functionProgramProjects = FunctionProgramProject::searchFunctionProgramProjects($this->search)
-                                    ->latest()->paginate(2);
+                                    ->latest()->paginate(15);
 
         return view('livewire.function-program-project.index', compact('functionProgramProjects'));
     }
