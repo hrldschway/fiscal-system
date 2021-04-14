@@ -77,7 +77,7 @@ class ChecklistPolicy
      */
     public function delete(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 
     /**
