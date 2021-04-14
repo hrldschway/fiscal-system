@@ -43,4 +43,13 @@ class Employee extends Model
     {
         return $this->morphMany(Card::class, 'payeeable');
     }
+
+       public function scopeSearchEmployees($query, $searchQuery = '')
+    {
+        return $query->where(function ($query) use ($searchQuery) {
+            $query->where('name', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('employee_number', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('office', 'LIKE', '%' . $searchQuery . '%');
+        });
+    }
 }
