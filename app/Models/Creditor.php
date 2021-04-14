@@ -22,4 +22,13 @@ class Creditor extends Model
     {
         return $this->morphMany(Card::class, 'payeeable');
     }
+
+    public function scopeSearchCreditors($query, $searchQuery = '')
+    {
+        return $query->where(function ($query) use ($searchQuery) {
+            $query->where('name', 'LIKE', '%' . $searchQuery . '%')
+                  ->orWhere('office', 'LIKE', '%' . $searchQuery . '%')
+                  ->orWhere('address', 'LIKE', '%' . $searchQuery . '%');
+        });
+    }
 }
