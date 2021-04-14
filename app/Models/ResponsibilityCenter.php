@@ -31,4 +31,13 @@ class ResponsibilityCenter extends Model
     {
         return $this->hasOne(Card::class);
     }
+
+    public function scopeSearchResponsibilityCenters($query, $searchQuery = '')
+    {
+        return $query->where(function ($query) use ($searchQuery) {
+            $query->where('code', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('title', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('acronym', 'LIKE', '%' . $searchQuery . '%');
+        });
+    }
 }
