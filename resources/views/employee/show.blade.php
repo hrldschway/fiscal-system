@@ -67,6 +67,17 @@
 
                             <tr>
                                 <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $employee->office }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
                                     <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
                                 </td>
                                 <td>
