@@ -155,13 +155,18 @@ Route::middleware('auth')->group(function () {
     Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
     Route::name('tasks.')->group(function () {
+        Route::get('tasks', [TaskController::class, 'index'])->name('index');
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
         Route::get('boards/{board}/tasks/{task}/reviewers', [TaskController::class, 'reviewers'])->name('reviewers');
         Route::get('boards/{board}/tasks/{task}/checklist', [TaskController::class, 'checklist'])->name('checklist');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
+
         Route::post('boards/{board}/tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
         Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
+
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+
+        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('destroy');
     });
 
     Route::name('checklists.')->group(function () {
