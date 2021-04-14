@@ -38,7 +38,7 @@
                     </div>
                     @foreach($cardStates as $cardState)
                         <div class="pos__tabs nav-tabs ml-auto sm:flex">
-                            <a data-toggle="tab" data-target="{{ $cardState }}" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md @if($cardState == $state) active @endif ">{{ $cardState }}</a>
+                            <a data-toggle="tab" data-target="{{ $cardState }}" href="{{ route('cards.index', strtolower(str_replace(' ', '-', $cardState))) }}" class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 @if($cardState == $state) active @endif ">{{ $cardState }}</a>
                         </div>
                     @endforeach
                 </div>
