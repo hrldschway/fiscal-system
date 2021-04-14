@@ -10,26 +10,22 @@ use App\Models\Card;
 use App\Models\Comment;
 use App\Models\Creditor;
 use App\Models\Employee;
+use App\Models\Checklist;
 use App\Models\FunctionProgramProject;
-use App\Models\History;
+use App\Models\SmsNotification;
 use App\Models\Task;
 use App\Models\ResponsibilityCenter;
 use App\Traits\Historable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
+use App\Enums\SmsNotificationType;
 use App\Traits\RunningDay;
 
 class CardController extends Controller
 {
     use Historable, RunningDay;
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\Response
-     */
     public function index(Request $request, $state = 'all')
     {
         $sort = $request->input('sort', 'desc');
@@ -52,11 +48,6 @@ class CardController extends Controller
         return view('card.index', compact( 'state','cards'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Board $board)
     {
         $functionProgramProjects = FunctionProgramProject::all('id', 'name');
@@ -78,12 +69,6 @@ class CardController extends Controller
         return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(CardRequest $request, Board $board)
     {
         $task = $board->tasks()->first();
@@ -108,15 +93,20 @@ class CardController extends Controller
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
 
+        // move to trait
+        // $smsNotification = new SmsNotification;
+
+        // $smsNotification->notification_type = SmsNotificationType::CARD_IS_CREATED;
+        // $smsNotification->reciever_type = get_class($card->payeeable);
+        // $smsNotification->reciever_id = $card->payeeable->id;
+        // $smsNotification->card_type = get_class($card);
+        // $smsNotification->card_id = $card->id;
+        // $smsNotification->send_at = now();
+        // $smsNotification->save();
+
         return redirect()->route('boards.board', $board->id)->withStatus('Card was added!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
     public function show(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
@@ -124,12 +114,6 @@ class CardController extends Controller
         return view('card.show', compact('card', 'task', 'checklists', 'board'));
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Card  $card
-     * @return \Illuminate\Http\Response
-     */
     public function trails(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
@@ -192,9 +176,25 @@ class CardController extends Controller
         $card->state = CardState::SUSPENDED();
         $card->save();
 
+        $checklist = Checklist::find($request->checklist);
+        
+        // move to trait
+        $smsNotification = new SmsNotification;
+
+        $smsNotification->notification_type = SmsNotificationType::CARD_SUSPENDED;
+        $smsNotification->reciever_type = get_class($card->payeeable);
+        $smsNotification->reciever_id = $card->payeeable->id;
+        $smsNotification->card_type = get_class($card);
+        $smsNotification->card_id = $card->id;
+        $smsNotification->content_type = get_class($checklist);
+        $smsNotification->content_id = $checklist->id;
+        $smsNotification->message = $request->message;
+        $smsNotification->send_at = now();
+        $smsNotification->save();
+
         $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
 
-        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as suspended.');
+        return redirect()->route('cards.show', [$board, $task, $card])->withStatus('This card is suspended.');
     }
 
     public function approved(Request $request, Board $board, Task $task, Card $card)
@@ -209,6 +209,17 @@ class CardController extends Controller
         $this->boardRunningDay($board, $card, "end");
         $this->taskRunningDay($task, $card, "end");
 
+        // move to trait
+        // $smsNotification = new SmsNotification;
+
+        // $smsNotification->notification_type = SmsNotificationType::CARD_IS_RELEASED;
+        // $smsNotification->reciever_type = get_class($card->payeeable);
+        // $smsNotification->reciever_id = $card->payeeable->id;
+        // $smsNotification->card_type = get_class($card);
+        // $smsNotification->card_id = $card->id;
+        // $smsNotification->send_at = now();
+        // $smsNotification->save();
+
         return redirect()->route('boards.completed', [$board, $card]);
     }
 
@@ -220,20 +231,55 @@ class CardController extends Controller
         // Todo: add to history
         // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
 
+        // move to trait
+        $smsNotification = new SmsNotification;
+
+        $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
+        $smsNotification->reciever_type = get_class($card->payeeable);
+        $smsNotification->reciever_id = $card->payeeable->id;
+        $smsNotification->card_type = get_class($card);
+        $smsNotification->card_id = $card->id;
+        $smsNotification->send_at = now();
+        $smsNotification->save();
+
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as In-Progess.');
     }
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
+        // move to trait
+        // $smsNotification = new SmsNotification;
+
+        // $smsNotification->reciever_type = get_class($card->payeeable);
+        // $smsNotification->reciever_id = $card->payeeable->id;
+        // $smsNotification->card_type = get_class($card);
+        // $smsNotification->card_id = $card->id;
+        // $smsNotification->send_at = now();
+        
         switch($board->name) {
             case Department::BUDGET:
                 $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
+
+                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_ACCOUNTING;
+                // $smsNotification->content_type = get_class($nextBoard);
+                // $smsNotification->content_id = $nextBoard->id;
+                // $smsNotification->save();
                 break;
             case Department::ACCOUNTING:
                 $nextBoard = Board::where('name', Department::TREASURY)->first();
+
+                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_TREASURY;
+                // $smsNotification->content_type = get_class($nextBoard);
+                // $smsNotification->content_id = $nextBoard->id;
+                // $smsNotification->save();
                 break;
             case Department::TREASURY:
                 $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
+
+                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_MAYORS_OFFICE;
+                // $smsNotification->content_type = get_class($nextBoard);
+                // $smsNotification->content_id = $nextBoard->id;
+                // $smsNotification->save();
                 break;
         }
 
