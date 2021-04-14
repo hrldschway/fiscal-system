@@ -15,7 +15,6 @@ class Card extends Model
     protected $fillable = [
         'payeeable_type',
         'payeeable_id',
-        'address',
         'function_program_project_id',
         'account_code_id',
         'responsibility_center_id',
