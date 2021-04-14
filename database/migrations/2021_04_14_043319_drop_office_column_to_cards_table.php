@@ -15,6 +15,7 @@ class DropOfficeColumnToCardsTable extends Migration
     {
         Schema::table('cards', function (Blueprint $table) {
             $table->dropColumn('office');
+            $table->dropColumn('address');
         });
     }
 
@@ -27,6 +28,7 @@ class DropOfficeColumnToCardsTable extends Migration
     {
         Schema::table('cards', function (Blueprint $table) {
             $table->string('office')->after('reference_number');
+            $table->string('address')->after('office');
         });
     }
 }
