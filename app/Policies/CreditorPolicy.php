@@ -65,7 +65,7 @@ class CreditorPolicy
      */
     public function delete(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 
     /**
@@ -89,6 +89,6 @@ class CreditorPolicy
      */
     public function forceDelete(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 }
