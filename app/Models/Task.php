@@ -46,4 +46,11 @@ class Task extends Model
     {
         return $this->hasMany(CardTaskRunningDay::class);
     }
+
+    public function scopeSearchTasks($query, $searchQuery = '')
+    {
+        return $query->where(function ($query) use ($searchQuery) {
+            $query->where('name', 'LIKE', '%' . $searchQuery . '%');
+        });
+    }
 }
