@@ -1,5 +1,5 @@
  <!-- BEGIN: Form Layout -->
- <div class="intro-y box p-5">
+ 
      <!-- Board -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Board</label>
@@ -30,5 +30,4 @@
     @enderror
     <!-- Name -->
 
- </div>
  <!-- END: Form Layout -->

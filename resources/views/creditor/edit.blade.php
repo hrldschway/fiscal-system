@@ -18,12 +18,12 @@
                     <div class="intro-y col-span-12 lg:col-span-6">
                     @csrf
                     @method('PUT')
-                    @include('creditor._form')
-
-            <div class="text-right mt-5">
-                <div><button type="submit" class="button w-24 bg-theme-1 text-white">Update</button></div>
-            </div>
-
+                    <div class="intro-y box p-5">
+                        @include('creditor._form')
+                        <div class="text-right mt-5">
+                            <div><button type="submit" class="button w-24 bg-theme-1 text-white">Update</button></div>
+                        </div>
+                    </div>
                 </div>
             </div>
             </div>
