@@ -27,7 +27,6 @@ class CardRequest extends FormRequest
     {
         return [
             'payeeable' => ['bail', 'required'],
-            'address' => ['bail', 'nullable'],
             'responsibility_center_id' => ['bail', 'required', 'exists:responsibility_centers,id'],
             'function_program_project_id' => ['bail', 'required', 'exists:function_program_projects,id'],
             'account_code_id' => ['bail', 'required', 'exists:account_codes,id'],
