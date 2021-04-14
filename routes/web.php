@@ -166,7 +166,7 @@ Route::middleware('auth')->group(function () {
 
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
 
-        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('destroy');
+        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->middleware('can:forceDelete,task')->name('destroy');
     });
 
     Route::name('checklists.')->group(function () {
@@ -174,7 +174,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
-        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:forceDelete,checklist')->name('destroy');
     });
 
     Route::name('cards.')->group(function () {
