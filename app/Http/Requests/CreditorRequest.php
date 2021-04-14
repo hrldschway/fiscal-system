@@ -25,6 +25,7 @@ class CreditorRequest extends FormRequest
     {
         return [
             'name' => ['required'],
+            'office' => ['nullable'],
             'address' => ['required'],
             'tin' => ['required'],
             'contact_number' => ['required'],

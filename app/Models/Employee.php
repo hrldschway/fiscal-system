@@ -18,6 +18,7 @@ class Employee extends Model
         'name',
         'email',
         'contact_number',
+        'office',
         'address',
         'gender',
         'job_title',

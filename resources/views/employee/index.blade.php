@@ -32,10 +32,9 @@
                             <th class="text-left whitespace-no-wrap">EMPLOYEE NUMBER</th>
                             <th class="text-left whitespace-no-wrap">NAME</th>
                             <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
-                            <th class="text-left whitespace-no-wrap">EMAIL</th>
-                            <th class="text-left whitespace-no-wrap">JOB TITLE</th>
-                            <th class="text-left whitespace-no-wrap">JOB STATE</th>
                             <th class="text-left whitespace-no-wrap">OFFICE</th>
+                            <th class="text-left whitespace-no-wrap">EMAIL</th>
+                            <th class="text-left whitespace-no-wrap">RESPONSIBILITY CENTER</th>
                             <th class="text-right whitespace-no-wrap">ACTION</th>
                         </tr>
                     </thead>
@@ -45,9 +44,8 @@
                             <td class="text-left whitespace-no-wrap">{{ $employee->employee_number }}</td>
                             <td class="text-left whitespace-no-wrap">{{ $employee->name }}</td>
                             <td class="text-left whitespace-no-wrap">{{ $employee->contact_number }}</td>
+                            <td class="text-left whitespace-no-wrap">{{ $employee->office }}</td>
                             <td class="text-left whitespace-no-wrap">{{ $employee->email }}</td>
-                            <td class="text-left whitespace-no-wrap">{{ $employee->job_title }}</td>
-                            <td class="text-left whitespace-no-wrap">{{ $employee->job_state }}</td>
                             <td class="text-left whitespace-no-wrap">{{ $employee->responsibilityCenter->title }}</td>
                             <td class="flex justify-end">
                                 <a href="{{ route('employees.show', $employee->id) }}" class="mr-2">

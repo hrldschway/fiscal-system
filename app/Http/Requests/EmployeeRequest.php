@@ -31,6 +31,7 @@ class EmployeeRequest extends FormRequest
             'name' => ['required'],
             'email' => ['email'],
             'contact_number' => ['required'],
+            'office' => ['nullable'],
             'address' => ['required'],
             'gender' => [
                 'required',

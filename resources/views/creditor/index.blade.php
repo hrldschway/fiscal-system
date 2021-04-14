@@ -30,6 +30,7 @@
                     <thead>
                         <tr>
                             <th class="text-left whitespace-no-wrap">NAME</th>
+                            <th class="text-left whitespace-no-wrap">OFFICE</th>
                             <th class="text-left whitespace-no-wrap">ADDRESS</th>
                             <th class="text-left whitespace-no-wrap">TIN</th>
                             <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
@@ -40,6 +41,7 @@
                         @foreach ($creditors as $creditor)
                         <tr class="intro-x">
                             <td class="text-left">{{ $creditor->name }}</td>
+                            <td class="text-left">{{ $creditor->office }}</td>
                             <td class="text-left">{{ $creditor->address }}</td>
                             <td class="text-left">{{ $creditor->tin }}</td>
                             <td class="text-left">{{ $creditor->contact_number }}</td>
