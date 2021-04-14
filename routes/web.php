@@ -78,7 +78,7 @@ Route::middleware('auth')->group(function () {
         Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
         Route::put('users/{user}', [UserController::class, 'update'])->name('update');
         Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->name('profileUpdate');
-        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('can:forceDelete,user')->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
         Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->name('attachBoard');
         Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->name('attachBoardStore');
