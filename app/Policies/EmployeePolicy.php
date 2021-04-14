@@ -65,7 +65,7 @@ class EmployeePolicy
      */
     public function delete(User $user, Employee $employee)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 
     /**
@@ -89,6 +89,6 @@ class EmployeePolicy
      */
     public function forceDelete(User $user, Employee $employee)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 }

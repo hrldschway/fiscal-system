@@ -65,7 +65,7 @@ Route::middleware('auth')->group(function () {
     Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
     Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
     Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
-    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
+    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('responsibilityCenters.destroy');
 
     Route::name('users.')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('index');
@@ -78,7 +78,7 @@ Route::middleware('auth')->group(function () {
         Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
         Route::put('users/{user}', [UserController::class, 'update'])->name('update');
         Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->name('profileUpdate');
-        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('can:forceDelete,user')->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
         Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->name('attachBoard');
         Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->name('attachBoardStore');
@@ -91,7 +91,7 @@ Route::middleware('auth')->group(function () {
     Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
     Route::post('employees', [EmployeeController::class, 'store'])->name('employees.store');
     Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
-    Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+    Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:forceDelete,employee')->name('employees.destroy');
 
     Route::get('creditors', [CreditorController::class, 'index'])->name('creditors.index');
     Route::get('creditors/create', [CreditorController::class, 'create'])->name('creditors.create');
@@ -99,7 +99,7 @@ Route::middleware('auth')->group(function () {
     Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('creditors.edit');
     Route::post('creditors', [CreditorController::class, 'store'])->name('creditors.store');
     Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
-    Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->name('creditors.destroy');
+    Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:forceDelete,creditor')->name('creditors.destroy');
 
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
@@ -123,7 +123,7 @@ Route::middleware('auth')->group(function () {
     Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('functionProgramProjects.edit');
     Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('functionProgramProjects.store');
     Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
-    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
+    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->middleware('can:forceDelete,functionProgramProject')->name('functionProgramProjects.destroy');
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
@@ -166,7 +166,7 @@ Route::middleware('auth')->group(function () {
 
         Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
 
-        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('destroy');
+        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->middleware('can:forceDelete,task')->name('destroy');
     });
 
     Route::name('checklists.')->group(function () {
@@ -174,7 +174,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
-        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('destroy');
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:forceDelete,checklist')->name('destroy');
     });
 
     Route::name('cards.')->group(function () {

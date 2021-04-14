@@ -65,7 +65,7 @@ class ResponsibilityCenterPolicy
      */
     public function delete(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 
     /**
@@ -89,6 +89,6 @@ class ResponsibilityCenterPolicy
      */
     public function forceDelete(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->isSuperAdmin();
     }
 }
