@@ -25,8 +25,6 @@
                 <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white ml-4 text-xs">{{ $card->state }}</span>
             </a>
             <div class="flex text-gray-600 truncate text-xs mt-1">
-                <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="#">{{ $card->office }}</a> 
-                <span class="mx-1">•</span>
                 @if($card->responsibilityCenter)
                     <a class="text-theme-1 dark:text-theme-10 inline-block truncate" href="#">{{ $card->responsibilityCenter->code }}</a> 
                     <span class="mx-1">•</span>
