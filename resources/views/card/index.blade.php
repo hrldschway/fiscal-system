@@ -73,23 +73,25 @@
                     <tbody>
                         @foreach ($cards as $card)
                             <tr class="intro-x">
-                                <td class="text-left whitespace-no-wrap">{{ $card->obligation_number }}</td>
-                                <td class="text-left whitespace-no-wrap">{{ $card->payeeable->name }}</td>
-                                <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
-                                <td class="text-left whitespace-no-wrap">
+                                <td class="text-left">{{ $card->obligation_number }}</td>
+                                <td class="text-left">{{ $card->payeeable->name }}</td>
+                                <td class="text-left">{{ $card->amount }}</td>
+                                <td class="text-left">
                                     <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
                                 </td>
-                                <td class="text-left whitespace-no-wrap">
+                                <td class="text-left">
                                     {{ $card->tasks->first()->name ?? "" }}
                                 </td>
-                                <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
-                                <td class="flex justify-end whitespace-no-wrap">
-                                    @if ($card->tasks->first())
-                                        <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
-                                            <i data-feather="eye" class="report-box__icon text-theme-11"></i>
-                                        </a>  
-                                    @endif
-                                    &nbsp;
+                                <td class="text-left">{{ $card->state }}</td>
+                                <td class="text-right">
+                                    <div class="flex justify-end">
+                                        @if ($card->tasks->first())
+                                            <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
+                                                <i data-feather="eye" class="report-box__icon text-theme-11"></i>
+                                            </a>  
+                                        @endif
+                                        &nbsp;
+                                    </div>
                                 </td>
                                 
                             </tr>
