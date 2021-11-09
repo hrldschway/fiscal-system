@@ -79,7 +79,7 @@ class SideMenu
             'obligation-request' => [
                 'icon' => 'inbox',
                 'route_name' => 'cards.index',
-                'params' => ['state' => 'All'],
+                'params' => [],
                 'title' => 'Obligation Request'
             ],
 
