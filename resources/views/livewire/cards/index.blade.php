@@ -68,8 +68,8 @@
                                 <tbody>
                                     @foreach ($cards as $card)
                                         <tr class="intro-x">
-                                            <td class="text-left whitespace-no-wrap">{{ $card->obligation_number }}</td>
-                                            <td class="text-left whitespace-no-wrap">
+                                            <td class="text-left">{{ $card->obligation_number }}</td>
+                                            <td class="text-left">
                                                 <a class="text-theme-1 dark:text-theme-10 truncate"
                                                     @if ($card->payeeable_type == 'App\Models\Employee')
                                                         href="{{ route('employees.show', $card->payeeable_id) }}"
@@ -79,24 +79,25 @@
                                                     {{ $card->payeeable->name }}
                                                 </a>
                                             </td>
-                                            <td class="text-left whitespace-no-wrap">{{ $card->amount }}</td>
-                                            <td class="text-left whitespace-no-wrap">
+                                            <td class="text-left">{{ $card->amount }}</td>
+                                            <td class="text-left">
                                                 <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
                                             </td>
-                                            <td class="text-left whitespace-no-wrap">
+                                            <td class="text-left">
                                                 {{ $card->tasks->first()->name ?? "" }}
                                             </td>
-                                            <td class="text-left whitespace-no-wrap">{{ $card->state }}</td>
-                                            <td class="flex justify-end whitespace-no-wrap">
-                                                @if ($card->tasks->first())
-                                                    <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                        </svg>
-                                                    </a>  
-                                                @endif
-                                                &nbsp;
+                                            <td class="text-left">{{ $card->state }}</td>
+                                            <td class="text-right">
+                                                <div class="flex justify-end">
+                                                    @if ($card->tasks->first())
+                                                        <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                            </svg>
+                                                        </a>  
+                                                    @endif
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach
