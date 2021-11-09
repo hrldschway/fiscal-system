@@ -9,6 +9,7 @@
     "license": "MIT",
     "require": {
         "php": "^7.3",
+        "akaunting/laravel-money": "^1.2",
         "akaunting/money": "^1.2",
         "bensampo/laravel-enum": "^3.1",
         "consoletvs/charts": "7.*",
