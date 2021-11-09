@@ -19,7 +19,14 @@ class DashboardController extends Controller
 
         $cardsInProgressCount = Card::where('state', CardState::INPROGRESS)->count();
         $cardsSuspendedCount = Card::where('state', CardState::SUSPENDED)->count();
+        $cardsApprovedCount = Card::where('state', CardState::APPROVED)->count();
 
-        return view('dashboard/index', compact('budget', 'accounting', 'treasury', 'mayorsOffice', 'cardsInProgressCount', 'cardsSuspendedCount'));
+        $inProgressTotalAmount = Card::where('state', CardState::INPROGRESS)->sum('amount');
+        $suspendedTotalAmount = Card::where('state', CardState::SUSPENDED)->sum('amount');
+        $approvedTotalAmount = Card::where('state', CardState::APPROVED)->sum('amount');
+
+        return view('dashboard/index', compact('budget', 'accounting', 'treasury', 'mayorsOffice', 
+            'cardsInProgressCount', 'cardsSuspendedCount', 'cardsApprovedCount', 'inProgressTotalAmount', 
+            'suspendedTotalAmount', 'approvedTotalAmount'));
     }
 }
