@@ -7,17 +7,17 @@
     "content-hash": "16e0d48f0f347691d56e43703537d4c0",
     "packages": [
         {
-            "name": "akaunting/money",
-            "version": "1.2.0",
+            "name": "akaunting/laravel-money",
+            "version": "1.2.3",
             "source": {
                 "type": "git",
-                "url": "https://github.com/akaunting/money.git",
-                "reference": "75f6d0d036cd1ca82c2926cfae5a7c2759445cfb"
+                "url": "https://github.com/akaunting/laravel-money.git",
+                "reference": "e97cbb9735540fac995e5e0b17395ef4ba33ac38"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/akaunting/money/zipball/75f6d0d036cd1ca82c2926cfae5a7c2759445cfb",
-                "reference": "75f6d0d036cd1ca82c2926cfae5a7c2759445cfb",
+                "url": "https://api.github.com/repos/akaunting/laravel-money/zipball/e97cbb9735540fac995e5e0b17395ef4ba33ac38",
+                "reference": "e97cbb9735540fac995e5e0b17395ef4ba33ac38",
                 "shasum": ""
             },
             "require": {
@@ -57,7 +57,7 @@
                     "role": "Developer"
                 }
             ],
-            "description": "Currency formatting and conversion package for Laravel.",
+            "description": "Currency formatting and conversion package for Laravel",
             "keywords": [
                 "convert",
                 "currency",
@@ -65,7 +65,11 @@
                 "laravel",
                 "money"
             ],
-            "time": "2020-07-06T06:21:54+00:00"
+            "support": {
+                "issues": "https://github.com/akaunting/laravel-money/issues",
+                "source": "https://github.com/akaunting/laravel-money/tree/1.2.3"
+            },
+            "time": "2021-09-28T06:19:54+00:00"
         },
         {
             "name": "asm89/stack-cors",
