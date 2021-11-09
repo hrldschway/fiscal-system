@@ -39,20 +39,22 @@
                                 <td class="text-left">{{ $creditor->address }}</td>
                                 <td class="text-left">{{ $creditor->tin }}</td>
                                 <td class="text-left">{{ $creditor->contact_number }}</td>
-                                <td class="flex justify-end">
-                                    <a href="{{ route('creditors.show', $creditor->id) }}" class="mr-2">
-                                        <i data-feather="eye" class="report-box__icon text-theme-11"></i>
-                                    </a>
-                                    <a href="{{ route('creditors.edit', $creditor->id) }}">
-                                        <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                                    </a>
-                                    <form action="{{ route('creditors.destroy', $creditor->id) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="ml-2">
-                                            <i data-feather="trash" class="report-box__icon text-theme-11"></i>
-                                        </button>
-                                    </form>
+                                <td class="text-right">
+                                    <div class="flex justify-end">
+                                        <a href="{{ route('creditors.show', $creditor->id) }}" class="mr-2">
+                                            <i data-feather="eye" class="report-box__icon text-theme-11"></i>
+                                        </a>
+                                        <a href="{{ route('creditors.edit', $creditor->id) }}">
+                                            <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                                        </a>
+                                        <form action="{{ route('creditors.destroy', $creditor->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="ml-2">
+                                                <i data-feather="trash" class="report-box__icon text-theme-11"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                                 @endforeach
                         </tbody>
