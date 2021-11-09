@@ -21,6 +21,8 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
+use App\Http\Controllers\ObligationRequestController;
+use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -85,22 +87,35 @@ Route::middleware('auth')->group(function () {
         Route::delete('users/{user}/boards/{board}/detach', [UserController::class, 'detachBoard'])->name('detachBoard');
     });
 
-    Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
-    Route::get('employees/create', [EmployeeController::class, 'create'])->name('employees.create');
-    Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
-    Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
-    Route::post('employees', [EmployeeController::class, 'store'])->name('employees.store');
-    Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
-    Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:forceDelete,employee')->name('employees.destroy');
+    Route::name('employees.')->group(function () {
+        Route::get('employees', [EmployeeController::class, 'index'])->name('index');
+        Route::get('employees/export', [EmployeeController::class, 'export'])->name('export');
+        Route::get('employees/create', [EmployeeController::class, 'create'])->name('create');
+        Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('show');
+        Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
 
-    Route::get('creditors', [CreditorController::class, 'index'])->name('creditors.index');
-    Route::get('creditors/create', [CreditorController::class, 'create'])->name('creditors.create');
-    Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('creditors.show');
-    Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('creditors.edit');
-    Route::post('creditors', [CreditorController::class, 'store'])->name('creditors.store');
-    Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('creditors.update');
-    Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:forceDelete,creditor')->name('creditors.destroy');
+        Route::post('employees', [EmployeeController::class, 'store'])->name('store');
 
+        Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('update');
+
+        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:forceDelete,employee')->name('destroy');
+
+    });
+
+    Route::name('creditors.')->group(function () {
+        Route::get('creditors', [CreditorController::class, 'index'])->name('index');
+        Route::get('creditors/export', [CreditorController::class, 'export'])->name('export');
+        Route::get('creditors/create', [CreditorController::class, 'create'])->name('create');
+        Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('show');
+        Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('edit');
+    
+        Route::post('creditors', [CreditorController::class, 'store'])->name('store');
+    
+        Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('update');
+        
+        Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:forceDelete,creditor')->name('destroy');
+    });
+   
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
@@ -149,10 +164,6 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/in-progress', [CardController::class, 'inProgress'])->name('inProgress');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/next-board', [CardController::class, 'nextBoard'])->name('nextBoard');
     });
-
-    Route::get('creditor', [CreditorController::class, 'index'])->name('creditor.index');
-    Route::get('creditor/show', [CreditorController::class, 'show'])->name('creditor.show');
-    Route::get('creditor/create', [CreditorController::class, 'create'])->name('creditor.create');
 
     Route::name('tasks.')->group(function () {
         Route::get('tasks', [TaskController::class, 'index'])->name('index');
