@@ -180,6 +180,7 @@ Route::middleware('auth')->group(function () {
     Route::name('cards.')->group(function () {
         Route::post('tasks/{task}/cards/{card}/move-to-task', [CardController::class, 'moveToTask'])->name('moveToTask');
         Route::post('/boards/{board}/tasks/{task}/cards/{card}/comment', [CardController::class, 'addComment'])->name('addComment');
+        Route::get('cards/export', [CardController::class, 'export'])->name('export');
     });
 
     // Templates
