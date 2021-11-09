@@ -36,21 +36,58 @@
                 </div>
     
                 <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
-                        <Label>Sort by Date Created: </Label>
-                        <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
-                            </svg>
-                        </a>
-                        <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
-                            </svg>
-                        </a> 
+                    <Label>Sort by Date Created: </Label>
+                    <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
+                        </svg>
+                    </a>
+                    <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
+                        </svg>
+                    </a> 
+                </div>
+            </div>
+
+            <div class="col-span-12">
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-12 sm:col-span-3 intro-y">
+                        <div class="report-box zoom-in">
+                            <div class="box p-5">
+                                <div class="text-2xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
+                                <div class="text-base text-gray-600 mt-1">Total Amount</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 sm:col-span-3 intro-y">
+                        <div class="report-box zoom-in">
+                            <div class="box p-5">
+                                <div class="text-xl font-bold leading-8">@money($inProgressTotalAmount ?? 0, 'PHP')</div>
+                                <div class="text-base text-gray-600 mt-1">In-Progress Total Amount</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 sm:col-span-3 intro-y">
+                        <div class="report-box zoom-in">
+                            <div class="box p-5">
+                                <div class="text-xl font-bold leading-8">@money($suspendedTotalAmount ?? 0, 'PHP')</div>
+                                <div class="text-base text-gray-600 mt-1">Suspended Total Amount</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 sm:col-span-3 intro-y">
+                        <div class="report-box zoom-in">
+                            <div class="box p-5">
+                                <div class="text-xl font-bold leading-8">@money($approvedTotalAmount ?? 0, 'PHP')</div>
+                                <div class="text-base text-gray-600 mt-1">Approved Total Amount</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
     
-            <div class="col-span-12 mt-6">
+            <div class="col-span-12">
                 <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
                         <table class="table table-report sm:mt-2">
                             <thead>
@@ -92,8 +129,8 @@
                                                     @if ($card->tasks->first())
                                                         <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
                                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                             </svg>
                                                         </a>  
                                                     @endif
