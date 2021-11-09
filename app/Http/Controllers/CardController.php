@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
 use App\Enums\SmsNotificationType;
+use App\Exports\CardsExport;
 use App\Traits\RunningDay;
 
 class CardController extends Controller
@@ -300,5 +301,10 @@ class CardController extends Controller
         $this->createHistories(['comment'], $board, $task, $card, $comment->id);
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The comment was added to obligation request.');
+    }
+
+    public function export(Request $request)
+    {
+        return new CardsExport($request);
     }
 }

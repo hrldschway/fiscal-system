@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Gender;
 use App\Enums\Grade;
 use App\Enums\JobState;
+use App\Exports\EmployeesExport;
 use App\Http\Requests\EmployeeRequest;
 use App\Models\Employee;
 use App\Models\ResponsibilityCenter;
@@ -74,4 +75,8 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index');
     }
     
+    public function export()
+    {
+        return new EmployeesExport();
+    }
 }
