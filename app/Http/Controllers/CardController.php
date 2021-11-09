@@ -26,27 +26,9 @@ class CardController extends Controller
 {
     use Historable, RunningDay;
 
-    public function index(Request $request, $state = 'all')
+    public function index()
     {
-        $sort = $request->input('sort', 'desc');
-
-        $state = ucwords(str_replace('-', ' ', $state));
-        
-        $cardStates = CardState::getValues();
-
-        if(!in_array($state, array_merge(['All'], $cardStates))) return abort(404);
-        
-        $cards = Card::whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) use ($request) {
-            $query->where('name', 'LIKE', '%' . $request->searchQuery . '%')
-            ->orWhere('obligation_number', 'LIKE', '%' . $request->searchQuery . '%');
-            })->when(in_array($state, $cardStates), function($query) use($state) {
-                    $query->whereState($state);
-                })->orderBy('created_at', $sort)->paginate(15);
-        
-        
-        $cards->appends(['state' => $state, 'searchQuery' => $request->searchQuery, 'sort' => $sort]);
-
-        return view('card.index', compact( 'state','cards'));
+        return view('card.index');
     }
 
     public function create(Board $board)

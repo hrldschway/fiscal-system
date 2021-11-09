@@ -46,11 +46,13 @@
                                 <i data-feather="file-text" class="report-box__icon text-theme-10"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
-                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
-                                @foreach($budget->tasks as $task)
-                                <?php $totalDepartmentCards += $task->cards->count() ?>
-                                @endforeach
-                                {{ $totalDepartmentCards }}
+                                @if ($budget)
+                                    <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                    @foreach($budget->tasks as $task)
+                                        <?php $totalDepartmentCards += $task->cards->count() ?>
+                                    @endforeach
+                                    {{ $totalDepartmentCards }}
+                                @endif
                             </div>
                             <div class="text-base text-gray-600 mt-1">Cards in Budget</div>
                         </div>
@@ -63,11 +65,13 @@
                                 <i data-feather="file-text" class="report-box__icon text-theme-11"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
-                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
-                                @foreach($accounting->tasks as $task)
-                                <?php $totalDepartmentCards += $task->cards->count() ?>
-                                @endforeach
-                                {{ $totalDepartmentCards }}
+                                @if ($accounting)
+                                    <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                    @foreach($accounting->tasks as $task)
+                                        <?php $totalDepartmentCards += $task->cards->count() ?>
+                                    @endforeach
+                                    {{ $totalDepartmentCards }}
+                                @endif
                             </div>
                             <div class="text-base text-gray-600 mt-1">Cards in Accounting</div>
                         </div>
@@ -80,11 +84,13 @@
                                 <i data-feather="file-text" class="report-box__icon text-theme-12"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
-                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
-                                @foreach($treasury->tasks as $task)
-                                <?php $totalDepartmentCards += $task->cards->count() ?>
-                                @endforeach
-                                {{ $totalDepartmentCards }}
+                                @if ($treasury)
+                                    <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                    @foreach($treasury->tasks as $task)
+                                        <?php $totalDepartmentCards += $task->cards->count() ?>
+                                    @endforeach
+                                    {{ $totalDepartmentCards }}
+                                @endif
                             </div>
                             <div class="text-base text-gray-600 mt-1">Cards in Treasury</div>
                         </div>
@@ -97,11 +103,13 @@
                                 <i data-feather="file-text" class="report-box__icon text-theme-13"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">
-                                <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
-                                @foreach($mayorsOffice->tasks as $task)
-                                <?php $totalDepartmentCards += $task->cards->count() ?>
-                                @endforeach
-                                {{ $totalDepartmentCards }}
+                                @if ($mayorsOffice)
+                                    <?php $totalDepartmentCards = 0; // Todo: to improve, count via relationship? ?>
+                                    @foreach($mayorsOffice->tasks as $task)
+                                        <?php $totalDepartmentCards += $task->cards->count() ?>
+                                    @endforeach
+                                    {{ $totalDepartmentCards }}
+                                @endif
                             </div>
                             <div class="text-base text-gray-600 mt-1">Cards in Mayor's Office</div>
                         </div>
