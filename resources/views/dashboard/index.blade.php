@@ -14,7 +14,7 @@
             </div>
 
             <div class="grid grid-cols-12 gap-6 mt-5">
-                <div class="col-span-12 sm:col-span-6 intro-y">
+                <div class="col-span-12 sm:col-span-4 intro-y">
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
@@ -25,7 +25,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-span-12 sm:col-span-6 intro-y">
+                <div class="col-span-12 sm:col-span-4 intro-y">
                     <div class="report-box zoom-in">
                         <div class="box p-5">
                             <div class="flex justify-end">
@@ -33,6 +33,17 @@
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
                             <div class="text-base text-gray-600 mt-1">Suspended Cards</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="flex justify-end">
+                                <i data-feather="award" class="report-box__icon text-green-500"></i>
+                            </div>
+                            <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsApprovedCount }}</div>
+                            <div class="text-base text-gray-600 mt-1">Approved Cards</div>
                         </div>
                     </div>
                 </div>
@@ -117,10 +128,36 @@
                 </div>
             </div>
 
-            <div class="col-span-12 intro-y mt-10">
-                <div class="report-box zoom-in">
-                    <div class="box p-5">
+            <div class="w-full intro-y mt-10 flex gap-6">
+                <div class="report-box zoom-in w-1/2">
+                    <div class="col-span-12 box p-5">
                         <div id="general_chart" style="height: 350px;"></div>
+                    </div>
+                </div>
+                <div class="flex flex-col w-1/2 gap-6">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-3xl font-bold leading-8 mt-6">
+                                @money($inProgressTotalAmount ?? 0, 'PHP')
+                            </div>
+                            <div class="text-base text-gray-600 mt-1">In-Progress Total Amount</div>
+                        </div>
+                    </div>
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-3xl font-bold leading-8 mt-6">
+                                @money($suspendedTotalAmount ?? 0, 'PHP')
+                            </div>
+                            <div class="text-base text-gray-600 mt-1">Suspended Total Amount</div>
+                        </div>
+                    </div>
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-3xl font-bold leading-8 mt-6">
+                                @money($approvedTotalAmount ?? 0, 'PHP')
+                            </div>
+                            <div class="text-base text-gray-600 mt-1">Approved Total Amount</div>
+                        </div>
                     </div>
                 </div>
             </div>
