@@ -35,7 +35,7 @@ class PublicSearch extends Component
                     ->orWhereHasMorph('payeeable', 
                     [Creditor::class, Employee::class], function ($query) {
                         $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
-                    });
+                    })->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
             })
             ->where('state', '<>', 'Approved')
             ->get();
