@@ -27,7 +27,7 @@
                             <div class="box">
                                 <div class="flex flex-col lg:flex-row items-center p-5 border-b border-gray-200 dark:border-dark-5">
                                     <div class="w-24 h-24 lg:w-12 lg:h-12 image-fit lg:mr-1">
-                                        <img class="rounded-full" src="http://fiscal.test/dist/images/profile-12.jpg">
+                                        <img class="rounded-full" src="{{ env('APP_URL') }}/dist/images/profile-12.jpg">
                                     </div>
                                     <div class="lg:ml-2 lg:mr-auto text-center lg:text-left mt-3 lg:mt-0">
                                         <span class="font-medium">
