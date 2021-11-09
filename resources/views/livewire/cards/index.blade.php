@@ -1,56 +1,45 @@
 <div>
-    <div class="grid grid-cols-16 gap-6">
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-                <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
-                    <div class="w-56 relative text-gray-700 dark:text-gray-300">
-                        <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                            class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </div>
-                </div>
-    
-                <div class="intro-y box col-span-12 lg:col-span-6 ml-5">
-                    <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                        <h2 class="font-medium text-base mr-2">Filter</h2>
-                        <div class="dropdown ml-auto sm:hidden">
-                            <a class="dropdown-toggle w-5 h-5 block">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-                            </a>
+    <div class="grid grid-cols-16">
+        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
+            <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-8 mb-6">
+                <div class="flex justify-start">
+                    <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
+                        <div class="w-56 relative text-gray-700 dark:text-gray-300">
+                            <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
                         </div>
-                        @foreach($cardStates as $cardState)
-                            <div class="pos__tabs nav-tabs ml-auto sm:flex">
-                                <a data-toggle="tab" data-target="{{ $cardState }}"
-                                wire:click="updateCardState('{{ $cardState }}')"
-                                class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 cursor-pointer 
-                                @if($selectedCardState == $cardState) active @endif">
-                                    {{ $cardState }}
+                    </div>
+        
+                    <div class="intro-y box col-span-12 lg:col-span-6 ml-5">
+                        <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
+                            <h2 class="font-medium text-base mr-2">Filter</h2>
+                            <div class="dropdown ml-auto sm:hidden">
+                                <a class="dropdown-toggle w-5 h-5 block">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                                 </a>
                             </div>
-                        @endforeach
+                            @foreach($cardStates as $cardState)
+                                <div class="pos__tabs nav-tabs ml-auto sm:flex">
+                                    <a data-toggle="tab" data-target="{{ $cardState }}"
+                                    wire:click="updateCardState('{{ $cardState }}')"
+                                    class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 cursor-pointer 
+                                    @if($selectedCardState == $cardState) active @endif">
+                                        {{ $cardState }}
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
-    
-                <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
-                    <Label>Sort by Date Created: </Label>
-                    <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
-                        </svg>
-                    </a>
-                    <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
-                        </svg>
-                    </a> 
-                </div>
+                <input data-daterange="true" class="datepicker text-center input form-control w-56 block">
             </div>
 
-            <div class="col-span-12">
+            <div class="col-span-12 mb-6">
                 <div class="grid grid-cols-12 gap-6">
                     <div class="col-span-12 sm:col-span-3 intro-y">
                         <div class="report-box zoom-in">
@@ -86,61 +75,77 @@
                     </div>
                 </div>
             </div>
+
+            <div class="col-span-12 flex justify-end mt-5">
+                <div class="flex items-center sm:ml-auto sm:mt-0">
+                    <Label>Sort by Date Created: </Label>
+                    <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
+                        </svg>
+                    </a>
+                    <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
+                        </svg>
+                    </a> 
+                </div>
+            </div>
     
             <div class="col-span-12">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
-                        <table class="table table-report sm:mt-2">
-                            <thead>
-                                <tr>
-                                    <th class="text-left whitespace-no-wrap">OBR #</th>
-                                    <th class="text-left whitespace-no-wrap">PAYEE</th>
-                                    <th class="text-left whitespace-no-wrap">AMOUNT</th>
-                                    <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
-                                    <th class="text-left whitespace-no-wrap">TASK</th>
-                                    <th class="text-left whitespace-no-wrap">STATE</th>
-                                    <th class="text-right whitespace-no-wrap">ACTION</th>
-                                </tr>
-                            </thead>
-                            @if ($cards->isNotEmpty())
-                                <tbody>
-                                    @foreach ($cards as $card)
-                                        <tr class="intro-x">
-                                            <td class="text-left">{{ $card->obligation_number }}</td>
-                                            <td class="text-left">
-                                                <a class="text-theme-1 dark:text-theme-10 truncate"
-                                                    @if ($card->payeeable_type == 'App\Models\Employee')
-                                                        href="{{ route('employees.show', $card->payeeable_id) }}"
-                                                    @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                                        href="{{ route('creditors.show', $card->payeeable_id) }}"
-                                                    @endif>
-                                                    {{ $card->payeeable->name }}
-                                                </a>
-                                            </td>
-                                            <td class="text-left">{{ $card->amount }}</td>
-                                            <td class="text-left">
-                                                <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
-                                            </td>
-                                            <td class="text-left">
-                                                {{ $card->tasks->first()->name ?? "" }}
-                                            </td>
-                                            <td class="text-left">{{ $card->state }}</td>
-                                            <td class="text-right">
-                                                <div class="flex justify-end">
-                                                    @if ($card->tasks->first())
-                                                        <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                            </svg>
-                                                        </a>  
-                                                    @endif
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            @endif
-                        </table>
+                <div class="intro-y overflow-auto lg:overflow-visible sm:mt-0">
+                    <table class="table table-report sm:mt-2">
+                        <thead>
+                            <tr>
+                                <th class="text-left whitespace-no-wrap">OBR #</th>
+                                <th class="text-left whitespace-no-wrap">PAYEE</th>
+                                <th class="text-left whitespace-no-wrap">AMOUNT</th>
+                                <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
+                                <th class="text-left whitespace-no-wrap">TASK</th>
+                                <th class="text-left whitespace-no-wrap">STATE</th>
+                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                            </tr>
+                        </thead>
+                        @if ($cards->isNotEmpty())
+                            <tbody>
+                                @foreach ($cards as $card)
+                                    <tr class="intro-x">
+                                        <td class="text-left">{{ $card->obligation_number }}</td>
+                                        <td class="text-left">
+                                            <a class="text-theme-1 dark:text-theme-10 truncate"
+                                                @if ($card->payeeable_type == 'App\Models\Employee')
+                                                    href="{{ route('employees.show', $card->payeeable_id) }}"
+                                                @elseif ($card->payeeable_type == 'App\Models\Creditor')
+                                                    href="{{ route('creditors.show', $card->payeeable_id) }}"
+                                                @endif>
+                                                {{ $card->payeeable->name }}
+                                            </a>
+                                        </td>
+                                        <td class="text-left">{{ $card->amount }}</td>
+                                        <td class="text-left">
+                                            <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+                                        </td>
+                                        <td class="text-left">
+                                            {{ $card->tasks->first()->name ?? "" }}
+                                        </td>
+                                        <td class="text-left">{{ $card->state }}</td>
+                                        <td class="text-right">
+                                            <div class="flex justify-end">
+                                                @if ($card->tasks->first())
+                                                    <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                        </svg>
+                                                    </a>  
+                                                @endif
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        @endif
+                    </table>
                         
                     @if(method_exists($cards, 'links'))
                         <div class="flex  flex-start">
