@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CreditorsExport;
 use App\Http\Requests\CreditorRequest;
 use App\Models\Creditor;
 use Illuminate\Http\Request;
@@ -31,7 +32,7 @@ class CreditorController extends Controller
         $creditor = new Creditor($request->validated());
         $creditor->save();
 
-        return redirect()->route('creditor.index');
+        return redirect()->route('creditors.index');
     }
 
     public function update(CreditorRequest $request, Creditor $creditor)
@@ -56,5 +57,10 @@ class CreditorController extends Controller
         $creditor->delete();
 
         return redirect()->route('creditors.index');
+    }
+
+    public function export()
+    {
+        return new CreditorsExport();
     }
 }

@@ -1,7 +1,18 @@
 <div>
     <div class="grid grid-cols-16 gap-6">
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-5">
+                <div class="flex items-center sm:ml-auto sm:mt-0">
+                    <a href="{{ route('cards.export', ['sort' => $sort, 'state' => $selectedCardState]) }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Export
+                    </a>
+                </div>
+            </div>
+
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                 <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                     <div class="w-56 relative text-gray-700 dark:text-gray-300">
                         <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
@@ -36,22 +47,22 @@
                 </div>
     
                 <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
-                        <Label>Sort by Date Created: </Label>
-                        <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
-                            </svg>
-                        </a>
-                        <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
-                            </svg>
-                        </a> 
+                    <Label>Sort by Date Created: </Label>
+                    <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
+                        </svg>
+                    </a>
+                    <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
+                        </svg>
+                    </a> 
                 </div>
             </div>
     
             <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+                <div class="intro-y overflow-auto lg:overflow-visible sm:mt-0">
                         <table class="table table-report sm:mt-2">
                             <thead>
                                 <tr>

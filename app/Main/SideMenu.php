@@ -56,7 +56,7 @@ class SideMenu
                 'sub_menu' => [
                     'creditor' => [
                         'icon' => 'inbox',
-                        'route_name' => 'creditor.index',
+                        'route_name' => 'creditors.index',
                         'params' => [],
                         'title' => 'Creditor',
                     ],
