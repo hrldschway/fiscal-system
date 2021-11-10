@@ -44,6 +44,12 @@ class Index extends Component
     {
         $cardStates = CardState::getValues();
 
+        $totalAmount = Card::sum('amount');
+
+        $inProgressTotalAmount = Card::where('state', CardState::INPROGRESS)->sum('amount');
+        $suspendedTotalAmount = Card::where('state', CardState::SUSPENDED)->sum('amount');
+        $approvedTotalAmount = Card::where('state', CardState::APPROVED)->sum('amount');
+
         $cards = Card::when($this->search, function ($query) {
                 $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) {
                     $query->where('name', 'LIKE', '%' . $this->search . '%')
@@ -55,6 +61,7 @@ class Index extends Component
                 $query->orderBy('created_at', $this->sort);
             })->paginate();
 
-        return view('livewire.cards.index', compact('cards'));
+        return view('livewire.cards.index', compact('cards', 'totalAmount', 'inProgressTotalAmount', 
+        'suspendedTotalAmount', 'approvedTotalAmount'));
     }
 }
