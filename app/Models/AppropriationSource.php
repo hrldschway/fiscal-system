@@ -19,4 +19,9 @@ class AppropriationSource extends Model
             $query->where('title', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function appropriationAdjustments() 
+    {
+        return $this->hasMany(AppropriationAdjustment::class);
+    }
 }
