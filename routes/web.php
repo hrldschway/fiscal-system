@@ -10,6 +10,7 @@ use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CardController;
+use App\Http\Controllers\ChartOfAccountController;
 use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
@@ -192,6 +193,19 @@ Route::middleware('auth')->group(function () {
         Route::post('tasks/{task}/cards/{card}/move-to-task', [CardController::class, 'moveToTask'])->name('moveToTask');
         Route::post('/boards/{board}/tasks/{task}/cards/{card}/comment', [CardController::class, 'addComment'])->name('addComment');
         Route::get('cards/export', [CardController::class, 'export'])->name('export');
+    });
+
+    Route::name('chartOfAccounts.')->group(function () {
+        Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
+        Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
+        Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
+        Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
+
+        Route::post('chart-of-accounts', [ChartOfAccountController::class, 'store'])->name('store');
+
+        Route::put('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'update'])->name('update');
+
+        Route::delete('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'destroy'])->name('destroy');
     });
 
     // Templates
