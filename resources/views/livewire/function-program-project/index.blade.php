@@ -23,14 +23,18 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">Function Program Project</th>
+                                <th class="text-left whitespace-no-wrap">Name</th>
+                                <th class="text-left whitespace-no-wrap">Code</th>
+                                <th class="text-left whitespace-no-wrap">Description</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($functionProgramProjects as $functionProgramProject)
                             <tr class="intro-x">
-                                <td class="text-left whitespace-no-wrap">{{ $functionProgramProject->name }}</td>
+                                <td class="text-left">{{ $functionProgramProject->name }}</td>
+                                <td class="text-left">{{ $functionProgramProject->code }}</td>
+                                <td class="text-left">{{ $functionProgramProject->description }}</td>
                                 <td class="flex justify-end">
                                     <a href="{{ route('functionProgramProjects.edit', $functionProgramProject->id) }}">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">

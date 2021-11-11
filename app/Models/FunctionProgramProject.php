@@ -11,6 +11,8 @@ class FunctionProgramProject extends Model
 
     protected $fillable = [
         'name',
+        'code',
+        'description'
     ];
 
     public function card()
@@ -22,6 +24,8 @@ class FunctionProgramProject extends Model
     {
         return $query->where(function ($query) use ($searchQuery) {
             $query->where('name', 'LIKE', '%' . $searchQuery . '%');
+            $query->orWhere('code', 'LIKE', '%' . $searchQuery . '%');
+            $query->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
         });
     }
 }
