@@ -46,11 +46,17 @@ class SideMenu
                         'params' => [],
                         'title' => 'FPP'
                     ],
-                    'Appropriation-source' => [
+                    'appropriation-source' => [
                         'icon' => '',
                         'route_name' => 'appropriationSources.index',
                         'params' => [],
                         'title' => 'Appropriation Source'
+                    ],
+                    'appropriation-adjustment' => [
+                        'icon' => '',
+                        'route_name' => 'appropriationAdjustments.index',
+                        'params' => [],
+                        'title' => 'Appropriation Adjustment'
                     ],
                 ],
             ],
