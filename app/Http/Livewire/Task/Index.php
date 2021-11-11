@@ -5,10 +5,11 @@ namespace App\Http\Livewire\Task;
 use App\Models\Board;
 use App\Models\Task;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Index extends Component
 {
-    protected $paginationTheme = 'tailwind';
+    use WithPagination;
 
     protected $queryString = [
         'search' => ['except' => ''],

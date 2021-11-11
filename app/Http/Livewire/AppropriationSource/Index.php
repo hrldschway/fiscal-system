@@ -4,16 +4,22 @@ namespace App\Http\Livewire\AppropriationSource;
 
 use App\Models\AppropriationSource;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Index extends Component
 {
-    protected $paginationTheme = 'tailwind';
+    use WithPagination;
 
     protected $queryString = [
         'search' => ['except' => ''],
     ];
 
     public $search;
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
 
     public function render()
     {

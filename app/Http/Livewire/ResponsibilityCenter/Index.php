@@ -4,10 +4,11 @@ namespace App\Http\Livewire\ResponsibilityCenter;
 
 use App\Models\ResponsibilityCenter;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Index extends Component
 {
-    protected $paginationTheme = 'tailwind';
+    use WithPagination;
 
     protected $queryString = [
         'search' => ['except' => ''],

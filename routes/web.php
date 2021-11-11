@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasuryController;
@@ -263,5 +264,18 @@ Route::middleware('auth')->group(function () {
         Route::put('appropriation-sources/{appropriationSource}', [AppropriationSourceController::class, 'update'])->name('update');
 
         Route::delete('appropriation-sources/{appropriationSource}', [AppropriationSourceController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('appropriationAdjustments.')->group(function () {
+        Route::get('appropriation-adjustments', [AppropriationAdjustmentController::class, 'index'])->name('index');
+        Route::get('appropriation-adjustments/create', [AppropriationAdjustmentController::class, 'create'])->name('create');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
+
+        Route::post('appropriation-adjustments', [AppropriationAdjustmentController::class, 'store'])->name('store');
+
+        Route::put('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'update'])->name('update');
+
+        Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
     });
 });
