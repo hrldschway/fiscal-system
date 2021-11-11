@@ -46,6 +46,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'FPP'
                     ],
+                    'chart-of-account' => [
+                        'icon' => '',
+                        'route_name' => 'chartOfAccounts.index',
+                        'params' => [],
+                        'title' => 'Chart Of Accounts'
+                    ]
                 ],
             ],
 
