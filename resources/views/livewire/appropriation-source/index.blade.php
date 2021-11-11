@@ -27,7 +27,7 @@
                         <thead>
                             <tr>
                                 <th class="text-left whitespace-no-wrap">TITLE</th>
-                                <th class="text-left whitespace-no-wrap">ACTIONS</th>
+                                <th class="text-right whitespace-no-wrap">ACTIONS</th>
                             </tr>
                         </thead>
                         <tbody>
