@@ -4,10 +4,11 @@ namespace App\Http\Livewire\Employee;
 
 use App\Models\Employee;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Index extends Component
 {
-    protected $paginationTheme = 'tailwind';
+    use WithPagination;
 
     protected $queryString = [
         'search' => ['except' => ''],

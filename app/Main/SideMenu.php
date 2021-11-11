@@ -51,7 +51,19 @@ class SideMenu
                         'route_name' => 'chartOfAccounts.index',
                         'params' => [],
                         'title' => 'Chart Of Accounts'
-                    ]
+                    ],
+                    'appropriation-source' => [
+                        'icon' => '',
+                        'route_name' => 'appropriationSources.index',
+                        'params' => [],
+                        'title' => 'Appropriation Source'
+                    ],
+                    'appropriation-adjustment' => [
+                        'icon' => '',
+                        'route_name' => 'appropriationAdjustments.index',
+                        'params' => [],
+                        'title' => 'Appropriation Adjustment'
+                    ],
                 ],
             ],
 

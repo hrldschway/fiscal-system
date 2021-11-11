@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class AppropriationSource extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'title'
+    ];
+
+    public function scopeSearchAppropriationSources($query, $searchQuery = '')
+    {
+        return $query->where(function ($query) use ($searchQuery) {
+            $query->where('title', 'LIKE', '%' . $searchQuery . '%');
+        });
+    }
+
+    public function appropriationAdjustments() 
+    {
+        return $this->hasMany(AppropriationAdjustment::class);
+    }
+}

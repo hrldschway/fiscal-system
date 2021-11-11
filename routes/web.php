@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AppropriationAdjustmentController;
+use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
@@ -264,4 +266,30 @@ Route::middleware('auth')->group(function () {
     Route::get('chart-page', [PageController::class, 'chart'])->name('chart');
     Route::get('slider-page', [PageController::class, 'slider'])->name('slider');
     Route::get('image-zoom-page', [PageController::class, 'imageZoom'])->name('image-zoom');
+
+    Route::name('appropriationSources.')->group(function () {
+        Route::get('appropriation-sources', [AppropriationSourceController::class, 'index'])->name('index');
+        Route::get('appropriation-sources/create', [AppropriationSourceController::class, 'create'])->name('create');
+        Route::get('appropriation-sources/{appropriationSource}', [AppropriationSourceController::class, 'show'])->name('show');
+        Route::get('appropriation-sources/{appropriationSource}/edit', [AppropriationSourceController::class, 'edit'])->name('edit');
+
+        Route::post('appropriation-sources', [AppropriationSourceController::class, 'store'])->name('store');
+
+        Route::put('appropriation-sources/{appropriationSource}', [AppropriationSourceController::class, 'update'])->name('update');
+
+        Route::delete('appropriation-sources/{appropriationSource}', [AppropriationSourceController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('appropriationAdjustments.')->group(function () {
+        Route::get('appropriation-adjustments', [AppropriationAdjustmentController::class, 'index'])->name('index');
+        Route::get('appropriation-adjustments/create', [AppropriationAdjustmentController::class, 'create'])->name('create');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
+
+        Route::post('appropriation-adjustments', [AppropriationAdjustmentController::class, 'store'])->name('store');
+
+        Route::put('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'update'])->name('update');
+
+        Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
+    });
 });
