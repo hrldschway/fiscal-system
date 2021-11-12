@@ -72,9 +72,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{-- {{ $appropriationAdjustment->chartOfAccount->code }} --}}
-
-                                        {{  $appropriationAdjustment->chartOfAccount->code . ' | '. ucwords($appropriationAdjustment->chartOfAccount->name) }}
+                                        {{ $appropriationAdjustment->chartOfAccount->code }}
                                     </h2>
                                 </td>
                             </tr>
@@ -85,7 +83,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->object_of_expenditures }}
+                                        {{ $appropriationAdjustment->chartOfAccount->name }}
                                     </h2>
                                 </td>
                             </tr>

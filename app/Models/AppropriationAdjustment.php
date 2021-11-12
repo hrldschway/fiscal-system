@@ -16,7 +16,6 @@ class AppropriationAdjustment extends Model
         'date_of_entry',
         'reference',
         'chart_of_account_id',
-        'object_of_expenditures',
         'amount'
     ];
 
