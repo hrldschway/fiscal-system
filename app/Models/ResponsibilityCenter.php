@@ -15,6 +15,7 @@ class ResponsibilityCenter extends Model
         'code',
         'title',
         'acronym',
+        'description',
         'type'
     ];
 
@@ -37,7 +38,8 @@ class ResponsibilityCenter extends Model
         return $query->where(function ($query) use ($searchQuery) {
             $query->where('code', 'LIKE', '%' . $searchQuery . '%')
             ->orWhere('title', 'LIKE', '%' . $searchQuery . '%')
-            ->orWhere('acronym', 'LIKE', '%' . $searchQuery . '%');
+            ->orWhere('acronym', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
         });
     }
 }

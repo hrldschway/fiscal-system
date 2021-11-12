@@ -9,16 +9,6 @@ use Illuminate\Foundation\Http\FormRequest;
 class ResponsibilityCenterRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
-    /**
      * Get the validation rules that apply to the request.
      *
      * @return array
@@ -26,9 +16,10 @@ class ResponsibilityCenterRequest extends FormRequest
     public function rules()
     {
         return [
-            'code' => ['required'],
-            'title' => ['required'],
-            'acronym' => ['required'],
+            'code' => ['bail', 'required'],
+            'title' => ['bail', 'required'],
+            'acronym' => ['bail', 'required'],
+            'description' => ['bail', 'required'],
             'type' => [
                 'nullable',
                 new EnumValue(ResponsibilityCenterType::class)
