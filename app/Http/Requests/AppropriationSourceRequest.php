@@ -14,7 +14,8 @@ class AppropriationSourceRequest extends FormRequest
     public function rules()
     {
         return [
-            'title' => ['bail', 'required']
+            'title' => ['bail', 'required'],
+            'description' => ['bail', 'nullable']
         ];
     }
 }
