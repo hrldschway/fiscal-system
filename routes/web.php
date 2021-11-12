@@ -8,6 +8,7 @@ use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
+use App\Http\Controllers\AugmentationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
@@ -291,5 +292,18 @@ Route::middleware('auth')->group(function () {
         Route::put('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'update'])->name('update');
 
         Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('augmentations.')->group(function () {
+        Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
+        Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
+        Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
+
+        Route::post('augmentations', [AugmentationController::class, 'store'])->name('store');
+
+        Route::put('augmentations/{augmentation}', [AugmentationController::class, 'update'])->name('update');
+
+        Route::delete('augmentations/{augmentation}', [AugmentationController::class, 'destroy'])->name('destroy');
     });
 });
