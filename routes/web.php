@@ -26,6 +26,7 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -208,6 +209,19 @@ Route::middleware('auth')->group(function () {
         Route::put('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'update'])->name('update');
 
         Route::delete('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('responsibilityCenterTypes.')->group(function () {
+        Route::get('responsibility-center-types', [ResponsibilityCenterTypeController::class, 'index'])->name('index');
+        Route::get('responsibility-center-types/create', [ResponsibilityCenterTypeController::class, 'create'])->name('create');
+        Route::get('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'show'])->name('show');
+        Route::get('responsibility-center-types/{responsibilityCenterType}/edit', [ResponsibilityCenterTypeController::class, 'edit'])->name('edit');
+
+        Route::post('responsibility-center-types', [ResponsibilityCenterTypeController::class, 'store'])->name('store');
+
+        Route::put('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'update'])->name('update');
+
+        Route::delete('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'destroy'])->name('destroy');
     });
 
     // Templates
