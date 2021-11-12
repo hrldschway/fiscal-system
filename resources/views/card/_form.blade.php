@@ -1,14 +1,4 @@
 <!-- BEGIN: Form Layout -->
-    <div class="mt-3">
-        <label class="text-small text-gray-700">Obligation Number</label>
-
-        <input id="obligation_number" type="text" class="input w-full border mt-2 @error('obligation_number') is-invalid @enderror" name="obligation_number" value="{{ old('obligation_number', $card->obligation_number ?? null) }}" placeholder="Enter obligation number..." required autofocus>
-    </div>
-
-    @error('obligation_number')
-        <div style="color: red;">{{ $message }}</div>
-    @enderror
-
     <!-- Payee -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Payee</label>
