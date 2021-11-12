@@ -12,13 +12,13 @@ class ChecklistIndex extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
-
     public $boardId;
 
     public $taskId;
 
     public $search;
+
+    public $category = 'all';
 
     public $usedChecklists;
 
@@ -35,26 +35,51 @@ class ChecklistIndex extends Component
     protected function getChecklists()
     {
         $checklists = Checklist::query();
-        if($this->search) {
+
+        if ($this->search) {
             $checklists->where('code', 'LIKE', '%' . $this->search . '%')
                 ->orWhere('description', 'LIKE', '%' . $this->search . '%');
         }
+
+        switch ($this->category) {
+            case 'using':
+                $checklists->whereHas('tasks', function ($query) {
+                    $query->where('tasks.id', $this->taskId);
+                });
+                break;
+            case 'unused':
+                $checklists->whereDoesntHave('tasks', function ($query) {
+                    $query->where('tasks.id', $this->taskId);
+                });
+                break;
+        }
+
         return $checklists->paginate();
     }
 
     protected function getUsedChecklists()
     {
         $task = $this->getTask();
-        $this->usedChecklists = $task->checklists()->pluck('id');
+        $this->usedChecklists = $task->checklists()->pluck('checklists.id');
+    }
+
+    public function updatedSearch()
+    {
+        $this->reset(['page']);
+    }
+
+    public function updatedCategory()
+    {
+        $this->reset(['page']);
     }
 
     public function useChecklist($checklistId)
     {
         $task = $this->getTask();
-        if($this->usedChecklists->containsStrict($checklistId)) {
+        if ($this->usedChecklists->containsStrict($checklistId)) {
             $task->checklists()->detach($checklistId);
         } else {
-            $task->checklist()->attach($checklistId);
+            $task->checklists()->attach($checklistId);
         }
     }
 
