@@ -44,9 +44,7 @@ class ChecklistController extends Controller
      */
     public function edit($board, Task $task, Checklist $checklist)
     {
-        $tasks = Task::all('id', 'name')->sortBy('name');
-
-        return view('checklist.edit', compact('tasks', 'checklist', 'task', 'board'));
+        return view('checklist.edit', compact('checklist', 'task', 'board'));
     }
 
     /**
@@ -60,7 +58,8 @@ class ChecklistController extends Controller
     {
         $checklist->fill($request->validated())->save();
 
-        return redirect()->route('tasks.checklist', [$board->id, $task->id])->withStatus('Acceptance criteria was updated!');
+        return redirect()->route('tasks.checklist', [$board->id, $task->id])
+            ->withStatus('Acceptance criteria was updated!');
     }
 
     /**
@@ -71,6 +70,7 @@ class ChecklistController extends Controller
      */
     public function destroy(Checklist $checklist)
     {
+        $checklist->tasks()->detach();
         $checklist->delete();
 
         return redirect()->back()->withStatus('Acceptance criteria was deleted!');
