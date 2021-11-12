@@ -20,7 +20,7 @@ class ResponsibilityCenterRequest extends FormRequest
             'code' => ['bail', 'required'],
             'title' => ['bail', 'required'],
             'acronym' => ['bail', 'required'],
-            'description' => ['bail', 'required'],
+            'description' => ['bail', 'required', 'max:255'],
             'type' => [
                 'nullable',
                 new EnumValue(ResponsibilityCenterType::class)
