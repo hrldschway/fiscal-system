@@ -42,4 +42,9 @@ class ResponsibilityCenter extends Model
             ->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function augmentations() 
+    {
+        return $this->hasMany(Augmentation::class);
+    }
 }
