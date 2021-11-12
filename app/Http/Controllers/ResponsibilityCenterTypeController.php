@@ -50,7 +50,7 @@ class ResponsibilityCenterTypeController extends Controller
      */
     public function show(ResponsibilityCenterType $responsibilityCenterType)
     {
-        //
+        return view('responsibility_center_type.show', compact('responsibilityCenterType'));
     }
 
     /**
