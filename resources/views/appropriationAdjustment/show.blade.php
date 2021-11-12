@@ -72,7 +72,9 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->account_code }}
+                                        {{-- {{ $appropriationAdjustment->chartOfAccount->code }} --}}
+
+                                        {{  $appropriationAdjustment->chartOfAccount->code . ' | '. ucwords($appropriationAdjustment->chartOfAccount->name) }}
                                     </h2>
                                 </td>
                             </tr>
