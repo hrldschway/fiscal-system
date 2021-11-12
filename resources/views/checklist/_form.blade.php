@@ -1,9 +1,28 @@
-<!-- Name -->
-<div class="p-5 mt-2">
-    <label class="text-small text-gray-700">Checklist</label>
-    <input id="name" type="text" class="input w-full border mt-2 @error('name') is-invalid @enderror" name="name" value="{{ old('name', $checklist->name ?? null) }}" placeholder="Enter acceptance criteria..." autofocus>
-    @error('name')
+<!-- Code -->
+<div class="px-5 py-2 mt-2">
+    <label class="text-small text-gray-700">
+        Code
+    </label>
+    <input id="code" type="text" class="input w-full border mt-2 @error('code') is-invalid @enderror" name="code"
+        value="{{ old('code', $checklist->code ?? null) }}" placeholder="Enter code." autofocus>
+    @error('code')
         <div class="mr-2 mt-2 text-theme-6">{{ $message }}</div>
     @enderror
 </div>
-<!-- Name -->
+<!-- Code -->
+
+<!-- Description -->
+<div class="px-5 py-2 mt-2">
+    <label for="description" class="text-small text-gray-700">Description:</label>
+
+    <div class="mt-2">
+        <textarea id="description" placeholder="Enter description."
+            class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('description') is-invalid @enderror"
+            rows="4" name="description" autofocus>{{ old('description') }}</textarea>
+
+        @error('description')
+            <div class="mr-2 mt-2 text-theme-6">{{ $message }}</div>
+        @enderror
+    </div>
+</div>
+<!-- Description -->
