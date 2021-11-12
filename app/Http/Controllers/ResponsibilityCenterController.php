@@ -18,19 +18,6 @@ class ResponsibilityCenterController extends Controller
         return view('responsibilityCenter.index', compact('responsibilityCenters'));
     }
 
-    public function show(ResponsibilityCenter $responsibilityCenter)
-    {
-        return view('responsibilityCenter.show', compact('responsibilityCenter'));
-    }
-
-    public function store(ResponsibilityCenterRequest $request)
-    {
-        $responsibilityCenter = new ResponsibilityCenter($request->validated());
-        $responsibilityCenter->save();
-
-        return redirect()->route('responsibilityCenters.index');
-    }
-
     public function create()
     {
         $responsibilityCenterTypes = array_values(ResponsibilityCenterType::asArray());
@@ -39,17 +26,22 @@ class ResponsibilityCenterController extends Controller
 
         return view('responsibilityCenter.create', compact('responsibilityCenterTypes', 'responsibilityCenterGroups'));
     }
-
-    public function update(ResponsibilityCenterRequest $request, ResponsibilityCenter $responsibilityCenter)
+    
+    public function store(ResponsibilityCenterRequest $request)
     {
-        $responsibilityCenter->fill(collect($request->validated())->except('password')->toArray());
-        if($request->password) {
-            $responsibilityCenter->password = $request->password;
-        }
-
+        $responsibilityCenter = new ResponsibilityCenter($request->validated());
         $responsibilityCenter->save();
 
-        return redirect()->route('responsibilityCenters.index')->withStatus('User was updated!');
+        if ($request->from) {
+            return redirect()->to($request->from)->withStatus('Responsibility Center was created!');
+        }
+
+        return redirect()->route('responsibilityCenters.index')->withStatus('Responsibility Center was created!');
+    }
+
+    public function show(ResponsibilityCenter $responsibilityCenter)
+    {
+        return view('responsibilityCenter.show', compact('responsibilityCenter'));
     }
 
     public function edit(ResponsibilityCenter $responsibilityCenter)
@@ -61,10 +53,31 @@ class ResponsibilityCenterController extends Controller
         return view('responsibilityCenter.edit', compact('responsibilityCenter', 'responsibilityCenterTypes', 'responsibilityCenterGroups'));
     }
 
-    public function destroy(ResponsibilityCenter $responsibilityCenter)
+    public function update(ResponsibilityCenterRequest $request, ResponsibilityCenter $responsibilityCenter)
+    {
+        $responsibilityCenter->fill(collect($request->validated())->except('password')->toArray());
+        
+        if($request->password) {
+            $responsibilityCenter->password = $request->password;
+        }
+
+        $responsibilityCenter->save();
+        
+        if ($request->from) {
+            return redirect()->to($request->from)->withStatus('Responsibility Center was updated!');
+        }
+
+        return redirect()->route('responsibilityCenters.index')->withStatus('Responsibility Center was updated!');
+    }
+
+    public function destroy(Request $request, ResponsibilityCenter $responsibilityCenter)
     {
         $responsibilityCenter->delete();
 
-        return redirect()->route('responsibilityCenters.index');
+        if ($request->from) {
+            return redirect()->to($request->from)->withStatus('Responsibility Center was deleted!');
+        }
+
+        return redirect()->route('responsibilityCenters.index')->withStatus('Responsibility Center was deleted!');
     }
 }
