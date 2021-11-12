@@ -24,6 +24,7 @@ class ChartOfAccountRequest extends FormRequest
     public function rules()
     {
         return [
+            'parent_id' => ['bail', 'nullable', 'exists:chart_of_accounts,id'],
             'code' => ['bail', 'required', 'alpha_dash'],
             'name' => ['bail', 'required']
         ];

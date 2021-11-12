@@ -51,5 +51,9 @@
             </div>
         </div>
     </div>
+
+    <div class="col-span-9 intro-y box">
+        @livewire('chart-of-account.show', ['chartOfAccountId' => $chartOfAccount->id])
+    </div>
 </div>
 @endsection
