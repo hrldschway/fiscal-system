@@ -9,10 +9,11 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('responsibilityCenters.store') }}" method="POST">
+                <form action="{{ route('responsibilityCenters.store', ['from' => request()->from]) }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Responsibility Center Create
-                            Form</h2>
+                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                            Responsibility Center Create Form
+                        </h2>
                     </div>
 
                     <div class="grid grid-cols-12 gap-6 mt-5">
