@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ResponsibilityCenterType;
 use App\Http\Requests\ResponsibilityCenterRequest;
 use App\Models\ResponsibilityCenter;
+use App\Models\ResponsibilityCenterType as ModelsResponsibilityCenterType;
 use Illuminate\Http\Request;
 
 class ResponsibilityCenterController extends Controller
@@ -34,7 +35,9 @@ class ResponsibilityCenterController extends Controller
     {
         $responsibilityCenterTypes = array_values(ResponsibilityCenterType::asArray());
 
-        return view('responsibilityCenter.create', compact('responsibilityCenterTypes'));
+        $responsibilityCenterGroups = ModelsResponsibilityCenterType::all();
+
+        return view('responsibilityCenter.create', compact('responsibilityCenterTypes', 'responsibilityCenterGroups'));
     }
 
     public function update(ResponsibilityCenterRequest $request, ResponsibilityCenter $responsibilityCenter)
@@ -52,7 +55,10 @@ class ResponsibilityCenterController extends Controller
     public function edit(ResponsibilityCenter $responsibilityCenter)
     {
         $responsibilityCenterTypes = array_values(ResponsibilityCenterType::asArray());
-        return view('responsibilityCenter.edit', compact('responsibilityCenter', 'responsibilityCenterTypes'));
+
+        $responsibilityCenterGroups = ModelsResponsibilityCenterType::all();
+
+        return view('responsibilityCenter.edit', compact('responsibilityCenter', 'responsibilityCenterTypes', 'responsibilityCenterGroups'));
     }
 
     public function destroy(ResponsibilityCenter $responsibilityCenter)
