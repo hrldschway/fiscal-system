@@ -29,12 +29,11 @@ class ChecklistController extends Controller
     public function store(ChecklistRequest $request, Board $board, Task $task)
     {
         $checklist = new Checklist($request->validated());
-
-        $checklist->task()->associate($task->id);
-
         $checklist->save();
+        $checklist->tasks()->attach($task);
 
-        return redirect()->route('tasks.checklist', [$board->id, $task->id])->withStatus('Acceptance criteria was added!');
+        return redirect()->route('tasks.checklist', [$board->id, $task->id])
+            ->withStatus('Acceptance criteria was added!');
     }
 
     /**
