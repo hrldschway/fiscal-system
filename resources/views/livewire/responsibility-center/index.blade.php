@@ -26,6 +26,7 @@
                                 <th class="text-left whitespace-no-wrap">CODE</th>
                                 <th class="text-left whitespace-no-wrap">TITLE</th>
                                 <th class="text-left whitespace-no-wrap">ACRONYM</th>
+                                <th class="text-left whitespace-no-wrap">DESCRIPTION</th>
                                 <th class="text-left whitespace-no-wrap">TYPE</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
@@ -36,6 +37,7 @@
                                 <td class="text-left">{{ $responsibilityCenter->code }}</td>
                                 <td class="text-left">{{ $responsibilityCenter->title }}</td>
                                 <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
+                                <td class="text-left">{{ $responsibilityCenter->description }}</td>
                                 <td class="text-left">{{ $responsibilityCenter->type }}</td>
                                 <td class="flex justify-end">
                                         <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}" class="mr-2">
