@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AllotmentReleaseOrder;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\BoardController;
@@ -291,5 +292,10 @@ Route::middleware('auth')->group(function () {
         Route::put('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'update'])->name('update');
 
         Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function() {
+        Route::get('', [AllotmentReleaseOrder::class, 'index'])->name('index');
+        Route::get('create', [AllotmentReleaseOrder::class, 'create'])->name('create');
     });
 });
