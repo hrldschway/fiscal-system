@@ -93,6 +93,13 @@ class SideMenu
                 'params' => [],
                 'title' => 'Responsibility Center'
             ],
+            
+            'augmentation' => [
+                'icon' => 'inbox',
+                'route_name' => 'augmentations.index',
+                'params' => [],
+                'title' => 'Augmentation'
+            ],
 
             'obligation-request' => [
                 'icon' => 'inbox',
