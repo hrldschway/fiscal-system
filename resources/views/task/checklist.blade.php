@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>{{ $task->name }}</title>
+    <title>{{ $task->name }} - Checklists</title>
 @endsection
 
 @section('breadcrumbs')
