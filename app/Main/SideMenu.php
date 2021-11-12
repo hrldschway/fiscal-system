@@ -64,6 +64,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Appropriation Adjustment'
                     ],
+                    'responsibility-center-type' => [
+                        'icon' => '',
+                        'route_name' => 'responsibilityCenterTypes.index',
+                        'params' => [],
+                        'title' => 'Responsibility Center Types'
+                    ],
                 ],
             ],
 

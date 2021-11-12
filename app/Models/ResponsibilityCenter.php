@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ResponsibilityCenterType;
+use App\Models\ResponsibilityCenterType as ModelsResponsibilityCenterType;
 use BenSampo\Enum\Traits\CastsEnums;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,7 @@ class ResponsibilityCenter extends Model
     use CastsEnums, HasFactory;
 
     protected $fillable = [
+        'responsibility_center_type_id',
         'code',
         'title',
         'acronym',
@@ -39,7 +41,15 @@ class ResponsibilityCenter extends Model
             $query->where('code', 'LIKE', '%' . $searchQuery . '%')
             ->orWhere('title', 'LIKE', '%' . $searchQuery . '%')
             ->orWhere('acronym', 'LIKE', '%' . $searchQuery . '%')
-            ->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
+            ->orWhere('description', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhereHas('responsibilityCenterType', function ($query) use ($searchQuery) {
+                $query->where('name', 'LIKE', '%' . $searchQuery . '%');
+            });
         });
+    }
+
+    public function responsibilityCenterType()
+    {
+        return $this->belongsTo(ModelsResponsibilityCenterType::class);
     }
 }
