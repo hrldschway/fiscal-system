@@ -10,13 +10,13 @@ class Checklist extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'task_id'
+        'code',
+        'description'
     ];
 
-    public function task()
+    public function tasks()
     {
-        return $this->belongsTo(Task::class);
+        return $this->belongsToMany(Task::class)->withTimestamps();
     }
 
     public function cards()
