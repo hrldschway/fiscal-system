@@ -17,7 +17,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('responsibilityCenters.create', ['from' => url()->current()]) }}">
+            <a href="{{ route('responsibilityCenters.create', ['from' => url()->current(), 'responsibilityCenterTypeId' => $responsibilityCenterTypeId]) }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Responsiblity Center</button>
             </a>
         </div>

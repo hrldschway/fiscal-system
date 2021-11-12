@@ -5,8 +5,9 @@
             <select data-placeholder="Select responsibility center type" id="responsibility_center_type_id" name="responsibility_center_type_id" class="tail-select w-full tom-select" required>
                 <option value="">Select Responsibility Center Type</option>
                 @foreach ($responsibilityCenterGroups as $responsibilityCenterGroup)
-                    <option value="{{ $responsibilityCenterGroup->id }}" 
-                        @if (isset($responsibilityCenter) && $responsibilityCenter->responsibility_center_type_id == $responsibilityCenterGroup->id)
+                    <option value="{{ $responsibilityCenterGroup->id }}"
+                        @if ((isset($responsibilityCenter) && $responsibilityCenter->responsibility_center_type_id == $responsibilityCenterGroup->id)
+                            || (request()->responsibilityCenterTypeId && request()->responsibilityCenterTypeId == $responsibilityCenterGroup->id))
                             selected="selected"
                         @endif>
                         {{  ucwords($responsibilityCenterGroup->name) }}
