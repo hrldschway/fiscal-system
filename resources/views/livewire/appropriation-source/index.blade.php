@@ -27,6 +27,7 @@
                         <thead>
                             <tr>
                                 <th class="text-left whitespace-no-wrap">TITLE</th>
+                                <th class="text-left whitespace-no-wrap">DESCRIPTION</th>
                                 <th class="text-right whitespace-no-wrap">ACTIONS</th>
                             </tr>
                         </thead>
@@ -34,6 +35,7 @@
                             @foreach ($appropriationSources as $appropriationSource)
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ $appropriationSource->title }}</td>
+                                <td class="text-left">{{ $appropriationSource->description }}</td>
                                 <td class="text-right">
                                     <div class="flex justify-end">
                                         <a href="{{ route('appropriationSources.show', $appropriationSource->id) }}" class="mr-2">
