@@ -16,6 +16,7 @@ class ResponsibilityCenterRequest extends FormRequest
     public function rules()
     {
         return [
+            'responsibility_center_type_id' => ['bail', 'required', 'exists:responsibility_center_types,id'],
             'code' => ['bail', 'required'],
             'title' => ['bail', 'required'],
             'acronym' => ['bail', 'required'],
