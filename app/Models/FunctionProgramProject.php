@@ -28,4 +28,9 @@ class FunctionProgramProject extends Model
             $query->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function allotmentReleaseOrders()
+    {
+        return $this->hasMany(AllotmentReleaseOrder::class);
+    }
 }
