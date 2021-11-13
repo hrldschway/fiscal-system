@@ -14,10 +14,13 @@
             <div class="report-box">
                 <div class="box p-5">
                     <div class="flex flex-row justify-end">
-                        <a href="{{ route('creditors.edit', $creditor->id) }}">
-                            <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                        </a>
+                        @can('creditors_edit')
+                            <a href="{{ route('creditors.edit', $creditor->id) }}">
+                                <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                            </a>
+                        @endcan
                     </div>
+
                     <table
                         class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
                         <tbody>

@@ -44,19 +44,19 @@
                         <i data-feather="rewind" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Completed Cards
                     </a>
-                    @if(auth()->user()->isSuperAdmin())
+                    {{-- @if(auth()->user()->isSuperAdmin()) --}}
                         <a class="flex items-center mt-5" href="#roles">
                             <i data-feather="settings" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                             Roles
                         </a>
-                    @endif
+                    {{-- @endif --}}
 
-                    @if(auth()->user()->isSuperAdmin())
+                    {{-- @if(auth()->user()->isSuperAdmin()) --}}
                     <a class="flex items-center mt-5" href="#roles">
                         <i data-feather="clipboard" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Boards
                     </a>
-                @endif
+                {{-- @endif --}}
                 </div>
             </div>
         </div>
@@ -222,7 +222,7 @@
             </div>
             <!-- END: Previous Tasks -->
             
-            @if(auth()->user()->isSuperAdmin())
+            {{-- @if(auth()->user()->isSuperAdmin()) --}}
                 <!-- BEGIN: Roles -->
                 <div class="intro-y box mt-5" id="roles">
                     <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
@@ -259,10 +259,10 @@
                     </div>
                 </div>
                 <!-- END: Roles -->
-            @endif
+            {{-- @endif --}}
 
                         
-            @if(auth()->user()->isSuperAdmin())
+            {{-- @if(auth()->user()->isSuperAdmin()) --}}
                 <!-- BEGIN: Boards -->
                 <div class="intro-y box mt-5" id="boards">
                     <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
@@ -299,7 +299,7 @@
                     </div>
                 </div>
                 <!-- END: Boards -->
-            @endif
+            {{-- @endif --}}
         </div>
     </div>
 </div>
