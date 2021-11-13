@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>{{ $task->name }}</title>
+    <title>{{ $task->name }} - Checklists</title>
 @endsection
 
 @section('breadcrumbs')
@@ -11,48 +11,5 @@
 @endsection
 
 @section('subcontent')
-<div class="grid grid-cols-16 gap-6">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-            <a href=" {{ route('checklists.create', [$board, $task->id]) }}">
-                <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Checklist</button>
-            </a>
-        </div>
-        <!-- BEGIN: Weekly Top Products -->
-        <div class="col-span-12 mt-6">
-            <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $task->name }}</h2>
-            <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
-                <table class="table table-report sm:mt-2">
-                    <thead>
-                        <tr>
-                            <th class="text-left whitespace-no-wrap">Checklist</th>
-                            <th class="text-center whitespace-no-wrap text-right">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($checklists as $checklist)
-                        <tr class="intro-x">
-                            <td class="text-left">{{ $checklist->name }}</td>
-                            <td class="flex justify-end">
-                                    <a href="{{ route('checklists.edit', [$board, $task->id, $checklist->id]) }}">
-                                        <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                                    </a>
-                                    <form action="{{ route('checklists.destroy', $checklist->id) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit">
-                                            <i data-feather="trash" class="report-box__icon text-theme-11"></i>
-                                        </button>
-                                    </form>
-                                </td>
-                        @endforeach
-                    </tbody>
-                </table>
-                @if(method_exists($checklists, 'links'))
-                <div class="flex  flex-start"> 
-                    {{ $checklists->links() }}
-                </div>
-                @endif
-            </div>
-        </div>
-        @endsection
+    @livewire('checklist.checklist-index', ['boardId' => $board->id, 'taskId' => $task->id], key('task-' . $task->id . '-checklists-' . $user->id))
+@endsection

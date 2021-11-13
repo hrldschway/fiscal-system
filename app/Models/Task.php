@@ -29,7 +29,7 @@ class Task extends Model
     
     public function checklists()
     {
-        return $this->hasMany(Checklist::class);
+        return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
 
     public function histories()

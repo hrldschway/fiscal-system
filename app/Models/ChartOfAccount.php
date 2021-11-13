@@ -35,4 +35,9 @@ class ChartOfAccount extends Model
     {
         return $this->hasMany(Augmentation::class);
     }
+    
+    public function appropriationAdjustments() 
+    {
+        return $this->hasMany(AppropriationAdjustment::class);
+    }
 }

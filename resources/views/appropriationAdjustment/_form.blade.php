@@ -43,16 +43,18 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Account Code</label>
-    <input id="account_code" type="text" class="input w-full border mt-2 @error('account_code') is-invalid @enderror" name="account_code" value="{{ old('account_code', $appropriationAdjustment->account_code ?? null) }}" required autofocus>
-    @error('account_code')
-        <div class="text-red-700">{{ $message }}</div>
-    @enderror
-</div>
-
-<div class="mt-3">
-    <label class="text-small text-gray-700">Object of Expenditures</label>
-    <input id="object_of_expenditures" type="text" class="input w-full border mt-2 @error('object_of_expenditures') is-invalid @enderror" name="object_of_expenditures" value="{{ old('object_of_expenditures', $appropriationAdjustment->object_of_expenditures ?? null) }}" required autofocus>
-    @error('object_of_expenditures')
+    <div class="mt-2">
+        <select data-placeholder="Select grade" id="chart_of_account_id" name="chart_of_account_id"
+         class="tom-select tail-select w-full @error('chart_of_account_id') is-invalid @enderror" value="{{ old('chart_of_account_id', $appropriationAdjustment ?? null) }}">
+           @foreach ($chartOfAccounts as $chartOfAccount)
+                <option value="{{ $chartOfAccount->id }}" 
+                {{ (isset($appropriationAdjustment) && $appropriationAdjustment->chart_of_account_id == $chartOfAccount->id ? 'selected' : null) }}>
+                {{  $chartOfAccount->code . ' | '. ucwords($chartOfAccount->name) }}
+            </option>
+           @endforeach
+        </select>
+    </div>
+    @error('chart_of_account_id')
         <div class="text-red-700">{{ $message }}</div>
     @enderror
 </div>

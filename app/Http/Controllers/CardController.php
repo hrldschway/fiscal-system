@@ -67,13 +67,12 @@ class CardController extends Controller
 
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
-        
-        $this->createHistories(['card', 'task'], $board, $task, $card);
 
+		$card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
-
         $card->save();
 
+		$this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
 

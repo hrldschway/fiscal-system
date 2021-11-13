@@ -13,7 +13,7 @@
 <div class="w-full h-full font-sans mt-10">
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
-        @if ($board->id == "1" && $board->cards->isNotEmpty())
+        @if ($board->id == "1")
             <a href=" {{ route('cards.create', $board) }}">
                 <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
             </a>

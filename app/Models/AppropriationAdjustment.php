@@ -15,8 +15,7 @@ class AppropriationAdjustment extends Model
         'particulars',
         'date_of_entry',
         'reference',
-        'account_code',
-        'object_of_expenditures',
+        'chart_of_account_id',
         'amount'
     ];
 
@@ -25,15 +24,22 @@ class AppropriationAdjustment extends Model
         return $query->where(function ($query) use ($searchQuery) {
             $query->where('particulars', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('date_of_entry', 'LIKE', '%' . $searchQuery . '%');
-            $query->orWhere('account_code', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('amount', 'LIKE', '%' . $searchQuery . '%');
         })->orWhereHas('appropriationSource', function ($query) use ($searchQuery) {
             $query->where('title', 'LIKE', '%' . $searchQuery . '%');
+        })->orWhereHas('chartOfAccount', function ($query) use ($searchQuery) {
+            $query->where('code', 'LIKE', '%' . $searchQuery . '%');
+            $query->where('name', 'LIKE', '%' . $searchQuery . '%');
         });
     }
 
     public function appropriationSource()
     {
         return $this->belongsTo(AppropriationSource::class);
+    }
+
+    public function chartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class);
     }
 }

@@ -50,9 +50,7 @@ class TaskController extends Controller
 
     public function checklist(Board $board, Task $task)
     {
-        $checklists = Checklist::where('task_id', $task->id)->paginate(15);
-
-        return view('task.checklist', compact('checklists', 'task', 'board'));
+        return view('task.checklist', compact('task', 'board'));
     }
 
     public function update(Request $request, Board $board, Task $task)
