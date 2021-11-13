@@ -145,19 +145,40 @@
 
                 <div class="col-span-12 mt-6">
                     <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
-                        <table class="table table-report sm:mt-2">
+                        <table class="table table-auto table-report sm:mt-2">
                             <thead>
                                 <tr>
-                                    <th class="text-left whitespace-no-wrap">CODE</th>
-                                    <th class="text-left whitespace-no-wrap">TITLE</th>
-                                    <th class="text-left whitespace-no-wrap">ACRONYM</th>
-                                    <th class="text-left whitespace-no-wrap">DESCRIPTION</th>
-                                    <th class="text-left whitespace-no-wrap">TYPE</th>
-                                    <th class="text-right whitespace-no-wrap">ACTION</th>
+                                    <th class="text-center whitespace">
+                                        Object of Expenditures
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Account Code
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Total Appropriation
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Reserved
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Net Program
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Prior Release
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        This Release
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Total Release
+                                    </th>
+                                    <th class="text-center whitespace">
+                                        Balance Appropriation
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {{-- @foreach ($responsibilityCenters as $responsibilityCenter)
+                                @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                                 <tr class="intro-x">
                                     <td class="text-left">{{ $responsibilityCenter->code }}</td>
                                     <td class="text-left">{{ $responsibilityCenter->title }}</td>
@@ -186,7 +207,14 @@
                                                 </button>
                                             </form>
                                         </td>
-                                @endforeach --}}
+                                @endforeach
+                                <tr>
+                                    <td colspan="9">
+                                        <button class="button w-full bg-theme-1 text-white">
+                                            Add Allotment Release Order Item
+                                        </button>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                         {{-- @if(method_exists($responsibilityCenters, 'links'))
