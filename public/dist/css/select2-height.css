@@ -1,6 +1,7 @@
 .select2-container .select2-selection--single {
     height: 40px !important;
-    border-color: #ced4da !important;
+    border-radius: 7px;
+    border-color: #e2e8f0 !important;
 }
 .select2-container .select2-selection--single .select2-selection__rendered {
     padding: 6px 0 0 12px !important;
