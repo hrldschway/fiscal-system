@@ -29,6 +29,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
+use App\Models\Creditor;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -72,7 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
     Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
-    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('responsibilityCenters.destroy');
+    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
 
     Route::name('users.')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('index');
@@ -85,7 +86,7 @@ Route::middleware('auth')->group(function () {
         Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->name('attachRoleStore');
         Route::put('users/{user}', [UserController::class, 'update'])->name('update');
         Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->name('profileUpdate');
-        Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('can:forceDelete,user')->name('destroy');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->name('detachRole');
         Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->name('attachBoard');
         Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->name('attachBoardStore');
@@ -103,22 +104,22 @@ Route::middleware('auth')->group(function () {
 
         Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('update');
 
-        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:forceDelete,employee')->name('destroy');
+        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('destroy');
 
     });
 
     Route::name('creditors.')->group(function () {
-        Route::get('creditors', [CreditorController::class, 'index'])->name('index');
-        Route::get('creditors/export', [CreditorController::class, 'export'])->name('export');
-        Route::get('creditors/create', [CreditorController::class, 'create'])->name('create');
-        Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('show');
-        Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('edit');
+        Route::get('creditors', [CreditorController::class, 'index'])->middleware('can:viewAny,' . Creditor::class)->name('index');
+        Route::get('creditors/export', [CreditorController::class, 'export'])->middleware('can:viewAny,' . Creditor::class)->name('export');
+        Route::get('creditors/create', [CreditorController::class, 'create'])->middleware('can:create,' . Creditor::class)->name('create');
+        Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->middleware('can:view,creditor')->name('show');
+        Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->middleware('can:update,creditor')->name('edit');
     
-        Route::post('creditors', [CreditorController::class, 'store'])->name('store');
+        Route::post('creditors', [CreditorController::class, 'store'])->middleware('can:create,' . Creditor::class)->name('store');
     
-        Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('update');
+        Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->middleware('can:update,creditor')->name('update');
         
-        Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:forceDelete,creditor')->name('destroy');
+        Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:delete,creditor')->name('destroy');
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
@@ -143,7 +144,7 @@ Route::middleware('auth')->group(function () {
     Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('functionProgramProjects.edit');
     Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('functionProgramProjects.store');
     Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
-    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->middleware('can:forceDelete,functionProgramProject')->name('functionProgramProjects.destroy');
+    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
@@ -172,25 +173,28 @@ Route::middleware('auth')->group(function () {
 
     Route::name('tasks.')->group(function () {
         Route::get('tasks', [TaskController::class, 'index'])->name('index');
-        Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
+        Route::get('tasks/create', [TaskController::class, 'create'])->name('create');
         Route::get('boards/{board}/tasks/{task}/reviewers', [TaskController::class, 'reviewers'])->name('reviewers');
-        Route::get('boards/{board}/tasks/{task}/checklist', [TaskController::class, 'checklist'])->name('checklist');
+        Route::get('boards/{board}/tasks/{task}/checklists', [TaskController::class, 'checklist'])->middleware('can:viewAny,' . Checklist::class)->name('checklist');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
 
         Route::post('boards/{board}/tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
-        Route::post('tasks', [TaskController::class, 'store'])->middleware('can:create,' . Task::class)->name('store');
+        Route::post('tasks', [TaskController::class, 'store'])->name('store');
 
-        Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->middleware('can:update,task')->name('update');
+        Route::put('boards/{board}/tasks/{task}', [TaskController::class, 'update'])->name('update');
 
-        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->middleware('can:forceDelete,task')->name('destroy');
+        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('destroy');
     });
 
     Route::name('checklists.')->group(function () {
         Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
-        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
+        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:update,checklist')->name('edit');
+
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
+
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
-        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:forceDelete,checklist')->name('destroy');
+
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:delete,checklist')->name('destroy');
     });
 
     Route::name('cards.')->group(function () {
