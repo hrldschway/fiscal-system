@@ -297,5 +297,7 @@ Route::middleware('auth')->group(function () {
     Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function() {
         Route::get('', [AllotmentReleaseOrder::class, 'index'])->name('index');
         Route::get('create', [AllotmentReleaseOrder::class, 'create'])->name('create');
+        Route::get('responsibility-centers', [AllotmentReleaseOrder::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('function-program-projects', [AllotmentReleaseOrder::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
     });
 });
