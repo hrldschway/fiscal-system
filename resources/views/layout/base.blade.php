@@ -12,6 +12,8 @@
 
     @yield('head')
 
+    <link rel="stylesheet" href="{{ asset('dist/css/select2.css') }}" />
+    <link rel="stylesheet" href="{{ asset('dist/css/select2-height.css') }}" />
     @livewireStyles()
     <!-- BEGIN: CSS Assets-->
     <link rel="stylesheet" href="{{ mix('dist/css/app.css') }}" />
@@ -20,5 +22,8 @@
 <!-- END: Head -->
 
 @yield('body')
+<script src="{{ asset('dist/js/jquery.min.js') }}"></script>
+<script src="{{ asset('dist/js/select2.js') }}"></script>
 @livewireScripts()
+@stack('scripts')
 </html>
