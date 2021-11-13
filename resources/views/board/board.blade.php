@@ -58,7 +58,7 @@
                                         <div class="intro-x w-6 h-6 image-fit -mr-2">
                                             @php $avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/blank.png'); @endphp
                                             <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
-                                                <img alt="{{ $user->name }} profile photo" class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
+                                                <img alt="{{ $user->name }} profile photo" class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar ?? '' }}">
                                             </a>
                                         </div>
                                     @endforeach
