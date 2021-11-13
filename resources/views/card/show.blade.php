@@ -21,7 +21,7 @@
         </div>
         <div class="ml-3 mr-auto">
             <a href="" class="font-medium">
-                {{ $card->payeeable->name }} 
+                {{ $card->payeeable->name }}
                 <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white ml-4 text-xs">{{ $card->state }}</span>
             </a>
             <div class="flex text-gray-600 truncate text-xs mt-1">

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Optix\Media\HasMedia;
 use App\Traits\RunningDay;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class Card extends Model
 {
@@ -77,7 +78,7 @@ class Card extends Model
     {
         $totalChecklist = 0;
         foreach ($this->checklists as $checklist) {
-            $totalChecklist += $checklist->task()->where('id', $task->id)->first() ? 1 : 0;
+            $totalChecklist += $checklist->tasks()->where('id', $task->id)->first() ? 1 : 0;
         }
         return $totalChecklist == $task->checklists->count();
     }
