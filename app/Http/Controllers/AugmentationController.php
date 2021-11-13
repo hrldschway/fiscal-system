@@ -59,7 +59,7 @@ class AugmentationController extends Controller
      */
     public function show(Augmentation $augmentation)
     {
-        //
+        return view('augmentation.show', compact('augmentation'));
     }
 
     /**
@@ -70,7 +70,11 @@ class AugmentationController extends Controller
      */
     public function edit(Augmentation $augmentation)
     {
-        //
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
+        $functionProgramProjects = FunctionProgramProject::all('id', 'name', 'code');
+        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
+
+        return view('augmentation.edit', compact('augmentation', 'responsibilityCenters', 'functionProgramProjects', 'chartOfAccounts'));
     }
 
     /**
@@ -80,9 +84,11 @@ class AugmentationController extends Controller
      * @param  \App\Models\Augmentation  $augmentation
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Augmentation $augmentation)
+    public function update(AugmentationRequest $request, Augmentation $augmentation)
     {
-        //
+        $augmentation->fill($request->validated())->save();
+
+        return redirect()->route('augmentations.index')->withStatus('Augmentation was updated!');
     }
 
     /**
@@ -93,6 +99,8 @@ class AugmentationController extends Controller
      */
     public function destroy(Augmentation $augmentation)
     {
-        //
+        $augmentation->delete();
+
+        return redirect()->route('augmentations.index')->withStatus('Augmentation was deleted!');
     }
 }
