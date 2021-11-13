@@ -13,7 +13,7 @@
                     <div class="intro-y flex items-center mt-8">
                         <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Edit Employee Details</h2>
                     </div>
-                    <div class="intro-y box w-3/4 p-5">
+                    <div class="intro-y box w-3/4 p-5 mt-5">
                         <div class="intro-y col-span-6 lg:col-span-6">
                             @csrf
                             @method('PUT')
@@ -29,8 +29,4 @@
         </div>
     </div>
 </div>
-</div>
-</div>
-</div>
-
 @endsection

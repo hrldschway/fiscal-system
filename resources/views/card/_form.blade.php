@@ -2,7 +2,7 @@
     <!-- Payee -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Payee</label>
-        <div class="mt-2 flex items-center">
+        <div class="mt-1 flex items-center">
             <select data-placeholder="Select payee..." id="payeeable" name="payeeable" class="tail-select w-full @error('payeeable') is-invalid @enderror" value="{{ old('payeeable', $card->payeeable ?? null) }}">
                 @foreach ($payees as $payeeType => $values)
                     <optgroup label="{{ Str::ucfirst($payeeType) }}">
@@ -20,16 +20,16 @@
                   </svg>
             </a>
         </div>
+        @error('account_code_id')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+        @enderror
     </div>
-    @error('account_code_id')
-        <div style="color: red;">{{ $message }}</div>
-    @enderror
     <!-- Payee -->
 
     <!-- Responsibility Center -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Responsibility Center</label>
-        <div class="mt-2 flex items-center">
+        <div class="mt-1 flex items-center">
             <select data-placeholder="Select grade" id="responsibility_center_id" name="responsibility_center_id"
                 class="tail-select w-full @error('responsibility_center_id') is-invalid @enderror">
                 @foreach ($responsibilityCenters as $responsibilityCenter)
@@ -44,6 +44,11 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                   </svg>
             </a>
+
+            @error('responsibility_center_id')
+                <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+            @enderror
+
         </div>
     </div>
     <!-- Responsibility Center -->
@@ -52,7 +57,7 @@
     <div class="mt-3">
         <label class="text-small text-gray-700">Function Program Project</label>
 
-        <div class="mt-2 flex items-center">
+        <div class="mt-1 flex items-center">
             <select id="function_program_project_id" name="function_program_project_id" class="tail-select w-full @error ('function_program_project_id') @enderror" value="{{ old('function_program_project_id', $card ?? null) }}">
                 @foreach ($functionProgramProjects as $functionProgramProject)
                     <option value="{{ $functionProgramProject->id }}" {{ isset($card) && $card->function_program_project_id == $functionProgramProject->id ? 'selected' : null }}>{{ ucwords($functionProgramProject->name) }}</option>
@@ -66,7 +71,7 @@
             </a>
     
             @error('function_program_project_id')
-                <div style="color: red;">{{ $message }}</div>
+                <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
             @enderror
         </div>
     </div>
@@ -75,7 +80,7 @@
     <!-- Account Code -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Account Code</label>
-            <div class="mt-2">
+            <div class="mt-1">
                 <select data-placeholder="Select Account Code" id="account_code_id" name="account_code_id" class="tail-select w-full @error ('account_code_id') is-invalid @enderror" value="{{ old('account_code_id', $card ?? null) }}">
                     @foreach ($accountGroups as $accountGroup => $accountCodes)
                         <optgroup label="{{ Str::ucfirst($accountGroup) }}">
@@ -88,29 +93,28 @@
                     @endforeach
                 </select>
             </div>
+            @error('account_code_id')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+            @enderror
         </div>
-        @error('account_code_id')
-            <div style="color: red;">{{ $message }}</div>
-        @enderror
     <!-- Account Code -->
 
     <!-- Amount -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Amount</label>
-
-        <input id="amount" type="text" class="input w-full border mt-2 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
+        <input id="amount" type="text" class="input w-full border mt-1 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
+        @error('amount')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+        @enderror
     </div>
 
-    @error('amount')
-        <div style="color: red;">{{ $message }}</div>
-    @enderror
     <!-- Amount -->
 
     <!-- Remarks -->
     <div class="mt-3">
         <label for="remarks" class="text-small text-gray-700">Remarks:</label>
 
-        <div class="mt-2">
+        <div class="mt-1">
             <textarea id="remarks" placeholder="Enter remarks..." class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('remarks') is-invalid @enderror" rows="4" name="remarks" autofocus>{{ old('remarks') }}</textarea>
 
             @error('remarks')

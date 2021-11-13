@@ -2,7 +2,7 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Responsibility Center</label>
-    <div class="mt-2">
+    <div class="mt-1">
         <select data-placeholder="Select grade" id="responsibility_center_id" name="responsibility_center_id"
          class="tail-select w-full @error('responsibility_center_id') is-invalid @enderror" value="{{ old('responsibility_center_id', $augmentation ?? null) }}">
             @foreach ($responsibilityCenters as $responsibilityCenter)
@@ -14,13 +14,13 @@
         </select>
     </div>
     @error('responsibility_center_id')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Function Program Project</label>
-    <div class="mt-2">
+    <div class="mt-1">
         <select data-placeholder="Select grade" id="function_program_project_id" name="function_program_project_id"
          class="tail-select w-full @error('function_program_project_id') is-invalid @enderror" value="{{ old('function_program_project_id', $augmentation ?? null) }}">
             @foreach ($functionProgramProjects as $functionProgramProject)
@@ -32,13 +32,13 @@
         </select>
     </div>
     @error('function_program_project_id')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Chart of Account</label>
-    <div class="mt-2">
+    <div class="mt-1">
         <select data-placeholder="Select grade" id="chart_of_account_id" name="chart_of_account_id"
          class="tail-select w-full @error('chart_of_account_id') is-invalid @enderror" value="{{ old('chart_of_account_id', $augmentation ?? null) }}">
             @foreach ($chartOfAccounts as $chartOfAccount)
@@ -50,31 +50,31 @@
         </select>
     </div>
     @error('chart_of_account_id')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Particulars</label>
-    <input id="particulars" type="text" class="input w-full border mt-2 @error('particulars') is-invalid @enderror" name="particulars" value="{{ old('particulars', $augmentation->particulars ?? null) }}" required autofocus>
+    <input id="particulars" type="text" class="input w-full border mt-1 @error('particulars') is-invalid @enderror" name="particulars" value="{{ old('particulars', $augmentation->particulars ?? null) }}" required autofocus>
     @error('particulars')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Date Entry</label>
-    <input id="date_entry" type="date" class="input w-full border mt-2 @error('date_entry') is-invalid @enderror" name="date_entry" value="{{ old('date_entry', $augmentation->date_entry ?? null) }}" required autofocus>
+    <input id="date_entry" type="date" class="input w-full border mt-1 @error('date_entry') is-invalid @enderror" name="date_entry" value="{{ old('date_entry', $augmentation->date_entry ?? null) }}" required autofocus>
     @error('date_entry')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Reference Number</label>
-    <input id="reference_number" type="text" class="input w-full border mt-2 @error('reference_number') is-invalid @enderror" name="reference_number" value="{{ old('reference_number', $augmentation->reference_number ?? null) }}" required autofocus>
+    <input id="reference_number" type="text" class="input w-full border mt-1 @error('reference_number') is-invalid @enderror" name="reference_number" value="{{ old('reference_number', $augmentation->reference_number ?? null) }}" required autofocus>
     @error('reference_number')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
