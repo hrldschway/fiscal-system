@@ -28,4 +28,9 @@ class FunctionProgramProject extends Model
             $query->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function augmentations() 
+    {
+        return $this->hasMany(Augmentation::class);
+    }
 }

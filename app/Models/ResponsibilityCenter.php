@@ -48,6 +48,11 @@ class ResponsibilityCenter extends Model
         });
     }
 
+    public function augmentations() 
+    {
+        return $this->hasMany(Augmentation::class);
+    }
+
     public function responsibilityCenterType()
     {
         return $this->belongsTo(ModelsResponsibilityCenterType::class);

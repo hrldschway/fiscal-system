@@ -31,6 +31,11 @@ class ChartOfAccount extends Model
                     ->OrWhere('code', 'LIKE', '%' . $search . '%');
     }
 
+    public function augmentations() 
+    {
+        return $this->hasMany(Augmentation::class);
+    }
+    
     public function appropriationAdjustments() 
     {
         return $this->hasMany(AppropriationAdjustment::class);
