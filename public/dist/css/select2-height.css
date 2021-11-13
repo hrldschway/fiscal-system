@@ -1,0 +1,15 @@
+.select2-container .select2-selection--single {
+    height: 40px !important;
+    border-color: #ced4da !important;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+    padding: 6px 0 0 12px !important;
+}
+
+.select2-selection__arrow {
+    top: 6px !important;
+}
+
+.select2-selection__clear {
+    padding-top: 8px !important;
+}
