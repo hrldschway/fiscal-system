@@ -45,8 +45,8 @@
                                 <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
                                 <td class="text-left">{{ $responsibilityCenter->description }}</td>
                                 <td class="text-left">{{ $responsibilityCenter->type }}</td>
-                                <td class="justify-end">
-                                    <div class="flex">
+                                <td class="text-right">
+                                    <div class="flex justify-end">
                                         <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}" class="mr-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -75,7 +75,7 @@
                         </tbody>
                     </table>
                     @if(method_exists($responsibilityCenters, 'links'))
-                    <div class="flex  flex-start"> 
+                    <div class="flex flex-start"> 
                         {{ $responsibilityCenters->links() }}
                     </div>
                     @endif

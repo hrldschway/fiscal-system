@@ -2,7 +2,7 @@
     <div class="mt-3">
         <div>
             <label class="text-small text-gray-700">Chart of Account</label>
-            <div class="mt-2">
+            <div class="mt-1">
                 <select data-placeholder="Select chart of account" id="parent_id" name="parent_id" class="tail-select w-full tom-select">
                     <option value="">Select Chart of Account (OPTIONAL)</option>
                     @foreach ($parentChartOfAccounts as $parentChartOfAccount)
@@ -19,7 +19,7 @@
         </div>
 
         @error('parent_id')
-            <div class="text-red-700">{{ $message }}</div>
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
         @enderror
     </div>
 @endif
@@ -27,21 +27,21 @@
 <div class="mt-3">
     <div>
         <label class="text-small text-gray-700">Code</label>
-        <input type="text" id="code" value="{{ old('code', $chartOfAccount->code ?? null) }}" name="code" class="input w-full border mt-2" placeholder="Enter chart of account code" required>
+        <input type="text" id="code" value="{{ old('code', $chartOfAccount->code ?? null) }}" name="code" class="input w-full border mt-1" placeholder="Enter chart of account code" required>
     </div>
 
     @error('code')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
     <div>
         <label class="text-small text-gray-700">Name</label>
-        <input type="text" id="name" value="{{ old('name', $chartOfAccount->name ?? null) }}" name="name" class="input w-full border mt-2" placeholder="Enter chart of account name" required>
+        <input type="text" id="name" value="{{ old('name', $chartOfAccount->name ?? null) }}" name="name" class="input w-full border mt-1" placeholder="Enter chart of account name" required>
     </div>
 
     @error('name')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>

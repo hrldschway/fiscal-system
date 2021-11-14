@@ -5,6 +5,6 @@
     </div>
 
     @error('name')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror
 </div>

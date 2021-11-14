@@ -6,7 +6,7 @@
     <input id="code" type="text" class="input w-full border mt-2 @error('code') is-invalid @enderror" name="code"
         value="{{ old('code', $checklist->code ?? null) }}" placeholder="Enter code." autofocus>
     @error('code')
-        <div class="mr-2 mt-2 text-theme-6">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 <!-- Code -->
@@ -21,7 +21,7 @@
             rows="4" name="description" autofocus>{{ old('description', $checklist->description ?? null) }}</textarea>
 
         @error('description')
-            <div class="mr-2 mt-2 text-theme-6">{{ $message }}</div>
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
         @enderror
     </div>
 </div>

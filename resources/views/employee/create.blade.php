@@ -14,7 +14,7 @@
                         <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Employee Create
                             Form</h2>
                     </div>
-                    <div class="intro-y box w-3/4 p-5">
+                    <div class="intro-y box w-3/4 p-5 mt-5">
                         <div class="intro-y col-span-6 lg:col-span-6">
                             @csrf
                             @include('employee._form')
@@ -29,8 +29,4 @@
         </div>
     </div>
 </div>
-</div>
-</div>
-</div>
-
 @endsection
