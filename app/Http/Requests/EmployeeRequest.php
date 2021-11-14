@@ -28,16 +28,18 @@ class EmployeeRequest extends FormRequest
     {
         return [
             'employee_number' => ['required'],
-            'name' => ['required'],
+            'first_name' => ['required'],
+            'middle_name' => ['nullable'],
+            'last_name' => ['required'],
             'email' => ['email'],
-            'contact_number' => ['required'],
+            'contact_number' => ['nullable'],
             'office' => ['nullable'],
-            'address' => ['required'],
+            'address' => ['nullable'],
             'gender' => [
-                'required',
+                'nullable',
                 new EnumValue(Gender::class)
             ],
-            'job_title' => ['required'],
+            'job_title' => ['nullable'],
             'job_description' => ['nullable'],
             'job_state' => [
                 'nullable',
@@ -48,7 +50,7 @@ class EmployeeRequest extends FormRequest
                 new EnumValue(Grade::class)
             ],
             'responsibility_center_id' => [
-                'required',
+                'nullable',
                 'exists:responsibility_centers,id'
             ]
         ];

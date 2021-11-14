@@ -38,7 +38,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->name }}
+                                        {{ $employee->full_name }}
                                     </h2>
                                 </td>
                             </tr>
@@ -148,7 +148,9 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->responsibilityCenter->title }}
+                                        @if ($employee->responsibilityCenter)
+                                            {{ $employee->responsibilityCenter->title }}
+                                        @endif
                                     </h2>
                                 </td>
                             </tr>

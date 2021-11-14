@@ -10,10 +10,26 @@
         @enderror
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Name</label>
-            <input type="text" id="name" value="{{ old('name', $employee->name ?? null) }}" name="name" class="input w-full border mt-2" placeholder="Enter name">
+            <label class="text-small text-gray-700">First Name</label>
+            <input type="text" id="first_name" value="{{ old('first_name', $employee->first_name ?? null) }}" name="first_name" class="input w-full border mt-2" placeholder="Enter First name">
         </div>
-        @error('name')
+        @error('first_name')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
+
+        <div class="mt-3">
+            <label class="text-small text-gray-700">Middle Name</label>
+            <input type="text" id="middle_name" value="{{ old('middle_name', $employee->middle_name ?? null) }}" name="middle_name" class="input w-full border mt-2" placeholder="Enter Middle name">
+        </div>
+        @error('middle_name')
+        <div style="color: red;">{{ $message }}</div>
+        @enderror
+
+        <div class="mt-3">
+            <label class="text-small text-gray-700">Last Name</label>
+            <input type="text" id="last_name" value="{{ old('last_name', $employee->last_name ?? null) }}" name="last_name" class="input w-full border mt-2" placeholder="Enter Last name">
+        </div>
+        @error('last_name')
         <div style="color: red;">{{ $message }}</div>
         @enderror
 
