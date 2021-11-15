@@ -306,4 +306,47 @@ class CardController extends Controller
     {
         return new CardsExport($request);
     }
+
+    /**
+     * Form for canceling card
+     *
+     * @param Board $board
+     * @param Task $task
+     * @param Card $card
+     * @return void
+     */
+    public function cancelForm(Board $board, Task $task, Card $card)
+    {
+        return view('card.cancel', compact('board', 'task', 'card'));
+    }
+
+    /**
+     * Cancel Card
+     *
+     * @param Request $request
+     * @param Board $board
+     * @param Task $task
+     * @param Card $card
+     * @return void
+     */
+    public function cancel(Request $request, Board $board, Task $task, Card $card)
+    {
+        Validator::make(
+            $request->all(), [
+                'message' => ['bail', 'required']
+            ], ['message.required' => 'Please leave a comment.']
+        )->validate();
+
+        $card->state = CardState::CANCELED;
+        $card->save();
+
+        $comment = new Comment();
+        $comment->message = $request->message;
+        $comment->user_id = $request->user()->id;
+        $card->comments()->save($comment);
+        
+        $this->createHistories(['cancel-card'], $board, $task, $card, $comment->id);
+        
+        return redirect()->route('boards.board', $board->id)->withStatus('Board was canceled!');
+    }
 }
