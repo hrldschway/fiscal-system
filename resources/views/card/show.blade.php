@@ -76,34 +76,32 @@
         </div>
     </div>
     <div class="p-5">
-        <table class="table-auto">
+        <table class="w-full table-auto">
             <thead>
                 <tr>
                   <th style="width:40%">&nbsp;</th>
                   <th>&nbsp;</th>
                 </tr>
               </thead>
-            <tbody>
-                <tr>
-                    <td class="font-medium">Responsibility Center</td>
-                    <td>
+            <tbody class="w-full">
+                <tr class="w-full flex justify-between">
+                    <td class="w-3/4 font-medium">Responsibility Center:</td>
+                    <td class="w-full">
                         @if($card->responsibilityCenter)
                             {{ $card->responsibilityCenter->code }}
                         @endif
                     </td>
                 </tr>
-                <tr>
-                    <td class="font-medium">Transaction Type</td>
-                    <td>{{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}</td>
+                <tr class="w-full flex justify-between">
+                    <td class="w-3/4 font-medium">Chart of Account:</td>
+                    <td class="w-full">{{ $card->chartOfAccount->code }} | {{ $card->chartOfAccount->name }}</td>
                 </tr>
-                <tr>
-                    <td class="font-medium">Amount</td>
-                    <td>@money($card->amount ?? 0, 'PHP')</td>
+                <tr class="w-full flex justify-between">
+                    <td class="w-3/4 font-medium">Amount:</td>
+                    <td class="w-full">@money($card->amount ?? 0, 'PHP')</td>
                 </tr>
             </tbody>
         </table>
-
-        
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
