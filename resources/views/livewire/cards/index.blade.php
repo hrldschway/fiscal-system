@@ -138,7 +138,9 @@
                                         <td class="text-left">
                                             {{ $card->tasks->first()->name ?? "" }}
                                         </td>
-                                        <td class="text-left">{{ $card->state }}</td>
+                                        <td class="text-left">
+                                            <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
+                                        </td>
                                         <td class="text-right">
                                             <div class="flex justify-end">
                                                 @if ($card->tasks->first())

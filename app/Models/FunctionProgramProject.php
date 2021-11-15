@@ -38,4 +38,9 @@ class FunctionProgramProject extends Model
     {
         return $this->hasMany(Augmentation::class);
     }
+
+    public function fundAccountItems()
+    {
+        return $this->hasMany(FundAccountItem::class);
+    }
 }

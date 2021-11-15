@@ -76,6 +76,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Responsibility Center Types'
                     ],
+                    'fund-accounts' => [
+                        'icon' => '',
+                        'route_name' => 'fundAccounts.index',
+                        'params' => [],
+                        'title' => 'Fund Account'
+                    ],
                 ],
             ],
 

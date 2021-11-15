@@ -26,6 +26,8 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
+use App\Http\Controllers\FundAccountController;
+use App\Http\Controllers\FundAccountItemController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
@@ -165,13 +167,17 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
-        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->name('cancelForm');
 
         // state
-        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approved', [CardController::class, 'approved'])->name('approved');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/in-progress', [CardController::class, 'inProgress'])->name('inProgress');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/next-board', [CardController::class, 'nextBoard'])->name('nextBoard');
+        
+        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancel'])->name('cancel');
     });
 
     Route::name('tasks.')->group(function () {
@@ -229,6 +235,30 @@ Route::middleware('auth')->group(function () {
         Route::put('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'update'])->name('update');
 
         Route::delete('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('fundAccounts.')->group(function () {
+        Route::get('fund-accounts', [FundAccountController::class, 'index'])->name('index');
+        Route::get('fund-accounts/create', [FundAccountController::class, 'create'])->name('create');
+        Route::get('fund-accounts/{fundAccount}', [FundAccountController::class, 'show'])->name('show');
+        Route::get('fund-accounts/{fundAccount}/edit', [FundAccountController::class, 'edit'])->name('edit');
+
+        Route::post('fund-accounts', [FundAccountController::class, 'store'])->name('store');
+        
+        Route::put('fund-accounts/{fundAccount}', [FundAccountController::class, 'update'])->name('update');
+        
+        Route::delete('fund-accounts/{fundAccount}', [FundAccountController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('fundAccountItems.')->group(function () {
+        Route::get('fund-accounts/{fundAccount}/fund-account-items/create', [FundAccountItemController::class, 'create'])->name('create');
+        Route::get('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}/edit', [FundAccountItemController::class, 'edit'])->name('edit');
+
+        Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->name('store');
+        
+        Route::put('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'update'])->name('update');
+        
+        Route::delete('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'destroy'])->name('destroy');
     });
 
     // Templates

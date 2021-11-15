@@ -34,7 +34,7 @@
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Acronym</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Description</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Type</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Action</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-right">Action</th>
                         </tr>
                     </thead>
                     @if ($responsibilityCenters->isNotEmpty())

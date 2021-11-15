@@ -42,9 +42,16 @@
                     <div class="dropdown-box__content box dark:bg-dark-2 p-2">
                         @if ($card->state !== "Suspended")
                             <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
+                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspend
                             </a>
                         @endif
+                        
+                        @if ($card->state !== "Canceled")
+                            <a href="{{ route('cards.cancelForm', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="alert-triangle" class="w-4 h-4 mr-2"></i> Cancel
+                            </a>
+                        @endif
+
                         @if ($card->state !== "In Progress")
                             <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
@@ -76,34 +83,32 @@
         </div>
     </div>
     <div class="p-5">
-        <table class="table-auto">
+        <table class="w-full table-auto">
             <thead>
                 <tr>
                   <th style="width:40%">&nbsp;</th>
                   <th>&nbsp;</th>
                 </tr>
               </thead>
-            <tbody>
-                <tr>
-                    <td class="font-medium">Responsibility Center</td>
-                    <td>
+            <tbody class="w-full">
+                <tr class="w-full flex justify-between">
+                    <td class="w-3/4 font-medium">Responsibility Center:</td>
+                    <td class="w-full">
                         @if($card->responsibilityCenter)
-                            {{ $card->responsibilityCenter->code }}
+                            {{ $card->responsibilityCenter->code }} | {{ $card->responsibilityCenter->title }}
                         @endif
                     </td>
                 </tr>
-                <tr>
-                    <td class="font-medium">Transaction Type</td>
-                    <td>{{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}</td>
+                <tr class="w-full flex justify-between">
+                    <td class="w-3/4 font-medium">Chart of Account:</td>
+                    <td class="w-full">{{ $card->chartOfAccount->code }} | {{ $card->chartOfAccount->name }}</td>
                 </tr>
-                <tr>
-                    <td class="font-medium">Amount</td>
-                    <td>@money($card->amount ?? 0, 'PHP')</td>
+                <tr class="w-full flex justify-between">
+                    <td class="w-3/4 font-medium">Amount:</td>
+                    <td class="w-full">@money($card->amount ?? 0, 'PHP')</td>
                 </tr>
             </tbody>
         </table>
-
-        
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">

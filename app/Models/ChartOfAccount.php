@@ -45,4 +45,9 @@ class ChartOfAccount extends Model
     {
         return $this->appropriationAdjustments()->sum('amount');
     }
+    
+    public function card() 
+    {
+        return $this->hasOne(Card::class);
+    }
 }

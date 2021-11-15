@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
 use App\Enums\SmsNotificationType;
 use App\Exports\CardsExport;
+use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
 
 class CardController extends Controller
@@ -38,6 +39,8 @@ class CardController extends Controller
 
         $accountCodes = AccountCode::all('id', 'code', 'account_group', 'major_account_group');
 
+        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
+
         $accountGroups = $accountCodes->groupBy('account_group');
 
         $cardStates = CardState::getValues();
@@ -50,7 +53,7 @@ class CardController extends Controller
 
         $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
 
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters', 'chartOfAccounts'));
     }
 
     public function store(CardRequest $request, Board $board)
@@ -305,5 +308,48 @@ class CardController extends Controller
     public function export(Request $request)
     {
         return new CardsExport($request);
+    }
+
+    /**
+     * Form for canceling card
+     *
+     * @param Board $board
+     * @param Task $task
+     * @param Card $card
+     * @return void
+     */
+    public function cancelForm(Board $board, Task $task, Card $card)
+    {
+        return view('card.cancel', compact('board', 'task', 'card'));
+    }
+
+    /**
+     * Cancel Card
+     *
+     * @param Request $request
+     * @param Board $board
+     * @param Task $task
+     * @param Card $card
+     * @return void
+     */
+    public function cancel(Request $request, Board $board, Task $task, Card $card)
+    {
+        Validator::make(
+            $request->all(), [
+                'message' => ['bail', 'required']
+            ], ['message.required' => 'Please leave a comment.']
+        )->validate();
+
+        $card->state = CardState::CANCELED;
+        $card->save();
+
+        $comment = new Comment();
+        $comment->message = $request->message;
+        $comment->user_id = $request->user()->id;
+        $card->comments()->save($comment);
+        
+        $this->createHistories(['cancel-card'], $board, $task, $card, $comment->id);
+        
+        return redirect()->route('boards.board', $board->id)->withStatus('Board was canceled!');
     }
 }

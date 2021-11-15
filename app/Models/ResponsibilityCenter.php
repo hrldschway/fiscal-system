@@ -62,4 +62,9 @@ class ResponsibilityCenter extends Model
     {
         return $this->belongsTo(ModelsResponsibilityCenterType::class);
     }
+
+    public function fundAccountItems()
+    {
+        return $this->hasMany(FundAccountItem::class);
+    }
 }

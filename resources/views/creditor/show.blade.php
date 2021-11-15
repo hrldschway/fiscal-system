@@ -26,63 +26,54 @@
                         </a>
                     </div>
                     <table
-                        class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
+                        class="min-w-max w-3/4 table-auto">
                         <tbody>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Name:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Name:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $creditor->name }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $creditor->name }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Office:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $creditor->office }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $creditor->office }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Address:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $creditor->address }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $creditor->address }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">TIN:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    TIN:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $creditor->tin }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $creditor->tin }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Contact Number:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Contact Number:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $creditor->contact_number }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $creditor->contact_number }}
                                 </td>
                             </tr>
+
                         </tbody>
                     </table>
                 </div>
