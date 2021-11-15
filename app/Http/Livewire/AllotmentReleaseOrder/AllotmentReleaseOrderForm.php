@@ -29,7 +29,27 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.appropriation_source_type' => ['required', new EnumValue(AppropriationSourceType::class)],
             'allotmentReleaseOrder.date_of_issue' => ['required', 'date'],
             'allotmentReleaseOrder.purpose' => ['nullable'],
-            'allotmentReleaseOrder.notes' => ['nullable']
+            'allotmentReleaseOrder.notes' => ['nullable'],
+
+            // 'chartOfAccountId.0' => ['required'],
+            // 'appropriationAdjustmentId.0' => ['required'],
+            // 'totalAppropriation.0' => ['required'],
+            // 'reserved.0' => ['required'],
+            // 'netProgram.0' => ['required'],
+            // 'priorRelease.0' => ['required'],
+            // 'presentRelease.0' => ['required'],
+            // 'totalRelease.0' => ['required'],
+            // 'balanceAppropriation.0' => ['required'],
+
+            // 'chartOfAccountId.*' => ['required'],
+            // 'appropriationAdjustmentId.*' => ['required'],
+            // 'totalAppropriation.*' => ['required'],
+            // 'reserved.*' => ['required'],
+            // 'netProgram.*' => ['required'],
+            // 'priorRelease.*' => ['required'],
+            // 'presentRelease.*' => ['required'],
+            // 'totalRelease.*' => ['required'],
+            // 'balanceAppropriation.*' => ['required'],
         ];
     }
 
@@ -40,7 +60,18 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.function_program_project_id.exists' => 'Please select a valid function program project.',
             'allotmentReleaseOrder.responsibility_center_id.required' => 'Please select a responsibility center.',
             'allotmentReleaseOrder.responsibility_center_id.exists' => 'Please select a valid responsibility center.',
-            'allotmentReleaseOrder.appropriation_source_type.exists' => 'Please select a appropriation source type.',
+            'allotmentReleaseOrder.appropriation_source_type.required' => 'Please select an appropriation source type.',
+            'allotmentReleaseOrder.appropriation_source_type.exists' => 'Please select a valid appropriation source type.',
+
+            // 'chartOfAccountId.0.required' => 'Please enter a chart of account.',
+            // 'appropriationAdjustmentId.0.required' => 'Please enter an appropriation adjustment.',
+            // 'totalAppropriation.0.required' => 'Please enter the total appropriation.',
+            // 'reserved.0.required' => 'Please enter the reserved.',
+            // 'netProgram.0.required' => 'Please enter the net program.',
+            // 'priorRelease.0.required' => 'Please enter the prior release.',
+            // 'presentRelease.0.required' => 'Please enter the present release.',
+            // 'totalRelease.0.required' => 'Please enter the total release.',
+            // 'balanceAppropriation.0.required' => 'Please enter the balance appropriation.',
         ];
     }
 
@@ -76,31 +107,6 @@ class AllotmentReleaseOrderForm extends Component
         ]);
     }
 
-    private function allotmentReleaseOrderItemsValidation()
-    {
-        $this->validate([
-            'chartOfAccountId.0' => ['required'],
-            'appropriationAdjustmentId.0' => ['required'],
-            'totalAppropriation.0' => ['required'],
-            'reserved.0' => ['required'],
-            'netProgram.0' => ['required'],
-            'priorRelease.0' => ['required'],
-            'presentRelease.0' => ['required'],
-            'totalRelease.0' => ['required'],
-            'balanceAppropriation.0' => ['required'],
-
-            'chartOfAccountId.*' => ['required'],
-            'appropriationAdjustmentId.*' => ['required'],
-            'totalAppropriation.*' => ['required'],
-            'reserved.*' => ['required'],
-            'netProgram.*' => ['required'],
-            'priorRelease.*' => ['required'],
-            'presentRelease.*' => ['required'],
-            'totalRelease.*' => ['required'],
-            'balanceAppropriation.*' => ['required'],
-        ]);
-    }
-
     public function getAllotmentReleaseOrderItems()
     {
         $this->allotmentReleaseOrderItems = $this->allotmentReleaseOrder
@@ -115,12 +121,14 @@ class AllotmentReleaseOrderForm extends Component
     public function save()
     {
         $this->validate();
-        dump($this->allotmentReleaseOrder);
+        $this->allotmentReleaseOrder->save();
+        session()->flash('message', 'The allotment release order was created.');
+        return redirect()->route('allotmentReleaseOrders.index');
     }
 
-    public function mount($allotmentReleaseOrder = null)
+    public function mount($allotmentReleaseOrderId = null)
     {
-        $this->allotmentReleaseOrder = $this->initializeAllotmentReleaseOrder($allotmentReleaseOrder);
+        $this->allotmentReleaseOrder = $this->initializeAllotmentReleaseOrder($allotmentReleaseOrderId);
     }
 
     public function render()
