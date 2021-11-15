@@ -56,7 +56,7 @@
                             @foreach ($employees as $employee)
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ $employee->employee_number }}</td>
-                                <td class="text-left w-75">{{ $employee->full_name }}</td>
+                                <td class="text-left w-75">{{ $employee->name }}</td>
                                 <td class="text-left">{{ $employee->contact_number }}</td>
                                 <td class="text-left">
                                     @if ($employee->responsibilityCenter)

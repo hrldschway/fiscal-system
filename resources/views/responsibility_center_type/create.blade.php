@@ -4,6 +4,12 @@
     <title>Responsibility Center Types</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('responsibilityCenterTypes.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Create</span>
+@endsection
+
 @section('subcontent')
 <div class="row">
     <div class="col-md-8">
