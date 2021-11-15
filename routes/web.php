@@ -165,13 +165,17 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
-        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->name('cancelForm');
 
         // state
-        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approved', [CardController::class, 'approved'])->name('approved');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/in-progress', [CardController::class, 'inProgress'])->name('inProgress');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/next-board', [CardController::class, 'nextBoard'])->name('nextBoard');
+        
+        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancel'])->name('cancel');
     });
 
     Route::name('tasks.')->group(function () {
