@@ -122,7 +122,13 @@ class AllotmentReleaseOrderForm extends Component
     {
         $this->validate();
         $this->allotmentReleaseOrder->save();
-        session()->flash('message', 'The allotment release order was created.');
+
+        if ($this->allotmentReleaseOrder->id) {
+            session()->flash('status', 'The allotment release order was updated.');
+        } else {
+            session()->flash('status', 'The allotment release order was created.');
+        }
+        
         return redirect()->route('allotmentReleaseOrders.index');
     }
 
