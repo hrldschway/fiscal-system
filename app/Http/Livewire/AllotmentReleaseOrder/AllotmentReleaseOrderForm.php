@@ -107,11 +107,11 @@ class AllotmentReleaseOrderForm extends Component
         ]);
     }
 
-    public function getAllotmentReleaseOrderItems()
-    {
-        $this->allotmentReleaseOrderItems = $this->allotmentReleaseOrder
-            ->allotmentReleaseOrderItems()->get();
-    }
+    // public function getAllotmentReleaseOrderItems()
+    // {
+    //     $this->allotmentReleaseOrderItems = $this->allotmentReleaseOrder
+    //         ->allotmentReleaseOrderItems()->get();
+    // }
 
     public function getAppropriationSourceTypes()
     {
@@ -128,7 +128,7 @@ class AllotmentReleaseOrderForm extends Component
         } else {
             session()->flash('status', 'The allotment release order was created.');
         }
-        
+
         return redirect()->route('allotmentReleaseOrders.index');
     }
 
@@ -140,7 +140,7 @@ class AllotmentReleaseOrderForm extends Component
     public function render()
     {
         $appropriationSourceTypes = $this->getAppropriationSourceTypes();
-        $this->getAllotmentReleaseOrderItems();
+        // $this->getAllotmentReleaseOrderItems();
         return view(
             'livewire.allotment-release-order.allotment-release-order-form',
             compact('appropriationSourceTypes')
