@@ -52,7 +52,7 @@
         </div>
     </div>
 
-    <div class="col-span-9 intro-y box">
+    <div class="col-span-12 intro-y box">
         @livewire('fund-account.show', ['fundAccountId' => $fundAccount->id])
     </div>
 </div>
