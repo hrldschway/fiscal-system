@@ -4,6 +4,7 @@ namespace App\Http\Livewire\AllotmentReleaseOrder;
 
 use App\Enums\AppropriationSourceType;
 use App\Models\AllotmentReleaseOrder;
+use App\Models\ChartOfAccount;
 use BenSampo\Enum\Rules\EnumValue;
 use Livewire\Component;
 
@@ -19,7 +20,7 @@ class AllotmentReleaseOrderForm extends Component
 
     public $inputs = [];
 
-    public $inputNo = 1;
+    public $inputNo = 0;
 
     protected function rules()
     {
@@ -31,25 +32,23 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.purpose' => ['nullable'],
             'allotmentReleaseOrder.notes' => ['nullable'],
 
-            // 'chartOfAccountId.0' => ['required'],
-            // 'appropriationAdjustmentId.0' => ['required'],
-            // 'totalAppropriation.0' => ['required'],
-            // 'reserved.0' => ['required'],
-            // 'netProgram.0' => ['required'],
-            // 'priorRelease.0' => ['required'],
-            // 'presentRelease.0' => ['required'],
-            // 'totalRelease.0' => ['required'],
-            // 'balanceAppropriation.0' => ['required'],
+            'chartOfAccountId.0' => ['required'],
+            'totalAppropriation.0' => ['required'],
+            'reserved.0' => ['required'],
+            'netProgram.0' => ['required'],
+            'priorRelease.0' => ['required'],
+            'presentRelease.0' => ['required'],
+            'totalRelease.0' => ['required'],
+            'balanceAppropriation.0' => ['required'],
 
-            // 'chartOfAccountId.*' => ['required'],
-            // 'appropriationAdjustmentId.*' => ['required'],
-            // 'totalAppropriation.*' => ['required'],
-            // 'reserved.*' => ['required'],
-            // 'netProgram.*' => ['required'],
-            // 'priorRelease.*' => ['required'],
-            // 'presentRelease.*' => ['required'],
-            // 'totalRelease.*' => ['required'],
-            // 'balanceAppropriation.*' => ['required'],
+            'chartOfAccountId.*' => ['required'],
+            'totalAppropriation.*' => ['required'],
+            'reserved.*' => ['required'],
+            'netProgram.*' => ['required'],
+            'priorRelease.*' => ['required'],
+            'presentRelease.*' => ['required'],
+            'totalRelease.*' => ['required'],
+            'balanceAppropriation.*' => ['required'],
         ];
     }
 
@@ -63,15 +62,14 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.appropriation_source_type.required' => 'Please select an appropriation source type.',
             'allotmentReleaseOrder.appropriation_source_type.exists' => 'Please select a valid appropriation source type.',
 
-            // 'chartOfAccountId.0.required' => 'Please enter a chart of account.',
-            // 'appropriationAdjustmentId.0.required' => 'Please enter an appropriation adjustment.',
-            // 'totalAppropriation.0.required' => 'Please enter the total appropriation.',
-            // 'reserved.0.required' => 'Please enter the reserved.',
-            // 'netProgram.0.required' => 'Please enter the net program.',
-            // 'priorRelease.0.required' => 'Please enter the prior release.',
-            // 'presentRelease.0.required' => 'Please enter the present release.',
-            // 'totalRelease.0.required' => 'Please enter the total release.',
-            // 'balanceAppropriation.0.required' => 'Please enter the balance appropriation.',
+            'chartOfAccountId.0.required' => 'Please enter a chart of account.',
+            'totalAppropriation.0.required' => 'Please enter the total appropriation.',
+            'reserved.0.required' => 'Please enter the reserved.',
+            'netProgram.0.required' => 'Please enter the net program.',
+            'priorRelease.0.required' => 'Please enter the prior release.',
+            'presentRelease.0.required' => 'Please enter the present release.',
+            'totalRelease.0.required' => 'Please enter the total release.',
+            'balanceAppropriation.0.required' => 'Please enter the balance appropriation.',
         ];
     }
 
@@ -92,6 +90,16 @@ class AllotmentReleaseOrderForm extends Component
         $input += 1;
         $this->inputNo = $input;
         array_push($this->inputs, $input);
+
+        $this->totalAppropriation[$input] = 0;
+        $this->reserved[$input] = 0;
+        $this->netProgram[$input] = 0;
+        $this->priorRelease[$input] = 0;
+        $this->presentRelease[$input] = 0;
+        $this->totalRelease[$input] = 0;
+        $this->balanceAppropriation[$input] = 0;
+
+        $this->dispatchBrowserEvent('render-select', ['inputIndex' => $input]);
     }
 
     public function removeInput($input)
@@ -99,23 +107,39 @@ class AllotmentReleaseOrderForm extends Component
         unset($this->inputs[$input]);
     }
 
-    private function resetInputFields()
-    {
-        $this->reset([
-            'chartOfAccountId', 'appropriationAdjustmentId', 'totalAppropriation', 'reserved',
-            'netProgram', 'priorRelease', 'presentRelease', 'totalRelease', 'balanceAppropriation'
-        ]);
+    public function setChartOfAccount($inputIndex, $chartOfAccountId) {
+        $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
+        $this->totalAppropriation[$inputIndex] = object_get($chartOfAccount, 'totalAppropriationAdjustmentAmount', 0);
+        $this->netProgram[$inputIndex] = $this->totalAppropriation[$inputIndex] - $this->reserved[$inputIndex];
     }
 
-    // public function getAllotmentReleaseOrderItems()
-    // {
-    //     $this->allotmentReleaseOrderItems = $this->allotmentReleaseOrder
-    //         ->allotmentReleaseOrderItems()->get();
-    // }
+    public function updatedReserved()
+    {
+        for ($i=0; $i <= $this->inputNo; $i++) {
+            $this->netProgram[$i] = $this->totalAppropriation[$i] - $this->reserved[$i];
+        }
+    }
+
+    public function getAllotmentReleaseOrderItems()
+    {
+        $this->allotmentReleaseOrderItems = $this->allotmentReleaseOrder
+            ->allotmentReleaseOrderItems()->get();
+    }
 
     public function getAppropriationSourceTypes()
     {
         return AppropriationSourceType::getValues();
+    }
+
+    public function initializeFirstAllotmentReleaseOrderItem()
+    {
+        $this->totalAppropriation[0] = 0;
+        $this->reserved[0] = 0;
+        $this->netProgram[0] = 0;
+        $this->priorRelease[0] = 0;
+        $this->presentRelease[0] = 0;
+        $this->totalRelease[0] = 0;
+        $this->balanceAppropriation[0] = 0;
     }
 
     public function save()
@@ -135,12 +159,13 @@ class AllotmentReleaseOrderForm extends Component
     public function mount($allotmentReleaseOrderId = null)
     {
         $this->allotmentReleaseOrder = $this->initializeAllotmentReleaseOrder($allotmentReleaseOrderId);
+        $this->initializeFirstAllotmentReleaseOrderItem();
     }
 
     public function render()
     {
         $appropriationSourceTypes = $this->getAppropriationSourceTypes();
-        // $this->getAllotmentReleaseOrderItems();
+        $this->getAllotmentReleaseOrderItems();
         return view(
             'livewire.allotment-release-order.allotment-release-order-form',
             compact('appropriationSourceTypes')
