@@ -15,6 +15,7 @@ class CreateAllotmentReleaseOrderItemsTable extends Migration
     {
         Schema::create('allotment_release_order_items', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('allotment_release_order_id');
             $table->foreignId('chart_of_account_id');
             $table->foreignId('appropriation_adjustment_id');
             $table->decimal('total_appropriation')->default(0);
@@ -25,6 +26,8 @@ class CreateAllotmentReleaseOrderItemsTable extends Migration
             $table->decimal('total_release')->default(0);
             $table->decimal('balance_appropriation');
             $table->timestamps();
+
+            $table->foreign('allotment_release_order_id')->references('id')->on('allotment_release_orders');
         });
     }
 

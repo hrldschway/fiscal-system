@@ -28,4 +28,9 @@ class AllotmentReleaseOrder extends Model
     {
         return $this->belongsTo(ResponsibilityCenter::class);
     }
+
+    public function allotmentReleaseOrderItems()
+    {
+        return $this->hasMany(AllotmentReleaseOrderItem::class);
+    }
 }
