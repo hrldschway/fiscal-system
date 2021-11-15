@@ -11,15 +11,6 @@
                         </a>
                     </div>
                     <div class="flex justify-start items-center mt-8">
-                        {{-- <select wire:model="category" placeholder="Test" wire:model="category" name="category"
-                            id="category" class="input rounded-l w-56 box border h-9">
-                            <option value="All">All</option>
-                            <option value="using">Using</option>
-                            <option value="unused">Unused</option>
-                        </select>
-                        <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 rounded-r p-2 h-9">
-                            Category
-                        </button> --}}
                         <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                             <div class="w-56 relative text-gray-700 dark:text-gray-300">
                                 <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
@@ -79,7 +70,7 @@
                                         {{ $allotmentReleaseOrder->purpose }}
                                     </td>
                                     <td class="flex justify-end">
-                                        {{-- <a href="{{ route('checklists.edit', [$board, $task->id, $checklist->id]) }}">
+                                        <a href="{{ route('allotmentReleaseOrders.edit', $allotmentReleaseOrder) }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                                 stroke-linecap="round" stroke-linejoin="round"
@@ -90,7 +81,7 @@
                                                 </path>
                                             </svg>
                                         </a>
-                                        <form action="{{ route('checklists.destroy', $checklist->id) }}"
+                                        <form action="{{ route('allotmentReleaseOrders.destroy', $allotmentReleaseOrder->id) }}"
                                             method="POST">
                                             @csrf
                                             @method('DELETE')
@@ -105,7 +96,7 @@
                                                     </path>
                                                 </svg>
                                             </button>
-                                        </form> --}}
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach
