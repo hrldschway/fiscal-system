@@ -6,7 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
-use App\Http\Controllers\AllotmentReleaseOrder;
+use App\Http\Controllers\AllotmentReleaseOrderController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\BoardController;
@@ -295,9 +295,13 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function() {
-        Route::get('', [AllotmentReleaseOrder::class, 'index'])->name('index');
-        Route::get('create', [AllotmentReleaseOrder::class, 'create'])->name('create');
-        Route::get('responsibility-centers', [AllotmentReleaseOrder::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
-        Route::get('function-program-projects', [AllotmentReleaseOrder::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('', [AllotmentReleaseOrderController::class, 'index'])->name('index');
+        Route::get('create', [AllotmentReleaseOrderController::class, 'create'])->name('create');
+        Route::get('responsibility-centers', [AllotmentReleaseOrderController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('function-program-projects', [AllotmentReleaseOrderController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
+        Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
+
+        Route::delete('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'destroy'])->name('destroy');
     });
 });
