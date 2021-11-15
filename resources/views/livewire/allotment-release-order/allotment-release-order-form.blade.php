@@ -142,138 +142,114 @@
         </div>
     </div>
 
-    <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
-        <h2 class="mt-4 text-lg font-medium truncate ml-5">
-            Allotment Release Order Items
-        </h2>
-        <div class="mt-4 intro-y box">
-            <div class="intro-y">
-
-            </div>
-        </div>
-        <table class="table table-auto table-report sm:mt-2">
-            <thead>
-                <tr>
-                    <th class="text-center whitespace">
-                        Object of Expenditures
-                    </th>
-                    <th class="text-center whitespace">
-                        Account Code
-                    </th>
-                    <th class="text-center whitespace">
-                        Total Appropriation
-                    </th>
-                    <th class="text-center whitespace">
-                        Reserved
-                    </th>
-                    <th class="text-center whitespace">
-                        Net Program
-                    </th>
-                    <th class="text-center whitespace">
-                        Prior Release
-                    </th>
-                    <th class="text-center whitespace">
-                        This Release
-                    </th>
-                    <th class="text-center whitespace">
-                        Total Release
-                    </th>
-                    <th class="text-center whitespace">
-                        Balance Appropriation
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                    {{-- <tr class="intro-x">
-                    <td class="text-left">{{ $responsibilityCenter->code }}</td>
-                    <td class="text-left">{{ $responsibilityCenter->title }}</td>
-                    <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
-                    <td class="text-left">{{ $responsibilityCenter->description }}</td>
-                    <td class="text-left">{{ $responsibilityCenter->type }}</td>
-                    <td class="flex justify-end">
-                        <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}"
-                            class="mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                        </a>
-                        <a
-                            href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                        </a>
-                        <form
-                            action="{{ route('responsibilityCenters.destroy', $responsibilityCenter->id) }}"
-                            method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="ml-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="1"
-                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                            </button>
-                        </form>
-                    </td>
-                </tr> --}}
-                @endforeach
-
-                <tr class="intro-x">
-                    <td>
-                        <div>
-                            <div class="mt-2 flex items-center">
-                                <div class="w-full" wire:ignore>
-                                    <select id="appropriation_source_type" name="appropriation_source_type"
-                                        value="{{ old('appropriation_source_type', $allotmentReleaseOrder->appropriation_source_type ?? null) }}">
-                                        @foreach ($appropriationSourceTypes as $appropriationSourceType)
-                                            <option value="{{ $appropriationSourceType }}"
-                                                {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->appropriation_source_type == $appropriationSourceType ? 'selected' : null }}>
-                                                {{ $appropriationSourceType }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+    <div class="mt-4 intro-y box">
+        <div class="intro-x">
+            <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+                <h2 class="p-5 mt-4 text-lg font-medium truncate">
+                    Allotment Release Order Items
+                </h2>
+                <table class="table table-report sm:mt-2">
+                    <thead>
+                        <tr>
+                            <th class="text-center whitespace">
+                                Object of Expenditures
+                            </th>
+                            <th class="text-center whitespace">
+                                Account Code
+                            </th>
+                            <th class="text-center whitespace">
+                                Total Appropriation
+                            </th>
+                            <th class="text-center whitespace">
+                                Reserved
+                            </th>
+                            <th class="text-center whitespace">
+                                Net Program
+                            </th>
+                            <th class="text-center whitespace">
+                                Prior Release
+                            </th>
+                            <th class="text-center whitespace">
+                                This Release
+                            </th>
+                            <th class="text-center whitespace">
+                                Total Release
+                            </th>
+                            <th class="text-center whitespace">
+                                Balance Appropriation
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <input wire:model="chartOfAccountId.0" type="text" class="input w-full border"
+                                    name="chartOfAccountId.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <input wire:model="appropriationAdjustmentId.0" type="text" class="input w-full border"
+                                    name="appropriationAdjustmentId.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <input wire:model="totalAppropriation.0" type="text" class="input w-full border"
+                                    name="totalAppropriation.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <input wire:model="reserved.0" type="text" class="input w-full border"
+                                    name="reserved.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <input wire:model="netProgram.0" type="text" class="input w-full border"
+                                    name="netProgram.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <input wire:model="priorRelease.0" type="text" class="input w-full border"
+                                    name="priorRelease.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <input wire:model="presentRelease.0" type="text" class="input w-full border"
+                                    name="presentRelease.0">
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <div wire:ignore>
+                                    <input id="name" type="text" class="input w-full border" name="name" value=""
+                                        placeholder="Enter name...">
                                 </div>
-                            </div>
-                            @error('allotmentReleaseOrder.appropriation_source_type')
-                                <div class="text-red-700">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    <td>
-
-                    </td>
-                    {{-- <td class="text-left">{{ $responsibilityCenter->title }}</td>
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            <td>
+                                <div wire:ignore>
+                                    <input id="name" type="text" class="input w-full border" name="name" value=""
+                                        placeholder="Enter name...">
+                                </div>
+                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
+                            </td>
+                            {{-- <td class="text-left">{{ $responsibilityCenter->title }}</td>
                 <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
                 <td class="text-left">{{ $responsibilityCenter->description }}</td>
                 <td class="text-left">{{ $responsibilityCenter->type }}</td>
@@ -309,22 +285,24 @@
                         </button>
                     </form>
                 </td> --}}
-                </tr>
+                        </tr>
 
-                <tr>
-                    <td colspan="9">
-                        <button class="button w-full bg-theme-1 text-white">
-                            Add Allotment Release Order Item
-                        </button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        {{-- @if (method_exists($responsibilityCenters, 'links'))
+                        <tr>
+                            <td colspan="9">
+                                <button class="button w-full bg-theme-1 text-white">
+                                    Add Allotment Release Order Item
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                {{-- @if (method_exists($responsibilityCenters, 'links'))
         <div class="flex  flex-start"> 
             {{ $responsibilityCenters->links() }}
         </div>
         @endif --}}
+            </div>
+        </div>
     </div>
 </div>
 
