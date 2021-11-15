@@ -40,4 +40,9 @@ class ChartOfAccount extends Model
     {
         return $this->hasMany(AppropriationAdjustment::class);
     }
+
+    public function getTotalAppropriationAdjustmentAmountAttribute()
+    {
+        return $this->appropriationAdjustments()->sum('amount');
+    }
 }
