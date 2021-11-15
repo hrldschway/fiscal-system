@@ -4,6 +4,14 @@
 <title>Fund Account</title>
 @endsection
 
+@section('breadcrumbs')
+    <a href="{{ route('fundAccounts.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+    <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+    <a href="{{ route('fundAccounts.show', $fundAccount->id) }}" class="breadcrumb_label breadcrumb--active">Details</a>
+    <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+    <span class="breadcrumb text-gray-600">Edit</span>
+@endsection
+
 @section('subcontent')
 <div class="row">
     <div class="col-md-8">
