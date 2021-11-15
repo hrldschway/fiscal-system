@@ -88,7 +88,7 @@
                     <td class="w-3/4 font-medium">Responsibility Center:</td>
                     <td class="w-full">
                         @if($card->responsibilityCenter)
-                            {{ $card->responsibilityCenter->code }}
+                            {{ $card->responsibilityCenter->code }} | {{ $card->responsibilityCenter->title }}
                         @endif
                     </td>
                 </tr>
