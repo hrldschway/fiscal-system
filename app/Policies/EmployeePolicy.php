@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\Employee;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -18,7 +19,9 @@ class EmployeePolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('employees_access')) {
+            return true;
+        }
     }
 
       /**
@@ -30,7 +33,9 @@ class EmployeePolicy
      */
     public function view(User $user, employee $employee)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('employees_show')) {
+            return true;
+        }
     }
 
      /**
@@ -41,7 +46,9 @@ class EmployeePolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('employees_create')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +60,9 @@ class EmployeePolicy
      */
     public function update(User $user, Employee $employee)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('employees_edit')) {
+            return true;
+        }
     }
 
      /**
@@ -65,7 +74,7 @@ class EmployeePolicy
      */
     public function delete(User $user, Employee $employee)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     /**
@@ -77,7 +86,12 @@ class EmployeePolicy
      */
     public function restore(User $user, Employee $employee)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_OFFICER,
+            UserRole::ACCOUNTING_OFFICER,
+            UserRole::TREASURY_OFFICER
+        ]);
     }
 
      /**
@@ -89,6 +103,6 @@ class EmployeePolicy
      */
     public function forceDelete(User $user, Employee $employee)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 }
