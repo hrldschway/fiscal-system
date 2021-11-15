@@ -15,7 +15,7 @@
     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Fund Account Details</h2>
 </div>
 
-<div class="grid grid-cols-16 gap-6 mt-5">
+<div class="grid grid-cols-16 gap-6 mt-3">
     <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
             <div class="report-box">
@@ -25,32 +25,28 @@
                             <i data-feather="edit" class="report-box__icon text-theme-11"></i>
                         </a>
                     </div>
-
                     <table
-                        class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
+                        class="min-w-max w-3/4 table-auto">
                         <tbody>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Code:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Code:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $fundAccount->code }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $fundAccount->code }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Name:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Name:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $fundAccount->name }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $fundAccount->name }}
                                 </td>
                             </tr>
+
                         </tbody>
                     </table>
                 </div>
@@ -58,7 +54,7 @@
         </div>
     </div>
 
-    <div class="col-span-12 intro-y box">
+    <div class="col-span-12 intro-y box mt-3">
         @livewire('fund-account.show', ['fundAccountId' => $fundAccount->id])
     </div>
 </div>
