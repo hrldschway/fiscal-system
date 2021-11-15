@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AllotmentReleaseOrderController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\AugmentationController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
+use App\Models\AllotmentReleaseOrder;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -340,6 +342,18 @@ Route::middleware('auth')->group(function () {
         Route::put('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'update'])->name('update');
 
         Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function() {
+        Route::get('', [AllotmentReleaseOrderController::class, 'index'])->name('index');
+        Route::get('create', [AllotmentReleaseOrderController::class, 'create'])->name('create');
+        Route::get('responsibility-centers', [AllotmentReleaseOrderController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('function-program-projects', [AllotmentReleaseOrderController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('chart-of-accounts', [AllotmentReleaseOrderController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
+        Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
+
+        Route::delete('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'destroy'])->name('destroy');
     });
 
     Route::name('augmentations.')->group(function () {

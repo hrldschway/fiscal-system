@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\YearRecordScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -41,5 +42,10 @@ class AppropriationAdjustment extends Model
     public function chartOfAccount()
     {
         return $this->belongsTo(ChartOfAccount::class);
+    }
+    
+    protected static function booted()
+    {
+        static::addGlobalScope(new YearRecordScope);
     }
 }

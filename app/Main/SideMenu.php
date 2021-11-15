@@ -64,6 +64,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Appropriation Adjustment'
                     ],
+                    'allotment-release-order' => [
+                        'icon' => '',
+                        'route_name' => 'allotmentReleaseOrders.index',
+                        'params' => [],
+                        'title' => 'Allotment Release Order'
+                    ],
                     'responsibility-center-type' => [
                         'icon' => '',
                         'route_name' => 'responsibilityCenterTypes.index',

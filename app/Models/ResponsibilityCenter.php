@@ -47,6 +47,11 @@ class ResponsibilityCenter extends Model
             });
         });
     }
+    
+    public function allotmentReleaseOrders()
+    {
+        return $this->hasMany(AllotmentReleaseOrder::class);
+    }
 
     public function augmentations() 
     {
