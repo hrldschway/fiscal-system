@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Models\Checklist;
 use App\Models\Creditor;
+use App\Models\Employee;
 use App\Policies\ChecklistPolicy;
 use App\Policies\CreditorPolicy;
+use App\Policies\EmployeePolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -20,6 +22,7 @@ class AuthServiceProvider extends ServiceProvider
         // 'App\Model' => 'App\Policies\ModelPolicy',
         Checklist::class => ChecklistPolicy::class,
         Creditor::class => CreditorPolicy::class,
+        Employee::class => EmployeePolicy::class,
     ];
 
     /**
