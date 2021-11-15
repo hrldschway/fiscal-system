@@ -18,6 +18,7 @@ class Card extends Model
         'payeeable_id',
         'function_program_project_id',
         'account_code_id',
+        'chart_of_account_id',
         'responsibility_center_id',
         'remarks',
         'amount',
@@ -32,6 +33,11 @@ class Card extends Model
     public function accountCode()
     {
         return $this->belongsTo(AccountCode::class);
+    }
+
+    public function chartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class);
     }
 
     public function responsibilityCenter()
