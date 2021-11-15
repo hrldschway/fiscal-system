@@ -16,7 +16,7 @@
 </div>
 
 <div class="grid grid-cols-16 gap-6 mt-5">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
             <div class="report-box">
                 <div class="box p-5">
@@ -58,7 +58,7 @@
         </div>
     </div>
 
-    <div class="col-span-9 intro-y box">
+    <div class="col-span-12 intro-y box">
         @livewire('chart-of-account.show', ['chartOfAccountId' => $chartOfAccount->id])
     </div>
 </div>

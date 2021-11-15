@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\FundAccountItemRequest;
+use App\Models\FunctionProgramProject;
+use App\Models\FundAccount;
+use App\Models\FundAccountItem;
+use App\Models\ResponsibilityCenter;
+use Illuminate\Http\Request;
+
+class FundAccountItemController extends Controller
+{
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(FundAccount $fundAccount)
+    {
+        $responsibilityCenters = ResponsibilityCenter::whereDoesntHave('fundAccountItems', function ($query) use ($fundAccount) {
+                $query->where('fund_account_id', $fundAccount->id);
+            })->orderBy('code')
+            ->get();
+        
+        $functionProgramProjects = FunctionProgramProject::whereDoesntHave('fundAccountItems', function ($query) use ($fundAccount) {
+                $query->where('fund_account_id', $fundAccount->id);
+            })->orderBy('code')
+            ->get();
+
+        return view('fund_account_item.create', compact('fundAccount', 'responsibilityCenters', 'functionProgramProjects'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(FundAccountItemRequest $request, FundAccount $fundAccount)
+    {
+        $fundAccountItem = new FundAccountItem($request->validated());
+        $fundAccountItem->save();
+
+        return redirect()->route('fundAccounts.show', $fundAccount->id)->withStatus('Fund Account Item was added!');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\FundAccountItem  $fundAccountItem
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(FundAccount $fundAccount, FundAccountItem $fundAccountItem)
+    {
+        $responsibilityCenters = ResponsibilityCenter::where(function ($query) use ($fundAccount, $fundAccountItem) {
+                $query->whereHas('fundAccountItems', function ($query) use ($fundAccount, $fundAccountItem) {
+                    $query->where('id', $fundAccountItem->id)
+                        ->where('fund_account_id', $fundAccount->id);
+                })->orWhereDoesntHave('fundAccountItems', function ($query) use ($fundAccount) {
+                    $query->where('fund_account_id', $fundAccount->id);
+                });
+            })->orderBy('code')
+            ->get();
+        
+        $functionProgramProjects = FunctionProgramProject::where(function ($query) use ($fundAccount, $fundAccountItem) {
+                $query->whereHas('fundAccountItems', function ($query) use ($fundAccount, $fundAccountItem) {
+                    $query->where('id', $fundAccountItem->id)
+                        ->where('fund_account_id', $fundAccount->id);
+                })->orWhereDoesntHave('fundAccountItems', function ($query) use ($fundAccount) {
+                    $query->where('fund_account_id', $fundAccount->id);
+                });
+            })->orderBy('code')
+            ->get();
+
+        return view('fund_account_item.edit', compact('fundAccount', 'fundAccountItem', 'responsibilityCenters', 'functionProgramProjects'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\FundAccountItem  $fundAccountItem
+     * @return \Illuminate\Http\Response
+     */
+    public function update(FundAccountItemRequest $request, FundAccount $fundAccount, FundAccountItem $fundAccountItem)
+    {
+        $fundAccountItem->fill($request->validated())->save();
+
+        return redirect()->route('fundAccounts.show', $fundAccount->id)->withStatus('Fund Account Item was updated!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\FundAccountItem  $fundAccountItem
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(FundAccount $fundAccount, FundAccountItem $fundAccountItem)
+    {
+        $fundAccountItem->delete();
+        
+        return redirect()->route('fundAccounts.show', $fundAccount->id)->withStatus('Fund Account Item was deleted!');
+    }
+}

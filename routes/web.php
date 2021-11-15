@@ -25,6 +25,8 @@ use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
+use App\Http\Controllers\FundAccountController;
+use App\Http\Controllers\FundAccountItemController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
@@ -227,6 +229,30 @@ Route::middleware('auth')->group(function () {
         Route::put('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'update'])->name('update');
 
         Route::delete('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('fundAccounts.')->group(function () {
+        Route::get('fund-accounts', [FundAccountController::class, 'index'])->name('index');
+        Route::get('fund-accounts/create', [FundAccountController::class, 'create'])->name('create');
+        Route::get('fund-accounts/{fundAccount}', [FundAccountController::class, 'show'])->name('show');
+        Route::get('fund-accounts/{fundAccount}/edit', [FundAccountController::class, 'edit'])->name('edit');
+
+        Route::post('fund-accounts', [FundAccountController::class, 'store'])->name('store');
+        
+        Route::put('fund-accounts/{fundAccount}', [FundAccountController::class, 'update'])->name('update');
+        
+        Route::delete('fund-accounts/{fundAccount}', [FundAccountController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('fundAccountItems.')->group(function () {
+        Route::get('fund-accounts/{fundAccount}/fund-account-items/create', [FundAccountItemController::class, 'create'])->name('create');
+        Route::get('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}/edit', [FundAccountItemController::class, 'edit'])->name('edit');
+
+        Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->name('store');
+        
+        Route::put('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'update'])->name('update');
+        
+        Route::delete('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'destroy'])->name('destroy');
     });
 
     // Templates
