@@ -42,9 +42,16 @@
                     <div class="dropdown-box__content box dark:bg-dark-2 p-2">
                         @if ($card->state !== "Suspended")
                             <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
+                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspend
                             </a>
                         @endif
+                        
+                        @if ($card->state !== "Canceled")
+                            <a href="{{ route('cards.cancelForm', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="alert-triangle" class="w-4 h-4 mr-2"></i> Cancel
+                            </a>
+                        @endif
+
                         @if ($card->state !== "In Progress")
                             <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
