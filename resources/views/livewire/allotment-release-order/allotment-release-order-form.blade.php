@@ -155,9 +155,6 @@
                                 Object of Expenditures
                             </th>
                             <th class="text-center whitespace">
-                                Appropriation Adjustment
-                            </th>
-                            <th class="text-center whitespace">
                                 Total Appropriation
                             </th>
                             <th class="text-center whitespace">
@@ -183,84 +180,81 @@
                     <tbody>
                         <tr>
                             <td>
-                                <input wire:model="chartOfAccountId.0" type="text" class="input w-full border"
-                                    name="chartOfAccountId.0">
-                                @error('chartOfAccountId.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                                <div class="w-full" wire:ignore>
+                                    <select id="chart_of_account_0" name="chartOfAccountId.0"
+                                        value="{{ old('chartOfAccountId.0', null) }}">
+                                    </select>
+                                </div>
                             </td>
-                            <td>
-                                <input wire:model="appropriationAdjustmentId.0" type="text" class="input w-full border"
-                                    name="appropriationAdjustmentId.0">
-                                @error('appropriationAdjustmentId.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                            <td class="text-center">
+                                <span>{{ Arr::get($totalAppropriation, '0', null) }}</span>
                             </td>
-                            <td>
-                                <input wire:model="totalAppropriation.0" type="text" class="input w-full border"
-                                    name="totalAppropriation.0">
-                                @error('totalAppropriation.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
-                            </td>
-                            <td>
-                                <input wire:model="reserved.0" type="text" class="input w-full border"
+                            <td class="text-center">
+                                <input wire:model.lazy="reserved.0" type="number" class="input w-full border"
                                     name="reserved.0">
-                                @error('reserved.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
                             </td>
-                            <td>
-                                <input wire:model="netProgram.0" type="text" class="input w-full border"
-                                    name="netProgram.0">
-                                @error('netProgram.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                            <td class="text-center">
+                                <span>{{ Arr::get($netProgram, '0', null) }}</span>
                             </td>
-                            <td>
-                                <input wire:model="priorRelease.0" type="text" class="input w-full border"
-                                    name="priorRelease.0">
-                                @error('priorRelease.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                            <td class="text-center">
+                                <span>{{ Arr::get($priorRelease, '0', null) }}</span>
                             </td>
-                            <td>
-                                <input wire:model="presentRelease.0" type="text" class="input w-full border"
-                                    name="presentRelease.0">
-                                @error('presentRelease.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                            <td class="text-center">
+                                <span>{{ Arr::get($presentRelease, '0', null) }}</span>
                             </td>
-                            <td>
-                                <input wire:model="totalRelease.0" type="text" class="input w-full border"
-                                    name="totalRelease.0">
-                                @error('totalRelease.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                            <td class="text-center">
+                                <span>{{ Arr::get($totalRelease, '0', null) }}</span>
                             </td>
-                            <td>
-                                <input wire:model="balanceAppropriation.0" type="text" class="input w-full border"
-                                    name="balanceAppropriation.0">
-                                @error('balanceAppropriation.0')
-                                    <div class="text-red-700">{{ $message }}</div>
-                                @enderror
+                            <td class="text-center">
+                                <span>{{ Arr::get($balanceAppropriation, '0', null) }}</span>
                             </td>
                         </tr>
 
+                        @foreach ($inputs as $value)
+                            <tr>
+                                <td>
+                                    <div class="w-full" wire:ignore>
+                                        <select id="chart_of_account_{{ $value }}"
+                                            name="chartOfAccountId.{{ $value }}"
+                                            value="{{ old('chartOfAccountId.' . $value, null) }}">
+                                        </select>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{ Arr::get($totalAppropriation, $value, null) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <input wire:model.lazy="reserved.{{ $value }}" type="number"
+                                        class="input w-full border" name="reserved.{{ $value }}">
+                                </td>
+                                <td class="text-center">
+                                    <span>{{ Arr::get($netProgram, $value, null) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{ Arr::get($priorRelease, $value, null) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{ Arr::get($presentRelease, $value, null) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{ Arr::get($totalRelease, $value, null) }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span>{{ Arr::get($balanceAppropriation, $value, null) }}</span>
+                                </td>
+                            </tr>
+                        @endforeach
+
                         <tr>
                             <td colspan="9">
-                                <button class="button w-full bg-theme-1 text-white">
+                                <button wire:click.prevent="addInput({{ $inputNo }})"
+                                    class="button w-full bg-theme-1 text-white">
                                     Add Allotment Release Order Item
                                 </button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
-                {{-- @if (method_exists($responsibilityCenters, 'links'))
-                    <div class="flex  flex-start"> 
-                        {{ $responsibilityCenters->links() }}
-                    </div>
-                @endif --}}
             </div>
         </div>
     </div>
@@ -272,6 +266,7 @@
             renderFunctionProgramProjectSelect();
             renderResponsibilityCenterSelect();
             renderAppropriationSourceTypeSelect();
+            renderChartOfAccountSelect();
 
             @this.set('allotmentReleaseOrder.appropriation_source_type', $('#appropriation_source_type').val());
             $('#function_program_project_id').on('change', function(e) {
@@ -285,6 +280,49 @@
             $('#appropriation_source_type').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.appropriation_source_type', e.target.value);
             });
+
+            const inputNo = "{{ $inputNo }}";
+            for (let index = 0; index <= inputNo; index++) {
+                $('#chart_of_account_' + index).on('change', function(e) {
+                    @this.set('chartOfAccountId.' + index, e.target.value);
+                    @this.setChartOfAccount(index, e.target.value);
+                });
+            }
+
+            window.addEventListener('render-select', event => {
+                const index = event.detail.inputIndex;
+                console.log($('#chart_of_account_' + index))
+
+                $('#chart_of_account_' + index).select2({
+                    placeholder: 'Select a chart of account.',
+                    width: "100%",
+                    ajax: {
+                        url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
+                        data: function(params) {
+                            var query = {
+                                search: params.term,
+                                page: params.page || 1
+                            }
+
+                            return query;
+                        },
+                        processResults: function(data) {
+                            console.log(data.results);
+                            return {
+                                results: data.results,
+                                pagination: {
+                                    more: data.hasMorePages,
+                                },
+                            };
+                        }
+                    },
+                });
+                
+                $('#chart_of_account_' + index).on('change', function(e) {
+                    @this.set('chartOfAccountId.' + index, e.target.value);
+                    @this.setChartOfAccount(index, e.target.value);
+                });
+            })
         });
     </script>
     <script>
@@ -326,7 +364,9 @@
 
             var $newOption = $("<option selected='selected'></option>")
                 .val("{{ $allotmentReleaseOrder->function_program_project_id }}")
-                .text("{{ object_get($allotmentReleaseOrder->functionProgramProject, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->functionProgramProject, 'name', null) }})");
+                .text(
+                    "{{ object_get($allotmentReleaseOrder->functionProgramProject, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->functionProgramProject, 'name', null) }})"
+                );
             $("#function_program_project_id").append($newOption).trigger('change');
         }
 
@@ -359,8 +399,40 @@
 
             var $newOption = $("<option selected='selected'></option>")
                 .val("{{ $allotmentReleaseOrder->responsibility_center_id }}")
-                .text("{{ object_get($allotmentReleaseOrder->responsibilityCenter, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->responsibilityCenter, 'title', null) }})");
+                .text(
+                    "{{ object_get($allotmentReleaseOrder->responsibilityCenter, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->responsibilityCenter, 'title', null) }})"
+                );
             $("#responsibility_center_id").append($newOption).trigger('change');
+        }
+
+        function renderChartOfAccountSelect() {
+            const inputNo = "{{ $inputNo }}";
+            for (let index = 0; index <= inputNo; index++) {
+                $('#chart_of_account_' + index).select2({
+                    placeholder: 'Select a chart of account.',
+                    width: "100%",
+                    ajax: {
+                        url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
+                        data: function(params) {
+                            var query = {
+                                search: params.term,
+                                page: params.page || 1
+                            }
+
+                            return query;
+                        },
+                        processResults: function(data) {
+                            console.log(data.results);
+                            return {
+                                results: data.results,
+                                pagination: {
+                                    more: data.hasMorePages,
+                                },
+                            };
+                        }
+                    },
+                });
+            }
         }
     </script>
 @endpush
