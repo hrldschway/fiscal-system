@@ -54,7 +54,11 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <div class="col-span-12 intro-y box mt-3">
+=======
+    <div class="col-span-12 intro-y box">
+>>>>>>> origin/develop
         @livewire('chart-of-account.show', ['chartOfAccountId' => $chartOfAccount->id])
     </div>
 </div>
