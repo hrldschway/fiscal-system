@@ -121,6 +121,10 @@ class PermissionSeeder extends Seeder
             'creditors_show',
             'creditors_create',
             'creditors_edit',
+            'employees_access',
+            'employees_show',
+            'employees_create',
+            'employees_edit',
         ];
 
         foreach ($budgetOfficerPermissions as $permission)   {
@@ -139,6 +143,10 @@ class PermissionSeeder extends Seeder
             'creditors_show',
             'creditors_create',
             'creditors_edit',
+            'employees_access',
+            'employees_show',
+            'employees_create',
+            'employees_edit',
         ];
 
         foreach ($accountingOfficerPermissions as $permission)   {
@@ -157,6 +165,10 @@ class PermissionSeeder extends Seeder
             'creditors_show',
             'creditors_create',
             'creditors_edit',
+            'employees_access',
+            'employees_show',
+            'employees_create',
+            'employees_edit',
         ];
 
         foreach ($treasuryOfficerPermissions as $permission)   {
