@@ -3,6 +3,13 @@
 @section('subhead')
 <title>Responsibility Center Details</title>
 @endsection
+
+@section('breadcrumbs')
+<a href="{{ route('responsibilityCenters.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Details</span>
+@endsection
+
 @section('subcontent')
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">

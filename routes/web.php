@@ -206,8 +206,10 @@ Route::middleware('auth')->group(function () {
     Route::name('chartOfAccounts.')->group(function () {
         Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
         Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
+        Route::get('chart-of-accounts/importForm', [ChartOfAccountController::class, 'importForm'])->name('importForm');
         Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
         Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
+        Route::post('chart-of-accounts/import', [ChartOfAccountController::class, 'import'])->name('import');
 
         Route::post('chart-of-accounts', [ChartOfAccountController::class, 'store'])->name('store');
 
