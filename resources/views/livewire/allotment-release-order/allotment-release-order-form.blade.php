@@ -155,7 +155,7 @@
                                 Object of Expenditures
                             </th>
                             <th class="text-center whitespace">
-                                Account Code
+                                Appropriation Adjustment
                             </th>
                             <th class="text-center whitespace">
                                 Total Appropriation
@@ -185,106 +185,66 @@
                             <td>
                                 <input wire:model="chartOfAccountId.0" type="text" class="input w-full border"
                                     name="chartOfAccountId.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('chartOfAccountId.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
                                 <input wire:model="appropriationAdjustmentId.0" type="text" class="input w-full border"
                                     name="appropriationAdjustmentId.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('appropriationAdjustmentId.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
                                 <input wire:model="totalAppropriation.0" type="text" class="input w-full border"
                                     name="totalAppropriation.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('totalAppropriation.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
                                 <input wire:model="reserved.0" type="text" class="input w-full border"
                                     name="reserved.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('reserved.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
                                 <input wire:model="netProgram.0" type="text" class="input w-full border"
                                     name="netProgram.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('netProgram.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
                                 <input wire:model="priorRelease.0" type="text" class="input w-full border"
                                     name="priorRelease.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('priorRelease.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
                                 <input wire:model="presentRelease.0" type="text" class="input w-full border"
                                     name="presentRelease.0">
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                @error('presentRelease.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
-                                <div wire:ignore>
-                                    <input id="name" type="text" class="input w-full border" name="name" value=""
-                                        placeholder="Enter name...">
-                                </div>
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                <input wire:model="totalRelease.0" type="text" class="input w-full border"
+                                    name="totalRelease.0">
+                                @error('totalRelease.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td>
-                                <div wire:ignore>
-                                    <input id="name" type="text" class="input w-full border" name="name" value=""
-                                        placeholder="Enter name...">
-                                </div>
-                                @error('allotmentReleaseOrder.appropriation_source_type')
+                                <input wire:model="balanceAppropriation.0" type="text" class="input w-full border"
+                                    name="balanceAppropriation.0">
+                                @error('balanceAppropriation.0')
                                     <div class="text-red-700">{{ $message }}</div>
                                 @enderror
                             </td>
-                            {{-- <td class="text-left">{{ $responsibilityCenter->title }}</td>
-                <td class="text-left">{{ $responsibilityCenter->acronym }}</td>
-                <td class="text-left">{{ $responsibilityCenter->description }}</td>
-                <td class="text-left">{{ $responsibilityCenter->type }}</td>
-                <td class="flex justify-end">
-                    <a href="{{ route('responsibilityCenters.show', $responsibilityCenter->id) }}"
-                        class="mr-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                    </a>
-                    <a href="{{ route('responsibilityCenters.edit', $responsibilityCenter->id) }}">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                    </a>
-                    <form
-                        action="{{ route('responsibilityCenters.destroy', $responsibilityCenter->id) }}"
-                        method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="ml-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
-                        </button>
-                    </form>
-                </td> --}}
                         </tr>
 
                         <tr>
@@ -297,10 +257,10 @@
                     </tbody>
                 </table>
                 {{-- @if (method_exists($responsibilityCenters, 'links'))
-        <div class="flex  flex-start"> 
-            {{ $responsibilityCenters->links() }}
-        </div>
-        @endif --}}
+                    <div class="flex  flex-start"> 
+                        {{ $responsibilityCenters->links() }}
+                    </div>
+                @endif --}}
             </div>
         </div>
     </div>
@@ -363,6 +323,11 @@
                     }
                 },
             });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val("{{ $allotmentReleaseOrder->function_program_project_id }}")
+                .text("{{ object_get($allotmentReleaseOrder->functionProgramProject, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->functionProgramProject, 'name', null) }})");
+            $("#function_program_project_id").append($newOption).trigger('change');
         }
 
         function renderResponsibilityCenterSelect() {
@@ -391,6 +356,11 @@
                     }
                 },
             });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val("{{ $allotmentReleaseOrder->responsibility_center_id }}")
+                .text("{{ object_get($allotmentReleaseOrder->responsibilityCenter, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->responsibilityCenter, 'title', null) }})");
+            $("#responsibility_center_id").append($newOption).trigger('change');
         }
     </script>
 @endpush
