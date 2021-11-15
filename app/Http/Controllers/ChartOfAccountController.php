@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ChartOfAccountRequest;
+use App\Imports\ChartOfAccountsImport;
 use App\Models\ChartOfAccount;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class ChartOfAccountController extends Controller
 {
@@ -110,5 +112,23 @@ class ChartOfAccountController extends Controller
         }
 
         return redirect()->route('chartOfAccounts.index')->withStatus('Chart of Account was deleted!');
+    }
+
+    public function importForm()
+    {
+        return view('chart_of_account.import');
+    }
+
+    public function import(Request $request) 
+    {
+        Validator::make(
+            $request->all(),
+            ['file' => ['bail', 'required', 'mimes:xls,xlsx']],
+            ['file.mimes' => 'Please upload an excel file.']
+        )->validate();
+
+        (new ChartOfAccountsImport)->import($request->file('file'));
+
+        return redirect()->route('chartOfAccounts.index')->withStatus('Chart Of Account was imported!');
     }
 }
