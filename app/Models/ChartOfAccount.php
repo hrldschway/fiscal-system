@@ -40,4 +40,9 @@ class ChartOfAccount extends Model
     {
         return $this->hasMany(AppropriationAdjustment::class);
     }
+
+    public function card() 
+    {
+        return $this->hasOne(Card::class);
+    }
 }

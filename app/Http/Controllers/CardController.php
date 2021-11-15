@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
 use App\Enums\SmsNotificationType;
 use App\Exports\CardsExport;
+use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
 
 class CardController extends Controller
@@ -38,6 +39,8 @@ class CardController extends Controller
 
         $accountCodes = AccountCode::all('id', 'code', 'account_group', 'major_account_group');
 
+        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
+
         $accountGroups = $accountCodes->groupBy('account_group');
 
         $cardStates = CardState::getValues();
@@ -50,7 +53,7 @@ class CardController extends Controller
 
         $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
 
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters', 'chartOfAccounts'));
     }
 
     public function store(CardRequest $request, Board $board)
