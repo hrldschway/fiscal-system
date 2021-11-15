@@ -1,4 +1,22 @@
 <!-- BEGIN: Form Layout -->
+     <!-- Chart of Account -->
+     <div class="mt-3">
+        <label class="text-small text-gray-700">Chart of Account</label>
+            <div class="mt-1">
+                <select data-placeholder="Select Account Code" id="chart_of_account_id" name="chart_of_account_id" class="tail-select w-full @error ('chart_of_account_id') is-invalid @enderror" value="{{ old('chart_of_account_id', $card ?? null) }}">
+                    @foreach($chartOfAccounts as $chartOfAccount)
+                        <option value="{{ $chartOfAccount->id }}" {{ (isset($card) && $card->chart_of_account_id == $chartOfAccount->id ? 'selected' : null) }}>
+                            {{ ucwords($chartOfAccount->code) }} - {{ ucwords($chartOfAccount->name) }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            @error('chart_of_account_id')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+            @enderror
+        </div>
+    <!-- Chart of Account -->
+
     <!-- Payee -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Payee</label>
@@ -20,7 +38,7 @@
                   </svg>
             </a>
         </div>
-        @error('account_code_id')
+        @error('payee')
             <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
         @enderror
     </div>
