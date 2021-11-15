@@ -30,6 +30,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
+use App\Models\AllotmentReleaseOrder;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -318,12 +319,13 @@ Route::middleware('auth')->group(function () {
         Route::get('create', [AllotmentReleaseOrderController::class, 'create'])->name('create');
         Route::get('responsibility-centers', [AllotmentReleaseOrderController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('function-program-projects', [AllotmentReleaseOrderController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('chart-of-accounts', [AllotmentReleaseOrderController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
 
         Route::delete('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'destroy'])->name('destroy');
     });
-    
+
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
         Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
