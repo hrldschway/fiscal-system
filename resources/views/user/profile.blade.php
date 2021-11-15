@@ -4,6 +4,12 @@
 <title>User Profile</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('users.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">User Profile</span>
+@endsection
+
 @section('subcontent')
 <div class="content">
     <div class="grid grid-cols-12 gap-6">
