@@ -30,6 +30,7 @@ use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
 use App\Models\Creditor;
+use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -94,18 +95,17 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('employees.')->group(function () {
-        Route::get('employees', [EmployeeController::class, 'index'])->name('index');
-        Route::get('employees/export', [EmployeeController::class, 'export'])->name('export');
-        Route::get('employees/create', [EmployeeController::class, 'create'])->name('create');
-        Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('show');
-        Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
+        Route::get('employees', [EmployeeController::class, 'index'])->middleware('can:viewAny,' . Employee::class)->name('index');
+        Route::get('employees/export', [EmployeeController::class, 'export'])->middleware('can:viewAny,' . Employee::class)->name('export');
+        Route::get('employees/create', [EmployeeController::class, 'create'])->middleware('can:create,' . Employee::class)->name('create');
+        Route::get('employees/{employee}', [EmployeeController::class, 'show'])->middleware('can:view,employee')->name('show');
+        Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->middleware('can:update,employee')->name('edit');
 
-        Route::post('employees', [EmployeeController::class, 'store'])->name('store');
+        Route::post('employees', [EmployeeController::class, 'store'])->middleware('can:create,' . Employee::class)->name('store');
 
-        Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('update');
+        Route::put('employees/{employee}', [EmployeeController::class, 'update'])->middleware('can:update,employee')->name('update');
 
-        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->name('destroy');
-
+        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:delete,employee')->name('destroy');
     });
 
     Route::name('creditors.')->group(function () {
