@@ -42,7 +42,7 @@ class CardController extends Controller
 
         $cardStates = CardState::getValues();
 
-        $employees = Employee::all('id', 'name');
+        $employees = Employee::all('id', 'first_name', 'middle_name', 'last_name');
 
         $creditors = Creditor::all('id', 'name')->flatten(1);
 
