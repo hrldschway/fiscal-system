@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AllotmentReleaseOrder;
+use App\Models\ChartOfAccount;
 use App\Models\FunctionProgramProject;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
@@ -77,6 +78,27 @@ class AllotmentReleaseOrderController extends Controller
         return response()->json([
             'results' => $responsibilityCenters->items(),
             'hasMorePages' => $responsibilityCenters->hasMorePages()
+        ]);
+    }
+
+    public function getChartOfAccounts(Request $request)
+    {
+        $chartOfAccounts = ChartOfAccount::query();
+        $chartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        if ($request->search) {
+            $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $chartOfAccounts = $chartOfAccounts->simplePaginate(5);
+
+        return response()->json([
+            'results' => $chartOfAccounts->items(),
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }
 }
