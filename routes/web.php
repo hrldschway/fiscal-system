@@ -9,6 +9,7 @@ use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\AllotmentReleaseOrderController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
+use App\Http\Controllers\AugmentationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\TreasuryController;
 use App\Http\Controllers\BudgetController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\FunctionProgramProjectController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -68,9 +70,9 @@ Route::middleware('auth')->group(function () {
     Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
     Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
     Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
+    Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
     Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
-    Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
     Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('responsibilityCenters.destroy');
 
     Route::name('users.')->group(function () {
@@ -94,9 +96,11 @@ Route::middleware('auth')->group(function () {
     Route::name('employees.')->group(function () {
         Route::get('employees', [EmployeeController::class, 'index'])->name('index');
         Route::get('employees/export', [EmployeeController::class, 'export'])->name('export');
+        Route::get('employees/importForm', [EmployeeController::class, 'importForm'])->name('importForm');
         Route::get('employees/create', [EmployeeController::class, 'create'])->name('create');
         Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('show');
         Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
+        Route::post('employees/import', [EmployeeController::class, 'import'])->name('import');
 
         Route::post('employees', [EmployeeController::class, 'store'])->name('store');
 
@@ -201,14 +205,29 @@ Route::middleware('auth')->group(function () {
     Route::name('chartOfAccounts.')->group(function () {
         Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
         Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
+        Route::get('chart-of-accounts/importForm', [ChartOfAccountController::class, 'importForm'])->name('importForm');
         Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
         Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
+        Route::post('chart-of-accounts/import', [ChartOfAccountController::class, 'import'])->name('import');
 
         Route::post('chart-of-accounts', [ChartOfAccountController::class, 'store'])->name('store');
 
         Route::put('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'update'])->name('update');
 
         Route::delete('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('responsibilityCenterTypes.')->group(function () {
+        Route::get('responsibility-center-types', [ResponsibilityCenterTypeController::class, 'index'])->name('index');
+        Route::get('responsibility-center-types/create', [ResponsibilityCenterTypeController::class, 'create'])->name('create');
+        Route::get('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'show'])->name('show');
+        Route::get('responsibility-center-types/{responsibilityCenterType}/edit', [ResponsibilityCenterTypeController::class, 'edit'])->name('edit');
+
+        Route::post('responsibility-center-types', [ResponsibilityCenterTypeController::class, 'store'])->name('store');
+
+        Route::put('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'update'])->name('update');
+
+        Route::delete('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'destroy'])->name('destroy');
     });
 
     // Templates
@@ -303,5 +322,18 @@ Route::middleware('auth')->group(function () {
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
 
         Route::delete('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'destroy'])->name('destroy');
+    });
+    
+    Route::name('augmentations.')->group(function () {
+        Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
+        Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
+        Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
+
+        Route::post('augmentations', [AugmentationController::class, 'store'])->name('store');
+
+        Route::put('augmentations/{augmentation}', [AugmentationController::class, 'update'])->name('update');
+
+        Route::delete('augmentations/{augmentation}', [AugmentationController::class, 'destroy'])->name('destroy');
     });
 });

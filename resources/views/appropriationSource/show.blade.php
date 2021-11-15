@@ -3,6 +3,13 @@
 @section('subhead')
 <title>Appropriation Sources Details</title>
 @endsection
+
+@section('breadcrumbs')
+<a href="{{ route('appropriationSources.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Details</span>
+@endsection
+
 @section('subcontent')
 <div class="intro-y flex mt-8">
     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Sources Details</h2>
@@ -29,6 +36,17 @@
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
                                         {{ $appropriationSource->title }}
+                                    </h2>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="width: 25%;">
+                                    <h2 class="text-base text-gray-700 leading-none mt-3">Description:</h2>
+                                </td>
+                                <td>
+                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                        {{ $appropriationSource->description }}
                                     </h2>
                                 </td>
                             </tr>

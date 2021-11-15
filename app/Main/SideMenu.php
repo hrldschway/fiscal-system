@@ -69,7 +69,13 @@ class SideMenu
                         'route_name' => 'allotmentReleaseOrders.index',
                         'params' => [],
                         'title' => 'Allotment Release Order'
-                    ]
+                    ],
+                    'responsibility-center-type' => [
+                        'icon' => '',
+                        'route_name' => 'responsibilityCenterTypes.index',
+                        'params' => [],
+                        'title' => 'Responsibility Center Types'
+                    ],
                 ],
             ],
 
@@ -98,6 +104,13 @@ class SideMenu
                 'route_name' => 'responsibilityCenters.index',
                 'params' => [],
                 'title' => 'Responsibility Center'
+            ],
+            
+            'augmentation' => [
+                'icon' => 'inbox',
+                'route_name' => 'augmentations.index',
+                'params' => [],
+                'title' => 'Augmentation'
             ],
 
             'obligation-request' => [

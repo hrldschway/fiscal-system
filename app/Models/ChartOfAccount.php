@@ -30,4 +30,14 @@ class ChartOfAccount extends Model
         return $query->where('name', 'LIKE', '%' . $search . '%')
                     ->OrWhere('code', 'LIKE', '%' . $search . '%');
     }
+
+    public function augmentations() 
+    {
+        return $this->hasMany(Augmentation::class);
+    }
+    
+    public function appropriationAdjustments() 
+    {
+        return $this->hasMany(AppropriationAdjustment::class);
+    }
 }

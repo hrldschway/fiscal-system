@@ -19,8 +19,7 @@ class Index extends Component
 
     public function render()
     {
-        $chartOfAccounts = ChartOfAccount::whereNull('parent_id')
-            ->when($this->search, function ($query) {
+        $chartOfAccounts = ChartOfAccount::when($this->search, function ($query) {
                 $query->searchChartOfAccounts($this->search);
             })->orderBy('code')
             ->paginate();

@@ -7,9 +7,12 @@ use App\Enums\Grade;
 use App\Enums\JobState;
 use App\Exports\EmployeesExport;
 use App\Http\Requests\EmployeeRequest;
+use App\Imports\EmployeesImport;
 use App\Models\Employee;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Maatwebsite\Excel\Facades\Excel;
 
 use function GuzzleHttp\Promise\all;
 
@@ -78,5 +81,23 @@ class EmployeeController extends Controller
     public function export()
     {
         return new EmployeesExport();
+    }
+
+    public function importForm()
+    {
+        return view('employee.import');
+    }
+
+    public function import(Request $request) 
+    {
+        Validator::make(
+            $request->all(),
+            ['file' => ['bail', 'required', 'mimes:xls,xlsx']],
+            ['file.mimes' => 'Please upload an excel file.']
+        )->validate();
+
+        (new EmployeesImport)->import($request->file('file'));
+
+        return redirect()->route('employees.index')->withStatus('Employees was imported!');
     }
 }

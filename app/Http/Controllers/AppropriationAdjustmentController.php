@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AppropriationAdjustmentRequest;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
+use App\Models\ChartOfAccount;
 use Illuminate\Http\Request;
 
 class AppropriationAdjustmentController extends Controller
@@ -30,7 +31,9 @@ class AppropriationAdjustmentController extends Controller
     {
         $appropriationSources = AppropriationSource::all('id', 'title');
 
-        return view('appropriationAdjustment.create', compact('appropriationSources'));
+        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
+
+        return view('appropriationAdjustment.create', compact('appropriationSources', 'chartOfAccounts'));
     }
 
     /**
@@ -68,7 +71,9 @@ class AppropriationAdjustmentController extends Controller
     {
         $appropriationSources = AppropriationSource::all('id', 'title');
 
-        return view('appropriationAdjustment.edit', compact('appropriationAdjustment', 'appropriationSources'));
+        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
+
+        return view('appropriationAdjustment.edit', compact('appropriationAdjustment', 'appropriationSources', 'chartOfAccounts'));
     }
 
     /**

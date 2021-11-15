@@ -10,13 +10,15 @@ class AppropriationSource extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title'
+        'title',
+        'description'
     ];
 
     public function scopeSearchAppropriationSources($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
-            $query->where('title', 'LIKE', '%' . $searchQuery . '%');
+                $query->where('title', 'LIKE', '%' . $searchQuery . '%');
+                $query->orWhere('description', 'LIKE', '%' . $searchQuery . '%');
         });
     }
 

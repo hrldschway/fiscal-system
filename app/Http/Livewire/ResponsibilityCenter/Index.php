@@ -15,11 +15,16 @@ class Index extends Component
     ];
 
     public $search;
+    
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
 
     public function render()
     {
         $responsibilityCenters = ResponsibilityCenter::searchResponsibilityCenters($this->search)
-                            ->latest()->paginate(15);
+            ->latest()->paginate();
 
         return view('livewire.responsibility-center.index', compact('responsibilityCenters'));
     }

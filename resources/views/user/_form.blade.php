@@ -6,7 +6,7 @@
         <input id="name" type="text" class="input w-full border mt-2 @error('name') is-invalid @enderror" name="name" value="{{ old('name', $user->name ?? null) }}" placeholder="Enter name..." required autofocus>
     </div>
     @error('name')
-        <div style="color: red;">{{ $message }}</div>
+        <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror
     <!-- Name -->
             
@@ -22,7 +22,7 @@
             </select>
     
             @error('gender')
-                <div style="color: red;">{{ $message }}</div>
+                <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
             @enderror
         </div>
     </div>
@@ -36,7 +36,7 @@
             <input id="contact_number" type="text" class="input w-full border mt-2 @error('contact_number') is-invalid @enderror" name="contact_number" value="{{ old('contact_number', $user->contact_number ?? null) }}"  placeholder="Contact Number" required autofocus>
     
             @error('contact_number')
-                <div style="color: red;">{{ $message }}</div>
+                <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
              @enderror
         </div>
     </div>
@@ -48,7 +48,7 @@
         <input id="email" type="text" class="input w-full border mt-2 @error('email') is-invalid @enderror" name="email" value="{{ old('email', $user->email ?? null) }}" placeholder="Enter email..." required autofocus>
     </div>
     @error('email')
-        <div style="color: red;">{{ $message }}</div>
+        <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror
     <!-- Email -->
 
@@ -58,7 +58,7 @@
         <input id="password" type="password" class="input w-full border mt-2 @error('password') is-invalid @enderror" name="password" placeholder="Enter password..." autofocus>
     </div>
     @error('password')
-        <div style="color: red;">{{ $message }}</div>
+        <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror
     <!-- Password -->
 

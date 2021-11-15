@@ -3,6 +3,13 @@
 @section('subhead')
 <title>Appropriation Adjustments Details</title>
 @endsection
+
+@section('breadcrumbs')
+<a href="{{ route('appropriationAdjustments.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Details</span>
+@endsection
+
 @section('subcontent')
 <div class="intro-y flex mt-8">
     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Adjustments Details</h2>
@@ -72,7 +79,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->account_code }}
+                                        {{ $appropriationAdjustment->chartOfAccount->code }}
                                     </h2>
                                 </td>
                             </tr>
@@ -83,7 +90,7 @@
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->object_of_expenditures }}
+                                        {{ $appropriationAdjustment->chartOfAccount->name }}
                                     </h2>
                                 </td>
                             </tr>

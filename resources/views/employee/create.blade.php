@@ -4,6 +4,12 @@
 <title>Employee</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('employees.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Create</span>
+@endsection
+
 @section('subcontent')
 <div class="row">
     <div class="col-md-6">
@@ -14,7 +20,7 @@
                         <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Employee Create
                             Form</h2>
                     </div>
-                    <div class="intro-y box w-3/4 p-5">
+                    <div class="intro-y box w-3/4 p-5 mt-5">
                         <div class="intro-y col-span-6 lg:col-span-6">
                             @csrf
                             @include('employee._form')
@@ -29,8 +35,4 @@
         </div>
     </div>
 </div>
-</div>
-</div>
-</div>
-
 @endsection

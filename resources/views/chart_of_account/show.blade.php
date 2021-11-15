@@ -4,6 +4,12 @@
     <title>Chart of Account Details</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('chartOfAccounts.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Details</span>
+@endsection
+
 @section('subcontent')
 <div class="intro-y flex mt-8">
     <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Chart of Account Details</h2>
@@ -50,6 +56,10 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="col-span-9 intro-y box">
+        @livewire('chart-of-account.show', ['chartOfAccountId' => $chartOfAccount->id])
     </div>
 </div>
 @endsection

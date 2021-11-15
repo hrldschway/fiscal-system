@@ -33,4 +33,9 @@ class FunctionProgramProject extends Model
     {
         return $this->hasMany(AllotmentReleaseOrder::class);
     }
+    
+    public function augmentations() 
+    {
+        return $this->hasMany(Augmentation::class);
+    }
 }

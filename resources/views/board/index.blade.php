@@ -5,7 +5,7 @@
 @endsection
 
 @section('breadcrumbs')
-<a class="breadcrumb--active">Boards</a>
+<a class="breadcrumb text-gray-600">Boards</a>
 @endsection
 
 @section('subcontent')

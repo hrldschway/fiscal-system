@@ -15,7 +15,9 @@ class Employee extends Model
 
     protected $fillable = [
         'employee_number',
-        'name',
+        'first_name',
+        'middle_name',
+        'last_name',
         'email',
         'contact_number',
         'office',
@@ -34,6 +36,15 @@ class Employee extends Model
         'grade' => Grade::class
     ];
 
+    protected $appends = [
+        'name',
+    ];
+
+    public function getNameAttribute()
+    {
+        return $this->first_name . ' ' . $this->middle_name . ' ' . $this->last_name;
+    }
+
     public function responsibilityCenter()
     {
         return $this->belongsTo(ResponsibilityCenter::class);
@@ -47,7 +58,9 @@ class Employee extends Model
        public function scopeSearchEmployees($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
-            $query->where('name', 'LIKE', '%' . $searchQuery . '%')
+            $query->where('first_name', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('last_name', 'LIKE', '%' . $searchQuery . '%')
+            ->orWhere('middle_name', 'LIKE', '%' . $searchQuery . '%')
             ->orWhere('employee_number', 'LIKE', '%' . $searchQuery . '%')
             ->orWhere('office', 'LIKE', '%' . $searchQuery . '%');
         });

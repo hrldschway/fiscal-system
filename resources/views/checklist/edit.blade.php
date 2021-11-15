@@ -4,6 +4,14 @@
 <title>Edit Checklist</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('boards.board', $board->id) }}" class="breadcrumb__label breadcrumb--active">{{ $board->name }}</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<a href="{{ route('tasks.checklist', [$board->id, $task->id]) }}" class="breadcrumb__label breadcrumb--active">{{ $task->name }}</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Edit</span>
+@endsection
+
 @section('subcontent')
 <div class="row">
     <div class="col-md-8">

@@ -4,6 +4,12 @@
 <title>Create Appropriation Source</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('appropriationSources.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Create</span>
+@endsection
+
 @section('subcontent')
 <div class="row">
     <div class="col-md-8">
@@ -21,9 +27,7 @@
                             <div class="intro-y box p-5">
                                 @include('appropriationSource._form')
                                 <div class="text-right mt-5">
-                                    <div>
-                                        <button type="submit" class="button w-24 bg-theme-1 text-white">Create</button>
-                                    </div>
+                                    <button type="submit" class="button w-24 bg-theme-1 text-white">Create</button>
                                 </div>
                             </div>
                         </div>
