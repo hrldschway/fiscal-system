@@ -28,6 +28,7 @@ trait Historable {
             $history->card_id = $card->id;
             $history->task_id = $task->id;
             $history->user_id = auth()->user()->id;
+
             if($historyType == 'card') {
                 $history->description = 'Created a new card-' . $card->id;
             } elseif($historyType == 'task') {
@@ -40,7 +41,10 @@ trait Historable {
                 $history->description = 'Marked the checklist-' . $checklist->id . ' as completed.';
             } elseif($historyType == 'checklist-incomplete' && $checklist) {
                 $history->description = 'Marked the checklist-' . $checklist->id . ' as incomplete.';
+            } elseif($historyType == 'cancel-card') {
+                $history->description = 'Canceled the card-' . $card->id;
             }
+
             $history->save();
         }
     }
