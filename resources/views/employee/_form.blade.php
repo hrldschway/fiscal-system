@@ -71,10 +71,14 @@
         <div>
             <label class="text-small text-gray-700">Gender</label>
             <div class="mt-1">
-                <select data-placeholder="Select gender" id="gender" name="gender" class="tail-select w-full">
-                   @foreach ($genders as $gender)
-                        <option value="{{ $gender }}" {{ (isset($employee) && $employee->gender == $gender ? 'selected' : null) }}>{{ ucwords($gender) }}</option>
-                   @endforeach
+                <select id="gender" name="gender"
+                    value="{{ old('gender', $employee->gender ?? null) }}">
+                    @foreach ($genders as $gender)
+                        <option value="{{ $gender }}"
+                            {{ isset($employee) && $employee->gender == $gender ? 'selected' : null }}>
+                            {{ $gender }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
             @error('gender')
@@ -101,10 +105,14 @@
         <div class="mt-3">
             <label class="text-small text-gray-700">Job State</label>
             <div class="mt-1">
-                <select data-placeholder="Select job state" id="job_state" name="job_state" class="tail-select w-full">
-                   @foreach ($jobStates as $jobState)
-                        <option value="{{ $jobState }}" {{ (isset($employee) && $employee->jobState == $jobState ? 'selected' : null) }}>{{ ucwords($jobState) }}</option>
-                   @endforeach
+                <select id="job_state" name="job_state"
+                    value="{{ old('job_state', $employee->job_state ?? null) }}">
+                    @foreach ($jobStates as $jobState)
+                        <option value="{{ $jobState }}"
+                            {{ isset($employee) && $employee->jobState == $jobState ? 'selected' : null }}>
+                            {{ $jobState }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
             @error('job_state')
@@ -115,11 +123,15 @@
         <div class="mt-3">
             <label class="text-small text-gray-700">Grade</label>
             <div class="mt-1">
-                <select data-placeholder="Select grade" id="grade" name="grade" class="tail-select w-full">
-                   @foreach ($grades as $grade)
-                        <option value="{{ $grade }}" {{ (isset($employee) && $employee->grade == $grade ? 'selected' : null) }}>{{ ucwords($grade) }}</option>
-                   @endforeach
-                </select>
+                <select id="grade" name="grade"
+                value="{{ old('grade', $employee->grade ?? null) }}">
+                @foreach ($grades as $grade)
+                    <option value="{{ $grade }}"
+                        {{ isset($employee) && $employee->grade == $grade ? 'selected' : null }}>
+                        {{ $grade }}
+                    </option>
+                @endforeach
+            </select>
             </div>
             @error('grade')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -129,14 +141,8 @@
         <div class="mt-3">
             <label class="text-small text-gray-700">Responsibility Center</label>
             <div class="mt-1">
-                <select data-placeholder="Select grade" id="responsibility_center_id" name="responsibility_center_id"
-                 class="tail-select w-full @error('responsibility_center_id') is-invalid @enderror">
-                   @foreach ($responsibilityCenters as $responsibilityCenter)
-                        <option value="{{ $responsibilityCenter->id }}" 
-                        {{ (isset($employee) && $employee->responsibilityCenter_id == $responsibilityCenter->id ? 'selected' : null) }}>
-                        {{ ucwords($responsibilityCenter->title) }}
-                    </option>
-                   @endforeach
+                <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
+                    value="{{ old('responsibility_center_id', $employee->responsibility_center_id ?? null) }}">
                 </select>
             </div>
             @error('responsibility_center_id')
@@ -151,4 +157,71 @@
     </div>
        
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderResponsibilityCentersSelect();
+        renderGendersSelect();
+        renderJobStatesSelect();
+        renderGradesSelect();
+    });
+</script>
+<script>
+    function renderGendersSelect() {
+        $('#gender').select2({
+            placeholder: 'Select a gender.',
+            width: '100%',
+            allowClear: true,
+            dropdownAutoWidth: false,
+        });
+    }
+
+    function renderJobStatesSelect() {
+        $('#job_state').select2({
+            placeholder: 'Select a job state.',
+            width: '100%',
+            allowClear: true,
+            dropdownAutoWidth: false,
+        });
+    }
+
+    function renderGradesSelect() {
+        $('#grade').select2({
+            placeholder: 'Select a grade.',
+            width: '100%',
+            allowClear: true,
+            dropdownAutoWidth: false,
+        });
+    }
+
+    function renderResponsibilityCentersSelect() {
+        $('#responsibility_center_id').select2({
+            placeholder: 'Select a responsibility center.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('employees.responsibilityCenters') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+@endpush
    
