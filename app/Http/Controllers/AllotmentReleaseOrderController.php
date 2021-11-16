@@ -22,6 +22,9 @@ class AllotmentReleaseOrderController extends Controller
 
     public function show(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
+        $allotmentReleaseOrder->functionProgramProject;
+        $allotmentReleaseOrder->responsibilityCenter;
+        
         return view('allotmentReleaseOrder.show', compact('allotmentReleaseOrder'));
     }
 
