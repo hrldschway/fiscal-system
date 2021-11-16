@@ -80,4 +80,20 @@ class ResponsibilityCenterController extends Controller
 
         return redirect()->route('responsibilityCenters.index')->withStatus('Responsibility Center was deleted!');
     }
+
+    public function getResponsibilityCenterTypes(Request $request)
+    {
+        $responsibilityCenterTypes = ModelsResponsibilityCenterType::query();
+        $responsibilityCenterTypes->select('id')
+            ->selectRaw('name as text');
+        if ($request->search) {
+            $responsibilityCenterTypes->where('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsibilityCenterTypes = $responsibilityCenterTypes->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCenterTypes->items(),
+            'hasMorePages' => $responsibilityCenterTypes->hasMorePages()
+        ]);
+    }
 }

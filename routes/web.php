@@ -70,13 +70,20 @@ Route::middleware('auth')->group(function () {
         Route::get('{route}/{id}/medias/{document}/detach', [MediaController::class, 'detachMedia'])->name('detachMedia');
     });
 
-    Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
-    Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
-    Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
-    Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
-    Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
-    Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
-    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('responsibilityCenters.destroy');
+    Route::name('responsibilityCenters.')->group(function () {
+        Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('index');
+        Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('create');
+        Route::get('responsibility-centers/responsibility-center-types', [ResponsibilityCenterController::class, 'getResponsibilityCenterTypes'])->name('responsibilityCenterTypes');
+        Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('show');
+        Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('edit');
+
+        Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('store');
+
+        Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('update');
+
+        Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('destroy');
+    });
+
 
     Route::name('users.')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('index');

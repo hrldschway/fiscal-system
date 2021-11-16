@@ -2,17 +2,8 @@
     <div>
         <label class="text-small text-gray-700">Responsibility Center Type</label>
         <div class="mt-1">
-            <select data-placeholder="Select responsibility center type" id="responsibility_center_type_id" name="responsibility_center_type_id" class="tail-select w-full tom-select" required>
-                <option value="">Select Responsibility Center Type</option>
-                @foreach ($responsibilityCenterGroups as $responsibilityCenterGroup)
-                    <option value="{{ $responsibilityCenterGroup->id }}"
-                        @if ((isset($responsibilityCenter) && $responsibilityCenter->responsibility_center_type_id == $responsibilityCenterGroup->id)
-                            || (request()->responsibilityCenterTypeId && request()->responsibilityCenterTypeId == $responsibilityCenterGroup->id))
-                            selected="selected"
-                        @endif>
-                        {{  ucwords($responsibilityCenterGroup->name) }}
-                    </option>
-                @endforeach
+            <select id="responsibility_center_type_id" name="responsibility_center_type_id" class="w-full"
+                value="{{ old('responsibility_center_type_id', $responsibilityCenter->responsibility_center_type_id ?? null) }}">
             </select>
         </div>
     </div>
@@ -22,7 +13,7 @@
     @enderror
 </div>
 
-<div>
+<div class="mt-3">
     <label class="text-small text-gray-700">Code</label>
     <input type="text" id="code" name="code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" class="input w-full border mt-1" placeholder="Input text" required>
     @error('code')
@@ -68,7 +59,6 @@
             @endforeach
         </select>
     </div>
-
     @error('type')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror
@@ -77,16 +67,46 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            renderResponsibilityCenterTypeSelect();
+            renderTypesSelect();
+            renderResponsibilityCenterTypesSelect();
         });
     </script>
     <script>
-        function renderResponsibilityCenterTypeSelect() {
+        function renderTypesSelect() {
             $('#type').select2({
                 placeholder: 'Select an responsibility center type.',
                 width: '100%',
                 allowClear: true,
                 dropdownAutoWidth: false,
+            });
+        }
+    </script>
+    <script>
+        function renderResponsibilityCenterTypesSelect() {
+            $('#responsibility_center_type_id').select2({
+                placeholder: 'Select a responsibility center type.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('responsibilityCenters.responsibilityCenterTypes') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+    
+                        return query;
+                    },
+                    processResults: function(data) {
+                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
             });
         }
     </script>
