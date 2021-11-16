@@ -3,18 +3,6 @@
         <div>
             <label class="text-small text-gray-700">Chart of Account</label>
             <div class="mt-1">
-                {{-- <select data-placeholder="Select chart of account" id="parent_id" name="parent_id" class="tail-select w-full tom-select">
-                    <option value="">Select Chart of Account (OPTIONAL)</option>
-                    @foreach ($parentChartOfAccounts as $parentChartOfAccount)
-                        <option value="{{ $parentChartOfAccount->id }}" 
-                            @if ((isset($chartOfAccount) && $chartOfAccount->parent_id == $parentChartOfAccount->id)
-                            || (request()->parentChartOfAccountId && request()->parentChartOfAccountId == $parentChartOfAccount->id))
-                                selected="selected"
-                            @endif>
-                            {{  $parentChartOfAccount->code . ' | '. ucwords($parentChartOfAccount->name) }}
-                        </option>
-                    @endforeach
-                </select> --}}
                 <select id="parent_id" name="parent_id" class="w-full"
                     value="{{ old('parent_id', $chartOfAccount->parent_id ?? null) }}">
                 </select>
