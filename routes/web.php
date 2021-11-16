@@ -258,6 +258,8 @@ Route::middleware('auth')->group(function () {
     Route::name('fundAccountItems.')->group(function () {
         Route::get('fund-accounts/{fundAccount}/fund-account-items/create', [FundAccountItemController::class, 'create'])->name('create');
         Route::get('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}/edit', [FundAccountItemController::class, 'edit'])->name('edit');
+        Route::get('fund-accounts/responsibility-centers', [FundAccountItemController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('fund-accounts/function-program-projects', [FundAccountItemController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
 
         Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->name('store');
         
