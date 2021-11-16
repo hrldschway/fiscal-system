@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ChecklistExport;
 use App\Http\Requests\TaskRequest;
 use App\Models\Board;
 use App\Models\Card;
@@ -91,5 +92,10 @@ class TaskController extends Controller
         $task->delete();
 
         return redirect()->route('tasks.index')->withStatus('Task was deleted.');
+    }
+
+    public function export(Request $request, Board $board, Task $task)
+    {
+        return new ChecklistExport($request);
     }
 }
