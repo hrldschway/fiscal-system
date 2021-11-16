@@ -1,20 +1,16 @@
 <!-- BEGIN: Form Layout -->
-     <!-- Chart of Account -->
-     <div class="mt-3">
+    <!-- Chart of Account -->
+    <div class="mt-3">
         <label class="text-small text-gray-700">Chart of Account</label>
-            <div class="mt-1">
-                <select data-placeholder="Select Account Code" id="chart_of_account_id" name="chart_of_account_id" class="tail-select w-full @error ('chart_of_account_id') is-invalid @enderror" value="{{ old('chart_of_account_id', $card ?? null) }}">
-                    @foreach($chartOfAccounts as $chartOfAccount)
-                        <option value="{{ $chartOfAccount->id }}" {{ (isset($card) && $card->chart_of_account_id == $chartOfAccount->id ? 'selected' : null) }}>
-                            {{ ucwords($chartOfAccount->code) }} - {{ ucwords($chartOfAccount->name) }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            @error('chart_of_account_id')
-            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-            @enderror
+        <div class="mt-1">
+            <select id="chart_of_account_id" name="chart_of_account_id" class="w-full"
+                value="{{ old('chart_of_account_id', $card->chart_of_account_id ?? null) }}">
+            </select>
         </div>
+        @error('chart_of_account_id')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+        @enderror
+    </div>
     <!-- Chart of Account -->
 
     <!-- Payee -->
@@ -48,14 +44,8 @@
     <div class="mt-3">
         <label class="text-small text-gray-700">Responsibility Center</label>
         <div class="mt-1 flex items-center">
-            <select data-placeholder="Select grade" id="responsibility_center_id" name="responsibility_center_id"
-                class="tail-select w-full @error('responsibility_center_id') is-invalid @enderror">
-                @foreach ($responsibilityCenters as $responsibilityCenter)
-                    <option value="{{ $responsibilityCenter->id }}" 
-                        {{ (isset($card) && $card->responsibilityCenter_id == $responsibilityCenter->id ? 'selected' : null) }}>
-                        {{ ucwords($responsibilityCenter->code) }}
-                    </option>
-                @endforeach
+            <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
+                value="{{ old('responsibility_center_id', $card->responsibility_center_id ?? null) }}">
             </select>
             <a href="{{ route('responsibilityCenters.create') }}" data-toggle="tab" title="Add Creditor" class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -76,10 +66,8 @@
         <label class="text-small text-gray-700">Function Program Project</label>
 
         <div class="mt-1 flex items-center">
-            <select id="function_program_project_id" name="function_program_project_id" class="tail-select w-full @error ('function_program_project_id') @enderror" value="{{ old('function_program_project_id', $card ?? null) }}">
-                @foreach ($functionProgramProjects as $functionProgramProject)
-                    <option value="{{ $functionProgramProject->id }}" {{ isset($card) && $card->function_program_project_id == $functionProgramProject->id ? 'selected' : null }}>{{ ucwords($functionProgramProject->name) }}</option>
-                @endforeach
+            <select id="function_program_project_id" name="function_program_project_id" class="w-full"
+                value="{{ old('function_program_project_id', $card->function_program_project_id ?? null) }}">
             </select>
             
             <a href="{{ route('functionProgramProjects.create') }}" data-toggle="tab" title="Add Creditor" class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
@@ -94,28 +82,6 @@
         </div>
     </div>
     <!-- Function Program Project --> 
-
-    <!-- Account Code -->
-    <div class="mt-3">
-        <label class="text-small text-gray-700">Account Code</label>
-            <div class="mt-1">
-                <select data-placeholder="Select Account Code" id="account_code_id" name="account_code_id" class="tail-select w-full @error ('account_code_id') is-invalid @enderror" value="{{ old('account_code_id', $card ?? null) }}">
-                    @foreach ($accountGroups as $accountGroup => $accountCodes)
-                        <optgroup label="{{ Str::ucfirst($accountGroup) }}">
-                            @foreach($accountCodes as $accountCode)
-                                <option value="{{ $accountCode->id }}" {{ (isset($card) && $card->account_code_id == $accountCode ? 'selected' : null) }}>
-                                    {{ ucwords($accountCode->code) }}
-                                </option>
-                            @endforeach
-                        </optgroup>
-                    @endforeach
-                </select>
-            </div>
-            @error('account_code_id')
-            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-            @enderror
-        </div>
-    <!-- Account Code -->
 
     <!-- Amount -->
     <div class="mt-3">
@@ -144,3 +110,100 @@
     </div>
     <!-- Remarks -->
 <!-- END: Form Layout -->
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderChartOfAccountsSelect();
+        renderResponsibilityCentersSelect();
+        renderFunctionProgramProjectsSelect();
+    });
+</script>
+<script>
+    function renderChartOfAccountsSelect() {
+        $('#chart_of_account_id').select2({
+            placeholder: 'Select a chart of account.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('cards.chartOfAccounts') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+<script>
+    function renderResponsibilityCentersSelect() {
+        $('#responsibility_center_id').select2({
+            placeholder: 'Select a responsibility center.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('cards.responsibilityCenters') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+<script>
+    function renderFunctionProgramProjectsSelect() {
+        $('#function_program_project_id').select2({
+            placeholder: 'Select a function program project.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('cards.functionProgramProjects') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+@endpush

@@ -131,4 +131,25 @@ class ChartOfAccountController extends Controller
 
         return redirect()->route('chartOfAccounts.index')->withStatus('Chart Of Account was imported!');
     }
+
+    public function getParentChartOfAccounts(Request $request)
+    {
+        $parentChartOfAccounts = ChartOfAccount::query();
+        $parentChartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        if ($request->search) {
+            $parentChartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $parentChartOfAccounts = $parentChartOfAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $parentChartOfAccounts->items(),
+            'hasMorePages' => $parentChartOfAccounts->hasMorePages()
+        ]);
+    }
 }

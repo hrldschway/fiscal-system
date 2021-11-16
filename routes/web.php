@@ -101,6 +101,7 @@ Route::middleware('auth')->group(function () {
         Route::get('employees/export', [EmployeeController::class, 'export'])->name('export');
         Route::get('employees/importForm', [EmployeeController::class, 'importForm'])->name('importForm');
         Route::get('employees/create', [EmployeeController::class, 'create'])->name('create');
+        Route::get('employees/responsibility-centers', [EmployeeController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('show');
         Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
         Route::post('employees/import', [EmployeeController::class, 'import'])->name('import');
@@ -163,6 +164,9 @@ Route::middleware('auth')->group(function () {
         Route::get('cards', [CardController::class, 'index'])->name('index');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
+        Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('cards/responsibility-centers', [CardController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('cards/function-program-projects', [CardController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
@@ -212,6 +216,7 @@ Route::middleware('auth')->group(function () {
     Route::name('chartOfAccounts.')->group(function () {
         Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
         Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
+        Route::get('chart-of-accounts/parent-chart-of-accounts', [ChartOfAccountController::class, 'getParentChartOfAccounts'])->name('parentChartOfAccounts');
         Route::get('chart-of-accounts/importForm', [ChartOfAccountController::class, 'importForm'])->name('importForm');
         Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
         Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
@@ -253,6 +258,8 @@ Route::middleware('auth')->group(function () {
     Route::name('fundAccountItems.')->group(function () {
         Route::get('fund-accounts/{fundAccount}/fund-account-items/create', [FundAccountItemController::class, 'create'])->name('create');
         Route::get('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}/edit', [FundAccountItemController::class, 'edit'])->name('edit');
+        Route::get('fund-accounts/responsibility-centers', [FundAccountItemController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('fund-accounts/function-program-projects', [FundAccountItemController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
 
         Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->name('store');
         
@@ -334,6 +341,8 @@ Route::middleware('auth')->group(function () {
     Route::name('appropriationAdjustments.')->group(function () {
         Route::get('appropriation-adjustments', [AppropriationAdjustmentController::class, 'index'])->name('index');
         Route::get('appropriation-adjustments/create', [AppropriationAdjustmentController::class, 'create'])->name('create');
+        Route::get('appropriation-adjustments/appropriation-sources', [AppropriationAdjustmentController::class, 'getAppropriationSources'])->name('appropriationSources');
+        Route::get('appropriation-adjustments/chart-of-accounts', [AppropriationAdjustmentController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
         Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
 
@@ -359,6 +368,9 @@ Route::middleware('auth')->group(function () {
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
         Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/responsibility-centers', [AugmentationController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('augmentations/function-program-projects', [AugmentationController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('augmentations/chart-of-accounts', [AugmentationController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
         Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
 
