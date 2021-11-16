@@ -38,7 +38,7 @@
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ $appropriationAdjustment->appropriationSource->title }}</td>
                                 <td class="text-left">{{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry )) }}</td>
-                                <td class="text-left">{{ $appropriationAdjustment->chartOfAccount->code }}</td>
+                                <td class="text-left">{{ $appropriationAdjustment->chartOfAccount->code }} | {{ $appropriationAdjustment->chartOfAccount->name }}</td>
                                 <td class="text-left">@money($appropriationAdjustment->amount ?? 0, 'PHP')</td>
                                 <td class="text-right">
                                     <div class="flex justify-end">
