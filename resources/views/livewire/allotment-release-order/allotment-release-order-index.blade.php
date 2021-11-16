@@ -58,7 +58,8 @@
                                         {{ $allotmentReleaseOrder->functionProgramProject->name }}
                                     </td>
                                     <td class="text-left">
-                                        {{ $allotmentReleaseOrder->responsibilityCenter->name }}
+                                        {{ $allotmentReleaseOrder->responsibilityCenter->code }}
+                                        ({{ $allotmentReleaseOrder->responsibilityCenter->title }})
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->appropriation_source_type }}
