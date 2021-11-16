@@ -123,4 +123,25 @@ class FundAccountItemController extends Controller
             'hasMorePages' => $responsibilityCenters->hasMorePages()
         ]);
     }
+
+    public function getFunctionProgramProjects(Request $request)
+    {
+        $functionProgramProjects = FunctionProgramProject::query();
+        $functionProgramProjects->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        if ($request->search) {
+            $functionProgramProjects->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $functionProgramProjects = $functionProgramProjects->paginate(5);
+
+        return response()->json([
+            'results' => $functionProgramProjects->items(),
+            'hasMorePages' => $functionProgramProjects->hasMorePages()
+        ]);
+    }
 }
