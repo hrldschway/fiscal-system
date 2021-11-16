@@ -40,28 +40,10 @@
 
                             <tr class="w-full flex items-start justify-between">
                                 <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
-                                    Particulars:
-                                </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
-                                    {{ $appropriationAdjustment->particulars }}
-                                </td>
-                            </tr>
-
-                            <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
                                     Date of Entry:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
                                     {{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry )) }}
-                                </td>
-                            </tr>
-
-                            <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
-                                    Reference:
-                                </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
-                                    {{ $appropriationAdjustment->reference }}
                                 </td>
                             </tr>
 
