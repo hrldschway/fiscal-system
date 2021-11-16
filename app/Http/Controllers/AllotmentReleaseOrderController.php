@@ -83,13 +83,15 @@ class AllotmentReleaseOrderController extends Controller
 
     public function getChartOfAccounts(Request $request)
     {
+        $selected = $request->selected && is_array($request->selected) ? $request->selected : [];
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
-                as text");
+                as text")
+            ->whereNotIn('id', $selected);
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
