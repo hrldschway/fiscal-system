@@ -3,7 +3,7 @@
         <div>
             <label class="text-small text-gray-700">Chart of Account</label>
             <div class="mt-1">
-                <select data-placeholder="Select chart of account" id="parent_id" name="parent_id" class="tail-select w-full tom-select">
+                {{-- <select data-placeholder="Select chart of account" id="parent_id" name="parent_id" class="tail-select w-full tom-select">
                     <option value="">Select Chart of Account (OPTIONAL)</option>
                     @foreach ($parentChartOfAccounts as $parentChartOfAccount)
                         <option value="{{ $parentChartOfAccount->id }}" 
@@ -14,6 +14,9 @@
                             {{  $parentChartOfAccount->code . ' | '. ucwords($parentChartOfAccount->name) }}
                         </option>
                     @endforeach
+                </select> --}}
+                <select id="parent_id" name="parent_id" class="w-full"
+                    value="{{ old('parent_id', $chartOfAccount->parent_id ?? null) }}">
                 </select>
             </div>
         </div>
@@ -45,3 +48,40 @@
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderParentChartOfAccountsSelect();
+    });
+</script>
+<script>
+    function renderParentChartOfAccountsSelect() {
+        $('#parent_id').select2({
+            placeholder: 'Select a appropriation source.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('chartOfAccounts.parentChartOfAccounts') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+@endpush
