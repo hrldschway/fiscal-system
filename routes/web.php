@@ -101,6 +101,7 @@ Route::middleware('auth')->group(function () {
         Route::get('employees/export', [EmployeeController::class, 'export'])->name('export');
         Route::get('employees/importForm', [EmployeeController::class, 'importForm'])->name('importForm');
         Route::get('employees/create', [EmployeeController::class, 'create'])->name('create');
+        Route::get('employees/responsibility-centers', [EmployeeController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('show');
         Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
         Route::post('employees/import', [EmployeeController::class, 'import'])->name('import');
