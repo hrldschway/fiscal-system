@@ -65,6 +65,11 @@ class Card extends Model
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
 
+	public function completedChecklist($checklist_ids, Task $task)
+    {
+        return CompletedChecklist::select('checklist_id as id')->where('card_id', $this->id)->whereIn('checklist_id', $checklist_ids)->where('task_id', $task->id)->get();
+    }
+
     public function images()
     {
         return $this->getMedia('images');
