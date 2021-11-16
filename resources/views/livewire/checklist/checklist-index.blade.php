@@ -2,9 +2,22 @@
     <div class="grid grid-cols-16 gap-6">
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="col-span-12 mt-6">
-                <h2 class="intro-y text-xl font-medium mr-auto mt-2">
-                    {{ $task->name }} - Checklists
-                </h2>
+                
+
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center ">
+                    <h2 class="intro-y text-xl font-medium mr-auto mt-2">
+                        {{ $task->name }} - Checklists
+                    </h2>
+
+                    <div class="flex items-center sm:ml-auto sm:mt-0">
+                        <a href="{{ route('tasks.exportChecklist', ['category' => $category, $board->id, $task->id]) }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Export
+                        </a>
+                    </div>
+                </div>
 
                 <div class="col-span-12 flex justify-between items-center">
                     <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center mt-8">
