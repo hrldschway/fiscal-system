@@ -173,7 +173,7 @@
 <script>
     function renderResponsibilityCentersSelect() {
         $('#responsibility_center_id').select2({
-            placeholder: 'Select a payee.',
+            placeholder: 'Select a responsibility center.',
             width: "100%",
             allowClear: true,
             ajax: {
