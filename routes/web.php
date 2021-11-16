@@ -185,6 +185,7 @@ Route::middleware('auth')->group(function () {
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
         Route::get('boards/{board}/tasks/{task}/reviewers', [TaskController::class, 'reviewers'])->name('reviewers');
         Route::get('boards/{board}/tasks/{task}/checklist', [TaskController::class, 'checklist'])->name('checklist');
+        Route::get('boards/{board}/tasks/{task}/checklist/export', [TaskController::class, 'export'])->name('exportChecklist');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->name('edit');
 
         Route::post('boards/{board}/tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->name('attachUserStore');
