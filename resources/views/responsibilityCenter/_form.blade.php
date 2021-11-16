@@ -58,9 +58,13 @@
     <label class="text-small text-gray-700">Type</label>
 
     <div class="mt-1">
-        <select data-placeholder="Select type" value="{{ old('type', $responsibilityCenter->type ?? null) }}" id="type" name="type" class="tail-select w-full" required>
+        <select id="type" name="type"
+            value="{{ old('type', $responsibilityCenter->type ?? null) }}">
             @foreach ($responsibilityCenterTypes as $responsibilityCenterType)
-                <option value="{{ $responsibilityCenterType }}" {{ (isset($responsibilityCenter) && $responsibilityCenter->type == $responsibilityCenterType ? 'selected' : null) }}>{{ ucwords($responsibilityCenterType) }}</option>
+                <option value="{{ $responsibilityCenterType }}"
+                    {{ isset($responsibilityCenter) && $responsibilityCenter->type == $responsibilityCenterType ? 'selected' : null }}>
+                    {{ $responsibilityCenterType }}
+                </option>
             @endforeach
         </select>
     </div>
@@ -69,4 +73,22 @@
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            renderResponsibilityCenterTypeSelect();
+        });
+    </script>
+    <script>
+        function renderResponsibilityCenterTypeSelect() {
+            $('#type').select2({
+                placeholder: 'Select an responsibility center type.',
+                width: '100%',
+                allowClear: true,
+                dropdownAutoWidth: false,
+            });
+        }
+    </script>
+@endpush
 
