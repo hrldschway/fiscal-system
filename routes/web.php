@@ -212,6 +212,7 @@ Route::middleware('auth')->group(function () {
     Route::name('chartOfAccounts.')->group(function () {
         Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
         Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
+        Route::get('chart-of-accounts/parent-chart-of-accounts', [ChartOfAccountController::class, 'getParentChartOfAccounts'])->name('parentChartOfAccounts');
         Route::get('chart-of-accounts/importForm', [ChartOfAccountController::class, 'importForm'])->name('importForm');
         Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
         Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
@@ -334,6 +335,8 @@ Route::middleware('auth')->group(function () {
     Route::name('appropriationAdjustments.')->group(function () {
         Route::get('appropriation-adjustments', [AppropriationAdjustmentController::class, 'index'])->name('index');
         Route::get('appropriation-adjustments/create', [AppropriationAdjustmentController::class, 'create'])->name('create');
+        Route::get('appropriation-adjustments/appropriation-sources', [AppropriationAdjustmentController::class, 'getAppropriationSources'])->name('appropriationSources');
+        Route::get('appropriation-adjustments/chart-of-accounts', [AppropriationAdjustmentController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
         Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
 

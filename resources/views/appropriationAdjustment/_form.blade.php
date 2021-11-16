@@ -2,25 +2,11 @@
 <div class="mt-3">
     <label class="text-small text-gray-700">Appropriation Source</label>
     <div class="mt-1">
-        <select data-placeholder="Select grade" id="appropriation_source_id" name="appropriation_source_id"
-         class="tail-select w-full @error('appropriation_source_id') is-invalid @enderror" value="{{ old('appropriation_source_id', $appropriationAdjustment ?? null) }}">
-           @foreach ($appropriationSources as $appropriationSource)
-                <option value="{{ $appropriationSource->id }}" 
-                {{ (isset($appropriationAdjustment) && $appropriationAdjustment->appropriation_source_id == $appropriationSource->id ? 'selected' : null) }}>
-                {{ ucwords($appropriationSource->title) }}
-            </option>
-           @endforeach
+        <select id="appropriation_source_id" name="appropriation_source_id" class="w-full"
+            value="{{ old('appropriation_source_id', $appropriationAdjustment->appropriation_source_id ?? null) }}">
         </select>
     </div>
     @error('appropriation_source_id')
-        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-    @enderror
-</div>
-
-<div class="mt-3">
-    <label class="text-small text-gray-700">Particulars</label>
-    <input id="particulars" type="text" class="input w-full border mt-1 @error('particulars') is-invalid @enderror" name="particulars" placeholder="Enter particulars" value="{{ old('particulars', $appropriationAdjustment->particulars ?? null) }}" autofocus>
-    @error('particulars')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
@@ -34,24 +20,10 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Reference</label>
-    <input id="reference" type="text" class="input w-full border mt-1 @error('reference') is-invalid @enderror" name="reference" placeholder="Enter reference" value="{{ old('reference', $appropriationAdjustment->reference ?? null) }}" autofocus>
-    @error('reference')
-        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-    @enderror
-</div>
-
-<div class="mt-3">
-    <label class="text-small text-gray-700">Account Code</label>
+    <label class="text-small text-gray-700">Chart of Account</label>
     <div class="mt-1">
-        <select data-placeholder="Select grade" id="chart_of_account_id" name="chart_of_account_id"
-         class="tom-select tail-select w-full @error('chart_of_account_id') is-invalid @enderror" value="{{ old('chart_of_account_id', $appropriationAdjustment ?? null) }}">
-           @foreach ($chartOfAccounts as $chartOfAccount)
-                <option value="{{ $chartOfAccount->id }}" 
-                {{ (isset($appropriationAdjustment) && $appropriationAdjustment->chart_of_account_id == $chartOfAccount->id ? 'selected' : null) }}>
-                {{  $chartOfAccount->code . ' | '. ucwords($chartOfAccount->name) }}
-            </option>
-           @endforeach
+        <select id="chart_of_account_id" name="chart_of_account_id" class="w-full"
+            value="{{ old('chart_of_account_id', $appropriationAdjustment->chart_of_account_id ?? null) }}">
         </select>
     </div>
     @error('chart_of_account_id')
@@ -68,3 +40,70 @@
 </div>
 
 <!-- END: Form Layout -->
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderAppropriationSourcesSelect();
+        renderChartOfAccountsSelect();
+    });
+</script>
+<script>
+    function renderAppropriationSourcesSelect() {
+        $('#appropriation_source_id').select2({
+            placeholder: 'Select a appropriation source.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('appropriationAdjustments.appropriationSources') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+<script>
+    function renderChartOfAccountsSelect() {
+        $('#chart_of_account_id').select2({
+            placeholder: 'Select a chart of account.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('appropriationAdjustments.chartOfAccounts') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+@endpush
