@@ -163,6 +163,9 @@ Route::middleware('auth')->group(function () {
         Route::get('cards', [CardController::class, 'index'])->name('index');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
+        Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('cards/responsibility-centers', [CardController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('cards/function-program-projects', [CardController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
