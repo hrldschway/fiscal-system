@@ -114,9 +114,7 @@
                         rows="4" name="purpose" autofocus>{{ old('purpose') }}</textarea>
 
                     @error('allotmentReleaseOrder.purpose')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
+                        <div class="text-red-700">{{ $message }}</div>
                     @enderror
                 </div>
             </div>
@@ -132,9 +130,7 @@
                         rows="4" name="notes" autofocus>{{ old('notes') }}</textarea>
 
                     @error('allotmentReleaseOrder.notes')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
+                        <div class="text-red-700">{{ $message }}</div>
                     @enderror
                 </div>
             </div>
@@ -175,6 +171,7 @@
                             <th class="text-center whitespace">
                                 Balance Appropriation
                             </th>
+                            <th class="text-center"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -185,12 +182,15 @@
                                         value="{{ old('chartOfAccountId.0', null) }}">
                                     </select>
                                 </div>
+                                @error('chartOfAccountId.0')
+                                    <div class="text-red-700">{{ $message }}</div>
+                                @enderror
                             </td>
                             <td class="text-center">
                                 <span>{{ Arr::get($totalAppropriation, '0', null) }}</span>
                             </td>
                             <td class="text-center">
-                                <input wire:model.lazy="reserved.0" type="number" class="input w-full border"
+                                <input wire:model.lazy="reserved.0" type="number" min="0" class="input w-full border"
                                     name="reserved.0">
                             </td>
                             <td class="text-center">
@@ -200,7 +200,8 @@
                                 <span>{{ Arr::get($priorRelease, '0', null) }}</span>
                             </td>
                             <td class="text-center">
-                                <span>{{ Arr::get($presentRelease, '0', null) }}</span>
+                                <input wire:model.lazy="presentRelease.0" type="number" min="0"
+                                    class="input w-full border" name="presentRelease.0">
                             </td>
                             <td class="text-center">
                                 <span>{{ Arr::get($totalRelease, '0', null) }}</span>
@@ -208,23 +209,36 @@
                             <td class="text-center">
                                 <span>{{ Arr::get($balanceAppropriation, '0', null) }}</span>
                             </td>
+                            <td>
+                                <button wire:click="initializeFirstAllotmentReleaseOrderItem" class="ml-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </td>
                         </tr>
 
-                        @foreach ($inputs as $value)
+                        @foreach ($inputs as $key => $value)
                             <tr>
-                                <td>
+                                <td data-id="{{ $value }}">
                                     <div class="w-full" wire:ignore>
                                         <select id="chart_of_account_{{ $value }}"
                                             name="chartOfAccountId.{{ $value }}"
                                             value="{{ old('chartOfAccountId.' . $value, null) }}">
                                         </select>
                                     </div>
+                                    @error('chartOfAccountId.' . $value)
+                                        <div class="text-red-700">{{ $message }}</div>
+                                    @enderror
                                 </td>
                                 <td class="text-center">
                                     <span>{{ Arr::get($totalAppropriation, $value, null) }}</span>
                                 </td>
                                 <td class="text-center">
-                                    <input wire:model.lazy="reserved.{{ $value }}" type="number"
+                                    <input wire:model.lazy="reserved.{{ $value }}" type="number" min="0"
                                         class="input w-full border" name="reserved.{{ $value }}">
                                 </td>
                                 <td class="text-center">
@@ -234,13 +248,24 @@
                                     <span>{{ Arr::get($priorRelease, $value, null) }}</span>
                                 </td>
                                 <td class="text-center">
-                                    <span>{{ Arr::get($presentRelease, $value, null) }}</span>
+                                    <input wire:model.lazy="presentRelease.{{ $value }}" type="number" min="0"
+                                        class="input w-full border" name="presentRelease.{{ $value }}">
                                 </td>
                                 <td class="text-center">
                                     <span>{{ Arr::get($totalRelease, $value, null) }}</span>
                                 </td>
                                 <td class="text-center">
                                     <span>{{ Arr::get($balanceAppropriation, $value, null) }}</span>
+                                </td>
+                                <td>
+                                    <button wire:click="removeInput({{ $value }})" class="ml-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                            </path>
+                                        </svg>
+                                    </button>
                                 </td>
                             </tr>
                         @endforeach
@@ -262,6 +287,15 @@
 
 @push('scripts')
     <script>
+        document.addEventListener('livewire:load', function() {
+            const inputs = @this.inputs;
+            Object.assign(inputs).forEach(index => {
+                $('#chart_of_account_' + index).on('change', function(e) {
+                    @this.set('chartOfAccountId.' + index, e.target.value);
+                    @this.setChartOfAccount(index, e.target.value);
+                });
+            });
+        })
         $(document).ready(function() {
             renderFunctionProgramProjectSelect();
             renderResponsibilityCenterSelect();
@@ -281,18 +315,13 @@
                 @this.set('allotmentReleaseOrder.appropriation_source_type', e.target.value);
             });
 
-            const inputNo = "{{ $inputNo }}";
-            for (let index = 0; index <= inputNo; index++) {
-                $('#chart_of_account_' + index).on('change', function(e) {
-                    @this.set('chartOfAccountId.' + index, e.target.value);
-                    @this.setChartOfAccount(index, e.target.value);
-                });
-            }
+            $('#chart_of_account_0').on('change', function(e) {
+                @this.set('chartOfAccountId.0', e.target.value);
+                @this.setChartOfAccount(0, e.target.value);
+            });
 
             window.addEventListener('render-select', event => {
                 const index = event.detail.inputIndex;
-                console.log($('#chart_of_account_' + index))
-
                 $('#chart_of_account_' + index).select2({
                     placeholder: 'Select a chart of account.',
                     width: "100%",
@@ -300,6 +329,7 @@
                         url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
                         data: function(params) {
                             var query = {
+                                selected: @this.chartOfAccountId,
                                 search: params.term,
                                 page: params.page || 1
                             }
@@ -307,7 +337,6 @@
                             return query;
                         },
                         processResults: function(data) {
-                            console.log(data.results);
                             return {
                                 results: data.results,
                                 pagination: {
@@ -317,11 +346,16 @@
                         }
                     },
                 });
-                
+
                 $('#chart_of_account_' + index).on('change', function(e) {
                     @this.set('chartOfAccountId.' + index, e.target.value);
                     @this.setChartOfAccount(index, e.target.value);
                 });
+            })
+
+            window.addEventListener('reset-select', event => {
+                const index = event.detail.inputIndex;
+                resetChartOfAccountSelect(index);
             })
         });
     </script>
@@ -406,33 +440,59 @@
         }
 
         function renderChartOfAccountSelect() {
-            const inputNo = "{{ $inputNo }}";
-            for (let index = 0; index <= inputNo; index++) {
-                $('#chart_of_account_' + index).select2({
-                    placeholder: 'Select a chart of account.',
-                    width: "100%",
-                    ajax: {
-                        url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
-                        data: function(params) {
-                            var query = {
-                                search: params.term,
-                                page: params.page || 1
-                            }
-
-                            return query;
-                        },
-                        processResults: function(data) {
-                            console.log(data.results);
-                            return {
-                                results: data.results,
-                                pagination: {
-                                    more: data.hasMorePages,
-                                },
-                            };
+            $('#chart_of_account_0').select2({
+                placeholder: 'Select a chart of account.',
+                width: "100%",
+                ajax: {
+                    url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            selected: @this.chartOfAccountId,
+                            search: params.term,
+                            page: params.page || 1
                         }
+
+                        return query;
                     },
-                });
-            }
+                    processResults: function(data) {
+                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+
+        function resetChartOfAccountSelect(inputIndex) {
+            $('#chart_of_account_' + inputIndex).html('').select2({
+                placeholder: 'Select a chart of account.',
+                width: "100%",
+                ajax: {
+                    url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            selected: @this.chartOfAccountId,
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
         }
     </script>
 @endpush
