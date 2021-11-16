@@ -362,6 +362,9 @@ Route::middleware('auth')->group(function () {
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
         Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/responsibility-centers', [AugmentationController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('augmentations/function-program-projects', [AugmentationController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('augmentations/chart-of-accounts', [AugmentationController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
         Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
 
