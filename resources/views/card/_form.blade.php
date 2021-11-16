@@ -95,28 +95,6 @@
     </div>
     <!-- Function Program Project --> 
 
-    <!-- Account Code -->
-    <div class="mt-3">
-        <label class="text-small text-gray-700">Account Code</label>
-            <div class="mt-1">
-                <select data-placeholder="Select Account Code" id="account_code_id" name="account_code_id" class="tail-select w-full @error ('account_code_id') is-invalid @enderror" value="{{ old('account_code_id', $card ?? null) }}">
-                    @foreach ($accountGroups as $accountGroup => $accountCodes)
-                        <optgroup label="{{ Str::ucfirst($accountGroup) }}">
-                            @foreach($accountCodes as $accountCode)
-                                <option value="{{ $accountCode->id }}" {{ (isset($card) && $card->account_code_id == $accountCode ? 'selected' : null) }}>
-                                    {{ ucwords($accountCode->code) }}
-                                </option>
-                            @endforeach
-                        </optgroup>
-                    @endforeach
-                </select>
-            </div>
-            @error('account_code_id')
-            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-            @enderror
-        </div>
-    <!-- Account Code -->
-
     <!-- Amount -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Amount</label>
