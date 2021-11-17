@@ -15,9 +15,13 @@
         <label class="text-small text-gray-700">Gender</label>
         
         <div class="col-md-6">
-            <select id="gender" class="input w-full border mt-2" name="gender">
+            <select id="gender" name="gender"
+                value="{{ old('gender', $user->gender ?? null) }}">
                 @foreach ($genders as $gender)
-                    <option value="{{ $gender }}" {{ isset($user) && $user->gender == $gender ? 'selected' : null }}>{{ ucwords($gender) }}</option>
+                    <option value="{{ $gender }}"
+                        {{ isset($user) && $user->gender == $gender ? 'selected' : null }}>
+                        {{ $gender }}
+                    </option>
                 @endforeach
             </select>
     
@@ -79,3 +83,21 @@
     <!-- Active -->
     
 <!-- END: Form Layout -->
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderGendersSelect();
+    });
+</script>
+<script>
+    function renderGendersSelect() {
+        $('#gender').select2({
+            placeholder: 'Select a gender.',
+            width: '100%',
+            allowClear: true,
+            dropdownAutoWidth: false,
+        });
+    }
+</script>
+@endpush
