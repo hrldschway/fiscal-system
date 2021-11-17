@@ -57,11 +57,10 @@ class DisbursementVoucher extends Component
     {
         $board = $this->getBoard();
 
-        $incomingCards = Card::where('state', '!=', 'Canceled')
+        $incomingCards = Card::where('state', '!=', 'Canceled')->where('state', '!=', 'Approved')
             ->where('disbursement_voucher_number', null)
             ->whereHas('boards', function ($query) use ($board) {
-                $query->where('name', '!=', 'Budget')
-                    ->where('id', $board->id);
+                $query->where('id', $board->id);
             })->get();
         
         return view('livewire.cards.incoming-cards.disbursement-voucher', compact('incomingCards'));

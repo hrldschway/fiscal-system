@@ -13,7 +13,7 @@
 @section('subcontent')
 
 <div class="w-full h-full font-sans mt-5">
-    @if ($board->name != 'Budget')
+    @if ($board->id == 2)
         @livewire('cards.incoming-cards.disbursement-voucher', ['boardId' => $board->id], key(now() . '-incoming-cards-' . $board->id))
     @endif
 

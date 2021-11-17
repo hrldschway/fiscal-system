@@ -64,6 +64,11 @@ class Card extends Model
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
 
+	public function completedChecklist($checklist_ids, Task $task)
+    {
+        return CompletedChecklist::select('checklist_id as id')->where('card_id', $this->id)->whereIn('checklist_id', $checklist_ids)->where('task_id', $task->id)->get();
+    }
+
     public function images()
     {
         return $this->getMedia('images');
@@ -81,11 +86,9 @@ class Card extends Model
 
     public function isChecklistCompleted(Task $task)
     {
-        $totalChecklist = 0;
-        foreach ($this->checklists as $checklist) {
-            $totalChecklist += $checklist->tasks()->where('id', $task->id)->first() ? 1 : 0;
-        }
-        return $totalChecklist == $task->checklists->count();
+		$totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
+
+        return $totalChecklist == $task->checklists->count() && $task->checklists->count() > 0;
     }
 
     public function cardBoardRunningDay(Board $board)
