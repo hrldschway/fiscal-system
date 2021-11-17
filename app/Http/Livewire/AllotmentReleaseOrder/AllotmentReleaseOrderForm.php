@@ -24,8 +24,6 @@ class AllotmentReleaseOrderForm extends Component
 
     public $inputNo = 0;
 
-    public $aroNumber;
-
     protected function rules()
     {
         $validations = [];
@@ -176,19 +174,6 @@ class AllotmentReleaseOrderForm extends Component
     {
         return AllotmentReleaseOrderType::getValues();
     }
-    
-    public function getAroNumber()
-    {
-        $aroNumber = str_pad(1, 5, '0', STR_PAD_LEFT);
-
-        $allotmentReleaseOrder = AllotmentReleaseOrder::latest()->first();
-
-        if ($allotmentReleaseOrder) {
-            $aroNumber = str_pad($allotmentReleaseOrder->aro_number + 1, 5, '0', STR_PAD_LEFT);
-        }
-        
-        $this->aroNumber = $aroNumber;
-    }
 
     public function initializeFirstAllotmentReleaseOrderItem()
     {
@@ -206,8 +191,11 @@ class AllotmentReleaseOrderForm extends Component
     public function save()
     {
         $this->validate();
-        $this->allotmentReleaseOrder->aro_number = $this->aroNumber;
         $this->allotmentReleaseOrder->save();
+
+        $this->allotmentReleaseOrder->update([
+            'aro_number' => str_pad($this->allotmentReleaseOrder->id, 5, '0', STR_PAD_LEFT)
+        ]);
 
         $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
             'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
@@ -258,7 +246,6 @@ class AllotmentReleaseOrderForm extends Component
     {
         $appropriationSourceTypes = $this->getAppropriationSourceTypes();
         $allotmentReleaseOrderTypes = $this->getAllotmentReleaseOrderTypes();
-        $this->getAroNumber();
 
         return view(
             'livewire.allotment-release-order.allotment-release-order-form',
