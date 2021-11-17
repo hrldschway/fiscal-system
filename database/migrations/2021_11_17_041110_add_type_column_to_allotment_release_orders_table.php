@@ -14,10 +14,8 @@ class AddTypeColumnToAllotmentReleaseOrdersTable extends Migration
     public function up()
     {
         Schema::table('allotment_release_orders', function (Blueprint $table) {
-            $table->after('notes', function ($table) {
-                $table->string('type')->nullable();
-                $table->string('aro_number')->nullable();
-            });
+            $table->string('type')->nullable()->after('notes');
+            $table->string('aro_number')->nullable()->after('type');
         });
     }
 
