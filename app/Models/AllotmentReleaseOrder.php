@@ -16,7 +16,9 @@ class AllotmentReleaseOrder extends Model
         'appropriation_source_type',
         'date_of_issue',
         'purpose',
-        'notes'
+        'notes',
+        'type',
+        'aro_number'
     ];
 
     public function functionProgramProject()
@@ -32,5 +34,20 @@ class AllotmentReleaseOrder extends Model
     public function allotmentReleaseOrderItems()
     {
         return $this->hasMany(AllotmentReleaseOrderItem::class);
+    }
+
+    public function scopeSearchAllotmentReleaseOrders($query, $search = '')
+    {
+        $query->where(function ($query) use ($search) {
+            $query->where('aro_number', 'LIKE', '%' . $search . '%')
+                ->orWhere('type', 'LIKE', '%' . $search . '%')
+                ->orWhere('appropriation_source_type', 'LIKE', '%' . $search . '%')
+                ->orWhereHas('functionProgramProject', function ($query) use ($search) {
+                    $query->where('name', 'LIKE', '%' . $search . '%');
+                })->orWhereHas('responsibilityCenter', function ($query) use ($search) {
+                    $query->where('code', 'LIKE', '%' . $search . '%')
+                        ->orWhere('title', 'LIKE', '%' . $search . '%');
+                });
+        });
     }
 }
