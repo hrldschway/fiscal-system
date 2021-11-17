@@ -15,7 +15,6 @@ class AddTypeColumnToAllotmentReleaseOrdersTable extends Migration
     {
         Schema::table('allotment_release_orders', function (Blueprint $table) {
             $table->string('type')->nullable()->after('notes');
-            $table->string('aro_number')->nullable()->after('type');
         });
     }
 
@@ -28,7 +27,6 @@ class AddTypeColumnToAllotmentReleaseOrdersTable extends Migration
     {
         Schema::table('allotment_release_orders', function (Blueprint $table) {
             $table->dropColumn('type');
-            $table->dropColumn('aro_number');
         });
     }
 }
