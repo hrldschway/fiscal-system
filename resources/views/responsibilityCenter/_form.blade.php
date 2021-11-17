@@ -2,9 +2,18 @@
     <div>
         <label class="text-small text-gray-700">Responsibility Center Type</label>
         <div class="mt-1">
-            <select id="responsibility_center_type_id" name="responsibility_center_type_id" class="w-full"
-                value="{{ old('responsibility_center_type_id', $responsibilityCenter->responsibility_center_type_id ?? null) }}">
-            </select>
+            @if (request()->responsibilityCenterTypeId)
+                @php
+                    $responsibilityCenterType = App\Models\ResponsibilityCenterType::find(request()->responsibilityCenterTypeId);
+                @endphp
+                
+                <input type="text" value="{{ $responsibilityCenterType->name }}" class="input w-full border mt-1" readonly>
+                <input type="hidden" name="responsibility_center_type_id" value="{{ $responsibilityCenterType->id }}">
+            @else
+                <select id="responsibility_center_type_id" name="responsibility_center_type_id" class="w-full"
+                    value="{{ old('responsibility_center_type_id', $responsibilityCenter->responsibility_center_type_id ?? null) }}">
+                </select>
+            @endif
         </div>
     </div>
 
