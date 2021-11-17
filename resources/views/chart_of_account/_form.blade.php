@@ -3,9 +3,17 @@
         <div>
             <label class="text-small text-gray-700">Chart of Account</label>
             <div class="mt-1">
+                @if (request()->parentChartOfAccountId)
+                @php
+                    $parent = App\Models\ChartOfAccount::find(request()->parentChartOfAccountId);
+                @endphp
+                <input type="text" id="code" value="{{ $parent->code . ' | ' . $parent->name }}" name="code" class="input w-full border mt-1" placeholder="Enter chart of account code" readonly required>
+                @else
                 <select id="parent_id" name="parent_id" class="w-full"
                     value="{{ old('parent_id', $chartOfAccount->parent_id ?? null) }}">
                 </select>
+                @endif
+
             </div>
         </div>
 
