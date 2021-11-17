@@ -61,7 +61,7 @@
                             @foreach ($allotmentReleaseOrders as $allotmentReleaseOrder)
                                 <tr class="intro-x">
                                     <td class="text-left">
-                                        {{ $allotmentReleaseOrder->aro_number }}
+                                        {{ $allotmentReleaseOrder->id }}
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->type }}

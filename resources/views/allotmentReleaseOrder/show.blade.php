@@ -31,7 +31,7 @@
                                         ARO Number:
                                     </td>
                                     <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
-                                        {{ $allotmentReleaseOrder->aro_number }}
+                                        {{ $allotmentReleaseOrder->id }}
                                     </td>
                                 </tr>
                                 
