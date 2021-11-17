@@ -103,7 +103,7 @@ class ChartOfAccountController extends Controller
      */
     public function destroy(ChartOfAccount $chartOfAccount)
     {
-        $parentChartOfAccountId = $chartOfAccount->parent->id;
+        $parentChartOfAccountId = $chartOfAccount->parent ? $chartOfAccount->parent->id : null;
 
         $chartOfAccount->delete();
 
