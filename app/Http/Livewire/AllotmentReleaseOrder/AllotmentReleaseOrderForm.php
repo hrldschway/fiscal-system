@@ -193,10 +193,6 @@ class AllotmentReleaseOrderForm extends Component
         $this->validate();
         $this->allotmentReleaseOrder->save();
 
-        $this->allotmentReleaseOrder->update([
-            'aro_number' => str_pad($this->allotmentReleaseOrder->id, 5, '0', STR_PAD_LEFT)
-        ]);
-
         $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
             'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
             'chart_of_account_id' => $this->chartOfAccountId[0],
