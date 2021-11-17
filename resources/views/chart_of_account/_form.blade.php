@@ -4,14 +4,16 @@
             <label class="text-small text-gray-700">Chart of Account</label>
             <div class="mt-1">
                 @if (request()->parentChartOfAccountId)
-                @php
-                    $parent = App\Models\ChartOfAccount::find(request()->parentChartOfAccountId);
-                @endphp
-                <input type="text" id="code" value="{{ $parent->code . ' | ' . $parent->name }}" name="code" class="input w-full border mt-1" placeholder="Enter chart of account code" readonly required>
+                    @php
+                        $parent = App\Models\ChartOfAccount::find(request()->parentChartOfAccountId);
+                    @endphp
+
+                    <input type="text" value="{{ $parent->code . ' | ' . $parent->name }}" class="input w-full border mt-1" readonly required>
+                    <input type="hidden" name="parent_id" value="{{ $parent->id }}">
                 @else
-                <select id="parent_id" name="parent_id" class="w-full"
-                    value="{{ old('parent_id', $chartOfAccount->parent_id ?? null) }}">
-                </select>
+                    <select id="parent_id" name="parent_id" class="w-full"
+                        value="{{ old('parent_id', $chartOfAccount->parent_id ?? null) }}">
+                    </select>
                 @endif
 
             </div>
