@@ -13,7 +13,7 @@ class AllotmentReleaseOrderIndex extends Component
     {
         $allotmentReleaseOrders = AllotmentReleaseOrder::query();
         if($this->search) {
-            $allotmentReleaseOrders->where('appropriation_source_type', 'LIKE', '%' . $this->search . '%');
+            $allotmentReleaseOrders->searchAllotmentReleaseOrders($this->search);
         }
         return $allotmentReleaseOrders->paginate();
     }
