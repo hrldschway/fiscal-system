@@ -104,21 +104,58 @@
                 {{-- Date of Issue --}}
             </div>
 
-            {{-- Purpose --}}
-            <div class="mt-3">
-                <label for="purpose" class="text-small text-gray-700">Purpose</label>
+            <div class="mt-3 grid md:grid-cols-2 gap-4">
+                {{-- Type --}}
+                <div>
+                    <div>
+                        <label class="text-small text-gray-700">
+                            Type
+                        </label>
+                        <div class="mt-2 flex items-center">
+                            <div class="w-full" wire:ignore>
+                                <select id="type" name="type" value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
+                                    @foreach ($allotmentReleaseOrderTypes as $allotmentReleaseOrderType)
+                                        <option value="{{ $allotmentReleaseOrderType }}"
+                                            {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType 
+                                                ? 'selected' : null }}>
+                                            {{ $allotmentReleaseOrderType }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        @error('allotmentReleaseOrder.type')
+                            <div class="text-red-700">{{ $message }}</div>
+                        @enderror
+                    </div>
 
-                <div class="mt-2">
-                    <textarea wire:model="allotmentReleaseOrder.purpose" id="purpose" placeholder="Enter purpose."
-                        class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('purpose') is-invalid @enderror"
-                        rows="4" name="purpose" autofocus>{{ old('purpose') }}</textarea>
-
-                    @error('allotmentReleaseOrder.purpose')
-                        <div class="text-red-700">{{ $message }}</div>
-                    @enderror
+                    <div>
+                        <label class="text-small text-gray-700">
+                            ARO Number
+                        </label>
+                        <div>
+                            <input wire:model="aroNumber" type="text" name="aro_number" id="aro_number" class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none" disabled>
+                        </div>
+                    </div>
                 </div>
+                {{-- Type --}}
+
+                {{-- Purpose --}}
+                <div>
+                    <label for="purpose" class="text-small text-gray-700">Purpose</label>
+
+                    <div class="mt-2">
+                        <textarea wire:model="allotmentReleaseOrder.purpose" id="purpose" placeholder="Enter purpose."
+                            class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('purpose') is-invalid @enderror"
+                            rows="4" name="purpose" autofocus>{{ old('purpose') }}</textarea>
+
+                        @error('allotmentReleaseOrder.purpose')
+                            <div class="text-red-700">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+                {{-- Purpose --}}
             </div>
-            {{-- Purpose --}}
 
             {{-- Notes --}}
             <div class="mt-3">
@@ -301,8 +338,11 @@
             renderResponsibilityCenterSelect();
             renderAppropriationSourceTypeSelect();
             renderChartOfAccountSelect();
+            renderTypeSelect();
 
             @this.set('allotmentReleaseOrder.appropriation_source_type', $('#appropriation_source_type').val());
+            @this.set('allotmentReleaseOrder.type', $('#type').val());
+
             $('#function_program_project_id').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.function_program_project_id', e.target.value);
             });
@@ -318,6 +358,10 @@
             $('#chart_of_account_0').on('change', function(e) {
                 @this.set('chartOfAccountId.0', e.target.value);
                 @this.setChartOfAccount(0, e.target.value);
+            });
+
+            $('#type').on('change', function(e) {
+                @this.set('allotmentReleaseOrder.type', e.target.value);
             });
 
             window.addEventListener('render-select', event => {
@@ -363,6 +407,15 @@
         function renderAppropriationSourceTypeSelect() {
             $('#appropriation_source_type').select2({
                 placeholder: 'Select an appropriation source type.',
+                width: '100%',
+                allowClear: true,
+                dropdownAutoWidth: false,
+            });
+        }
+
+        function renderTypeSelect() {
+            $('#type').select2({
+                placeholder: 'Select type.',
                 width: '100%',
                 allowClear: true,
                 dropdownAutoWidth: false,
