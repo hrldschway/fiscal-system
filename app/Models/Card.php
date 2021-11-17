@@ -17,7 +17,6 @@ class Card extends Model
         'payeeable_type',
         'payeeable_id',
         'function_program_project_id',
-        'account_code_id',
         'chart_of_account_id',
         'responsibility_center_id',
         'remarks',

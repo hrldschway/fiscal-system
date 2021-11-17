@@ -13,9 +13,7 @@ class AppropriationAdjustment extends Model
 
     protected $fillable = [
         'appropriation_source_id',
-        'particulars',
         'date_of_entry',
-        'reference',
         'chart_of_account_id',
         'amount'
     ];
@@ -23,7 +21,6 @@ class AppropriationAdjustment extends Model
     public function scopeSearchAppropriationAdjustments($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
-            $query->where('particulars', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('date_of_entry', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('amount', 'LIKE', '%' . $searchQuery . '%');
         })->orWhereHas('appropriationSource', function ($query) use ($searchQuery) {

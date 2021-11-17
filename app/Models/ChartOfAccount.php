@@ -50,4 +50,14 @@ class ChartOfAccount extends Model
     {
         return $this->hasOne(Card::class);
     }
+
+    public function allotmentReleaseOrderItems()
+    {
+        return $this->hasMany(AllotmentReleaseOrderItem::class);
+    }
+
+    public function getPriorReleaseAttribute()
+    {
+        return $this->allotmentReleaseOrderItems()->sum('present_release');
+    }
 }

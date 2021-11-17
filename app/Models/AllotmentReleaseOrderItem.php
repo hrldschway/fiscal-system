@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\YearRecordScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,8 +11,8 @@ class AllotmentReleaseOrderItem extends Model
     use HasFactory;
 
     protected $fillable = [
+        'allotment_release_order_id',
         'chart_of_account_id',
-        'appropriation_adjustment_id',
         'total_appropriation',
         'reserved',
         'net_program',
@@ -24,5 +25,15 @@ class AllotmentReleaseOrderItem extends Model
     public function allotmentReleaseOrder()
     {
         return $this->belongsTo(AllotmentReleaseOrder::class);
+    }
+
+    public function chartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class);
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new YearRecordScope);
     }
 }

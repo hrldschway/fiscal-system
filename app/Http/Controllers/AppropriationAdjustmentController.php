@@ -102,4 +102,41 @@ class AppropriationAdjustmentController extends Controller
 
         return redirect()->route('appropriationAdjustments.index');
     }
+
+    public function getappropriationSources(Request $request)
+    {
+        $appropriationSources = AppropriationSource::query();
+        $appropriationSources->select('id')
+            ->selectRaw('title as text');
+        if ($request->search) {
+            $appropriationSources->where('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $appropriationSources = $appropriationSources->paginate(5);
+
+        return response()->json([
+            'results' => $appropriationSources->items(),
+            'hasMorePages' => $appropriationSources->hasMorePages()
+        ]);
+    }
+
+    public function getChartOfAccounts(Request $request)
+    {
+        $chartOfAccounts = ChartOfAccount::query();
+        $chartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        if ($request->search) {
+            $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $chartOfAccounts = $chartOfAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $chartOfAccounts->items(),
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
 }

@@ -100,4 +100,25 @@ class EmployeeController extends Controller
 
         return redirect()->route('employees.index')->withStatus('Employees was imported!');
     }
+
+    public function getResponsibilityCenters(Request $request)
+    {
+        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(title IS NULL, '',
+                CONCAT(' (', title , ')')))
+                as text");
+        if ($request->search) {
+            $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsibilityCenters = $responsibilityCenters->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCenters->items(),
+            'hasMorePages' => $responsibilityCenters->hasMorePages()
+        ]);
+    }
 }

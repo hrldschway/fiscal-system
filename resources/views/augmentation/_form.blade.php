@@ -3,14 +3,8 @@
 <div class="mt-3">
     <label class="text-small text-gray-700">Responsibility Center</label>
     <div class="mt-1">
-        <select data-placeholder="Select grade" id="responsibility_center_id" name="responsibility_center_id"
-         class="tail-select w-full @error('responsibility_center_id') is-invalid @enderror" value="{{ old('responsibility_center_id', $augmentation ?? null) }}">
-            @foreach ($responsibilityCenters as $responsibilityCenter)
-                <option value="{{ $responsibilityCenter->id }}" 
-                    {{ (isset($augmentation) && $augmentation->responsibility_center_id == $responsibilityCenter->id ? 'selected' : null) }}>
-                    {{ $responsibilityCenter->code }} - {{ ucwords($responsibilityCenter->title) }}
-                </option>
-            @endforeach
+        <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
+            value="{{ old('responsibility_center_id', $augmentation->responsibility_center_id ?? null) }}">
         </select>
     </div>
     @error('responsibility_center_id')
@@ -21,14 +15,8 @@
 <div class="mt-3">
     <label class="text-small text-gray-700">Function Program Project</label>
     <div class="mt-1">
-        <select data-placeholder="Select grade" id="function_program_project_id" name="function_program_project_id"
-         class="tail-select w-full @error('function_program_project_id') is-invalid @enderror" value="{{ old('function_program_project_id', $augmentation ?? null) }}">
-            @foreach ($functionProgramProjects as $functionProgramProject)
-                <option value="{{ $functionProgramProject->id }}" 
-                    {{ (isset($augmentation) && $augmentation->function_program_project_id == $functionProgramProject->id ? 'selected' : null) }}>
-                    {{ $functionProgramProject->code }} - {{ ucwords($functionProgramProject->name) }}
-                </option>
-            @endforeach
+        <select id="function_program_project_id" name="function_program_project_id" class="w-full"
+            value="{{ old('function_program_project_id', $augmentation->function_program_project_id ?? null) }}">
         </select>
     </div>
     @error('function_program_project_id')
@@ -39,14 +27,8 @@
 <div class="mt-3">
     <label class="text-small text-gray-700">Chart of Account</label>
     <div class="mt-1">
-        <select data-placeholder="Select grade" id="chart_of_account_id" name="chart_of_account_id"
-         class="tail-select w-full @error('chart_of_account_id') is-invalid @enderror" value="{{ old('chart_of_account_id', $augmentation ?? null) }}">
-            @foreach ($chartOfAccounts as $chartOfAccount)
-                <option value="{{ $chartOfAccount->id }}" 
-                    {{ (isset($augmentation) && $augmentation->chart_of_account_id == $chartOfAccount->id ? 'selected' : null) }}>
-                    {{ $chartOfAccount->code }} - {{ ucwords($chartOfAccount->name) }}
-                </option>
-            @endforeach
+        <select id="chart_of_account_id" name="chart_of_account_id" class="w-full"
+            value="{{ old('chart_of_account_id', $augmentation->chart_of_account_id ?? null) }}">
         </select>
     </div>
     @error('chart_of_account_id')
@@ -79,3 +61,100 @@
 </div>
 
 <!-- END: Form Layout -->
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderResponsibilityCentersSelect();
+        renderFunctionProgramProjectsSelect();
+        renderChartOfAccountsSelect();
+    });
+</script>
+<script>
+    function renderResponsibilityCentersSelect() {
+        $('#responsibility_center_id').select2({
+            placeholder: 'Select a responsibility center.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('augmentations.responsibilityCenters') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+<script>
+    function renderFunctionProgramProjectsSelect() {
+        $('#function_program_project_id').select2({
+            placeholder: 'Select a function program project.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('augmentations.functionProgramProjects') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+<script>
+    function renderChartOfAccountsSelect() {
+        $('#chart_of_account_id').select2({
+            placeholder: 'Select a chart of account.',
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "{{ route('augmentations.chartOfAccounts') }}",
+                data: function(params) {
+                    var query = {
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+@endpush
