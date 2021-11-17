@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\AllotmentReleaseOrder;
 
+use App\Enums\AllotmentReleaseOrderType;
 use App\Enums\AppropriationSourceType;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -46,6 +47,7 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.date_of_issue' => ['required', 'date'],
             'allotmentReleaseOrder.purpose' => ['required'],
             'allotmentReleaseOrder.notes' => ['required'],
+            'allotmentReleaseOrder.type' => ['required', new EnumValue(AllotmentReleaseOrderType::class)],
 
             'chartOfAccountId.0' => ['required'],
             'totalAppropriation.0' => ['required'],
@@ -68,6 +70,8 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.appropriation_source_type.required' => 'Please select an appropriation source type.',
             'allotmentReleaseOrder.appropriation_source_type.exists' => 'Please select a valid appropriation source type.',
             'allotmentReleaseOrder.purpose.required' => 'Please enter the purpose.',
+            'allotmentReleaseOrder.type.required' => 'Please select a type.',
+            'allotmentReleaseOrder.type.exists' => 'Please select a valid type.',
 
             'chartOfAccountId.*.required' => 'Please select a chart of account.',
             'totalAppropriation.*.required' => 'Please enter the total appropriation.',
@@ -166,6 +170,11 @@ class AllotmentReleaseOrderForm extends Component
         return AppropriationSourceType::getValues();
     }
 
+    public function getAllotmentReleaseOrderTypes()
+    {
+        return AllotmentReleaseOrderType::getValues();
+    }
+
     public function initializeFirstAllotmentReleaseOrderItem()
     {
         unset($this->chartOfAccountId[0]);
@@ -232,9 +241,11 @@ class AllotmentReleaseOrderForm extends Component
     public function render()
     {
         $appropriationSourceTypes = $this->getAppropriationSourceTypes();
+        $allotmentReleaseOrderTypes = $this->getAllotmentReleaseOrderTypes();
+
         return view(
             'livewire.allotment-release-order.allotment-release-order-form',
-            compact('appropriationSourceTypes')
+            compact('appropriationSourceTypes', 'allotmentReleaseOrderTypes')
         );
     }
 }

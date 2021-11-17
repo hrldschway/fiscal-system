@@ -32,6 +32,12 @@
                         <thead>
                             <tr>
                                 <th class="text-left whitespace-no-wrap">
+                                    ARO Number
+                                </th>
+                                <th class="text-left whitespace-no-wrap">
+                                    Type
+                                </th>
+                                <th class="text-left whitespace-no-wrap">
                                     FPP
                                 </th>
                                 <th class="text-left whitespace-no-wrap">
@@ -54,6 +60,12 @@
                         <tbody>
                             @foreach ($allotmentReleaseOrders as $allotmentReleaseOrder)
                                 <tr class="intro-x">
+                                    <td class="text-left">
+                                        {{ $allotmentReleaseOrder->id }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ $allotmentReleaseOrder->type }}
+                                    </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->functionProgramProject->name }}
                                     </td>
