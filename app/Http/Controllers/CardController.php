@@ -233,6 +233,8 @@ class CardController extends Controller
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
+		// Todo: This code can be improve and make it more dynamic with unlimited board
+		
         // move to trait
         // $smsNotification = new SmsNotification;
 
@@ -259,17 +261,17 @@ class CardController extends Controller
                 // $smsNotification->content_id = $nextBoard->id;
                 // $smsNotification->save();
                 break;
-            case Department::TREASURY:
-                $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
+            // case Department::TREASURY:
+            //     $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
 
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_MAYORS_OFFICE;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
-                break;
+            //     // $smsNotification->notification_type = SmsNotificationType::CARD_IN_MAYORS_OFFICE;
+            //     // $smsNotification->content_type = get_class($nextBoard);
+            //     // $smsNotification->content_id = $nextBoard->id;
+            //     // $smsNotification->save();
+            //     break;
         }
 
-        if ($board->name !== Department::MAYORS_OFFICE) {
+        if ($board->name !== Department::TREASURY) {
             $card->boards()->detach();
             $card->tasks()->detach();
 

@@ -1,5 +1,5 @@
 @php
-    $cards = $task->cards()->where('state', '!=', 'Canceled')->get()
+    $cards = $task->cards()->where('state', '!=', 'Canceled')->where('state', '!=', 'Approved')->get()
 @endphp
 
 @foreach ($cards as $card)

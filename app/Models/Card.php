@@ -87,11 +87,9 @@ class Card extends Model
 
     public function isChecklistCompleted(Task $task)
     {
-        $totalChecklist = 0;
-        foreach ($this->checklists as $checklist) {
-            $totalChecklist += $checklist->tasks()->where('id', $task->id)->first() ? 1 : 0;
-        }
-        return $totalChecklist == $task->checklists->count();
+		$totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
+
+        return $totalChecklist == $task->checklists->count() && $task->checklists->count() > 0;
     }
 
     public function cardBoardRunningDay(Board $board)

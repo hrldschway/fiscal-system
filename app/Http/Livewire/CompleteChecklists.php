@@ -37,23 +37,24 @@ class CompleteChecklists extends Component
         $this->isReviewer = $this->task->users()->wherePivot('user_id', Auth::user()->id)->exists();
     }
 
-    public function updatedCompletedChecklists()
+    public function updatedCompletedChecklists($value, $id)
     {
-        foreach ($this->completedChecklists as $key => $completedChecklist) {
-			$isChecked = CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $key)->where('task_id', $this->task->id)->exists();
-            if ($completedChecklist === false && $isChecked) {
-                CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $key)->where('task_id', $this->task->id)->delete();
-                // $this->createHistories(['checklist-incomplete'], $this->board, $this->task, $this->card, null, $key);
-            } else {
-                $completedChecklist = new CompletedChecklist();
+		$isChecked = CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $id)->where('task_id', $this->task->id)->exists();
+		if ($isChecked) {
+			CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $id)->where('task_id', $this->task->id)->delete();
+			
+			// Todo: Create history
+			// $this->createHistories(['checklist-incomplete'], $this->board, $this->task, $this->card, null, $key);
+		} else {
+			// Todo: Create history
+			$completedChecklist = new CompletedChecklist();
 
-                $completedChecklist->card_id = $this->card->id;
-				$completedChecklist->checklist_id = $key;
-				$completedChecklist->task_id = $this->task->id;
-				$completedChecklist->save();
-                // $this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $key);
-            }
-        }
+			$completedChecklist->card_id = $this->card->id;
+			$completedChecklist->checklist_id = $id;
+			$completedChecklist->task_id = $this->task->id;
+			$completedChecklist->save();
+			// $this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $key);
+		}
     }
 
     public function render()

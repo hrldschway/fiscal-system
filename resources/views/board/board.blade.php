@@ -14,7 +14,8 @@
 
 <div class="w-full h-full font-sans mt-5">
     <h2 class="intro-y text-xl font-medium mr-auto mt-2">Incoming Cards</h2>
-    <table class="min-w-full">
+    
+	<table class="min-w-full">
         <thead>
             <tr>
                 <th class="px-6 py-3 border-b-2 border-gray-300 text-left leading-4 text-blue-500 uppercase whitespace-no-wrap tracking-wider">
@@ -163,14 +164,16 @@
             </tr>
         </tbody>
     </table>
+
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
         @if ($board->id == "1")
-        <a href=" {{ route('cards.create', $board) }}">
-            <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
-        </a>
+			<a href=" {{ route('cards.create', $board) }}">
+				<button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
+			</a>
         @endif
     </div>
+
     <div class="flex overflow-x-scroll">
         @foreach ($tasks as $task)
         <div class="flex flex-row gap-5 w-1/3 px-4" id="task-{{ $task->id }}">
@@ -207,18 +210,18 @@
                     <div class="flex items-left px-3 py-1">
                         <div class="intro-x flex items-left">
                             @if($task->users->isNotEmpty())
-                            @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
-                            <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                @php $avatar = $user->profilePhoto()->first() ?
-                                Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' .
-                                $user->profilePhoto()->first()->file_name) : asset('dist/images/blank.png'); @endphp
-                                <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
-                                    <img alt="{{ $user->name }} profile photo"
-                                        class="rounded-full border border-white zoom-in tooltip"
-                                        title="{{ $user->name }}" src="{{ $avatar ?? '' }}">
-                                </a>
-                            </div>
-                            @endforeach
+								@foreach($task->users()->orderBy('name')->take(5)->get() as $user)
+									<div class="intro-x w-6 h-6 image-fit -mr-2">
+										@php $avatar = $user->profilePhoto()->first() ?
+										Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' .
+										$user->profilePhoto()->first()->file_name) : asset('dist/images/blank.png'); @endphp
+										<a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
+											<img alt="{{ $user->name }} profile photo"
+												class="rounded-full border border-white zoom-in tooltip"
+												title="{{ $user->name }}" src="{{ $avatar ?? '' }}">
+										</a>
+									</div>
+								@endforeach
                             @endif
                         </div>
                     </div>
