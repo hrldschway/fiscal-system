@@ -5,6 +5,14 @@
     <div class="mt-1">
         <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
             value="{{ old('responsibility_center_id', $augmentation->responsibility_center_id ?? null) }}">
+            @if ($augmentation->responsibility_center_id)
+                @foreach ($responsibilityCenters as $responsibilityCenter)
+                <option value="{{ $responsibilityCenter->id }}"
+                    {{ isset($augmentation) && $augmentation->responsibility_center_id == $responsibilityCenter->id ? 'selected' : null }}>
+                    {{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}
+                </option>
+                @endforeach
+            @endif
         </select>
     </div>
     @error('responsibility_center_id')
@@ -17,6 +25,14 @@
     <div class="mt-1">
         <select id="function_program_project_id" name="function_program_project_id" class="w-full"
             value="{{ old('function_program_project_id', $augmentation->function_program_project_id ?? null) }}">
+            @if ($augmentation->function_program_project_id)
+                @foreach ($functionProgramProjects as $functionProgramProject)
+                    <option value="{{ $functionProgramProject->id }}"
+                        {{ isset($augmentation) && $augmentation->function_program_project_id == $functionProgramProject->id ? 'selected' : null }}>
+                        {{ $functionProgramProject->code }} - {{ $functionProgramProject->name }}
+                    </option>
+                @endforeach
+            @endif
         </select>
     </div>
     @error('function_program_project_id')
@@ -29,6 +45,14 @@
     <div class="mt-1">
         <select id="chart_of_account_id" name="chart_of_account_id" class="w-full"
             value="{{ old('chart_of_account_id', $augmentation->chart_of_account_id ?? null) }}">
+            @if ($augmentation->chart_of_account_id)
+                @foreach ($chartOfAccounts as $chartOfAccount)
+                    <option value="{{ $chartOfAccount->id }}"
+                        {{ isset($augmentation) && $augmentation->chart_of_account_id == $chartOfAccount->id ? 'selected' : null }}>
+                        {{ $chartOfAccount->code }} - {{ $chartOfAccount->name }}
+                    </option>
+                @endforeach
+            @endif
         </select>
     </div>
     @error('chart_of_account_id')

@@ -28,13 +28,13 @@ class AugmentationController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Augmentation $augmentation)
     {
         $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
         $functionProgramProjects = FunctionProgramProject::all('id', 'name', 'code');
         $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
 
-        return view('augmentation.create', compact('responsibilityCenters', 'functionProgramProjects', 'chartOfAccounts'));
+        return view('augmentation.create', compact('responsibilityCenters', 'functionProgramProjects', 'chartOfAccounts', 'augmentation'));
     }
 
     /**
