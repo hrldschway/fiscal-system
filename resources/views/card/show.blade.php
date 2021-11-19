@@ -5,9 +5,7 @@
 @endsection
 
 @section('breadcrumbs')
-<a class="breadcrumb--active" href="{{ route('boards.board', $task->board->id) }}">{{ $board->name }}</a>
-<i data-feather="chevron-right" class="w-5 h-5"></i>
-<a href="{{ route('tasks.checklist', [$board->id, $task->id]) }}" class="breadcrumb--active">{{ $task->name }}</a>
+<a class="breadcrumb--active" href="{{ route('boards.board', $task->board->id) }}">{{ $board->name }} Board</a>
 <i data-feather="chevron-right" class="w-5 h-5"></i>
 <a class="breadcrumb text-gray-600">{{ $card->payeeable->name }}</a>
 @endsection

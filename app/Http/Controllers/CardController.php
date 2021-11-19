@@ -63,10 +63,16 @@ class CardController extends Controller
     {
         $task = $board->tasks()->first();
 
+        $payee = explode('-', $request->validated()['payeeable']);
+        $payeeableId = $payee[0];
+        $payeeableType = "App\Models\\" . $payee[1];
+
+
         $card = new Card($request->validated());
-        $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
-        $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
+        $card->payeeable_id = $payeeableId;
+        $card->payeeable_type = $payeeableType;
         $card->state = CardState::INPROGRESS;
+
         // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
         $card->reference_number = date('Y-m-d') . '-';
         $card->save();
@@ -423,8 +429,7 @@ class CardController extends Controller
 
     public function getPayees(Request $request)
     {
-        $employees = Employee::query()
-            ->where('first_name', 'LIKE', '%' . $request->search . '%')
+        $employees = Employee::where('first_name', 'LIKE', '%' . $request->search . '%')
             ->orWhere('middle_name', 'LIKE', '%' . $request->search . '%')
             ->orWhere('last_name', 'LIKE', '%' . $request->search . '%')
             ->orderBy('first_name')->get();
@@ -440,8 +445,7 @@ class CardController extends Controller
             ]);
         }
 
-        $creditors = Creditor::query()
-        ->where('name', 'LIKE', '%' . $request->search . '%')
+        $creditors = Creditor::where('name', 'LIKE', '%' . $request->search . '%')
         ->orderBy('name')->get();
 
         foreach($creditors as $creditor) {
@@ -452,7 +456,7 @@ class CardController extends Controller
                 'text' => $creditor->name . ' (' . class_basename($creditor) . ')',
             ]);
         }
-
+        
         $payees = $payees->paginate(5);
 
         return response()->json([
