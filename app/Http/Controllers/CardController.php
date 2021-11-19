@@ -45,15 +45,18 @@ class CardController extends Controller
 
         $cardStates = CardState::getValues();
 
-        $employees = Employee::all('id', 'first_name', 'middle_name', 'last_name');
+        // $employees = Employee::all('id', 'first_name', 'middle_name', 'last_name');
 
-        $creditors = Creditor::all('id', 'name')->flatten(1);
+        // $creditors = Creditor::all('id', 'name')->flatten(1);
 
         $responsibilityCenters = ResponsibilityCenter::all('id', 'code');
 
-        $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
+        // $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
 
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters', 'chartOfAccounts'));
+        // return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters', 'chartOfAccounts'));
+
+        
+        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'responsibilityCenters', 'chartOfAccounts'));
     }
 
     public function store(CardRequest $request, Board $board)
@@ -415,6 +418,46 @@ class CardController extends Controller
         return response()->json([
             'results' => $functionProgramProjects->items(),
             'hasMorePages' => $functionProgramProjects->hasMorePages()
+        ]);
+    }
+
+    public function getPayees(Request $request)
+    {
+        $employees = Employee::query()
+            ->where('first_name', 'LIKE', '%' . $request->search . '%')
+            ->orWhere('middle_name', 'LIKE', '%' . $request->search . '%')
+            ->orWhere('last_name', 'LIKE', '%' . $request->search . '%')
+            ->orderBy('first_name')->get();
+
+        $payees = collect();
+
+        foreach($employees as $employee) {
+            $payees->push([
+                'id' => $employee->id . '-' . class_basename($employee),
+                'payeeable_id' => $employee->id,
+                'payeeable_type' => class_basename($employee),
+                'text' => $employee->name . ' (' . class_basename($employee) . ')',
+            ]);
+        }
+
+        $creditors = Creditor::query()
+        ->where('name', 'LIKE', '%' . $request->search . '%')
+        ->orderBy('name')->get();
+
+        foreach($creditors as $creditor) {
+            $payees->push([
+                'id' => $creditor->id . '-' . class_basename($creditor),
+                'payeeable_id' => $creditor->id,
+                'payeeable_type' => class_basename($creditor),
+                'text' => $creditor->name . ' (' . class_basename($creditor) . ')',
+            ]);
+        }
+
+        $payees = $payees->paginate(5);
+
+        return response()->json([
+            'results' => $payees->items(),
+            'hasMorePages' => $payees->hasMorePages(),
         ]);
     }
 }
