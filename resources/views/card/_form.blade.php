@@ -17,30 +17,14 @@
     <div class="mt-3">
         <label class="text-small text-gray-700">Payee</label>
         <div class="mt-1 flex items-center">
-            {{-- <select data-placeholder="Select payee..." id="payeeable" name="payeeable" class="tail-select w-full @error('payeeable') is-invalid @enderror" value="{{ old('payeeable', $card->payeeable ?? null) }}">
-                @foreach ($payees as $payeeType => $values)
-                    <optgroup label="{{ Str::ucfirst($payeeType) }}">
-                        @foreach($values as $payee)
-                            <option value="{{ Str::ucfirst(Str::singular($payeeType)) . ' - ' . $payee->id }}" {{ (isset($card) && $card->payeeable_id == $payee->id ? 'selected' : null) }}>
-                                {{ ucwords($payee->name) }}
-                            </option>
-                        @endforeach
-                    </optgroup>
-                @endforeach
-            </select> --}}
-            <select id="payeeable" name="payeeable_id" class="w-full"
-                {{-- value="{{ old('payeeable', $card->payeeable ?? null) }}" --}}
-                >
-            </select>
-
-            {{-- <a href="{{ route('creditors.create') }}" data-toggle="tab" title="Add Creditor" class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
+            <select id="payeeable" name="payeeable" class="w-full"></select>
+            <a href="{{ route('creditors.create') }}" data-toggle="tab" title="Add Creditor" class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                   </svg>
-            </a> --}}
+            </a>
         </div>
-        {{-- {{ dump($payees) }} --}}
-        @error('payee')
+        @error('payeeable')
             <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
         @enderror
     </div>
@@ -58,12 +42,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                   </svg>
             </a>
-
-            @error('responsibility_center_id')
-                <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-            @enderror
-
         </div>
+        @error('responsibility_center_id')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+        @enderror
     </div>
     <!-- Responsibility Center -->
 
@@ -81,11 +63,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                   </svg>
             </a>
-    
-            @error('function_program_project_id')
-                <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-            @enderror
         </div>
+        @error('function_program_project_id')
+            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+        @enderror
     </div>
     <!-- Function Program Project --> 
 
