@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AllotmentClassRequest;
 use App\Models\AllotmentClass;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class AllotmentClassController extends Controller
 {
@@ -38,6 +39,8 @@ class AllotmentClassController extends Controller
      */
     public function store(AllotmentClassRequest $request)
     {
+        $this->validateCode($request);
+
         $allotmentClass = new AllotmentClass($request->validated());
         $allotmentClass->save();
 
@@ -75,6 +78,8 @@ class AllotmentClassController extends Controller
      */
     public function update(AllotmentClassRequest $request, AllotmentClass $allotmentClass)
     {
+        $this->validateCode($request);
+
         $allotmentClass->fill($request->validated())->save();
 
         return redirect()->route('allotmentClasses.index')->withStatus('Allotment Class was updated!');
@@ -91,5 +96,14 @@ class AllotmentClassController extends Controller
         $allotmentClass->delete();
 
         return redirect()->route('allotmentClasses.index')->withStatus('Allotment Class was deleted!');
+    }
+
+    public function validateCode($request) 
+    {
+        Validator::make($request->all(), [
+            'code' => ['bail', 'required', $request->_method == 'PUT' 
+                        ? 'unique:allotment_classes,code,' . $request->allotmentClass->id
+                        : 'unique:allotment_classes,code'],
+        ])->validate();
     }
 }
