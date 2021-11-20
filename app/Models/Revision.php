@@ -21,4 +21,9 @@ class Revision extends Model
             $query->orWhere('year', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function chartOfAccounts() 
+    {
+        return $this->hasMany(ChartOfAccount::class);
+    }
 }
