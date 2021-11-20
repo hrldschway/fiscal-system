@@ -15,7 +15,9 @@ class AppropriationAdjustment extends Model
         'appropriation_source_id',
         'date_of_entry',
         'chart_of_account_id',
-        'amount'
+        'responsibility_center_id',
+        'amount', 
+        'year'
     ];
 
     public function scopeSearchAppropriationAdjustments($query, $searchQuery = '')
@@ -39,6 +41,11 @@ class AppropriationAdjustment extends Model
     public function chartOfAccount()
     {
         return $this->belongsTo(ChartOfAccount::class);
+    }
+
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
     }
     
     protected static function booted()

@@ -67,4 +67,9 @@ class ResponsibilityCenter extends Model
     {
         return $this->hasMany(FundAccountItem::class);
     }
+
+    public function appropriationAdjustments() 
+    {
+        return $this->hasMany(AppropriationAdjustment::class);
+    }
 }

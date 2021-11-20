@@ -6,6 +6,7 @@ use App\Http\Requests\AppropriationAdjustmentRequest;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\ChartOfAccount;
+use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
 
 class AppropriationAdjustmentController extends Controller
@@ -27,13 +28,15 @@ class AppropriationAdjustmentController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(AppropriationAdjustment $appropriationAdjustment)
     {
         $appropriationSources = AppropriationSource::all('id', 'title');
 
         $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
 
-        return view('appropriationAdjustment.create', compact('appropriationSources', 'chartOfAccounts'));
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
+
+        return view('appropriationAdjustment.create', compact('appropriationSources', 'chartOfAccounts', 'responsibilityCenters', 'appropriationAdjustment'));
     }
 
     /**
@@ -45,6 +48,7 @@ class AppropriationAdjustmentController extends Controller
     public function store(AppropriationAdjustmentRequest $request)
     {
         $appropriationAdjustment = new AppropriationAdjustment($request->validated());
+        $appropriationAdjustment->year = 2021; //todo
         $appropriationAdjustment->save();
 
         return redirect()->route('appropriationAdjustments.index');
@@ -73,7 +77,9 @@ class AppropriationAdjustmentController extends Controller
 
         $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
 
-        return view('appropriationAdjustment.edit', compact('appropriationAdjustment', 'appropriationSources', 'chartOfAccounts'));
+        $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
+
+        return view('appropriationAdjustment.edit', compact('appropriationAdjustment', 'appropriationSources', 'chartOfAccounts', 'responsibilityCenters'));
     }
 
     /**
@@ -137,6 +143,27 @@ class AppropriationAdjustmentController extends Controller
         return response()->json([
             'results' => $chartOfAccounts->items(),
             'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
+
+    public function getResponsibilityCenters(Request $request)
+    {
+        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(title IS NULL, '',
+                CONCAT(' (', title , ')')))
+                as text");
+        if ($request->search) {
+            $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsibilityCenters = $responsibilityCenters->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCenters->items(),
+            'hasMorePages' => $responsibilityCenters->hasMorePages()
         ]);
     }
 }
