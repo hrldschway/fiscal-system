@@ -351,6 +351,7 @@ Route::middleware('auth')->group(function () {
         Route::get('appropriation-adjustments/create', [AppropriationAdjustmentController::class, 'create'])->name('create');
         Route::get('appropriation-adjustments/appropriation-sources', [AppropriationAdjustmentController::class, 'getAppropriationSources'])->name('appropriationSources');
         Route::get('appropriation-adjustments/chart-of-accounts', [AppropriationAdjustmentController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('appropriation-adjustments/responsibility-centers', [AppropriationAdjustmentController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
         Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
 
