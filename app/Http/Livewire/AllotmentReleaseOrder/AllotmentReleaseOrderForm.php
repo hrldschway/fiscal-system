@@ -191,7 +191,7 @@ class AllotmentReleaseOrderForm extends Component
     public function save()
     {
         $this->validate();
-        $this->allotmentReleaseOrder->year = 2021;
+        $this->allotmentReleaseOrder->year = 2021; //todo
         $this->allotmentReleaseOrder->save();
 
         $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
