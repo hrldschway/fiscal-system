@@ -25,9 +25,9 @@ class AllotmentClassController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(AllotmentClass $allotmentClass)
     {
-        return view('allotmentClass.create');
+        return view('allotmentClass.create', compact('allotmentClass'));
     }
 
     /**
