@@ -88,6 +88,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Allotment Class'
                     ],
+                    'revision' => [
+                        'icon' => '',
+                        'route_name' => 'revisions.index',
+                        'params' => [],
+                        'title' => 'Revision'
+                    ],
                 ],
             ],
 
