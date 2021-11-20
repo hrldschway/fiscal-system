@@ -2,7 +2,7 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Code</label>
-    <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" value="{{ old('code', $allotmentClass->code ?? null) }}" @if ($allotmentClass) readonly @endif required autofocus>
+    <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" value="{{ old('code', $allotmentClass->code ?? null) }}" @if ($allotmentClass->code != null) readonly @endif required autofocus>
     @error('code')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
