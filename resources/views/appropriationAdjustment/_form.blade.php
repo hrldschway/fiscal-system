@@ -75,13 +75,6 @@
     @enderror
 </div>
 
-<label class="text-small text-gray-700">Year</label>
-<input id="year" type="text" class="input w-full border mt-1 @error('year') is-invalid @enderror" name="year" placeholder="Enter year" value="{{ old('year', $appropriationAdjustment->year ?? null) }}" required autofocus>
-@error('year')
-    <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-@enderror
-</div>
-
 <!-- END: Form Layout -->
 
 @push('scripts')
