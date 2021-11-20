@@ -31,6 +31,24 @@
 
                             <tr class="w-full flex items-start justify-between">
                                 <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Allotment Class:
+                                </td>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                </td>
+                            </tr>
+
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Revision:
+                                </td>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}
+                                </td>
+                            </tr>
+
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
                                     Code:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
