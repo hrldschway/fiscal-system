@@ -48,6 +48,7 @@ class AppropriationAdjustmentController extends Controller
     public function store(AppropriationAdjustmentRequest $request)
     {
         $appropriationAdjustment = new AppropriationAdjustment($request->validated());
+        $appropriationAdjustment->year = 2021; //todo
         $appropriationAdjustment->save();
 
         return redirect()->route('appropriationAdjustments.index');
