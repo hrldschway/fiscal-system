@@ -14,7 +14,7 @@ class AllotmentClassRequest extends FormRequest
     public function rules()
     {
         return [
-            'code' => ['bail', 'required', 'unique:allotment_classes' . ($this->method('put') ? ',code,' . $this->code : null)],
+            'code' => ['bail', 'required'],
             'acronym' => ['bail', 'required'],
             'class' => ['bail', 'required']
         ];
