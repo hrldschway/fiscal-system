@@ -82,6 +82,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Fund Account'
                     ],
+                    'allotment-class' => [
+                        'icon' => '',
+                        'route_name' => 'allotmentClasses.index',
+                        'params' => [],
+                        'title' => 'Allotment Class'
+                    ],
                 ],
             ],
 

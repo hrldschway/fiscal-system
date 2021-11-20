@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
 use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AllotmentClassController;
 use App\Http\Controllers\AllotmentReleaseOrderController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
@@ -387,5 +388,18 @@ Route::middleware('auth')->group(function () {
         Route::put('augmentations/{augmentation}', [AugmentationController::class, 'update'])->name('update');
 
         Route::delete('augmentations/{augmentation}', [AugmentationController::class, 'destroy'])->name('destroy');
+    });
+    
+    Route::name('allotmentClasses.')->group(function () {
+        Route::get('allotment-classes', [AllotmentClassController::class, 'index'])->name('index');
+        Route::get('allotment-classes/create', [AllotmentClassController::class, 'create'])->name('create');
+        Route::get('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'show'])->name('show');
+        Route::get('allotment-classes/{allotmentClass}/edit', [AllotmentClassController::class, 'edit'])->name('edit');
+
+        Route::post('allotment-classes', [AllotmentClassController::class, 'store'])->name('store');
+
+        Route::put('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'update'])->name('update');
+
+        Route::delete('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'destroy'])->name('destroy');
     });
 });
