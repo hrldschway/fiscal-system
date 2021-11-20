@@ -9,7 +9,10 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Code</label>
-    <input type="text" id="code" value="{{ old('code', $functionProgramProject->code ?? null) }}" name="code" class="input w-full border mt-1" placeholder="Enter Function Program Project code">
+    {{-- <input type="text" id="code" value="{{ old('code', $functionProgramProject->code ?? null) }}" name="code" class="input w-full border mt-1" placeholder="Enter Function Program Project code"> --}}
+    
+    <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" value="{{ old('code', $functionProgramProject->code ?? null) }}" @if ($functionProgramProject->code != null) readonly @endif required autofocus>
+
     @error('code')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror

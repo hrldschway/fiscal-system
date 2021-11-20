@@ -14,7 +14,7 @@
 <div class="row">
     <div class="col-md-8">
         <div class="card">
-            <form action="{{ route('appropriationAdjustments.update',  $functionProgramProject->id) }}"  method="POST">
+            <form action="{{ route('functionProgramProjects.update',  $functionProgramProject->id) }}"  method="POST">
                 <div class="card-body">
                     <div class="intro-y flex items-center mt-8">
                         <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Edit Function Program Project Details</h2>

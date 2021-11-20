@@ -24,7 +24,10 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Code</label>
-    <input type="text" id="code" name="code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" class="input w-full border mt-1" placeholder="Input text" required>
+    {{-- <input type="text" id="code" name="code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" class="input w-full border mt-1" placeholder="Input text" required> --}}
+
+    <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" @if ($responsibilityCenter->code != null) readonly @endif required autofocus>
+
     @error('code')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
     @enderror

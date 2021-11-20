@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\FunctionProgramProjectRequest;
 use App\Models\FunctionProgramProject;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class FunctionProgramProjectController extends Controller
 {
@@ -26,9 +27,9 @@ class FunctionProgramProjectController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(FunctionProgramProject $functionProgramProject)
     {
-        return view('functionProgramProject.create');
+        return view('functionProgramProject.create', compact('functionProgramProject'));
     }
 
     /**
@@ -39,6 +40,8 @@ class FunctionProgramProjectController extends Controller
      */
     public function store(FunctionProgramProjectRequest $request)
     {
+        $this->validateCode($request);
+
         $functionProgramProject = new FunctionProgramProject ($request->validated());
         $functionProgramProject->save();
 
@@ -76,6 +79,8 @@ class FunctionProgramProjectController extends Controller
      */
     public function update(FunctionProgramProjectRequest $request, FunctionProgramProject $functionProgramProject)
     {
+        $this->validateCode($request);
+        
         $functionProgramProject->fill($request->validated())->save();
 
         return redirect()->route('functionProgramProjects.index');
@@ -92,5 +97,14 @@ class FunctionProgramProjectController extends Controller
         $functionProgramProject->delete();
 
         return redirect()->route('functionProgramProjects.index');
+    }
+
+    public function validateCode($request)
+    {
+        Validator::make($request->all(), [
+            'code' => ['bail', 'required', $request->_method == 'PUT' 
+                        ? 'unique:function_program_projects,code,' . $request->functionProgramProject->id
+                        : 'unique:function_program_projects,code'],
+        ])->validate();
     }
 }
