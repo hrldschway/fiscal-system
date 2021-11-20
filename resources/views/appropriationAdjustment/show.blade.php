@@ -49,6 +49,15 @@
 
                             <tr class="w-full flex items-start justify-between">
                                 <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Resposibility Center:
+                                </td>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $appropriationAdjustment->responsibilityCenter->code }}  ({{ $appropriationAdjustment->responsibilityCenter->title }})
+                                </td>
+                            </tr>
+
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
                                     Chart of Account:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
@@ -71,6 +80,15 @@
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
                                     @money($appropriationAdjustment->amount ?? 0, 'PHP')
+                                </td>
+                            </tr>
+
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Year:
+                                </td>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    {{ $appropriationAdjustment->year }}
                                 </td>
                             </tr>
 
