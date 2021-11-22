@@ -35,6 +35,8 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
+                                <th class="text-left whitespace-no-wrap">ALLOTMENT CLASS</th>
+                                <th class="text-left whitespace-no-wrap">REVISION</th>
                                 <th class="text-left whitespace-no-wrap">CODE</th>
                                 <th class="text-left whitespace-no-wrap">ACCOUNT TITLE</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
@@ -44,6 +46,16 @@
                             <tbody>
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                 <tr class="intro-x">
+                                    <td class="text-left">
+                                        @if ($chartOfAccount->allotmentClass)
+                                            {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                        @endif
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($chartOfAccount->revision)
+                                            {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}     
+                                        @endif
+                                    </td>
                                     <td class="text-left">{{ $chartOfAccount->code }}</td>
                                     <td class="text-left">{{ $chartOfAccount->name }}</td>
                                     <td class="text-right">
