@@ -50,4 +50,9 @@ class Augmentation extends Model
     {
         return $this->belongsTo(ChartOfAccount::class);
     }
+    
+    public function appropriationAdjustmentTransactions()
+    {
+        return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
 }
