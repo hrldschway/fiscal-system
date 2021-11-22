@@ -76,9 +76,11 @@ Route::middleware('auth')->group(function () {
         Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('index');
         Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('create');
         Route::get('responsibility-centers/responsibility-center-types', [ResponsibilityCenterController::class, 'getResponsibilityCenterTypes'])->name('responsibilityCenterTypes');
+        Route::get('responsibility-centers/importForm', [ResponsibilityCenterController::class, 'importForm'])->name('importForm');
         Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('show');
         Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('edit');
 
+        Route::post('responsibility-centers/import', [ResponsibilityCenterController::class, 'import'])->name('import');
         Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('store');
 
         Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('update');
