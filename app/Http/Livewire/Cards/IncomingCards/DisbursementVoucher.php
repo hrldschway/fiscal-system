@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Cards\IncomingCards;
 
+use App\Enums\Department;
 use App\Models\Board;
 use App\Models\Card;
 use Livewire\Component;
@@ -9,6 +10,7 @@ use Livewire\Component;
 class DisbursementVoucher extends Component
 {
     public $boardId, $voucher;
+    public $inputs = [];
 
     protected $rules = [
         'voucher.*' => ['required', 'alpha_dash'],
@@ -30,22 +32,35 @@ class DisbursementVoucher extends Component
 
     public function acceptCard($cardId)
     {
-        $this->validate();
+        $board = $this->getBoard();
 
-        if (!empty($this->validate())) {
-            $card = Card::find($cardId);
-            $card->disbursement_voucher_number = $this->voucher[$cardId];
-            $card->save();
-            
-            $board = $this->getBoard();
+        $card = Card::find($cardId);
 
-            return redirect()->route('boards.board', $board->id);
+        if ($board->department == Department::ACCOUNTING) {
+            if (!empty($this->validate())) {
+                $validated = $this->validate();
+
+                $card->disbursement_voucher_number = $validated['voucher'][$cardId];
+                $card->accounting_received_date = today();
+            }
+        } elseif ($board->department == Department::TREASURY) {
+            $card->treasury_received_date = today();
         }
+        
+        $card->save();
+
+        return redirect()->route('boards.board', $board->id);
     }
 
     public function getBoard()
     {
         return Board::find($this->boardId);
+    }
+
+    public function hydrate()
+    {
+        $this->resetErrorBag();
+        $this->resetValidation();
     }
 
     public function mount($boardId)
@@ -58,11 +73,15 @@ class DisbursementVoucher extends Component
         $board = $this->getBoard();
 
         $incomingCards = Card::where('state', '!=', 'Canceled')->where('state', '!=', 'Approved')
-            ->where('disbursement_voucher_number', null)
             ->whereHas('boards', function ($query) use ($board) {
                 $query->where('id', $board->id);
+            })->when($board->department == Department::ACCOUNTING, function ($query) {
+                $query->where('disbursement_voucher_number', null)
+                    ->where('accounting_received_date', null);
+            })->when($board->department == Department::TREASURY, function ($query) {
+                $query->where('treasury_received_date', null);
             })->get();
         
-        return view('livewire.cards.incoming-cards.disbursement-voucher', compact('incomingCards'));
+        return view('livewire.cards.incoming-cards.disbursement-voucher', compact('board', 'incomingCards'));
     }
 }
