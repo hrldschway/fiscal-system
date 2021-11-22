@@ -29,9 +29,9 @@ class ChartOfAccountController extends Controller
      */
     public function create(ChartOfAccount $chartOfAccount)
     {
-        $allotmentClasses = AllotmentClass::find('id', 'code', 'acronym', 'class');
+        $allotmentClasses = AllotmentClass::all('id', 'code', 'acronym', 'class');
 
-        $revisions = Revision::find('id', 'title', 'year');
+        $revisions = Revision::all('id', 'title', 'year');
 
         $parentChartOfAccounts = ChartOfAccount::orderBy('code')->get();
 
@@ -76,9 +76,9 @@ class ChartOfAccountController extends Controller
      */
     public function edit(ChartOfAccount $chartOfAccount)
     {
-        $allotmentClasses = AllotmentClass::find('id', 'code', 'acronym', 'class');
+        $allotmentClasses = AllotmentClass::all('id', 'code', 'acronym', 'class');
 
-        $revisions = Revision::find('id', 'title', 'year');
+        $revisions = Revision::all('id', 'title', 'year');
 
         $parentChartOfAccounts = ChartOfAccount::orderBy('code')
             ->where('id', '!=', $chartOfAccount->id)

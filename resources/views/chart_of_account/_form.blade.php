@@ -7,10 +7,10 @@
                 value="{{ old('allotment_class_id', $chartOfAccount->allotment_class_id ?? null) }}">
                 @if ($chartOfAccount->allotment_class_id)
                     @foreach ($allotmentClasses as $allotmentClass)
-                    <option value="{{ $allotmentClass->id }}"
-                        {{ isset($chartOfAccount) && $chartOfAccount->allotment_class_id == $allotmentClass->id ? 'selected' : null }}>
-                        {{ $allotmentClass->code }} - {{ $allotmentClass->class }}
-                    </option>
+                        <option value="{{ $allotmentClass->id }}"
+                            {{ isset($chartOfAccount) && $chartOfAccount->allotment_class_id == $allotmentClass->id ? 'selected' : null }}>
+                            {{ $allotmentClass->code }} - {{ $allotmentClass->class }}
+                        </option>
                     @endforeach
                 @endif
             </select>
