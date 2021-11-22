@@ -99,7 +99,7 @@
 <script>
     function renderParentChartOfAccountsSelect() {
         $('#parent_id').select2({
-            placeholder: 'Select a appropriation source.',
+            placeholder: 'Select a parent chart of account.',
             width: "100%",
             allowClear: true,
             ajax: {
@@ -128,7 +128,7 @@
 <script>
     function renderAllotmentClassesSelect() {
         $('#allotment_class_id').select2({
-            placeholder: 'Select a responsibility center.',
+            placeholder: 'Select an allotment class.',
             width: "100%",
             allowClear: true,
             ajax: {
