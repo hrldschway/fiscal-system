@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AugmentationRequest;
+use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\ChartOfAccount;
 use App\Models\FunctionProgramProject;
@@ -102,6 +103,21 @@ class AugmentationController extends Controller
         $augmentation->delete();
 
         return redirect()->route('augmentations.index')->withStatus('Augmentation was deleted!');
+    }
+
+    public function getAppropriationSources(Request $request)
+    {
+        $appropriationSources = AppropriationSource::query();
+        $appropriationSources->select('id', 'title as text');
+        if($request->search) {
+            $appropriationSources->where('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $appropriationSources = $appropriationSources->simplePaginate(5);
+
+        return response()->json([
+            'results' => $appropriationSources->items(),
+            'hasMorePages' => $appropriationSources->hasMorePages()
+        ]);
     }
 
     public function getResponsibilityCenters(Request $request)
