@@ -10,12 +10,14 @@ class Augmentation extends Model
     use HasFactory;
 
     protected $fillable = [
-        'responsibility_center_id',
-        'function_program_project_id',
-        'chart_of_account_id',
-        'particulars',
+        'source_responsibility_center_id',
+        'source_chart_of_account_id',
+        'destination_responsibility_center_id',
+        'destination_chart_of_account_id',
+        'appropriation_source_id',
+        'amount',
         'date_entry',
-        'reference_number'
+        'reference_number',
     ];
 
     public function scopeSearchAugmentations($query, $searchQuery = '')
@@ -36,18 +38,23 @@ class Augmentation extends Model
         });
     }
 
-    public function responsibilityCenter()
+    public function sourceResponsibilityCenter()
     {
-        return $this->belongsTo(ResponsibilityCenter::class);
+        return $this->belongsTo(ResponsibilityCenter::class, 'source_responsibility_center_id');
     }
 
-    public function functionProgramProject()
+    public function sourceChartOfAccount()
     {
-        return $this->belongsTo(FunctionProgramProject::class);
+        return $this->belongsTo(ChartOfAccount::class, 'source_chart_of_account_id');
     }
 
-    public function chartOfAccount()
+    public function destinationResponsibilityCenter()
     {
-        return $this->belongsTo(ChartOfAccount::class);
+        return $this->belongsTo(ResponsibilityCenter::class, 'destination_responsibility_center_id');
+    }
+
+    public function destinationChartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class, 'destination_chart_of_account_id');
     }
 }
