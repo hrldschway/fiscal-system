@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Http\Requests\AppropriationAdjustmentRequest;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
@@ -47,8 +48,23 @@ class AppropriationAdjustmentController extends Controller
      */
     public function store(AppropriationAdjustmentRequest $request)
     {
-        $appropriationAdjustment = new AppropriationAdjustment($request->validated());
-        $appropriationAdjustment->year = 2021; //todo
+        $appropriationAdjustment = AppropriationAdjustment::firstOrNew(
+            [
+                'appropriation_source_id' => $request->validated()['appropriation_source_id'],
+                'chart_of_account_id' => $request->validated()['chart_of_account_id'],
+                'responsibility_center_id' => $request->validated()['responsibility_center_id']
+            ],
+        );
+        
+        $appropriationAdjustment->date_of_entry = $appropriationAdjustment->date_of_entry ?? $request->validated()['date_of_entry'];
+        $appropriationAdjustment->year = $appropriationAdjustment->year ?? 2021; //todo
+
+        $amount = $appropriationAdjustment->appropriationAdjustmentTransactions()
+            ->where('state', AppropriateAdjustmentTransactionState::ADD)
+            ->sum('amount') + $request->validated()['amount'];
+            
+        $appropriationAdjustment->amount = $amount;
+
         $appropriationAdjustment->save();
 
         return redirect()->route('appropriationAdjustments.index');
