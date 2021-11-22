@@ -19,6 +19,15 @@
                     </div>
                 </div>
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                    <div class="flex justify-start items-center">
+                        <select wire:model.lazy="revision" name="revision" id="revision" class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach ($revisions as $revision)
+                                <option value="{{ $revision->id }}">{{ $revision->title }} - {{ $revision->year }}</option>
+                            @endforeach
+                        </select>
+                        <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2" style=" padding: 9px">Revision</button>
+                    </div>
                     <div>
                         <a href="{{ route('chartOfAccounts.importForm') }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -100,3 +109,11 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $('#revision').on('change', function (e) {
+        @this.set('revision', e.target.value);
+        });
+</script>
+@endpush
