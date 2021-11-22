@@ -34,7 +34,9 @@
                                     Allotment Class:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
-                                    {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                    @if ($chartOfAccount->allotmentClass)
+                                        {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}   
+                                    @endif
                                 </td>
                             </tr>
 
@@ -43,7 +45,9 @@
                                     Revision:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
-                                    {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}
+                                    @if ($chartOfAccount->revision)
+                                        {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}   
+                                    @endif
                                 </td>
                             </tr>
 
