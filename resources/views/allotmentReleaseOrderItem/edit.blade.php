@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Allotment Release Order Item</title>
+<title>This Release Amount</title>
 @endsection
 
 @section('breadcrumbs')
@@ -17,7 +17,7 @@
             <form action="{{ route('allotmentReleaseOrders.updateItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}"  method="POST">
                 <div class="card-body">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Allotment Release Order Item Details</h2>
+                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">This Release Amount Detail</h2>
                     </div>
                     <div class="grid grid-cols-12 gap-6 mt-5">
                         <div class="intro-y col-span-12 lg:col-span-6">
