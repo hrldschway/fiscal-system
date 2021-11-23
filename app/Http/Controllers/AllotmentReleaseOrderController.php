@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AroState;
 use App\Http\Requests\AllotmentReleaseOrderItemRequest;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -116,7 +117,9 @@ class AllotmentReleaseOrderController extends Controller
 
     public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
     {
-        $allotmentReleaseOrderItem->fill($request->validated())->save();
+        $allotmentReleaseOrderItem->fill($request->validated());
+        $allotmentReleaseOrderItem->state = AroState::FOR_APPROVAL;
+        $allotmentReleaseOrderItem->save();
 
         return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
     }
