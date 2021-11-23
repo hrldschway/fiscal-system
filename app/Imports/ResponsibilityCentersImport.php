@@ -31,7 +31,7 @@ class ResponsibilityCentersImport implements ToModel, WithValidation, WithHeadin
     public function rules(): array
     {
         return [
-            '*.id' => ['nullable', 'exists:chart_of_accounts,id'],
+            '*.id' => ['nullable', 'exists:responsibility_centers,id'],
             '*.responsibility_center_type_id' => ['nullable'],
             '*.code' => ['required'],
             '*.title' => ['required'],
