@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Cards;
 
+use App\Enums\AroState;
 use App\Enums\CardState;
 use App\Models\Board;
 use App\Models\Card;
@@ -84,7 +85,8 @@ class Create extends Component
         $aroPresentRelease = $chartOfAccount->allotmentReleaseOrderItems()
             ->whereHas('allotmentReleaseOrder', function ($query) {
                 $query->where('responsibility_center_id', $this->responsibilityCenterId);
-            })->sum('present_release');
+            })->where('state', AroState::APPROVED)
+            ->sum('present_release');
 
         $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
             ->where('responsibility_center_id', $this->responsibilityCenterId)
