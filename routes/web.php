@@ -76,9 +76,11 @@ Route::middleware('auth')->group(function () {
         Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('index');
         Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('create');
         Route::get('responsibility-centers/responsibility-center-types', [ResponsibilityCenterController::class, 'getResponsibilityCenterTypes'])->name('responsibilityCenterTypes');
+        Route::get('responsibility-centers/importForm', [ResponsibilityCenterController::class, 'importForm'])->name('importForm');
         Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('show');
         Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('edit');
 
+        Route::post('responsibility-centers/import', [ResponsibilityCenterController::class, 'import'])->name('import');
         Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('store');
 
         Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('update');
@@ -154,12 +156,16 @@ Route::middleware('auth')->group(function () {
     Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
     Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
-    Route::get('function-program-projects', [FunctionProgramProjectController::class, 'index'])->name('functionProgramProjects.index');
-    Route::get('function-program-projects/create', [FunctionProgramProjectController::class, 'create'])->name('functionProgramProjects.create');
-    Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('functionProgramProjects.edit');
-    Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('functionProgramProjects.store');
-    Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
-    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->middleware('can:forceDelete,functionProgramProject')->name('functionProgramProjects.destroy');
+    Route::name('functionProgramProjects.')->group(function () {
+        Route::get('function-program-projects', [FunctionProgramProjectController::class, 'index'])->name('index');
+        Route::get('function-program-projects/create', [FunctionProgramProjectController::class, 'create'])->name('create');
+        Route::get('function-program-projects/importForm', [FunctionProgramProjectController::class, 'importForm'])->name('importForm');
+        Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('edit');
+        Route::post('function-program-projects/import', [FunctionProgramProjectController::class, 'import'])->name('import');
+        Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('store');
+        Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('update');
+        Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->middleware('can:forceDelete,functionProgramProject')->name('destroy');
+    });
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');

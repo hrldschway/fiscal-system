@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\FunctionProgramProjectRequest;
+use App\Imports\FunctionProgramProjectsImport;
 use App\Models\FunctionProgramProject;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -106,5 +107,23 @@ class FunctionProgramProjectController extends Controller
                         ? 'unique:function_program_projects,code,' . $request->functionProgramProject->id
                         : 'unique:function_program_projects,code'],
         ])->validate();
+    }
+
+    public function importForm()
+    {
+        return view('functionProgramProject.import');
+    }
+
+    public function import(Request $request) 
+    {
+        Validator::make(
+            $request->all(),
+            ['file' => ['bail', 'required', 'mimes:xls,xlsx']],
+            ['file.mimes' => 'Please upload an excel file.']
+        )->validate();
+
+        (new FunctionProgramProjectsImport)->import($request->file('file'));
+
+        return redirect()->route('functionProgramProjects.index')->withStatus('FPP was imported!');
     }
 }

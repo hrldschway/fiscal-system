@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\ResponsibilityCenterType;
 use App\Http\Requests\ResponsibilityCenterRequest;
+use App\Imports\ResponsibilityCentersImport;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType as ModelsResponsibilityCenterType;
 use Illuminate\Http\Request;
@@ -109,5 +110,23 @@ class ResponsibilityCenterController extends Controller
                         ? 'unique:responsibility_centers,code,' . $request->responsibilityCenter->id
                         : 'unique:responsibility_centers,code'],
         ])->validate();
+    }
+
+    public function importForm()
+    {
+        return view('responsibilityCenter.import');
+    }
+
+    public function import(Request $request) 
+    {
+        Validator::make(
+            $request->all(),
+            ['file' => ['bail', 'required', 'mimes:xls,xlsx']],
+            ['file.mimes' => 'Please upload an excel file.']
+        )->validate();
+
+        (new ResponsibilityCentersImport)->import($request->file('file'));
+
+        return redirect()->route('responsibilityCenters.index')->withStatus('Responsibility Center was imported!');
     }
 }
