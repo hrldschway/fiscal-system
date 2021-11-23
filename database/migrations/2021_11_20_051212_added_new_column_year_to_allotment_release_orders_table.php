@@ -14,7 +14,7 @@ class AddedNewColumnYearToAllotmentReleaseOrdersTable extends Migration
     public function up()
     {
         Schema::table('allotment_release_orders', function (Blueprint $table) {
-            $table->year('year')->nullable()->after('aro_number');
+            $table->year('year')->nullable()->after('date_of_issue');
         });
     }
 
