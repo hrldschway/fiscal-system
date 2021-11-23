@@ -29,6 +29,8 @@ class AugmentationForm extends Component
 
     public $allowedAmount = 0;
 
+    public $isInvalid = false;
+
     protected function rules()
     {
         return [
@@ -50,29 +52,11 @@ class AugmentationForm extends Component
 
     public function updatedAugmentationSourceResponsibilityCenterId()
     {
-        if (
-            $this->augmentation->source_responsibility_center_id
-            === $this->augmentation->destination_responsibility_center_id
-        ) {
-            $this->augmentation->destination_responsibility_center_id = null;
-            $this->dispatchBrowserEvent('reset-destination-responsibility-center',
-                ['sourceResponsibilityCenterId' => $this->augmentation->source_responsibility_center_id]
-            );
-        }
         $this->calculateAllowedAmount();
     }
 
     public function updatedAugmentationSourceChartOfAccountId()
     {
-        if (
-            $this->augmentation->source_chart_of_account_id
-            === $this->augmentation->destination_chart_of_account_id
-        ) {
-            $this->augmentation->destination_chart_of_account_id = null;
-            $this->dispatchBrowserEvent('reset-destination-chart-of-account',
-                ['sourceChartOfAccountId' => $this->augmentation->source_chart_of_account_id]
-            );
-        }
         $this->calculateAllowedAmount();
     }
 
@@ -99,18 +83,27 @@ class AugmentationForm extends Component
 
     public function save()
     {
+        $isResponsibilityCenterNotEmpty = ($this->augmentation->source_responsibility_center_id && $this->augmentation->destination_responsibility_center_id);
+        $isChartOfAccountNotEmpty = ($this->augmentation->source_chart_of_account_id && $this->augmentation->destination_chart_of_account_id);
+        $isResponsibilityCenterEqual = ($this->augmentation->source_responsibility_center_id === $this->augmentation->destination_responsibility_center_id);
+        $isChartOfAccountEqual = ($this->augmentation->source_chart_of_account_id === $this->augmentation->destination_chart_of_account_id);
+
         $this->validate();
 
-        $message = 'The message was created.';
-        if($this->augmentation->id) {
-            $message = 'The augmentation was updated.';
+        if (($isResponsibilityCenterNotEmpty && $isResponsibilityCenterEqual) && ($isChartOfAccountNotEmpty && $isChartOfAccountEqual)) {
+            $this->isInvalid = true;
+        } else {
+            $message = 'The message was created.';
+            if ($this->augmentation->id) {
+                $message = 'The augmentation was updated.';
+            }
+
+            $this->augmentation->save();
+
+            session()->flash('status', $message);
+
+            return redirect()->route('augmentations.index');
         }
-
-        $this->augmentation->save();
-
-        session()->flash('status', $message);
-
-        return redirect()->route('augmentations.index');
     }
 
     public function mount($augmentationId = null)
