@@ -98,5 +98,8 @@
             </div>
         </div>
     </div>
+    <div class="col-span-12 intro-y box mt-3">
+        @livewire('appropriation-adjustment.transactions', ['appropriationAdjustmentId' => $appropriationAdjustment->id])
+    </div>
 </div>
 @endsection
