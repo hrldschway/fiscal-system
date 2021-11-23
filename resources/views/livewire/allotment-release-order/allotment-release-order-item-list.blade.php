@@ -77,7 +77,6 @@
                                 <td class="text-right">
                                     @if (
                                         $allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL || 
-                                        $allotmentReleaseOrderItem->state == App\Enums\AroState::APPROVED ||
                                         $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED
                                         )
                                         <div class="flex items-center">
