@@ -8,9 +8,11 @@
                     </a>
                     <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
-                            <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
+                                placeholder="Search...">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round"
                                 class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -19,62 +21,92 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- BEGIN: Weekly Top Products -->
             <div class="col-span-12 mt-6">
                 <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">RESPONSIBILITY CENTER</th>
-                                <th class="text-left whitespace-no-wrap">FPP</th>
-                                <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
-                                <th class="text-left whitespace-no-wrap">PARTICULARS</th>
-                                <th class="text-left whitespace-no-wrap">DATE ENTRY</th>
-                                <th class="text-left whitespace-no-wrap">REFERENCE NUMBER</th>
-                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                                <th class="text-left whitespace">SOURCE RESPONSIBILITY CENTER</th>
+                                <th class="text-left whitespace">SOURCE CHART OF ACCOUNT</th>
+                                <th class="text-left whitespace">DESTINATION RESPONSIBILITY CENTER</th>
+                                <th class="text-left whitespace">DESTINATION CHART OF ACCOUNT</th>
+                                <th class="text-left whitespace">DATE ENTRY</th>
+                                <th class="text-left whitespace">REFERENCE NUMBER</th>
+                                <th class="text-right whitespace">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($augmentations as $augmentation)
-                            <tr class="intro-x h-auto">
-                                <td class="text-left">{{ $augmentation->responsibilityCenter->code }} - {{ ucwords($augmentation->responsibilityCenter->title) }}</td>
-                                <td class="text-left">{{ $augmentation->functionProgramProject->code }} - {{ ucwords($augmentation->functionProgramProject->name) }}</td>
-                                <td class="text-left">{{ $augmentation->chartOfAccount->code }} - {{ ucwords($augmentation->chartOfAccount->name) }}</td>
-                                <td class="text-left">{{ $augmentation->particulars }}</td>
-                                <td class="text-left">{{ date('F j, Y', strtotime($augmentation->date_entry)) }}</td>
-                                <td class="text-left">{{ $augmentation->reference_number }}</td>
-                                <td class="text-right">
-                                    <div class="flex justify-end">
-                                        <a href="{{ route('augmentations.show', $augmentation->id) }}" class="mr-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                              </svg>
-                                        </a>
-                                        <a href="{{ route('augmentations.edit', $augmentation->id) }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                              </svg>
-                                        </a>
-                                        <form action="{{ route('augmentations.destroy', $augmentation->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="ml-2">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                  </svg>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                                @endforeach
+                                <tr class="intro-x h-auto">
+                                    <td class="text-left">
+                                        {{ $augmentation->sourceResponsibilityCenter->code }} -
+                                        {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ $augmentation->sourceChartOfAccount->code }} -
+                                        {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                        {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ $augmentation->destinationChartOfAccount->code }} -
+                                        {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ $augmentation->reference_number }}
+                                    </td>
+                                    <td class="text-right">
+                                        <div class="flex justify-end">
+                                            <a href="{{ route('augmentations.show', $augmentation->id) }}"
+                                                class="mr-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1"
+                                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                </svg>
+                                            </a>
+                                            <a href="{{ route('augmentations.edit', $augmentation->id) }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1"
+                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                            </a>
+                                            <form action="{{ route('augmentations.destroy', $augmentation->id) }}"
+                                                method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="ml-2">
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                        class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24"
+                                                        stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1"
+                                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                    </svg>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
-                    @if(method_exists($augmentations, 'links'))
-                    <div class="flex  flex-start">
-                        {{ $augmentations->links() }}
-                    </div>
+                    @if (method_exists($augmentations, 'links'))
+                        <div class="flex  flex-start">
+                            {{ $augmentations->links() }}
+                        </div>
                     @endif
                 </div>
             </div>
