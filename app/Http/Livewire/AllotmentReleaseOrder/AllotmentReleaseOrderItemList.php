@@ -19,6 +19,13 @@ class AllotmentReleaseOrderItemList extends Component
         $this->allotmentReleaseOrder = AllotmentReleaseOrder::find($allotmentReleaseOrderId);
     }
 
+    public function approved($allotmentReleaseOrderItemId) 
+    {
+        $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
+        $allotmentReleaseOrderItem->state = AroState::APPROVED;
+        $allotmentReleaseOrderItem->save();
+    }
+
     public function rejected($allotmentReleaseOrderItemId) 
     {
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
