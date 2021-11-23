@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AllotmentReleaseOrderItemRequest;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
@@ -113,8 +114,10 @@ class AllotmentReleaseOrderController extends Controller
         return view('allotmentReleaseOrderItem.edit', compact('allotmentReleaseOrder', 'allotmentReleaseOrderItem'));
     }
 
-    public function updateItem(AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
+    public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
     {
-        return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id)->withStatus('Allotment Release Order Item was updated!');
+        $allotmentReleaseOrderItem->fill($request->validated())->save();
+
+        return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
     }
 }
