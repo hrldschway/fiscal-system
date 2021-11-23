@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AroState;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +16,7 @@ class UpdateColumnToAllotmentReleaseOrderItemsTable extends Migration
     {
         Schema::table('allotment_release_order_items', function (Blueprint $table) {
             $table->dropColumn('is_approved');
-            $table->string('state')->after('balance_appropriation');
+            $table->string('state')->default(AroState::FOR_APPROVAL)->after('balance_appropriation');
         });
     }
 
