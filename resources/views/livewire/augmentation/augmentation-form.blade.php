@@ -8,6 +8,18 @@
                 <button type="submit" class="button w-24 bg-theme-1 text-white">Save</button>
             </div>
         </div>
+
+        <div class="grid grid-cols-12 gap-6 mt-5">
+            @if ($isInvalid)
+                <div class="intro-y box col-span-12 p-5 mt-5">
+                    <p class="mr-2 mt-2 text-theme-6 text-center text-center">
+                        The source and destination of responsibility center must be different <br />
+                        or the source and destination of chart of account must be different.
+                    </p>
+                </div>
+            @endif
+        </div>
+
         <div class="grid grid-cols-12 gap-6 mt-5">
             {{-- Source --}}
             <div class="intro-y col-span-12 md:col-span-6">
@@ -129,8 +141,8 @@
                         <label class="text-small text-gray-700">
                             Reference No.
                         </label>
-                        <input wire:model="augmentation.reference_number" id="reference_number" type="text" class="input w-full border mt-1 "
-                            name="reference_number">
+                        <input wire:model="augmentation.reference_number" id="reference_number" type="text"
+                            class="input w-full border mt-1 " name="reference_number">
                         @error('augmentation.reference_number')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
@@ -174,12 +186,10 @@
 
             $('#source_responsibility_center_id').on('change', function(e) {
                 @this.set('augmentation.source_responsibility_center_id', e.target.value);
-                renderDestinationResponsibilityCentersSelect(e.target.value);
             });
 
             $('#source_chart_of_account_id').on('change', function(e) {
                 @this.set('augmentation.source_chart_of_account_id', e.target.value);
-                renderDestinationChartOfAccountsSelect(e.target.value);
             });
 
             $('#destination_responsibility_center_id').on('change', function(e) {
@@ -193,18 +203,10 @@
             $('#appropriation_source_id').on('change', function(e) {
                 @this.set('augmentation.appropriation_source_id', e.target.value);
             });
-
-            window.addEventListener('reset-destination-responsibility-center', event => {
-                resetDestinationResponsibilityCenter(event.detail.sourceResponsibilityCenterId);
-            });
-
-            window.addEventListener('reset-destination-chart-of-account', event => {
-                resetDestinationChartOfAccount(event.detail.sourceChartOfAccountId);
-            });
         });
     </script>
     <script>
-        function renderSourceResponsibilityCentersSelect() {
+        function renderSourceResponsibilityCentersSelect(exception = null) {
             $('#source_responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
                 width: "100%",
@@ -214,6 +216,7 @@
                     data: function(params) {
                         var query = {
                             search: params.term,
+                            except: exception,
                             page: params.page || 1
                         }
 
@@ -231,7 +234,7 @@
             });
         }
 
-        function renderSourceChartOfAccountsSelect() {
+        function renderSourceChartOfAccountsSelect(exception = null) {
             $('#source_chart_of_account_id').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -241,6 +244,7 @@
                     data: function(params) {
                         var query = {
                             search: params.term,
+                            except: exception,
                             page: params.page || 1
                         }
 
@@ -323,62 +327,6 @@
                     url: "{{ route('augmentations.appropriationSources') }}",
                     data: function(params) {
                         var query = {
-                            search: params.term,
-                            page: params.page || 1
-                        }
-
-                        return query;
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data.results,
-                            pagination: {
-                                more: data.hasMorePages,
-                            },
-                        };
-                    }
-                },
-            });
-        }
-
-        function resetDestinationResponsibilityCenter(sourceResponsibilityCenterId) {
-            $('#destination_responsibility_center_id').html('').select2({
-                placeholder: 'Select a responsibility center.',
-                width: "100%",
-                allowClear: true,
-                ajax: {
-                    url: "{{ route('augmentations.responsibilityCenters') }}",
-                    data: function(params) {
-                        var query = {
-                            search: params.term,
-                            except: sourceResponsibilityCenterId,
-                            page: params.page || 1
-                        }
-
-                        return query;
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data.results,
-                            pagination: {
-                                more: data.hasMorePages,
-                            },
-                        };
-                    }
-                },
-            });
-        }
-
-        function resetDestinationChartOfAccount(sourceDestinationChartOfAccountId) {
-            $('#destination_chart_of_account_id').html('').select2({
-                placeholder: 'Select a chart of account.',
-                width: "100%",
-                allowClear: true,
-                ajax: {
-                    url: "{{ route('augmentations.chartOfAccounts') }}",
-                    data: function(params) {
-                        var query = {
-                            except: sourceDestinationChartOfAccountId,
                             search: params.term,
                             page: params.page || 1
                         }
