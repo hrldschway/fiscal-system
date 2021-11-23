@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AroState;
+use App\Http\Requests\AllotmentReleaseOrderItemRequest;
 use App\Models\AllotmentReleaseOrder;
+use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
 use App\Models\FunctionProgramProject;
 use App\Models\ResponsibilityCenter;
@@ -105,5 +108,19 @@ class AllotmentReleaseOrderController extends Controller
             'results' => $chartOfAccounts->items(),
             'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
+    }
+
+    public function editItem(AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
+    {
+        return view('allotmentReleaseOrderItem.edit', compact('allotmentReleaseOrder', 'allotmentReleaseOrderItem'));
+    }
+
+    public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
+    {
+        $allotmentReleaseOrderItem->fill($request->validated());
+        $allotmentReleaseOrderItem->state = AroState::FOR_APPROVAL;
+        $allotmentReleaseOrderItem->save();
+
+        return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
     }
 }

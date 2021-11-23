@@ -15,6 +15,7 @@ class RevisionRequest extends FormRequest
     {
         return [
             'title' => ['bail', 'required'],
+            'year' => ['bail', 'required', 'digits:4', 'integer'],
         ];
     }
 }
