@@ -133,6 +133,9 @@ class AugmentationController extends Controller
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+        if($request->except) {
+            $responsibilityCenters->where('id', '!=', $request->except);
+        }
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
         return response()->json([
@@ -174,6 +177,9 @@ class AugmentationController extends Controller
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        if($request->except) {
+            $chartOfAccounts->where('id', '!=', $request->except);
         }
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
