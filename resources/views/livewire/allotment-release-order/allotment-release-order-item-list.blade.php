@@ -11,31 +11,36 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Object of Expenditures
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Total Appropriation
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Reserved
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Net Program
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Prior Release
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 This Release
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Total Release
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-left whitespace">
                                 Balance Appropriation
                             </th>
-                            <th class="text-center"></th>
+                            <th class="text-left whitespace">
+                                State
+                            </th>
+                            <th class="text-right whitespace">
+                                Action
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -63,8 +68,33 @@
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->total_release }}
                                 </td>
-                                <td class="text-right">
+                                <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->balance_appropriation }}
+                                </td>
+                                <td class="text-left">
+                                    {{ $allotmentReleaseOrderItem->state }}
+                                </td>
+                                <td class="text-right">
+                                    @if (
+                                        $allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL || 
+                                        $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED
+                                        )
+                                        <div class="flex items-center">
+                                            <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 cursor-pointer mr-1" title="Approved" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                              </svg>
+                                            <svg wire:click="rejected({{ $allotmentReleaseOrderItem->id }})" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-600 cursor-pointer" title="Rejected" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                              </svg>
+                                        </div>
+                                    @endif
+                                    @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::REJECTED)
+                                        <a href="{{ route('allotmentReleaseOrders.editItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                              </svg>
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

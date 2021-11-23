@@ -39,7 +39,6 @@ class RevisionController extends Controller
     public function store(RevisionRequest $request)
     {
         $revision = new Revision($request->validated());
-        $revision->year = now()->year;
         $revision->save();
 
         return redirect()->route('revisions.index')->withStatus('Revision was created!');
