@@ -2,7 +2,10 @@
 
 namespace App\Http\Livewire\Augmentation;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AppropriationAdjustment;
+use App\Models\AppropriationAdjustmentTransaction;
+use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
@@ -10,7 +13,7 @@ use Livewire\Component;
 
 class AugmentationForm extends Component
 {
-    public $augmentationId;
+    public Augmentation $augmentation;
 
     public $sourceResponsibilityCenterId;
 
@@ -24,21 +27,20 @@ class AugmentationForm extends Component
 
     public $destinationChartOfAccountId;
 
+    public $allowedAmount = 0;
+
     protected function rules()
     {
         return [
-            'sourceResponsibilityCenterId' => ['required'],
-            'sourceFunctionProgramProjectId' => ['required'],
-            'sourceChartOfAccountId' => ['required'],
-            'destinationResponsibilityCenterId' => ['required'],
-            'destinationFunctionProgramProjectId' => ['required'],
-            'destinationChartOfAccountId' => ['required'],
+            'augmentation.source_responsibility_center_id' => ['required', 'exists:responsibility_centers,id'],
+            'augmentation.source_chart_of_account_id' => ['required', 'exists:chart_of_accounts,id'],
+            'augmentation.destination_responsibility_center_id' => ['required', 'exists:responsibility_centers,id'],
+            'augmentation.destination_chart_of_account_id' => ['required', 'exists:chart_of_accounts,id'],
+            'augmentation.appropriation_source_id' => ['required', 'exists:appropriation_sources,id'],
+            'augmentation.amount' => ['required', 'numeric', 'gt:0', 'lte:' . $this->allowedAmount],
+            'augmentation.date_entry' => ['required', 'date'],
+            'augmentation.reference_number' => ['required']
         ];
-    }
-
-    public function getAugmentation()
-    {
-        return Augmentation::firstOrNew(['id' => $this->augmentationId]);
     }
 
     public function updated($attribute)
@@ -46,15 +48,79 @@ class AugmentationForm extends Component
         $this->validateOnly($attribute);
     }
 
+    public function updatedAugmentationSourceResponsibilityCenterId()
+    {
+        if (
+            $this->augmentation->source_responsibility_center_id
+            === $this->augmentation->destination_responsibility_center_id
+        ) {
+            $this->augmentation->destination_responsibility_center_id = null;
+            $this->dispatchBrowserEvent('reset-destination-responsibility-center',
+                ['sourceResponsibilityCenterId' => $this->augmentation->source_responsibility_center_id]
+            );
+        }
+        $this->calculateAllowedAmount();
+    }
+
+    public function updatedAugmentationSourceChartOfAccountId()
+    {
+        if (
+            $this->augmentation->source_chart_of_account_id
+            === $this->augmentation->destination_chart_of_account_id
+        ) {
+            $this->augmentation->destination_chart_of_account_id = null;
+            $this->dispatchBrowserEvent('reset-destination-chart-of-account',
+                ['sourceChartOfAccountId' => $this->augmentation->source_chart_of_account_id]
+            );
+        }
+        $this->calculateAllowedAmount();
+    }
+
+    public function updatedAugmentationAppropriationSourceId()
+    {
+        $this->calculateAllowedAmount();
+    }
+
+    public function calculateAllowedAmount()
+    {
+        $appropriationAdjusment = AppropriationAdjustment::where('appropriation_source_id', $this->augmentation->appropriation_source_id)
+            ->where('chart_of_account_id', $this->augmentation->source_chart_of_account_id)
+            ->where('responsibility_center_id', $this->augmentation->source_responsibility_center_id)
+            ->first();
+
+        if ($appropriationAdjusment) {
+            $addedAmount = AppropriationAdjustmentTransaction::where('state', AppropriateAdjustmentTransactionState::ADD)
+                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)->sum('amount');
+            $subtractedAmount = AppropriationAdjustmentTransaction::where('state', AppropriateAdjustmentTransactionState::SUBTRACT)
+                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)->sum('amount');
+            $this->allowedAmount = $addedAmount - $subtractedAmount;
+        }
+    }
+
+    public function save()
+    {
+        $this->validate();
+
+        $message = 'The message was created.';
+        if($this->augmentation->id) {
+            $message = 'The augmentation was updated.';
+        }
+
+        $this->augmentation->save();
+
+        session()->flash('status', $message);
+
+        return redirect()->route('augmentations.index');
+    }
+
     public function mount($augmentationId = null)
     {
-        $this->augmentationId = $augmentationId;
+        $this->augmentation = Augmentation::firstOrNew(['id' => $augmentationId]);
+        $this->augmentation->date_entry = $this->augmentation->date_entry ? $this->augmentation->date_entry : date('Y-m-d');
     }
 
     public function render()
     {
-        $augmentation = $this->getAugmentation();
-
-        return view('livewire.augmentation.augmentation-form', compact('augmentation'));
+        return view('livewire.augmentation.augmentation-form');
     }
 }
