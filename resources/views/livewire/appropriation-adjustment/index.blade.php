@@ -28,6 +28,7 @@
                             <tr>
                                 <th class="text-left whitespace-no-wrap">APPROPRIATION SOURCE</th>
                                 <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
+                                <th class="text-left whitespace-no-wrap">RESPONSIBILITY CENTER</th>
                                 <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace-no-wrap">AMOUNT</th>
                                 <th class="text-right whitespace-no-wrap">ACTIONS</th>
@@ -38,7 +39,12 @@
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ $appropriationAdjustment->appropriationSource->title }}</td>
                                 <td class="text-left">{{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry )) }}</td>
-                                <td class="text-left">{{ $appropriationAdjustment->chartOfAccount->code }} | {{ $appropriationAdjustment->chartOfAccount->name }}</td>
+                                <td class="text-left">
+                                    {{ $appropriationAdjustment->responsibilityCenter->code }} | {{ $appropriationAdjustment->responsibilityCenter->title }}
+                                </td>
+                                <td class="text-left">
+                                    {{ $appropriationAdjustment->chartOfAccount->code }} | {{ $appropriationAdjustment->chartOfAccount->name }}
+                                </td>
                                 <td class="text-left">@money($appropriationAdjustment->amount ?? 0, 'PHP')</td>
                                 <td class="text-right">
                                     <div class="flex justify-end">

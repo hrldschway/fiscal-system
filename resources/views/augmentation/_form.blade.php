@@ -62,7 +62,7 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Particulars</label>
-    <input id="particulars" type="text" class="input w-full border mt-1 @error('particulars') is-invalid @enderror" name="particulars" value="{{ old('particulars', $augmentation->particulars ?? null) }}" required autofocus>
+    <input id="particulars" type="text" class="input w-full border mt-1 @error('particulars') is-invalid @enderror" name="particulars" placeholder="Enter particulars" value="{{ old('particulars', $augmentation->particulars ?? null) }}" required autofocus>
     @error('particulars')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
@@ -70,7 +70,7 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Date Entry</label>
-    <input id="date_entry" type="date" class="input w-full border mt-1 @error('date_entry') is-invalid @enderror" name="date_entry" value="{{ old('date_entry', $augmentation->date_entry ?? null) }}" required autofocus>
+    <input id="date_entry" type="date" class="input w-full border mt-1 @error('date_entry') is-invalid @enderror" name="date_entry" placeholder="Enter date entry" value="{{ old('date_entry', $augmentation->date_entry ?? null) }}" required autofocus>
     @error('date_entry')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
@@ -78,7 +78,7 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-700">Reference Number</label>
-    <input id="reference_number" type="text" class="input w-full border mt-1 @error('reference_number') is-invalid @enderror" name="reference_number" value="{{ old('reference_number', $augmentation->reference_number ?? null) }}" required autofocus>
+    <input id="reference_number" type="text" class="input w-full border mt-1 @error('reference_number') is-invalid @enderror" name="reference_number" placeholder="Enter reference number" value="{{ old('reference_number', $augmentation->reference_number ?? null) }}" required autofocus>
     @error('reference_number')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
