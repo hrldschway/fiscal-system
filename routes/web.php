@@ -390,6 +390,7 @@ Route::middleware('auth')->group(function () {
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
         Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/appropriation-sources', [AugmentationController::class, 'getAppropriationSources'])->name('appropriationSources');
         Route::get('augmentations/responsibility-centers', [AugmentationController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('augmentations/function-program-projects', [AugmentationController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('augmentations/chart-of-accounts', [AugmentationController::class, 'getChartOfAccounts'])->name('chartOfAccounts');

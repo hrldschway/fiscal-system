@@ -22,6 +22,11 @@ class AppropriationSource extends Model
         });
     }
 
+    public function augmentations()
+    {
+        return $this->hasMany(Augmentation::class);
+    }
+
     public function appropriationAdjustments() 
     {
         return $this->hasMany(AppropriationAdjustment::class);
