@@ -28,7 +28,7 @@ class EmployeesExport implements FromQuery, Responsable, WithHeadings, WithMappi
      */
     public function query()
     {
-        return Employee::latest();
+        return Employee::orderBy('id', 'asc');
     }
 
     /**
@@ -39,6 +39,7 @@ class EmployeesExport implements FromQuery, Responsable, WithHeadings, WithMappi
     public function headings(): array
     {
         return [
+            'ID',
             'Employee Number',
             'Name',
             'Contact Number',
@@ -56,6 +57,7 @@ class EmployeesExport implements FromQuery, Responsable, WithHeadings, WithMappi
     public function map($employee): array
     {
         return [
+            $employee->id,
             $employee->employee_number,
             $employee->name,
             $employee->contact_number,
