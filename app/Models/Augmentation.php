@@ -23,16 +23,12 @@ class Augmentation extends Model
     public function scopeSearchAugmentations($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
-            $query->where('particulars', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('date_entry', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('reference_number', 'LIKE', '%' . $searchQuery . '%');
-        })->orWhereHas('responsibilityCenter', function ($query) use ($searchQuery) {
+        })->orWhereHas('sourceResponsibilityCenter', function ($query) use ($searchQuery) {
             $query->where('code', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('title', 'LIKE', '%' . $searchQuery . '%');
-        })->orWhereHas('functionProgramProject', function ($query) use ($searchQuery) {
-            $query->where('code', 'LIKE', '%' . $searchQuery . '%');
-            $query->orWhere('name', 'LIKE', '%' . $searchQuery . '%');
-        })->orWhereHas('chartOfAccount', function ($query) use ($searchQuery) {
+        })->orWhereHas('sourceChartOfAccount', function ($query) use ($searchQuery) {
             $query->where('code', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('name', 'LIKE', '%' . $searchQuery . '%');
         });
