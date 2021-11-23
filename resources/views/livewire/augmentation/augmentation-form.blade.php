@@ -1,11 +1,11 @@
 <div>
-    <form action="{{ route('augmentations.store') }}" method="POST">
-        <div class="intro-y flex items-center mt-8">
-            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+    <form wire:submit.prevent="save" method="POST">
+        <div class="flex justify-between">
+            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-6">
                 Augmentation Create Form
             </h2>
             <div class="text-right mt-5 col-span-6 mx-5">
-                <button type="submit" class="button w-24 bg-theme-1 text-white">Create</button>
+                <button type="submit" class="button w-24 bg-theme-1 text-white">Save</button>
             </div>
         </div>
         <div class="grid grid-cols-12 gap-6 mt-5">
@@ -24,7 +24,7 @@
                             <select id="source_responsibility_center_id" name="source_responsibility_center_id"
                                 value="{{ old('source_responsibility_center_id', $sourceResponsibilityCenterId) }}"></select>
                         </div>
-                        @error('sourceResponsibilityCenterId')
+                        @error('augmentation.source_responsibility_center_id')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -39,7 +39,7 @@
                             <select id="source_chart_of_account_id" name="source_chart_of_account_id">
                             </select>
                         </div>
-                        @error('sourceChartOfAccountId')
+                        @error('augmentation.source_chart_of_account_id')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -65,7 +65,7 @@
                                 name="destination_responsibility_center_id">
                             </select>
                         </div>
-                        @error('destination_responsibility_center_id')
+                        @error('augmentation.destination_responsibility_center_id')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -80,7 +80,7 @@
                             <select id="destination_chart_of_account_id" name="destination_chart_of_account_id">
                             </select>
                         </div>
-                        @error('destination_chart_of_account_id')
+                        @error('augmentation.destination_chart_of_account_id')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -98,7 +98,7 @@
                         <label class="text-small text-gray-700">
                             Date Entry
                         </label>
-                        <input id="date_entry" type="date"
+                        <input wire:model="augmentation.date_entry" id="date_entry" type="date"
                             class="input w-full border mt-1 @error('date_entry') is-invalid @enderror" name="date_entry"
                             value="{{ old('date_entry', $augmentation->date_entry ?? date('Y-m-d')) }}" required
                             autofocus>
@@ -118,7 +118,7 @@
                                 value="{{ old('appropriation_source_id', $augmentation->appropriation_source_id ?? null) }}">
                             </select>
                         </div>
-                        @error('appropriation_source_id')
+                        @error('augmentation.appropriation_source_id')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -129,9 +129,9 @@
                         <label class="text-small text-gray-700">
                             Reference No.
                         </label>
-                        <input id="reference_number" type="text" class="input w-full border mt-1 "
+                        <input wire:model="augmentation.reference_number" id="reference_number" type="text" class="input w-full border mt-1 "
                             name="reference_number">
-                        @error('reference_number')
+                        @error('augmentation.reference_number')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -142,12 +142,20 @@
                         <label class="text-small text-gray-700">
                             Amount
                         </label>
-                        <input id="amount" type="text" class="input w-full border mt-1 " name="amount">
-                        @error('amount')
-                            <span class="mr-2 mt-2 text-theme-6">
-                                {{ $message }}
+                        <input wire:model="augmentation.amount" id="amount" type="text"
+                            class="input w-full border mt-1 " name="amount">
+                        <div class="grid grid-cols-12">
+                            <span class="col-span-12 text-theme-3 mt-1">
+                                Available Amount: ₱{{ number_format($allowedAmount, 2) }}
                             </span>
-                        @enderror
+                            <span class="col-span-12">
+                                @error('augmentation.amount')
+                                    <span class="mr-2 mt-2 text-theme-6">
+                                        {{ $message }}
+                                    </span>
+                                @enderror
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -159,27 +167,39 @@
     <script>
         $(document).ready(function() {
             renderSourceResponsibilityCentersSelect();
-            renderSourceFunctionProgramProjectsSelect();
             renderSourceChartOfAccountsSelect();
             renderDestinationResponsibilityCentersSelect();
-            renderDestinationFunctionProgramProjectsSelect();
             renderDestinationChartOfAccountsSelect();
             renderAppropriationSourceSelect();
 
             $('#source_responsibility_center_id').on('change', function(e) {
-                @this.set('sourceResponsibilityCenterId', e.target.value);
+                @this.set('augmentation.source_responsibility_center_id', e.target.value);
+                renderDestinationResponsibilityCentersSelect(e.target.value);
             });
 
             $('#source_chart_of_account_id').on('change', function(e) {
-                @this.set('sourceChartOfAccountId', e.target.value);
+                @this.set('augmentation.source_chart_of_account_id', e.target.value);
+                renderDestinationChartOfAccountsSelect(e.target.value);
             });
 
             $('#destination_responsibility_center_id').on('change', function(e) {
-                @this.set('destinationResponsibilityCenterId', e.target.value);
+                @this.set('augmentation.destination_responsibility_center_id', e.target.value);
             });
 
             $('#destination_chart_of_account_id').on('change', function(e) {
-                @this.set('destinationChartOfAccountId', e.target.value);
+                @this.set('augmentation.destination_chart_of_account_id', e.target.value);
+            });
+
+            $('#appropriation_source_id').on('change', function(e) {
+                @this.set('augmentation.appropriation_source_id', e.target.value);
+            });
+
+            window.addEventListener('reset-destination-responsibility-center', event => {
+                resetDestinationResponsibilityCenter(event.detail.sourceResponsibilityCenterId);
+            });
+
+            window.addEventListener('reset-destination-chart-of-account', event => {
+                resetDestinationChartOfAccount(event.detail.sourceChartOfAccountId);
             });
         });
     </script>
@@ -200,35 +220,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
-                        return {
-                            results: data.results,
-                            pagination: {
-                                more: data.hasMorePages,
-                            },
-                        };
-                    }
-                },
-            });
-        }
-
-        function renderSourceFunctionProgramProjectsSelect() {
-            $('#source_function_program_project_id').select2({
-                placeholder: 'Select a function program project.',
-                width: "100%",
-                allowClear: true,
-                ajax: {
-                    url: "{{ route('augmentations.functionProgramProjects') }}",
-                    data: function(params) {
-                        var query = {
-                            search: params.term,
-                            page: params.page || 1
-                        }
-
-                        return query;
-                    },
-                    processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -256,7 +247,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -268,7 +258,7 @@
             });
         }
 
-        function renderDestinationResponsibilityCentersSelect() {
+        function renderDestinationResponsibilityCentersSelect(sourceResponsibilityCenterId = null) {
             $('#destination_responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
                 width: "100%",
@@ -278,13 +268,13 @@
                     data: function(params) {
                         var query = {
                             search: params.term,
+                            except: sourceResponsibilityCenterId,
                             page: params.page || 1
                         }
 
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -296,35 +286,7 @@
             });
         }
 
-        function renderDestinationFunctionProgramProjectsSelect() {
-            $('#destination_function_program_project_id').select2({
-                placeholder: 'Select a function program project.',
-                width: "100%",
-                allowClear: true,
-                ajax: {
-                    url: "{{ route('augmentations.functionProgramProjects') }}",
-                    data: function(params) {
-                        var query = {
-                            search: params.term,
-                            page: params.page || 1
-                        }
-
-                        return query;
-                    },
-                    processResults: function(data) {
-                        console.log(data.results);
-                        return {
-                            results: data.results,
-                            pagination: {
-                                more: data.hasMorePages,
-                            },
-                        };
-                    }
-                },
-            });
-        }
-
-        function renderDestinationChartOfAccountsSelect() {
+        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null) {
             $('#destination_chart_of_account_id').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -333,6 +295,7 @@
                     url: "{{ route('augmentations.chartOfAccounts') }}",
                     data: function(params) {
                         var query = {
+                            except: sourceDestinationChartOfAccountId,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -340,7 +303,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -368,7 +330,62 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+
+        function resetDestinationResponsibilityCenter(sourceResponsibilityCenterId) {
+            $('#destination_responsibility_center_id').html('').select2({
+                placeholder: 'Select a responsibility center.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('augmentations.responsibilityCenters') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            except: sourceResponsibilityCenterId,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+
+        function resetDestinationChartOfAccount(sourceDestinationChartOfAccountId) {
+            $('#destination_chart_of_account_id').html('').select2({
+                placeholder: 'Select a chart of account.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('augmentations.chartOfAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            except: sourceDestinationChartOfAccountId,
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
                         return {
                             results: data.results,
                             pagination: {
