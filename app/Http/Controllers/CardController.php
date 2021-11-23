@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Enums\CardState;
 use App\Http\Requests\CardRequest;
-use App\Models\AccountCode;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\Comment;
@@ -35,28 +34,7 @@ class CardController extends Controller
 
     public function create(Board $board)
     {
-        $functionProgramProjects = FunctionProgramProject::all('id', 'name');
-
-        $accountCodes = AccountCode::all('id', 'code', 'account_group', 'major_account_group');
-
-        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
-
-        $accountGroups = $accountCodes->groupBy('account_group');
-
-        $cardStates = CardState::getValues();
-
-        // $employees = Employee::all('id', 'first_name', 'middle_name', 'last_name');
-
-        // $creditors = Creditor::all('id', 'name')->flatten(1);
-
-        $responsibilityCenters = ResponsibilityCenter::all('id', 'code');
-
-        // $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
-
-        // return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters', 'chartOfAccounts'));
-
-        
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'responsibilityCenters', 'chartOfAccounts'));
+        return view('card.create', compact('board'));
     }
 
     public function store(CardRequest $request, Board $board)
@@ -366,6 +344,8 @@ class CardController extends Controller
 
     public function getChartOfAccounts(Request $request)
     {
+        $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
+
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
             ->selectRaw("CONCAT(
@@ -377,6 +357,19 @@ class CardController extends Controller
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
         }
+
+        if ($responsibilityCenter) {
+            $chartOfAccountIds = collect();
+            
+            foreach ($responsibilityCenter->allotmentReleaseOrders as $allotmentReleasOrder) {
+                foreach ($allotmentReleasOrder->allotmentReleaseOrderItems as $allotmentReleasOrderItem) {
+                    $chartOfAccountIds->push($allotmentReleasOrderItem->chart_of_account_id);
+                }
+            }
+
+            $chartOfAccounts->whereIn('id', $chartOfAccountIds->unique());
+        }
+
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
         return response()->json([
