@@ -26,6 +26,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\RevisionController;
 use App\Http\Controllers\FunctionProgramProjectController;
 use App\Http\Controllers\FundAccountController;
 use App\Http\Controllers\FundAccountItemController;
@@ -226,6 +227,8 @@ Route::middleware('auth')->group(function () {
         Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
         Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
         Route::get('chart-of-accounts/parent-chart-of-accounts', [ChartOfAccountController::class, 'getParentChartOfAccounts'])->name('parentChartOfAccounts');
+        Route::get('chart-of-accounts/allotment-classes', [ChartOfAccountController::class, 'getAllotmentClasses'])->name('allotmentClasses');
+        Route::get('chart-of-accounts/revisions', [ChartOfAccountController::class, 'getRevisions'])->name('revisions');
         Route::get('chart-of-accounts/importForm', [ChartOfAccountController::class, 'importForm'])->name('importForm');
         Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
         Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
@@ -403,5 +406,18 @@ Route::middleware('auth')->group(function () {
         Route::put('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'update'])->name('update');
 
         Route::delete('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('revisions.')->group(function () {
+        Route::get('revisions', [RevisionController::class, 'index'])->name('index');
+        Route::get('revisions/create', [RevisionController::class, 'create'])->name('create');
+        Route::get('revisions/{revision}', [RevisionController::class, 'show'])->name('show');
+        Route::get('revisions/{revision}/edit', [RevisionController::class, 'edit'])->name('edit');
+
+        Route::post('revisions', [RevisionController::class, 'store'])->name('store');
+
+        Route::put('revisions/{revision}', [RevisionController::class, 'update'])->name('update');
+
+        Route::delete('revisions/{revision}', [RevisionController::class, 'destroy'])->name('destroy');
     });
 });

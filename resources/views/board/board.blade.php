@@ -13,13 +13,13 @@
 @section('subcontent')
 
 <div class="w-full h-full font-sans mt-5">
-    @if ($board->id == 2)
+    @if ($board->department != 'Budget')
         @livewire('cards.incoming-cards.disbursement-voucher', ['boardId' => $board->id], key(now() . '-incoming-cards-' . $board->id))
     @endif
 
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
-        @if ($board->id == "1")
+        @if ($board->department == 'Budget')
             <a href=" {{ route('cards.create', $board) }}">
                 <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
             </a>
@@ -39,8 +39,11 @@
 
                                     @php
                                         $cards = $task->cards()->where('state', '!=', 'Canceled')
-                                            ->when($task->board->name != 'Budget', function ($query) {
-                                                $query->where('disbursement_voucher_number', '!=', null);
+                                            ->when($task->board->department == 'Accounting', function ($query) {
+                                                $query->where('disbursement_voucher_number', '!=', null)
+                                                    ->where('accounting_received_date', '!=', null);
+                                            })->when($task->board->department == 'Treasury', function ($query) {
+                                                $query->where('treasury_received_date', '!=', null);
                                             })->get();
                                     @endphp
 
@@ -73,18 +76,18 @@
                             <div class="flex items-left px-3 py-1">
                                 <div class="intro-x flex items-left">
                                     @if($task->users->isNotEmpty())
-                                    @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
-                                    <div class="intro-x w-6 h-6 image-fit -mr-2">
-                                        @php $avatar = $user->profilePhoto()->first() ?
-                                        Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' .
-                                        $user->profilePhoto()->first()->file_name) : asset('dist/images/blank.png'); @endphp
-                                        <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
-                                            <img alt="{{ $user->name }} profile photo"
-                                                class="rounded-full border border-white zoom-in tooltip"
-                                                title="{{ $user->name }}" src="{{ $avatar ?? '' }}">
-                                        </a>
-                                    </div>
-                                    @endforeach
+                                        @foreach($task->users()->orderBy('name')->take(5)->get() as $user)
+                                            <div class="intro-x w-6 h-6 image-fit -mr-2">
+                                                @php $avatar = $user->profilePhoto()->first() ?
+                                                Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' .
+                                                $user->profilePhoto()->first()->file_name) : asset('dist/images/blank.png'); @endphp
+                                                <a href="{{ route('users.show', $user->id) }}" class="flex justify-self-end">
+                                                    <img alt="{{ $user->name }} profile photo"
+                                                        class="rounded-full border border-white zoom-in tooltip"
+                                                        title="{{ $user->name }}" src="{{ $avatar ?? '' }}">
+                                                </a>
+                                            </div>
+                                        @endforeach
                                     @endif
                                 </div>
                             </div>

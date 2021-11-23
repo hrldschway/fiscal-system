@@ -52,4 +52,9 @@ class AppropriationAdjustment extends Model
     {
         static::addGlobalScope(new YearRecordScope);
     }
+
+    public function appropriationAdjustmentTransactions()
+    {
+        return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
 }

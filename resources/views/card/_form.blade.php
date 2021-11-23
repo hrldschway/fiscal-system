@@ -73,7 +73,7 @@
     <!-- Amount -->
     <div class="mt-3">
         <label class="text-small text-gray-700">Amount</label>
-        <input id="amount" type="text" class="input w-full border mt-1 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount..." required autofocus>
+        <input id="amount" type="text" class="input w-full border mt-1 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount" required autofocus>
         @error('amount')
             <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
         @enderror
@@ -86,7 +86,7 @@
         <label for="remarks" class="text-small text-gray-700">Remarks:</label>
 
         <div class="mt-1">
-            <textarea id="remarks" placeholder="Enter remarks..." class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('remarks') is-invalid @enderror" rows="4" name="remarks" autofocus>{{ old('remarks') }}</textarea>
+            <textarea id="remarks" placeholder="Enter remarks" class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('remarks') is-invalid @enderror" rows="4" name="remarks" autofocus>{{ old('remarks') }}</textarea>
 
             @error('remarks')
                 <span class="invalid-feedback" role="alert">

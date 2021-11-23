@@ -29,20 +29,34 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Code</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Account Title</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Action</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Allotment Class</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Revision</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Code</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Account Title</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-right">Action</th>
                         </tr>
                     </thead>
                     @if ($subChartOfAccounts->isNotEmpty())
                         <tbody>
                             @foreach ($subChartOfAccounts as $subChartOfAccount)
                                 <tr>
-                                    <td class="border-b dark:border-dark-5">
+                                    <td class="border-b dark:border-dark-5 text-left">
+                                        @if ($subChartOfAccount->allotmentClass)
+                                            {{ $subChartOfAccount->allotmentClass->code }} - {{ $subChartOfAccount->allotmentClass->class }}     
+                                        @endif
+                                    </td>
+
+                                    <td class="border-b dark:border-dark-5 text-left">
+                                        @if ($subChartOfAccount->revision)
+                                            {{ $subChartOfAccount->revision->title }} - {{ $subChartOfAccount->revision->year }}     
+                                        @endif
+                                    </td>
+
+                                    <td class="border-b dark:border-dark-5 text-left">
                                         {{ $subChartOfAccount->code }}
                                     </td>
 
-                                    <td class="border-b dark:border-dark-5">
+                                    <td class="border-b dark:border-dark-5 text-left">
                                         {{ $subChartOfAccount->name }}
                                     </td>
 

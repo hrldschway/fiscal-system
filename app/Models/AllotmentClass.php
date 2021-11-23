@@ -24,5 +24,10 @@ class AllotmentClass extends Model
         });
     }
 
+    public function chartOfAccounts() 
+    {
+        return $this->hasMany(ChartOfAccount::class);
+    }
+
 
 }

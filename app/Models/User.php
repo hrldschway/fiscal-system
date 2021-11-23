@@ -176,4 +176,9 @@ class User extends Authenticatable
             $query->where('name', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function appropriationAdjustmentTransactions()
+    {
+        return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
 }

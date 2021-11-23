@@ -10,6 +10,8 @@ class ChartOfAccount extends Model
     use HasFactory;
 
     protected $fillable = [
+        'allotment_class_id',
+        'revision_id',
         'parent_id',
         'code',
         'name'
@@ -28,7 +30,15 @@ class ChartOfAccount extends Model
     public function scopeSearchChartOfAccounts($query, $search = '')
     {
         return $query->where('name', 'LIKE', '%' . $search . '%')
-                    ->OrWhere('code', 'LIKE', '%' . $search . '%');
+                    ->OrWhere('code', 'LIKE', '%' . $search . '%')
+                    ->orWhereHas('allotmentClass', function ($query) use ($search) {
+                        $query->where('code', 'LIKE', '%' . $search . '%');
+                        $query->orWhere('acronym', 'LIKE', '%' . $search . '%');
+                        $query->orWhere('class', 'LIKE', '%' . $search . '%');
+                    })->orWhereHas('revision', function ($query) use ($search) {
+                        $query->where('title', 'LIKE', '%' . $search . '%');
+                        $query->orWhere('year', 'LIKE', '%' . $search . '%');
+                    });
     }
 
     public function augmentations() 
@@ -59,5 +69,15 @@ class ChartOfAccount extends Model
     public function getPriorReleaseAttribute()
     {
         return $this->allotmentReleaseOrderItems()->sum('present_release');
+    }
+
+    public function allotmentClass()
+    {
+        return $this->belongsTo(AllotmentClass::class);
+    }
+
+    public function revision()
+    {
+        return $this->belongsTo(Revision::class);
     }
 }
