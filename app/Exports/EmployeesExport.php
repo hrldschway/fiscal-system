@@ -61,7 +61,7 @@ class EmployeesExport implements FromQuery, Responsable, WithHeadings, WithMappi
             $employee->contact_number,
             $employee->office,
             $employee->email,
-            $employee->responsibilityCenter->title
+            $employee->responsibilityCenter ? $employee->responsibilityCenter->title : " "
         ];
     }
 }
