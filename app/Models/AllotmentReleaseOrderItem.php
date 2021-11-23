@@ -20,6 +20,7 @@ class AllotmentReleaseOrderItem extends Model
         'present_release',
         'total_release',
         'balance_appropriation',
+        'state',
     ];
 
     public function allotmentReleaseOrder()
