@@ -81,25 +81,19 @@
                                         $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED
                                         )
                                         <div class="flex items-center">
-                                            <button wire:click="approved({{ $allotmentReleaseOrderItem->id }})" class="button bg-blue-600 text-white mr-1">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </button>
-                                            <button wire:click="rejected({{ $allotmentReleaseOrderItem->id }})" class="button bg-red-600 text-white">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                </svg>
-                                            </button>
+                                            <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 cursor-pointer mr-1" title="Approved" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                              </svg>
+                                            <svg wire:click="rejected({{ $allotmentReleaseOrderItem->id }})" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-600 cursor-pointer" title="Rejected" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                              </svg>
                                         </div>
                                     @endif
                                     @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::REJECTED)
                                         <a href="{{ route('allotmentReleaseOrders.editItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
-                                            <button class="bg-green-500 button text-white" title="Update this release amount">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                  </svg>
-                                            </button>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                              </svg>
                                         </a>
                                     @endif
                                 </td>
