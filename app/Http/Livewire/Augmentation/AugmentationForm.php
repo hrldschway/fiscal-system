@@ -3,12 +3,15 @@
 namespace App\Http\Livewire\Augmentation;
 
 use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Models\AllotmentReleaseOrder;
+use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
+use App\Services\AppropriationAdjustmentService;
 use Livewire\Component;
 
 class AugmentationForm extends Component
@@ -30,6 +33,8 @@ class AugmentationForm extends Component
     public $allowedAmount = 0;
 
     public $isInvalid = false;
+
+    public $appropriationDetails, $destinationAppropriationDetails;
 
     protected function rules()
     {
@@ -58,6 +63,35 @@ class AugmentationForm extends Component
     public function updatedAugmentationSourceChartOfAccountId()
     {
         $this->calculateAllowedAmount();
+
+        $chartOfAccount = ChartOfAccount::find($this->augmentation->source_chart_of_account_id);
+
+        $aroItem = AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
+            ->whereHas('allotmentReleaseOrder', function ($query) {
+                $query->where('responsibility_center_id', $this->augmentation->source_responsibility_center_id);
+            })
+            ->first();
+
+        $appropriationAdjusment = $aroItem->chartOfAccount->appropriationAdjustments()
+            ->where('amount', $aroItem->total_appropriation)->first();
+
+        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjusment->id, $chartOfAccount->id);
+    }
+
+    public function updatedAugmentationDestinationChartOfAccountId()
+    {
+        $chartOfAccount = ChartOfAccount::find($this->augmentation->destination_chart_of_account_id);
+
+        $aroItem = AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
+            ->whereHas('allotmentReleaseOrder', function ($query) {
+                $query->where('responsibility_center_id', $this->augmentation->destination_responsibility_center_id);
+            })
+            ->first();
+
+        $appropriationAdjusment = $aroItem->chartOfAccount->appropriationAdjustments()
+            ->where('amount', $aroItem->total_appropriation)->first();
+
+        $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjusment->id, $chartOfAccount->id);
     }
 
     public function updatedAugmentationAppropriationSourceId()
