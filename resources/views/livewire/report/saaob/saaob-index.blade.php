@@ -92,6 +92,7 @@
                                                 @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
                                                     <div>{{ $chartOfAccount->name }}</div>
                                                 @endforeach
+                                                <div class="italic">Total {{ $allotmentClass->class }}</div>
                                             </div>
                                         </td>
                                         <td class="text-center">
@@ -110,6 +111,9 @@
                                                         ₱{{ number_format($chartOfAccount->total_appropriation_amount, 2) }}
                                                     </div>
                                                 @endforeach
+                                                <div>
+                                                    ₱{{ number_format($allotmentClass->chartOfAccounts->sum('total_appropriation_amount'), 2) }}
+                                                </div>
                                             </div>
                                         </td>
                                         <td class="text-center">
@@ -120,6 +124,9 @@
                                                         ₱{{ number_format($chartOfAccount->total_allotment_amount, 2) }}
                                                     </div>
                                                 @endforeach
+                                                <div>
+                                                    ₱{{ number_format($allotmentClass->chartOfAccounts->sum('total_allotment_amount'), 2) }}
+                                                </div>
                                             </div>
                                         </td>
                                         <td class="text-center">
@@ -130,6 +137,9 @@
                                                         ₱{{ number_format($chartOfAccount->total_obligation_amount, 2) }}
                                                     </div>
                                                 @endforeach
+                                                <div>
+                                                    ₱{{ number_format($allotmentClass->chartOfAccounts->sum('total_obligation_amount'), 2) }}
+                                                </div>
                                             </div>
                                         </td>
                                         <td class="text-center">
@@ -140,6 +150,9 @@
                                                         ₱{{ number_format($chartOfAccount->balance_appropriation_amount, 2) }}
                                                     </div>
                                                 @endforeach
+                                                <div>
+                                                    ₱{{ number_format($allotmentClass->chartOfAccounts->sum('balance_appropriation_amount'), 2) }}
+                                                </div>
                                             </div>
                                         </td>
                                         <td class="text-center">
@@ -150,6 +163,9 @@
                                                         ₱{{ number_format($chartOfAccount->balance_allotment_amount, 2) }}
                                                     </div>
                                                 @endforeach
+                                                <div>
+                                                    ₱{{ number_format($allotmentClass->chartOfAccounts->sum('balance_allotment_amount'), 2) }}
+                                                </div>
                                             </div>
                                         </td>
                                     </tr>
