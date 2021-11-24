@@ -9,7 +9,9 @@ use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
 use App\Models\FunctionProgramProject;
 use App\Models\ResponsibilityCenter;
+use App\Services\AppropriationAdjustmentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class AllotmentReleaseOrderController extends Controller
 {
@@ -117,8 +119,27 @@ class AllotmentReleaseOrderController extends Controller
 
     public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
     {
+        $balance = $allotmentReleaseOrderItem->balance_appropriation + $allotmentReleaseOrderItem->present_release;
+
+        Validator::make($request->all(), [
+            'present_release' => ['required', 'numeric', 'min:0.1', 'lte:' . $balance],
+        ])->validate();
+
+        $appropriationAdjustment = $allotmentReleaseOrderItem->chartOfAccount->appropriationAdjustments()
+            ->where('amount', $allotmentReleaseOrderItem->total_appropriation)->first();
+
         $allotmentReleaseOrderItem->fill($request->validated());
         $allotmentReleaseOrderItem->state = AroState::FOR_APPROVAL;
+        $allotmentReleaseOrderItem->save();
+
+        $updatedData = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $allotmentReleaseOrderItem->chartOfAccount->id);
+
+        $allotmentReleaseOrderItem->total_appropriation = $updatedData['total_appropriation'];
+        $allotmentReleaseOrderItem->reserved = $updatedData['reserved'];
+        $allotmentReleaseOrderItem->net_program = $updatedData['net_program'];
+        $allotmentReleaseOrderItem->prior_release = $updatedData['prior_release'];
+        $allotmentReleaseOrderItem->total_release = $updatedData['total_release'];
+        $allotmentReleaseOrderItem->balance_appropriation = $updatedData['balance_appropriation'];
         $allotmentReleaseOrderItem->save();
 
         return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
