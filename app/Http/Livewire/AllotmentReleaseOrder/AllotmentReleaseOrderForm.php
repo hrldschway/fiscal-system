@@ -229,7 +229,7 @@ class AllotmentReleaseOrderForm extends Component
             session()->flash('status', 'The allotment release order was created.');
         }
 
-        return redirect()->route('allotmentReleaseOrders.index');
+        return redirect()->route('allotmentReleaseOrders.show', $this->allotmentReleaseOrder->id);
     }
 
     public function mount($allotmentReleaseOrderId = null)
