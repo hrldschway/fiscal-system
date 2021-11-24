@@ -22,15 +22,15 @@ class AppropriationAdjustmentService
         $reserved = $allotmentReleaseOrderItem->reserved;
         $net_program = $total_appropriation - $reserved;
         $prior_release = $allotmentReleaseOrderItem->prior_release;
-        $total_released = $prior_release + $allotmentReleaseOrderItem->present_release;
-        $balance_appropriation = $total_appropriation - $total_released;
+        $total_release = $prior_release + $allotmentReleaseOrderItem->present_release;
+        $balance_appropriation = $total_appropriation - $total_release;
 
         return [
             'total_appropriation' => $total_appropriation,
             'reserved' => $reserved,
             'net_program' => $net_program,
             'prior_release' => $prior_release,
-            'total_released' => $total_released,
+            'total_release' => $total_release,
             'balance_appropriation' => $balance_appropriation,
         ];
     }
