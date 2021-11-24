@@ -8,6 +8,8 @@ use App\Models\FundAccount;
 use App\Models\FundAccountItem;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class FundAccountItemController extends Controller
 {
@@ -39,6 +41,8 @@ class FundAccountItemController extends Controller
      */
     public function store(FundAccountItemRequest $request, FundAccount $fundAccount)
     {
+        $this->validateFpp($request);
+
         $fundAccountItem = new FundAccountItem($request->validated());
         $fundAccountItem->save();
 
@@ -85,6 +89,8 @@ class FundAccountItemController extends Controller
      */
     public function update(FundAccountItemRequest $request, FundAccount $fundAccount, FundAccountItem $fundAccountItem)
     {
+        $this->validateFpp($request);
+
         $fundAccountItem->fill($request->validated())->save();
 
         return redirect()->route('fundAccounts.show', $fundAccount->id)->withStatus('Fund Account Item was updated!');
@@ -143,5 +149,19 @@ class FundAccountItemController extends Controller
             'results' => $functionProgramProjects->items(),
             'hasMorePages' => $functionProgramProjects->hasMorePages()
         ]);
+    }
+
+    protected function validateFpp($request)
+    {
+        Validator::make($request->all(), [
+            'function_program_project_id' => [
+                'required',
+                Rule::unique('fund_account_items', 'function_program_project_id')
+                    ->where(function ($query) use ($request) {
+                        $query->where('fund_account_id', $request->fund_account_id)
+                            ->where('responsibility_center_id', $request->responsibility_center_id);
+                    }),
+                ],
+        ])->validate();
     }
 }
