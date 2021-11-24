@@ -70,7 +70,7 @@
                                         </td>
                                         <td class="text-center">
                                             <div class="grid grid-flow-row auto-rows-max">
-                                                <div></div>
+                                                <div>&nbsp;</div>
                                                 @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
                                                     <div>
                                                         ₱{{ number_format($chartOfAccount->total_appropriation_amount, 2) }}
@@ -83,7 +83,7 @@
                                         </td>
                                         <td class="text-center">
                                             <div class="grid grid-flow-row auto-rows-max">
-                                                <div></div>
+                                                <div>&nbsp;</div>
                                                 @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
                                                     <div>
                                                         ₱{{ number_format($chartOfAccount->total_allotment_amount, 2) }}
@@ -96,7 +96,7 @@
                                         </td>
                                         <td class="text-center">
                                             <div class="grid grid-flow-row auto-rows-max">
-                                                <div></div>
+                                                <div>&nbsp;</div>
                                                 @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
                                                     <div>
                                                         ₱{{ number_format($chartOfAccount->total_obligation_amount, 2) }}
@@ -109,7 +109,7 @@
                                         </td>
                                         <td class="text-center">
                                             <div class="grid grid-flow-row auto-rows-max">
-                                                <div></div>
+                                                <div>&nbsp;</div>
                                                 @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
                                                     <div>
                                                         ₱{{ number_format($chartOfAccount->balance_appropriation_amount, 2) }}
@@ -122,7 +122,7 @@
                                         </td>
                                         <td class="text-center">
                                             <div class="grid grid-flow-row auto-rows-max">
-                                                <div></div>
+                                                <div>&nbsp;</div>
                                                 @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
                                                     <div>
                                                         ₱{{ number_format($chartOfAccount->balance_allotment_amount, 2) }}
@@ -138,11 +138,6 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{-- @if (method_exists($responsibilityCenters, 'links'))
-                        <div class="flex flex-start">
-                            {{ $responsibilityCenters->links() }}
-                        </div>
-                    @endif --}}
                 </div>
             </div>
         </div>
