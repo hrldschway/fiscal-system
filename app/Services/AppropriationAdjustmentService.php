@@ -16,13 +16,13 @@ class AppropriationAdjustmentService
                 $query->where('id', $appropriationAdjustment->id);
             })->first();
 
-        $allotmentReleaseOrderItems = $chartOfAccount->allotmentReleaseOrderItems;
-        
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()->latest()->first();
+
         $total_appropriation = $appropriationAdjustment->amount;
-        $reserved = $allotmentReleaseOrderItems->sum('reserved');
+        $reserved = $allotmentReleaseOrderItem->reserved;
         $net_program = $total_appropriation - $reserved;
-        $prior_release = $allotmentReleaseOrderItems->sum('prior_release');
-        $total_released = $prior_release + $allotmentReleaseOrderItems->sum('present_release');
+        $prior_release = $allotmentReleaseOrderItem->prior_release;
+        $total_released = $prior_release + $allotmentReleaseOrderItem->present_release;
         $balance_appropriation = $total_appropriation - $total_released;
 
         return [
