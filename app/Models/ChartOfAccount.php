@@ -51,14 +51,34 @@ class ChartOfAccount extends Model
         return $this->hasMany(AppropriationAdjustment::class);
     }
 
-    public function getTotalAppropriationAdjustmentAmountAttribute()
+    public function getTotalAppropriationAmountAttribute()
     {
         return $this->appropriationAdjustments()->sum('amount');
     }
-    
-    public function card() 
+
+    public function getTotalAllotmentAmountAttribute()
     {
-        return $this->hasOne(Card::class);
+        return object_get($this->allotmentReleaseOrderItems()->latest()->first(), 'total_release', 0);
+    }
+
+    public function getTotalObligationAmountAttribute()
+    {
+        return $this->cards()->sum('amount');
+    }
+
+    public function getBalanceAppropriationAmountAttribute()
+    {
+        return $this->total_appropriation_amount - $this->total_allotment_amount;
+    }
+
+    public function getBalanceAllotmentAmountAttribute()
+    {
+        return $this->total_allotment_amount - $this->total_obligation_amount;
+    }
+    
+    public function cards() 
+    {
+        return $this->hasMany(Card::class);
     }
 
     public function allotmentReleaseOrderItems()
