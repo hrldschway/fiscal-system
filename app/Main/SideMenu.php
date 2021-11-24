@@ -143,12 +143,6 @@ class SideMenu
                         'params' => [],
                         'title' => 'SAAOB'
                     ],
-                    'user' => [
-                        'icon' => '',
-                        'route_name' => 'users.index',
-                        'params' => [],
-                        'title' => 'User'
-                    ],
                 ],
             ],
 
