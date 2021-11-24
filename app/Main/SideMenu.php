@@ -132,6 +132,26 @@ class SideMenu
                 ],
             ],
 
+            'report' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Report',
+                'sub_menu' => [
+                    'task' => [
+                        'icon' => '',
+                        'route_name' => 'reports.saaob.index',
+                        'params' => [],
+                        'title' => 'SAAOB'
+                    ],
+                    'user' => [
+                        'icon' => '',
+                        'route_name' => 'users.index',
+                        'params' => [],
+                        'title' => 'User'
+                    ],
+                ],
+            ],
+
             'obligation-request' => [
                 'icon' => 'inbox',
                 'route_name' => 'cards.index',
