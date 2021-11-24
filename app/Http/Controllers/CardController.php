@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
 use App\Enums\SmsNotificationType;
 use App\Exports\CardsExport;
+use App\Models\AllotmentClass;
 use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
 
@@ -345,6 +346,7 @@ class CardController extends Controller
     public function getChartOfAccounts(Request $request)
     {
         $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
+        $allotmentClass = AllotmentClass::find($request->selectedAllotmentClass);
 
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
@@ -368,6 +370,10 @@ class CardController extends Controller
             }
 
             $chartOfAccounts->whereIn('id', $chartOfAccountIds->unique());
+        }
+
+        if ($allotmentClass) {
+            $chartOfAccounts->where('allotment_class_id', $allotmentClass);
         }
 
         $chartOfAccounts = $chartOfAccounts->paginate(5);
