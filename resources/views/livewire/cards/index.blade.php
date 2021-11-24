@@ -86,8 +86,35 @@
                 </div>
             </div>
 
-            <div class="col-span-12 flex justify-end mt-5">
-                <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
+            <div class="col-span-12 flex justify-between items-center mt-5">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px">
+                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($responsibilityCenters as $responsibilityCenter)
+                            <option value="{{ $responsibilityCenter->id }}">{{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px">
+                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($allotmentClasses as $allotmentClass)
+                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} - {{ $allotmentClass->class }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px">
+                    <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10">
+                        {{-- <option value="All">All</option> --}}
+                        {{-- @foreach ($chartOfAccounts as $chartOfAccount)
+                            <option value="{{ $chartOfAccount->id }}">{{ $chartOfAccount->code }} - {{ $chartOfAccount->name }}</option>
+                        @endforeach --}}
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
+                </div>
+                <div class="flex items-center sm:ml-auto sm:mt-0">
                     <Label>Sort by Date Created: </Label>
                     <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -169,3 +196,69 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderResponsibilityCentersSelect();
+        renderAllotmentClassesSelect();
+        renderChartOfAccountsSelect();
+    });
+</script>
+<script>
+    $('#responsibility_center_id').on('change', function (e) {
+        @this.set('responsibilityCenter', e.target.value);
+    });
+    $('#chart_of_account_id').on('change', function (e) {
+        @this.set('chartOfAccount', e.target.value);
+    });
+    $('#allotment_class_id').on('change', function (e) {
+        @this.set('allotmentClass', e.target.value);
+        $('#chart_of_account_id').empty();
+        renderChartOfAccountsSelect(e.target.value);
+    });
+</script>
+<script>
+    function renderResponsibilityCentersSelect() {
+        $('#responsibility_center_id').select2({
+            placeholder: 'Select a responsibility center.',
+            width: "100%"
+        });
+    }
+
+    function renderAllotmentClassesSelect() {
+        $('#allotment_class_id').select2({
+            placeholder: 'Select a chart of account.',
+            width: "100%"
+        });
+    }
+
+    function renderChartOfAccountsSelect(allotmentClassId = null) {
+        $('#chart_of_account_id').select2({
+            placeholder: 'Select a chart of account.',
+            width: "100%",
+            ajax: {
+                url: "{{ route('cards.chartOfAccounts') }}",
+                data: function(params) {
+                    var query = {
+                        selectedAllotmentClass: allotmentClassId,
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
+@endpush
