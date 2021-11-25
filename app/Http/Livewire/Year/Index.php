@@ -4,19 +4,14 @@ namespace App\Http\Livewire\Year;
 
 use App\Models\Year;
 use Livewire\Component;
+use App\Services\SelectedYearService;
 
 class Index extends Component
 {
-    public $selectedYear = 2022;
-
-    public function selectYear() 
-    {
-        dd('asd');
-    }
-
     public function render(Year $year)
     {
-        $years = Year::orderByDesc('id')->where('title', $this->selectedYear)->get();
+        $year = resolve(SelectedYearService::class)->getSelectedyear();
+        $years = Year::all();
 
         return view('livewire.year.index', compact('years', 'year'));
     }
