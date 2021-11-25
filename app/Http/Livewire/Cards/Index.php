@@ -19,6 +19,9 @@ class Index extends Component
     protected $queryString = [
         'search' => ['except' => ''],
         'selectedCardState' => ['except' => 'All'],
+        'responsibilityCenter' => ['except' => 'All'],
+        'allotmentClass' => ['except' => 'All'],
+        'chartOfAccount' => ['except' => 'All'],
         'sort'
     ];
 
@@ -68,6 +71,10 @@ class Index extends Component
                 $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) {
                     $query->where('name', 'LIKE', '%' . $this->search . '%')
                         ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%');
+                });
+            })->when($this->allotmentClass != 'All', function($query) {
+                $query->whereHas('chartOfAccount', function($query){
+                    $query->where('allotment_class_id', $this->allotmentClass);
                 });
             })->when($this->selectedCardState != 'All', function ($query) {
                 $query->where('state', $this->selectedCardState);
