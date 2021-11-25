@@ -51,18 +51,21 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
+                                <th class="text-left whitespace">DATE ENTRY</th>
                                 <th class="text-left whitespace">SOURCE RESPONSIBILITY CENTER</th>
                                 <th class="text-left whitespace">SOURCE CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace">DESTINATION RESPONSIBILITY CENTER</th>
                                 <th class="text-left whitespace">DESTINATION CHART OF ACCOUNT</th>
-                                <th class="text-left whitespace">DATE ENTRY</th>
-                                <th class="text-left whitespace">REFERENCE NUMBER</th>
+                                <th class="text-left whitespace">AMOUNT</th>
                                 <th class="text-right whitespace">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($augmentations as $augmentation)
                                 <tr class="intro-x h-auto">
+                                    <td class="text-left">
+                                        {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                    </td>
                                     <td class="text-left">
                                         {{ $augmentation->sourceResponsibilityCenter->code }} -
                                         {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
@@ -84,10 +87,7 @@
                                         @endif
                                     </td>
                                     <td class="text-left">
-                                        {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
-                                    </td>
-                                    <td class="text-left">
-                                        {{ $augmentation->reference_number }}
+                                        @money($augmentation->amount ?? 0, 'PHP')
                                     </td>
                                     <td class="text-right">
                                         <div class="flex justify-end">
