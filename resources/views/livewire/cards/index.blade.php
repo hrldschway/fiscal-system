@@ -87,7 +87,7 @@
             </div>
 
             <div class="col-span-12 flex justify-between items-center mt-5">
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                     <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($responsibilityCenters as $responsibilityCenter)
@@ -96,7 +96,7 @@
                     </select>
                     <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
                 </div>
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                     <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($allotmentClasses as $allotmentClass)
@@ -105,7 +105,7 @@
                     </select>
                     <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
                 </div>
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                     <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10"></select>
                     <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
                 </div>
@@ -221,21 +221,21 @@
     function renderResponsibilityCentersSelect() {
         $('#responsibility_center_id').select2({
             placeholder: 'Select a responsibility center.',
-            width: "100%"
+            width: "200px"
         });
     }
 
     function renderAllotmentClassesSelect() {
         $('#allotment_class_id').select2({
             placeholder: 'Select a allotment class.',
-            width: "100%"
+            width: "200px"
         });
     }
 
     function renderChartOfAccountsSelect(allotmentClassId = null) {
         $('#chart_of_account_id').select2({
             placeholder: 'Select a chart of account.',
-            width: "100%",
+            width: "200px",
             ajax: {
                 url: "{{ route('cards.chartOfAccounts') }}",
                 data: function(params) {
