@@ -22,8 +22,31 @@
                 </div>
             </div>
 
+            <div class="col-span-12 flex justify-start items-center mt-5">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($responsibilityCenters as $responsibilityCenter)
+                            <option value="{{ $responsibilityCenter->id }}">
+                                {{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($allotmentClasses as $allotmentClass)
+                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} - {{ $allotmentClass->class }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
+                </div>
+            </div>
+
             <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 mt-6">
+            <div class="col-span-12">
                 <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
@@ -49,12 +72,16 @@
                                         {{ ucwords($augmentation->sourceChartOfAccount->name) }}
                                     </td>
                                     <td class="text-left">
-                                        {{ $augmentation->destinationResponsibilityCenter->code }} -
-                                        {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                        @if ($augmentation->destinationResponsibilityCenter)
+                                            {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                            {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                        @endif
                                     </td>
                                     <td class="text-left">
-                                        {{ $augmentation->destinationChartOfAccount->code }} -
-                                        {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                        @if ($augmentation->destinationChartOfAccount)
+                                            {{ $augmentation->destinationChartOfAccount->code }} -
+                                            {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                        @endif
                                     </td>
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
@@ -113,3 +140,36 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderAllotmentClassesSelect();
+        renderResponsibilityCentersSelect();
+    });
+</script>
+<script>
+    $('#source_responsibility_center_id').on('change', function (e) {
+        @this.set('responsibilityCenter', e.target.value);
+    });
+    $('#allotment_class_id').on('change', function (e) {
+        @this.set('allotmentClass', e.target.value);
+    });
+</script>
+<script>
+    function renderResponsibilityCentersSelect() {
+        $('#source_responsibility_center_id').select2({
+            placeholder: 'Select a responsibility center.',
+            width: "400px"
+        });
+    }
+
+    function renderAllotmentClassesSelect() {
+        $('#allotment_class_id').select2({
+            placeholder: 'Select a allotment class.',
+            width: "400px"
+        });
+    }
+</script>
+@endpush
+
