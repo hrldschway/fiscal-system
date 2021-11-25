@@ -2,22 +2,20 @@
 
 namespace App\Http\Livewire\Cards;
 
-use App\Enums\AroState;
 use App\Enums\CardState;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
-use App\Models\ResponsibilityCenter;
+use App\Services\AppropriationAdjustmentService;
 use App\Traits\Historable;
 use App\Traits\RunningDay;
 use Livewire\Component;
-use PDO;
 
 class Create extends Component
 {
     use Historable, RunningDay;
 
-    public $boardId, $presentRelease;
+    public $boardId, $presentRelease, $appropriationDetails;
     public $payee, $payeeableId, $payeeableType;
     public $responsibilityCenterId, $chartOfAccountId, $functionProgramProjectId;
     public $amount, $remarks;
@@ -37,6 +35,11 @@ class Create extends Component
     public function updated($propertyName)
     {
         $this->validateOnly($propertyName);
+    }
+
+    public function cleanForm()
+    {
+        $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
     }
 
     public function saveCard()
@@ -78,22 +81,27 @@ class Create extends Component
         return redirect()->route('boards.board', $board->id);
     }
 
+    public function updatedResponsibilityCenterId()
+    {
+        $this->cleanForm();
+    }
+
     public function updatedChartOfAccountId()
     {
+        $this->cleanForm();
+
         $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
 
-        $aroPresentRelease = $chartOfAccount->allotmentReleaseOrderItems()
-            ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->where('responsibility_center_id', $this->responsibilityCenterId);
-            })->where('state', AroState::APPROVED)
-            ->sum('present_release');
+        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+
+        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
 
         $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
             ->where('responsibility_center_id', $this->responsibilityCenterId)
             ->where('state', '!=', CardState::CANCELED)
             ->sum('amount');
-        
-        $this->presentRelease = $aroPresentRelease - $cardTotalAmount;
+
+        $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
     }
 
     public function mount($boardId)
