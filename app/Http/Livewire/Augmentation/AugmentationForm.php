@@ -46,7 +46,8 @@ class AugmentationForm extends Component
             'augmentation.appropriation_source_id' => ['required', 'exists:appropriation_sources,id'],
             'augmentation.amount' => ['required', 'numeric', 'gt:0', 'lte:' . $this->allowedAmount],
             'augmentation.date_entry' => ['required', 'date'],
-            'augmentation.reference_number' => ['required']
+            'augmentation.reference_number' => ['required'],
+            'augmentation.year' => ['required']
         ];
     }
 
@@ -173,6 +174,8 @@ class AugmentationForm extends Component
             if ($this->augmentation->id) {
                 $message = 'The augmentation was updated.';
             }
+
+            $this->augmentation->year = now()->year;
 
             $this->augmentation->save();
 
