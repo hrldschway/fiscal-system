@@ -35,6 +35,7 @@ use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\YearController;
 use App\Models\AllotmentReleaseOrder;
 use Illuminate\Support\Facades\Route;
 
@@ -59,7 +60,6 @@ Route::middleware('loggedin')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
 
     Route::name('medias.')->group(function () {
@@ -122,7 +122,6 @@ Route::middleware('auth')->group(function () {
         Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('update');
 
         Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:forceDelete,employee')->name('destroy');
-
     });
 
     Route::name('creditors.')->group(function () {
@@ -180,6 +179,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
+
+    Route::get('years/{year}', [YearController::class, 'selectedYear'])->name('year.selectedYear');
 
     Route::name('cards.')->group(function () {
         Route::get('obligation-requests/public/search', [CardController::class, 'public'])->name('public');
@@ -379,7 +380,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
     });
 
-    Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function() {
+    Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function () {
         Route::get('', [AllotmentReleaseOrderController::class, 'index'])->name('index');
         Route::get('create', [AllotmentReleaseOrderController::class, 'create'])->name('create');
         Route::get('responsibility-centers', [AllotmentReleaseOrderController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
