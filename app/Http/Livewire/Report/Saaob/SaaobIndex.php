@@ -11,6 +11,8 @@ class SaaobIndex extends Component
 {
     public $responsibilityCenterId;
 
+    public $allotmentClassId;
+
     public function getResponsibilityCenter()
     {
         $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
@@ -20,8 +22,10 @@ class SaaobIndex extends Component
 
     public function getAllotmentWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
     {
-        return ChartOfAccount::withResponsibilityCenter($responsibilityCenter->id)
+        $allotmentClasses = ChartOfAccount::withResponsibilityCenter($responsibilityCenter->id, $this->allotmentClassId)
             ->get()->groupBy('allotment_class_id');
+
+        return $allotmentClasses;
     }
 
     public function getAllotmentClasses()
@@ -37,7 +41,9 @@ class SaaobIndex extends Component
     public function render()
     {
         $responsibilityCenter = $this->getResponsibilityCenter();
-        $allotmentClasses = $responsibilityCenter ? $this->getAllotmentWithChartOfAccounts($responsibilityCenter) : collect();
+        $allotmentClasses = $responsibilityCenter
+            ? $this->getAllotmentWithChartOfAccounts($responsibilityCenter)
+            : collect();
         return view(
             'livewire.report.saaob.saaob-index',
             compact('allotmentClasses', 'responsibilityCenter')
