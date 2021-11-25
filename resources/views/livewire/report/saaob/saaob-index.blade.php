@@ -11,34 +11,34 @@
                 </div>
                 <div class="col-span-12 mt-6">
                     <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
-                        <table class="table table-report sm:mt-2">
-                            <thead>
-                                <tr>
-                                    <th class="text-left">
-                                        FUNCTION / PROGRAM PROJECT / ACTIVITY
-                                    </th>
-                                    <th class="text-center">
-                                        ACCOUNT CODE
-                                    </th>
-                                    <th class="text-center">
-                                        APPROPRIATION
-                                    </th>
-                                    <th class="text-center">
-                                        ALLOTMENT
-                                    </th>
-                                    <th class="text-center">
-                                        OBLIGATIONS
-                                    </th>
-                                    <th class="text-center">
-                                        APPROPRIATION BALANCE
-                                    </th>
-                                    <th class="text-center">
-                                        ALLOTMENT BALANCE
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if ($responsibilityCenter)
+                        @if ($responsibilityCenter)
+                            <table class="table table-report sm:mt-2">
+                                <thead>
+                                    <tr>
+                                        <th class="text-left">
+                                            FUNCTION / PROGRAM PROJECT / ACTIVITY
+                                        </th>
+                                        <th class="text-center">
+                                            ACCOUNT CODE
+                                        </th>
+                                        <th class="text-center">
+                                            APPROPRIATION
+                                        </th>
+                                        <th class="text-center">
+                                            ALLOTMENT
+                                        </th>
+                                        <th class="text-center">
+                                            OBLIGATIONS
+                                        </th>
+                                        <th class="text-center">
+                                            APPROPRIATION BALANCE
+                                        </th>
+                                        <th class="text-center">
+                                            ALLOTMENT BALANCE
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
                                     <tr>
                                         <td class="text-left">
                                             <div class="grid grid-flow-row auto-rows-max">
@@ -55,17 +55,16 @@
                                         </td>
                                         <td colspan="6"></td>
                                     </tr>
-                                @endif
 
-                                @foreach ($allotmentClasses as $allotmentClass)
-                                    @if ($allotmentClass->chartOfAccounts->isNotEmpty())
+                                    @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
+                                        @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
                                         <tr>
                                             <td class="text-left w-1/2">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div class="font-bold italic">
                                                         {{ Str::upper($allotmentClass->class) }}
                                                     </div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
                                                         <div>{{ $chartOfAccount->name }}</div>
                                                     @endforeach
                                                     <div class="italic uppercase">Total {{ $allotmentClass->class }}
@@ -75,7 +74,7 @@
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div></div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
                                                         <div>{{ $chartOfAccount->code }}</div>
                                                     @endforeach
                                                 </div>
@@ -83,73 +82,98 @@
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @php $responsibilityCenterTotalAppropriationAmount = [] @endphp
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        @php
+                                                            $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id);
+                                                            array_push($responsibilityCenterTotalAppropriationAmount, $appropriationAmount);
+                                                        @endphp
                                                         <div>
-                                                            ₱{{ number_format($chartOfAccount->total_appropriation_amount, 2) }}
+                                                            ₱{{ number_format($appropriationAmount, 2) }}
                                                         </div>
                                                     @endforeach
                                                     <div>
-                                                        ₱{{ number_format($allotmentClass->chartOfAccounts->sum('total_appropriation_amount'), 2) }}
+                                                        ₱{{ number_format(array_sum($responsibilityCenterTotalAppropriationAmount), 2) }}
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @php $responsibilityCenterTotalAllotmentAmount = [] @endphp
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        @php
+                                                            $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id);
+                                                            array_push($responsibilityCenterTotalAllotmentAmount, $allotmentAmount);
+                                                        @endphp
                                                         <div>
-                                                            ₱{{ number_format($chartOfAccount->total_allotment_amount, 2) }}
+                                                            ₱{{ number_format($allotmentAmount, 2) }}
                                                         </div>
                                                     @endforeach
                                                     <div>
-                                                        ₱{{ number_format($allotmentClass->chartOfAccounts->sum('total_allotment_amount'), 2) }}
+                                                        ₱{{ number_format(array_sum($responsibilityCenterTotalAllotmentAmount), 2) }}
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @php $responsibilityCenterTotalObligationAmount = [] @endphp
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        @php
+                                                            $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id);
+                                                            array_push($responsibilityCenterTotalObligationAmount, $obligationAmount);
+                                                        @endphp
                                                         <div>
-                                                            ₱{{ number_format($chartOfAccount->total_obligation_amount, 2) }}
+                                                            ₱{{ number_format($obligationAmount, 2) }}
                                                         </div>
                                                     @endforeach
                                                     <div>
-                                                        ₱{{ number_format($allotmentClass->chartOfAccounts->sum('total_obligation_amount'), 2) }}
+                                                        ₱{{ number_format(array_sum($responsibilityCenterTotalObligationAmount), 2) }}
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @php $responsibilityCenterBalanceAppropriationAmount = [] @endphp
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        @php
+                                                            $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id);
+                                                            array_push($responsibilityCenterBalanceAppropriationAmount, $balanceAppropriationAmount);
+                                                        @endphp
                                                         <div>
-                                                            ₱{{ number_format($chartOfAccount->balance_appropriation_amount, 2) }}
+                                                            ₱{{ number_format($balanceAppropriationAmount, 2) }}
                                                         </div>
                                                     @endforeach
                                                     <div>
-                                                        ₱{{ number_format($allotmentClass->chartOfAccounts->sum('balance_appropriation_amount'), 2) }}
+                                                        ₱{{ number_format(array_sum($responsibilityCenterBalanceAppropriationAmount), 2) }}
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                                                    @php $responsibilityCenterBalanceAllotmentAmount = [] @endphp
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        @php
+                                                            $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id);
+                                                            array_push($responsibilityCenterBalanceAllotmentAmount, $balanceAllotmentAmount);
+                                                        @endphp
                                                         <div>
-                                                            ₱{{ number_format($chartOfAccount->balance_allotment_amount, 2) }}
+                                                            ₱{{ number_format($balanceAllotmentAmount, 2) }}
                                                         </div>
                                                     @endforeach
                                                     <div>
-                                                        ₱{{ number_format($allotmentClass->chartOfAccounts->sum('balance_allotment_amount'), 2) }}
+                                                        ₱{{ number_format(array_sum($responsibilityCenterBalanceAllotmentAmount), 2) }}
                                                     </div>
                                                 </div>
                                             </td>
                                         </tr>
-                                    @endif
-                                @endforeach
-                            </tbody>
-                        </table>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        @endif
                     </div>
                 </div>
             </div>
