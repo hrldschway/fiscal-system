@@ -44,7 +44,7 @@ class ReportController extends Controller
         $allotmentClasses = $allotmentClasses->paginate(5);
 
         return response()->json([
-            'results' => $allotmentClasses->items(),
+            'results' => collect($allotmentClasses->items())->prepend(['id' => '', 'text' => 'All'])->toArray(),
             'hasMorePages' => $allotmentClasses->hasMorePages()
         ]);
     }
