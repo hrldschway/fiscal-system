@@ -58,7 +58,7 @@ class Index extends Component
         $responsibilityCenters = ResponsibilityCenter::whereHas('card')->get();
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
 
-        $chartOfAccounts = ChartOfAccount::whereHas('card')->get();
+        $chartOfAccounts = ChartOfAccount::whereHas('cards')->get();
 
         $totalAmount = Card::sum('amount');
 
