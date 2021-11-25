@@ -19,9 +19,7 @@ class AugmentationController extends Controller
      */
     public function index()
     {
-        $augmentations = Augmentation::latest()->paginate();
-
-        return view('augmentation.index', compact('augmentations'));
+        return view('augmentation.index');
     }
 
     /**
@@ -167,6 +165,8 @@ class AugmentationController extends Controller
 
     public function getChartOfAccounts(Request $request)
     {
+        $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
+
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
             ->selectRaw("CONCAT(
@@ -181,6 +181,15 @@ class AugmentationController extends Controller
         if($request->except) {
             $chartOfAccounts->where('id', '!=', $request->except);
         }
+
+        if ($responsibilityCenter) {
+            $chartOfAccounts->whereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenter) {
+                $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenter) {
+                    $query->where('responsibility_center_id', $responsibilityCenter->id);
+                });
+            });
+        }
+
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
         return response()->json([
