@@ -21,7 +21,6 @@ class Index extends Component
         'selectedCardState' => ['except' => 'All'],
         'responsibilityCenter' => ['except' => 'All'],
         'allotmentClass' => ['except' => 'All'],
-        'chartOfAccount' => ['except' => 'All'],
         'sort'
     ];
 
