@@ -129,11 +129,12 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
+                                <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
                                 <th class="text-left whitespace-no-wrap">OBR #</th>
                                 <th class="text-left whitespace-no-wrap">PAYEE</th>
+                                <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace-no-wrap">AMOUNT</th>
                                 <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
-                                <th class="text-left whitespace-no-wrap">TASK</th>
                                 <th class="text-left whitespace-no-wrap">STATE</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
@@ -142,6 +143,7 @@
                             <tbody>
                                 @foreach ($cards as $card)
                                     <tr class="intro-x">
+                                        <td class="text-left">{{ date('F j, Y', strtotime($card->obligation_number)) }}</td>
                                         <td class="text-left">{{ $card->obligation_number }}</td>
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate"
@@ -153,15 +155,17 @@
                                                 {{ $card->payeeable->name }}
                                             </a>
                                         </td>
+                                        <td class="text-left">
+                                            @if ($card->chartOfAccount)
+                                                {{ $card->chartOfAccount->name }}
+                                            @endif
+                                        </td>
                                         <td class="text-left">{{ $card->amount }}</td>
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
                                         </td>
                                         <td class="text-left">
-                                            {{ $card->tasks->first()->name ?? "" }}
-                                        </td>
-                                        <td class="text-left">
-                                            <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
+                                            <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
                                         </td>
                                         <td class="text-right">
                                             <div class="flex justify-end">
