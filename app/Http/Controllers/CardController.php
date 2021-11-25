@@ -373,7 +373,7 @@ class CardController extends Controller
         }
 
         if ($allotmentClass) {
-            $chartOfAccounts->where('allotment_class_id', $allotmentClass);
+            $chartOfAccounts->where('allotment_class_id', $allotmentClass->id);
         }
 
         $chartOfAccounts = $chartOfAccounts->paginate(5);
