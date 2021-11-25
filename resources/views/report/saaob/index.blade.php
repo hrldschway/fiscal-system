@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Obligation Request</title>
+    <title>SAAOB Report</title>
 @endsection
 
 @section('subcontent')
