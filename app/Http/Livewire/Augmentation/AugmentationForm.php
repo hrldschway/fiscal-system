@@ -55,8 +55,23 @@ class AugmentationForm extends Component
         $this->validateOnly($attribute);
     }
 
+    public function getChartOfAccount($chartOfAccountId)
+    {
+        return ChartOfAccount::find($chartOfAccountId);
+    }
+
+    public function getAllotmentReleaseOrderItem($chartOfAccountId, $responsibilityCenterId)
+    {
+        return AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccountId)
+            ->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId) {
+                $query->where('responsibility_center_id', $responsibilityCenterId);
+            })->first();
+    }
+
     public function updatedAugmentationSourceResponsibilityCenterId()
     {
+        $this->reset(['appropriationDetails', 'allowedAmount']);
+
         $this->calculateAllowedAmount();
     }
 
@@ -64,38 +79,65 @@ class AugmentationForm extends Component
     {
         $this->calculateAllowedAmount();
 
-        $chartOfAccount = ChartOfAccount::find($this->augmentation->source_chart_of_account_id);
+        $chartOfAccount = $this->getChartOfAccount($this->augmentation->source_chart_of_account_id);
 
-        $aroItem = AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
-            ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->where('responsibility_center_id', $this->augmentation->source_responsibility_center_id);
-            })
-            ->first();
+        $aroItem = $this->getAllotmentReleaseOrderItem($chartOfAccount->id, $this->augmentation->source_responsibility_center_id);
 
-        $appropriationAdjusment = $aroItem->chartOfAccount->appropriationAdjustments()
-            ->where('amount', $aroItem->total_appropriation)->first();
+        if ($aroItem) {
+            $appropriationAdjusment = $aroItem->chartOfAccount->appropriationAdjustments()
+                ->where('amount', $aroItem->total_appropriation)->first();
+        }
 
-        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjusment->id, $chartOfAccount->id);
+        if (!$aroItem || !$appropriationAdjusment) {
+            $this->appropriationDetails = [
+                'total_appropriation' => 0,
+                'reserved' => 0,
+                'net_program' => 0,
+                'prior_release' => 0,
+                'present_release' => 0,
+                'total_release' => 0,
+                'balance_appropriation' => 0,
+            ];
+        } else {
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjusment->id, $chartOfAccount->id);
+        }
+    }
+
+    public function updatedAugmentationDestinationResponsibilityCenterId()
+    {
+        $this->reset('destinationAppropriationDetails');
     }
 
     public function updatedAugmentationDestinationChartOfAccountId()
-    {
-        $chartOfAccount = ChartOfAccount::find($this->augmentation->destination_chart_of_account_id);
+    {   
+        $chartOfAccount = $this->getChartOfAccount($this->augmentation->destination_chart_of_account_id);
+        
+        $aroItem = $this->getAllotmentReleaseOrderItem($chartOfAccount->id, $this->augmentation->destination_responsibility_center_id);
 
-        $aroItem = AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
-            ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->where('responsibility_center_id', $this->augmentation->destination_responsibility_center_id);
-            })
-            ->first();
+        if ($aroItem) {
+            $appropriationAdjusment = $aroItem->chartOfAccount->appropriationAdjustments()
+                ->where('amount', $aroItem->total_appropriation)->first();
+        }
 
-        $appropriationAdjusment = $aroItem->chartOfAccount->appropriationAdjustments()
-            ->where('amount', $aroItem->total_appropriation)->first();
-
-        $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjusment->id, $chartOfAccount->id);
+        if (!$aroItem || !$appropriationAdjusment) {
+            $this->destinationAppropriationDetails = [
+                'total_appropriation' => 0,
+                'reserved' => 0,
+                'net_program' => 0,
+                'prior_release' => 0,
+                'present_release' => 0,
+                'total_release' => 0,
+                'balance_appropriation' => 0,
+            ];
+        } else {
+            $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjusment->id, $chartOfAccount->id);
+        }
     }
 
     public function updatedAugmentationAppropriationSourceId()
     {
+        $this->reset('allowedAmount');
+
         $this->calculateAllowedAmount();
     }
 
