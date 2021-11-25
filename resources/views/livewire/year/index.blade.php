@@ -26,7 +26,7 @@
 
 <div class="dropdown">
     <div class="intro-x mr-8 flex items-center">
-        <span class="font-bold text-gray-700 mr-1 text-lg">FISCAL</span>
+        <span class="font-bold text-gray-700 mr-1 text-lg">FISCAL YEAR </span>
         <input type="text" value="{{ $year }}" class="dropdown-toggle text-gray-700 font-medium text-center p-1 outline-none cursor-pointer hover:border-blue-500 bg-transparent w-16 
         border-2 rounded border-gray-500" readonly>
     </div>
