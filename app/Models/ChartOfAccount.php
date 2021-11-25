@@ -109,16 +109,20 @@ class ChartOfAccount extends Model
             });
     }
 
-    public function scopeWithResponsibilityCenter($query, $responsibilityCenterId)
+    public function scopeWithResponsibilityCenter($query, $responsibilityCenterId, $allotmentClassId = null)
     {
-        return $query->whereHas('cards', function ($query) use ($responsibilityCenterId) {
-            $query->where('responsibility_center_id', $responsibilityCenterId);
-        })->orWhereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenterId) {
-            $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId) {
+        return $query->when($allotmentClassId, function($query) use($allotmentClassId) {
+            $query->where('allotment_class_id', $allotmentClassId);
+        })->where(function($query) use ($responsibilityCenterId) {
+            return $query->whereHas('cards', function ($query) use ($responsibilityCenterId) {
+                $query->where('responsibility_center_id', $responsibilityCenterId);
+            })->orWhereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenterId) {
+                $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId) {
+                    $query->where('responsibility_center_id', $responsibilityCenterId);
+                });
+            })->orWhereHas('appropriationAdjustments', function ($query) use ($responsibilityCenterId) {
                 $query->where('responsibility_center_id', $responsibilityCenterId);
             });
-        })->orWhereHas('appropriationAdjustments', function ($query) use ($responsibilityCenterId) {
-            $query->where('responsibility_center_id', $responsibilityCenterId);
         });
     }
 }
