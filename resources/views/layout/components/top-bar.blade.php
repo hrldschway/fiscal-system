@@ -9,6 +9,7 @@
         @yield('breadcrumbs')
     </div>
     <!-- END: Breadcrumb -->
+    @livewire('year.index')
     <!-- BEGIN: Account Menu -->
     <div class="intro-x dropdown w-8 h-8">
         <div class="dropdown-toggle w-8 h-8 rounded-full overflow-hidden shadow-lg image-fit zoom-in">
@@ -25,15 +26,15 @@
                 </div>
 
                 <div class="p-2">
-                    <a href=" {{ route('users.profile') }} " class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
+                    <a href=" {{ route('users.profile') }} " class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
                         <i data-feather="user" class="w-4 h-4 mr-2"></i> Profile
                     </a>
-                    <a href="" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
+                    <a href="" class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
                         <i data-feather="help-circle" class="w-4 h-4 mr-2"></i> Help
                     </a>
                 </div>
                 <div class="p-2 border-t border-theme-40 dark:border-dark-3">
-                    <a href="{{ route('logout') }}" class="flex items-center block p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
+                    <a href="{{ route('logout') }}" class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-theme-1 dark:hover:bg-dark-3 rounded-md">
                         <i data-feather="toggle-right" class="w-4 h-4 mr-2"></i> Logout
                     </a>
                 </div>
