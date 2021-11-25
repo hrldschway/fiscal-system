@@ -160,7 +160,7 @@
                                                 {{ $card->chartOfAccount->name }}
                                             @endif
                                         </td>
-                                        <td class="text-left">{{ $card->amount }}</td>
+                                        <td class="text-left">@money($card->amount ?? 0, 'PHP')</td>
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
                                         </td>

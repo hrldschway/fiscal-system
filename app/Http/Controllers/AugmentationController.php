@@ -19,9 +19,7 @@ class AugmentationController extends Controller
      */
     public function index()
     {
-        $augmentations = Augmentation::latest()->paginate();
-
-        return view('augmentation.index', compact('augmentations'));
+        return view('augmentation.index');
     }
 
     /**
