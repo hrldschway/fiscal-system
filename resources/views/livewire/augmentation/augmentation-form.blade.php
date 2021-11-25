@@ -296,6 +296,8 @@
 
             $('#source_responsibility_center_id').on('change', function(e) {
                 @this.set('augmentation.source_responsibility_center_id', e.target.value);
+                $('#source_chart_of_account_id').empty();
+                renderSourceChartOfAccountsSelect(null, e.target.value);
             });
 
             $('#source_chart_of_account_id').on('change', function(e) {
@@ -304,6 +306,8 @@
 
             $('#destination_responsibility_center_id').on('change', function(e) {
                 @this.set('augmentation.destination_responsibility_center_id', e.target.value);
+                $('#destination_chart_of_account_id').empty();
+                renderDestinationChartOfAccountsSelect(null, e.target.value);
             });
 
             $('#destination_chart_of_account_id').on('change', function(e) {
@@ -344,7 +348,7 @@
             });
         }
 
-        function renderSourceChartOfAccountsSelect(exception = null) {
+        function renderSourceChartOfAccountsSelect(exception = null, responsibilityCenterId) {
             $('#source_chart_of_account_id').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -353,6 +357,7 @@
                     url: "{{ route('augmentations.chartOfAccounts') }}",
                     data: function(params) {
                         var query = {
+                            selectedResponsibilityCenter: responsibilityCenterId,
                             search: params.term,
                             except: exception,
                             page: params.page || 1
@@ -400,7 +405,7 @@
             });
         }
 
-        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null) {
+        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null, responsibilityCenterId = null) {
             $('#destination_chart_of_account_id').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -409,6 +414,7 @@
                     url: "{{ route('augmentations.chartOfAccounts') }}",
                     data: function(params) {
                         var query = {
+                            selectedResponsibilityCenter: responsibilityCenterId,
                             except: sourceDestinationChartOfAccountId,
                             search: params.term,
                             page: params.page || 1
