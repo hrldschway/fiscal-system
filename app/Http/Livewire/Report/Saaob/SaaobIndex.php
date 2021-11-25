@@ -3,14 +3,18 @@
 namespace App\Http\Livewire\Report\Saaob;
 
 use App\Models\AllotmentClass;
-use App\Models\ResponsibilityCenterType;
+use App\Models\ResponsibilityCenter;
 use Livewire\Component;
 
 class SaaobIndex extends Component
 {
-    public function getResponsibilityCenterTypes()
+    public $responsibilityCenterId;
+
+    public function getResponsibilityCenter()
     {
-        return ResponsibilityCenterType::with('responsibilityCenters')->get();
+        $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
+        if($responsibilityCenter) $responsibilityCenter->responsibilityCenterType;
+        return $responsibilityCenter;
     }
 
     public function getAllotmentClasses()
@@ -18,15 +22,20 @@ class SaaobIndex extends Component
         return AllotmentClass::with('chartOfAccounts')->get();
     }
 
+    public function mount()
+    {
+
+    }
+
     public function render()
     {
-        $responsibilityCenterTypes = $this->getResponsibilityCenterTypes();
+        $responsibilityCenter = $this->getResponsibilityCenter();
 
         $allotmentClasses = $this->getAllotmentClasses();
 
         return view(
             'livewire.report.saaob.saaob-index',
-            compact('allotmentClasses', 'responsibilityCenterTypes')
+            compact('allotmentClasses', 'responsibilityCenter')
         );
     }
 }
