@@ -7,6 +7,9 @@
                         <div class="w-full mr-2" wire:ignore>
                             <select id="responsibilityCenterId" name="responsibility_center_id"></select>
                         </div>
+                        <div class="w-full mr-2" wire:ignore>
+                            <select id="allotmentClassId" name="allotment_class_id"></select>
+                        </div>
                     </div>
                 </div>
                 <div class="col-span-12 mt-6">
@@ -185,9 +188,14 @@
     <script>
         $(document).ready(function() {
             renderResponsibilityCenterSelect();
+            renderAllotmentClassSelect();
 
             $('#responsibilityCenterId').on('change', function(e) {
                 @this.set('responsibilityCenterId', e.target.value);
+            });
+
+            $('#allotmentClassId').on('change', function(e) {
+                @this.set('allotmentClassId', e.target.value);
             });
         });
 
@@ -198,6 +206,33 @@
                 allowClear: true,
                 ajax: {
                     url: "{{ route('reports.responsibilityCenters') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+        
+        function renderAllotmentClassSelect() {
+            $('#allotmentClassId').select2({
+                placeholder: 'Select an allotment class.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('reports.allotmentClasses') }}",
                     data: function(params) {
                         var query = {
                             search: params.term,
