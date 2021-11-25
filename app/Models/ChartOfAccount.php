@@ -27,56 +27,50 @@ class ChartOfAccount extends Model
         return $this->hasMany(ChartOfAccount::class, 'parent_id', 'id');
     }
 
-    public function scopeSearchChartOfAccounts($query, $search = '')
-    {
-        return $query->where('name', 'LIKE', '%' . $search . '%')
-                    ->OrWhere('code', 'LIKE', '%' . $search . '%')
-                    ->orWhereHas('allotmentClass', function ($query) use ($search) {
-                        $query->where('code', 'LIKE', '%' . $search . '%');
-                        $query->orWhere('acronym', 'LIKE', '%' . $search . '%');
-                        $query->orWhere('class', 'LIKE', '%' . $search . '%');
-                    })->orWhereHas('revision', function ($query) use ($search) {
-                        $query->where('title', 'LIKE', '%' . $search . '%');
-                        $query->orWhere('year', 'LIKE', '%' . $search . '%');
-                    });
-    }
-
-    public function augmentations() 
+    public function augmentations()
     {
         return $this->hasMany(Augmentation::class);
     }
-    
-    public function appropriationAdjustments() 
+
+    public function appropriationAdjustments()
     {
         return $this->hasMany(AppropriationAdjustment::class);
     }
 
-    public function getTotalAppropriationAmountAttribute()
+    public function getResponsibilityCenterTotalAppropriationAmount($responsibilityCenterId)
     {
-        return $this->appropriationAdjustments()->sum('amount');
+        return $this->appropriationAdjustments()
+            ->where('responsibility_center_id', $responsibilityCenterId)
+            ->sum('amount');
     }
 
-    public function getTotalAllotmentAmountAttribute()
+    public function getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId)
     {
-        return object_get($this->allotmentReleaseOrderItems()->latest()->first(), 'total_release', 0);
+        $latestAllotment = $this->allotmentReleaseOrderItems()
+            ->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId) {
+                $query->where('responsibility_center_id', $responsibilityCenterId);
+            })->latest()->first();
+        return object_get($latestAllotment, 'total_release', 0);
     }
 
-    public function getTotalObligationAmountAttribute()
+    public function getResponsibilityCenterTotalObligationAmount($responsibilityCenterId)
     {
-        return $this->cards()->sum('amount');
+        return $this->cards()->where('responsibility_center_id', $responsibilityCenterId)->sum('amount');
     }
 
-    public function getBalanceAppropriationAmountAttribute()
+    public function getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenterId)
     {
-        return $this->total_appropriation_amount - $this->total_allotment_amount;
+        return $this->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenterId)
+            - $this->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId);
     }
 
-    public function getBalanceAllotmentAmountAttribute()
+    public function getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenterId)
     {
-        return $this->total_allotment_amount - $this->total_obligation_amount;
+        return $this->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId)
+            - $this->getResponsibilityCenterTotalObligationAmount($responsibilityCenterId);
     }
-    
-    public function cards() 
+
+    public function cards()
     {
         return $this->hasMany(Card::class);
     }
@@ -99,5 +93,32 @@ class ChartOfAccount extends Model
     public function revision()
     {
         return $this->belongsTo(Revision::class);
+    }
+
+    public function scopeSearchChartOfAccounts($query, $search = '')
+    {
+        return $query->where('name', 'LIKE', '%' . $search . '%')
+            ->OrWhere('code', 'LIKE', '%' . $search . '%')
+            ->orWhereHas('allotmentClass', function ($query) use ($search) {
+                $query->where('code', 'LIKE', '%' . $search . '%');
+                $query->orWhere('acronym', 'LIKE', '%' . $search . '%');
+                $query->orWhere('class', 'LIKE', '%' . $search . '%');
+            })->orWhereHas('revision', function ($query) use ($search) {
+                $query->where('title', 'LIKE', '%' . $search . '%');
+                $query->orWhere('year', 'LIKE', '%' . $search . '%');
+            });
+    }
+
+    public function scopeWithResponsibilityCenter($query, $responsibilityCenterId)
+    {
+        return $query->whereHas('cards', function ($query) use ($responsibilityCenterId) {
+            $query->where('responsibility_center_id', $responsibilityCenterId);
+        })->orWhereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenterId) {
+            $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId) {
+                $query->where('responsibility_center_id', $responsibilityCenterId);
+            });
+        })->orWhereHas('appropriationAdjustments', function ($query) use ($responsibilityCenterId) {
+            $query->where('responsibility_center_id', $responsibilityCenterId);
+        });
     }
 }
