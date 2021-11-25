@@ -46,7 +46,13 @@
                         </div>
                     </div>
                 </div>
-                <input data-daterange="true" class="datepicker text-center input form-control w-56 block">
+                {{-- <input data-daterange="true" class="datepicker text-center input form-control w-56 block"> --}}
+
+
+                <div>
+                    {{-- <input id="daterangepicker" class="text-center input form-control w-56 block"> --}}
+                    <input id="daterange" class="text-center input form-control w-56 block">
+                </div>
             </div>
 
             <div class="col-span-12 mb-6">
@@ -169,3 +175,23 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+    <script>
+        new Litepicker({
+            element: document.getElementById('daterange'),
+            startDate: new Date(),
+            numberOfMonths: 2,
+            numberOfColumns: 2,
+            lang: "it-IT",
+            singleMode: false,
+            setup: (picker) => {
+
+                picker.on('selected', (d1, d2) => {
+                    console.log(d1);
+                })
+            }
+
+        })
+    </script>
+@endpush
