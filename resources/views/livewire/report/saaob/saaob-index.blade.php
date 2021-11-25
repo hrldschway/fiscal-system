@@ -4,11 +4,23 @@
             <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                        <div class="w-full mr-2" wire:ignore>
-                            <select id="responsibilityCenterId" name="responsibility_center_id"></select>
+                        <div wire:ignore class="flex justify-start items-center w-full">
+                            <select id="responsibilityCenterId" class="input rounded-l-md box border h-10"
+                                name="responsibility_center_id"></select>
+                            <span class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                                style="padding: 9px">
+                                Responsibility Center
+                            </span>
                         </div>
-                        <div class="w-full mr-2" wire:ignore>
-                            <select id="allotmentClassId" name="allotment_class_id"></select>
+                        <div wire:ignore class="flex justify-start items-center w-full">
+                            <select class="input rounded-l-md w-full box border h-10" id="allotmentClassId"
+                                name="allotment_class_id">
+                                <option value="">All</option>
+                            </select>
+                            <span class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Allotment Class
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -225,12 +237,11 @@
                 },
             });
         }
-        
+
         function renderAllotmentClassSelect() {
             $('#allotmentClassId').select2({
-                placeholder: 'Select an allotment class.',
-                width: "100%",
-                allowClear: true,
+                width: '170px',
+                dropdownAutoWidth: true,
                 ajax: {
                     url: "{{ route('reports.allotmentClasses') }}",
                     data: function(params) {
