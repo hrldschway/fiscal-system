@@ -12,9 +12,12 @@ class Index extends Component
 
     protected $queryString = [
         'search' => ['except' => ''],
+        'appropriationSource' => ['except' => 'All']
     ];
 
     public $search;
+
+    public $appropriationSource = 'All';
 
     public function updatedSearch()
     {
@@ -23,8 +26,14 @@ class Index extends Component
 
     public function render()
     {
-        $appropriationSources = AppropriationSource::searchAppropriationSources($this->search)->latest()->paginate();
+        $titles = AppropriationSource::pluck('title');
+        $titles->all();
 
-        return view('livewire.appropriation-source.index', compact('appropriationSources'));
+        $appropriationSources = AppropriationSource::searchAppropriationSources($this->search)
+                ->when($this->appropriationSource != 'All', function ($query) {
+                    $query->where('title', $this->appropriationSource);
+                })->latest()->paginate();
+
+        return view('livewire.appropriation-source.index', compact('appropriationSources', 'titles'));
     }
 }
