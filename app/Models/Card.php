@@ -2,12 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\Department;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Optix\Media\HasMedia;
-use App\Traits\RunningDay;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 
 class Card extends Model
 {
@@ -22,6 +21,12 @@ class Card extends Model
         'remarks',
         'amount',
         'obligation_number',
+    ];
+
+    protected $appends = [
+        'reviewer',
+        'approver',
+        'fund_account',
     ];
 
     public function payeeable()
@@ -119,5 +124,71 @@ class Card extends Model
             "days" => $numberofDays,
             "text" => $text
         ];
+    }
+
+    /**
+     * Get user that reviews the cards
+     * ? What about multiple reviewers per task?
+     * 
+     * @return void
+     */
+    public function getReviewerAttribute()
+    {
+        $reviewer = '';
+
+        $task = $this->tasks()->first();
+
+        if ($task->users) {
+            $user = $task->users()->first();
+
+            $reviewer = $user->name;
+        }
+
+        return $reviewer;
+    }
+
+    /**
+     * Get user that approves cards before sending to another board
+     *
+     * @return void
+     */
+    public function getApproverAttribute()
+    {
+        $approver = '';
+
+        $board = $this->boards()->first();
+
+        $task = $board->tasks()->latest()->first();
+
+        if($task->users) {
+            $user = $task->users()->first();
+            
+            $approver = $user->name;
+        }
+
+        return $approver;
+    }
+
+    /**
+     * Get fund account used
+     * * Check Fund Account connection to Card
+     * 
+     * @return void
+     */
+    public function getFundAccountAttribute()
+    {
+        $fundUsed = '';
+
+        $fundAccountItem = FundAccountItem::where('function_program_project_id', $this->functionProgramProject->id)
+            ->where('responsibility_center_id', $this->responsibilityCenter->id)
+            ->first();
+
+        if($fundAccountItem) {
+            $fundAccount = $fundAccountItem->fundAccount;
+
+            $fundUsed = $fundAccount->name;
+        }
+
+        return $fundUsed;
     }
 }
