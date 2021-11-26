@@ -26,8 +26,9 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">TITLE</th>
-                                <th class="text-left whitespace-no-wrap">DESCRIPTION</th>
+                                <th class="text-left whitespace-no-wrap">APPROPRIATION SOURCE</th>
+                                <th class="text-left whitespace-no-wrap">LEGAL BASIS</th>
+                                <th class="text-left whitespace-no-wrap">TOTAL AMOUNT</th>
                                 <th class="text-right whitespace-no-wrap">ACTIONS</th>
                             </tr>
                         </thead>
@@ -36,6 +37,7 @@
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ $appropriationSource->title }}</td>
                                 <td class="text-left">{{ $appropriationSource->description }}</td>
+                                <td class="text-left">@money($appropriationSource->appropriationAdjustments->sum('amount') ?? 0, 'PHP')</td>
                                 <td class="text-right">
                                     <div class="flex justify-end">
                                         <a href="{{ route('appropriationSources.show', $appropriationSource->id) }}" class="mr-2">
