@@ -75,6 +75,14 @@
     @enderror
 </div>
 
+<div class="mt-3">
+    <label class="text-small text-gray-700">Reference</label>
+    <input id="reference" type="text" class="input w-full border mt-1 @error('reference') is-invalid @enderror" name="reference" placeholder="Enter reference" value="{{ old('reference', $appropriationAdjustment->reference ?? null) }}" required autofocus>
+    @error('reference')
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+    @enderror
+</div>
+
 <!-- END: Form Layout -->
 
 @push('scripts')
