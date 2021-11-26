@@ -354,7 +354,8 @@ class CardController extends Controller
                 IFNULL(code, ''),
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
-                as text");
+                as text")
+                ->whereHas('appropriationAdjustments');
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
@@ -379,7 +380,7 @@ class CardController extends Controller
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
         return response()->json([
-            'results' => $chartOfAccounts->items(),
+            'results' => collect($chartOfAccounts->items())->prepend(['id' => 'All', 'text' => 'All'])->toArray(),
             'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }
