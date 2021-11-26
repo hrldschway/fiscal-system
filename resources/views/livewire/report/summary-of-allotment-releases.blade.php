@@ -99,6 +99,7 @@
                                                                     {{ $allotmentReleaseOrderItem->allotmentReleaseOrder->date_of_issue }}
                                                                 </div>
                                                             @endforeach
+                                                            <div>&nbsp;</div>
                                                         @endforeach
                                                     </div>
                                                 </td>
@@ -120,6 +121,7 @@
                                                                     {{ object_get($allotmentReleaseOrderItem, 'reference_no', 'Reference No.') }}
                                                                 </div>
                                                             @endforeach
+                                                            <div>&nbsp;</div>
                                                         @endforeach
                                                     </div>
                                                 </td>
@@ -141,10 +143,11 @@
                                                                     {{ Str::title(Str::snake(class_basename($allotmentReleaseOrderItem->allotmentReleaseOrder), ' ')) }}
                                                                 </div>
                                                             @endforeach
+                                                            <div>&nbsp;</div>
                                                         @endforeach
                                                     </div>
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="text-right">
                                                     <div class="grid grid-flow-row auto-rows-max">
                                                         <div>&nbsp;</div>
                                                         @foreach ($chartOfAccounts as $chartOfAccount)
@@ -162,6 +165,10 @@
                                                                     ₱{{ number_format($allotmentReleaseOrderItem->total_release, 2) }}
                                                                 </div>
                                                             @endforeach
+                                                            <div>
+                                                                Total {{ $chartOfAccount->code }}:
+                                                                ₱{{ number_format($allotmentReleaseOrderItems->sum('total_release'), 2) }}
+                                                            </div>
                                                         @endforeach
                                                     </div>
                                                 </td>
