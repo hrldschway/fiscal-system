@@ -51,7 +51,7 @@ class Index extends Component
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
         $cards = Card::whereHas('boards', function ($query) {
-                $query->where('department', Department::ACCOUNTING);
+                $query->where('department', '!=', Department::BUDGET);
             })->where('accounting_received_date', '!=', null)
             ->when($this->search, function ($query) {
                 $query->where(function ($query) {
