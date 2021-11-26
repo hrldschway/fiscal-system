@@ -143,6 +143,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'SAAOB'
                     ],
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'reports.accounting',
+                        'params' => [],
+                        'title' => 'Accounting'
+                    ]
                 ],
             ],
 
