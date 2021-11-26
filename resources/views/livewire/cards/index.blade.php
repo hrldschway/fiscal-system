@@ -106,7 +106,9 @@
                     <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
                 </div>
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10"></select>
+                    <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                    </select>
                     <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
                 </div>
                 <div class="flex items-center sm:ml-auto sm:mt-0">
@@ -234,7 +236,6 @@
 
     function renderChartOfAccountsSelect(allotmentClassId = null) {
         $('#chart_of_account_id').select2({
-            placeholder: 'Select a chart of account.',
             width: "200px",
             ajax: {
                 url: "{{ route('cards.chartOfAccounts') }}",

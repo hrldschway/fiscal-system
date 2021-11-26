@@ -43,8 +43,7 @@ class AugmentationForm extends Component
             'augmentation.appropriation_source_id' => ['required', 'exists:appropriation_sources,id'],
             'augmentation.amount' => ['required', 'numeric', 'gt:0', 'lte:' . $this->allowedAmount],
             'augmentation.date_entry' => ['required', 'date'],
-            'augmentation.reference_number' => ['required'],
-            'augmentation.year' => ['required']
+            'augmentation.reference_number' => ['required']
         ];
     }
 
