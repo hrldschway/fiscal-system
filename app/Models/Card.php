@@ -27,6 +27,7 @@ class Card extends Model
         'reviewer',
         'approver',
         'fund_account',
+        'accounting_forwarded_date',
     ];
 
     public function payeeable()
@@ -138,6 +139,11 @@ class Card extends Model
 
         $task = $this->tasks()->first();
 
+        if ($this->treasury_received_date == null &&
+            $task->board->department != Department::BUDGET && $task->board->department != Department::ACCOUNTING) {
+            return $reviewer;
+        }
+
         if ($task->users->isNotEmpty()) {
             $user = $task->users()->first();
 
@@ -158,12 +164,28 @@ class Card extends Model
 
         $board = $this->boards()->first();
 
-        $task = $board->tasks()->latest()->first();
+        if ($board->department != Department::BUDGET && $board->department != Department::ACCOUNTING) {
+            $history = $this->histories()->whereHas('board', function ($query) {
+                $query->where('department', Department::ACCOUNTING);
+            })->latest()->first();
 
-        if($task->users->isNotEmpty()) {
-            $user = $task->users()->first();
-            
-            $approver = $user->name;
+            if ($history && $history->task->users->isNotEmpty()) {
+                $user = $history->task->users()->first();
+
+                $approver = $user->name;
+            }
+        }
+        
+        if ($board->department == Department::ACCOUNTING) {
+            $accountingBoard = Board::where('department', Department::ACCOUNTING)->first();
+
+            $task = $accountingBoard->tasks()->latest()->first();
+
+            if($task->users->isNotEmpty()) {
+                $user = $task->users()->first();
+                
+                $approver = $user->name;
+            }
         }
 
         return $approver;
@@ -190,5 +212,25 @@ class Card extends Model
         }
 
         return $fundUsed;
+    }
+
+    /**
+     * Get date card was forwarded from accounting board
+     *
+     * @return void
+     */
+    public function getAccountingForwardedDateAttribute()
+    {
+        $forwardedDate = '';
+
+        $history = $this->histories()->whereHas('board', function ($query) {
+                $query->where('department', Department::TREASURY);
+            })->first();
+
+        if ($history) {
+            $forwardedDate = Carbon::parse($history->created_at)->format('F j, Y');
+        }
+
+        return $forwardedDate;
     }
 }
