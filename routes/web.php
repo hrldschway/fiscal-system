@@ -144,6 +144,8 @@ Route::middleware('auth')->group(function () {
         Route::name('saaob.')->prefix('saaob')->group(function() {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
         });
+
+        Route::get('accounting', [ReportController::class, 'accounting'])->name('accounting');
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
