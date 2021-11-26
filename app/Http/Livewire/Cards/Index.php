@@ -68,9 +68,18 @@ class Index extends Component
         $approvedTotalAmount = Card::where('state', CardState::APPROVED)->sum('amount');
 
         $cards = Card::when($this->search, function ($query) {
-                $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query) {
-                    $query->where('name', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%');
+                $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query, $type) {
+                    if ($type == Creditor::class) {
+                        $query->where('name', 'LIKE', '%' . $this->search . '%')
+                            ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%');
+                    }
+
+                    if ($type == Employee::class) {
+                        $query->where('first_name', 'LIKE', '%' . $this->search . '%')
+                            ->orWhere('last_name', 'LIKE', '%' . $this->search . '%')
+                            ->orWhere('middle_name', 'LIKE', '%' . $this->search . '%')
+                            ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%');
+                    }
                 });
             })->when($this->allotmentClass != 'All', function($query) {
                 $query->whereHas('chartOfAccount', function($query){
