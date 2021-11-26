@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Scopes\YearRecordScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -66,7 +67,7 @@ class AppropriationAdjustment extends Model
     public function getReferenceNumberAttribute()
     {
         $reference = '';
-        $appropriationAdjustmentTransaction = $this->appropriationAdjustmentTransactions()
+        $appropriationAdjustmentTransaction = $this->appropriationAdjustmentTransactions()->where('state', AppropriateAdjustmentTransactionState::ADD)
             ->whereHas('augmentation')->latest()->first();
 
         if ($appropriationAdjustmentTransaction) {
