@@ -17,7 +17,12 @@ class AppropriationAdjustment extends Model
         'chart_of_account_id',
         'responsibility_center_id',
         'amount', 
-        'year'
+        'year',
+        'reference'
+    ];
+
+    protected $appends = [
+        'reference_number',
     ];
 
     public function scopeSearchAppropriationAdjustments($query, $searchQuery = '')
@@ -56,5 +61,18 @@ class AppropriationAdjustment extends Model
     public function appropriationAdjustmentTransactions()
     {
         return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
+
+    public function getReferenceNumberAttribute()
+    {
+        $reference = '';
+        $appropriationAdjustmentTransaction = $this->appropriationAdjustmentTransactions()
+            ->whereHas('augmentation')->latest()->first();
+
+        if ($appropriationAdjustmentTransaction) {
+            $reference = $appropriationAdjustmentTransaction->augmentation->reference_number;
+        }
+
+        return $reference;
     }
 }
