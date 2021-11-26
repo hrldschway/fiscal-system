@@ -354,7 +354,8 @@ class CardController extends Controller
                 IFNULL(code, ''),
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
-                as text");
+                as text")
+                ->whereHas('appropriationAdjustments');
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
