@@ -172,7 +172,7 @@
                             <label class="text-small text-gray-700">
                                 Present Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['present_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount" value="{{ $presentRelease }}" readonly>
                         </div>
                         
                         <div class="mt-3">
