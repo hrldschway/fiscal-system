@@ -4,23 +4,34 @@
             <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                        <div wire:ignore class="flex justify-start items-center w-full">
+                        <div wire:ignore class="flex justify-end items-center w-full">
                             <select id="responsibilityCenterId" class="input rounded-l-md box border h-10"
                                 name="responsibility_center_id"></select>
-                            <span class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                            <span class="rounded-r-md text-white bg-theme-1 shadow-md mr-1 whitespace-no-wrap"
                                 style="padding: 9px">
                                 Responsibility Center
                             </span>
                         </div>
-                        <div wire:ignore class="flex justify-start items-center w-full">
+                        <div wire:ignore class="flex justify-end items-center w-full">
                             <select class="input rounded-l-md w-full box border h-10" id="allotmentClassId"
                                 name="allotment_class_id">
                                 <option value="">All</option>
                             </select>
-                            <span class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                            <span class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
                                 style=" padding: 9px">
                                 Allotment Class
                             </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text" class="input w-full h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange" class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Date Range
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -100,7 +111,7 @@
                                                     @php $responsibilityCenterTotalAppropriationAmount = [] @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id);
+                                                            $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                                             array_push($responsibilityCenterTotalAppropriationAmount, $appropriationAmount);
                                                         @endphp
                                                         <div>
@@ -118,7 +129,7 @@
                                                     @php $responsibilityCenterTotalAllotmentAmount = [] @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id);
+                                                            $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                                             array_push($responsibilityCenterTotalAllotmentAmount, $allotmentAmount);
                                                         @endphp
                                                         <div>
@@ -136,7 +147,7 @@
                                                     @php $responsibilityCenterTotalObligationAmount = [] @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id);
+                                                            $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                                             array_push($responsibilityCenterTotalObligationAmount, $obligationAmount);
                                                         @endphp
                                                         <div>
@@ -154,7 +165,7 @@
                                                     @php $responsibilityCenterBalanceAppropriationAmount = [] @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id);
+                                                            $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                                             array_push($responsibilityCenterBalanceAppropriationAmount, $balanceAppropriationAmount);
                                                         @endphp
                                                         <div>
@@ -172,7 +183,7 @@
                                                     @php $responsibilityCenterBalanceAllotmentAmount = [] @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id);
+                                                            $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                                             array_push($responsibilityCenterBalanceAllotmentAmount, $balanceAllotmentAmount);
                                                         @endphp
                                                         <div>
@@ -201,6 +212,7 @@
         $(document).ready(function() {
             renderResponsibilityCenterSelect();
             renderAllotmentClassSelect();
+            renderDateRangeInput();
 
             $('#responsibilityCenterId').on('change', function(e) {
                 @this.set('responsibilityCenterId', e.target.value);
@@ -209,6 +221,12 @@
             $('#allotmentClassId').on('change', function(e) {
                 @this.set('allotmentClassId', e.target.value);
             });
+
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
+                console.log($('#dateRange').val());
+            })
         });
 
         function renderResponsibilityCenterSelect() {
@@ -261,6 +279,33 @@
                         };
                     }
                 },
+            });
+        }
+
+        function renderDateRangeInput() {
+            console.log(@this.selectedYear);
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
             });
         }
     </script>
