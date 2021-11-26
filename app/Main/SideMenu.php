@@ -137,11 +137,17 @@ class SideMenu
                 'params' => [],
                 'title' => 'Report',
                 'sub_menu' => [
-                    'task' => [
+                    'saaob' => [
                         'icon' => '',
                         'route_name' => 'reports.saaob.index',
                         'params' => [],
                         'title' => 'SAAOB'
+                    ],
+                    'soar' => [
+                        'icon' => '',
+                        'route_name' => 'reports.summaryOfAllotmentReleases',
+                        'params' => [],
+                        'title' => 'Summary of Allotment Releases'
                     ],
                 ],
             ],
