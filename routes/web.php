@@ -178,6 +178,7 @@ Route::middleware('auth')->group(function () {
     Route::name('cards.')->group(function () {
         Route::get('obligation-requests/public/search', [CardController::class, 'public'])->name('public');
         Route::get('cards', [CardController::class, 'index'])->name('index');
+        Route::get('cards/report-summary-transactions', [CardController::class, 'reportSummaryTransactions'])->name('reportSummaryTransactions');
         Route::get('cards/payees', [CardController::class, 'getPayees'])->name('payees');
         Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
