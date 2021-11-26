@@ -138,7 +138,7 @@ class Card extends Model
 
         $task = $this->tasks()->first();
 
-        if ($task->users) {
+        if ($task->users->isNotEmpty()) {
             $user = $task->users()->first();
 
             $reviewer = $user->name;
@@ -160,7 +160,7 @@ class Card extends Model
 
         $task = $board->tasks()->latest()->first();
 
-        if($task->users) {
+        if($task->users->isNotEmpty()) {
             $user = $task->users()->first();
             
             $approver = $user->name;
