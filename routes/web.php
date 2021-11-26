@@ -32,6 +32,7 @@ use App\Http\Controllers\FundAccountController;
 use App\Http\Controllers\FundAccountItemController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\YearController;
@@ -88,7 +89,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('destroy');
     });
 
-
     Route::name('users.')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('index');
         Route::get('users/create', [UserController::class, 'create'])->name('create');
@@ -136,6 +136,14 @@ Route::middleware('auth')->group(function () {
         Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('update');
         
         Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:forceDelete,creditor')->name('destroy');
+    });
+    
+    Route::name('reports.')->prefix('reports')->group(function() {
+        Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
+        Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
+        Route::name('saaob.')->prefix('saaob')->group(function() {
+            Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
+        });
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
