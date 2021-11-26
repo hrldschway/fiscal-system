@@ -379,7 +379,7 @@ class CardController extends Controller
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
         return response()->json([
-            'results' => $chartOfAccounts->items(),
+            'results' => collect($chartOfAccounts->items())->prepend(['id' => 'All', 'text' => 'All'])->toArray(),
             'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }
