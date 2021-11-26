@@ -17,6 +17,7 @@ class Index extends Component
         'search' => ['except' => ''],
         'responsibilityCenter' => ['except' => 'All'],
         'allotmentClass' => ['except' => 'All'],
+        'chartOfAccount' => ['except' => 'All'],
     ];
 
     public $search;
