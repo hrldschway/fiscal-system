@@ -40,13 +40,16 @@
                                 <th class="text-left whitespace-no-wrap">Transaction Date</th>
                                 <th class="text-left whitespace-no-wrap">Fund</th>
                                 <th class="text-left whitespace-no-wrap">Date Received</th>
+                                <th class="text-left whitespace-no-wrap">Date Forwarded</th>
                                 <th class="text-left whitespace-no-wrap">Disbursement Voucher</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($cards as $card)
                             <tr class="intro-x h-auto">
-                                <td class="text-left">{{ $card->obligation_number }}</td>
+                                <td class="text-left">
+                                    {{ $card->obligation_number }}
+                                </td>
                                 
                                 <td class="text-left">
                                     {{ $card->reviewer }}
@@ -66,6 +69,10 @@
 
                                 <td class="text-left">
                                     {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
+                                </td>
+
+                                <td class="text-left">
+                                    {{ $card->accounting_forwarded_date }}
                                 </td>
 
                                 <td class="text-left">
