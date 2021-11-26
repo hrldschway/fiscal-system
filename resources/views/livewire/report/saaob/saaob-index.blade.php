@@ -69,7 +69,7 @@
                                         <td class="text-left">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div class="font-bold">
-                                                    {{ Str::upper($responsibilityCenter->responsibilityCenterType->name) }}
+                                                    {{ Str::upper(object_get($responsibilityCenter->responsibilityCenterType, 'name', null)) }}
                                                 </div>
                                                 <div class="font-bold">
                                                     {{ $responsibilityCenter->code }}
