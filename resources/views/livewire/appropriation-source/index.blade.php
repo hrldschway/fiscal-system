@@ -19,9 +19,21 @@
                     </div>
                 </div>
             </div>
+
+            <div class="col-span-12 flex justify-between items-center mt-5">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="appropriationSource" name="appropriationSource" id="title" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($titles as $title)
+                            <option value="{{ $title }}">{{ $title }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Appropriation Source</button>
+                </div>
+            </div>
             
             <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 mt-6">
+            <div class="col-span-12">
                 <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
@@ -75,3 +87,24 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        renderAppropriationSourcesSelect();
+    });
+</script>
+<script>
+    $('#title').on('change', function (e) {
+        @this.set('appropriationSource', e.target.value);
+    });
+</script>
+<script>
+    function renderAppropriationSourcesSelect() {
+        $('#title').select2({
+            placeholder: 'Select a appropriation source.',
+            width: "200px"
+        });
+    }
+</script>
+@endpush
