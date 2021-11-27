@@ -83,10 +83,13 @@ class AugmentationForm extends Component
     public function updatedAugmentationDestinationChartOfAccountId()
     {   
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->destination_chart_of_account_id);
+        
 
-        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-
-        $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+        if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
+            $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+            
+            $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+        }
     }
 
     public function updatedAugmentationAppropriationSourceId()
