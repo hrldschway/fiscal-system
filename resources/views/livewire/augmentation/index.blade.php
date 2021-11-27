@@ -22,9 +22,10 @@
                 </div>
             </div>
 
-            <div class="col-span-12 flex justify-start items-center mt-5">
+            <div class="col-span-6 flex justify-start items-center mt-5">
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter"
+                        id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($responsibilityCenters as $responsibilityCenter)
                             <option value="{{ $responsibilityCenter->id }}">
@@ -32,16 +33,36 @@
                             </option>
                         @endforeach
                     </select>
-                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                        style=" padding: 9px">Responsibility Center</button>
                 </div>
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
+                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
+                        class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($allotmentClasses as $allotmentClass)
-                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} - {{ $allotmentClass->class }}</option>
+                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
+                                {{ $allotmentClass->class }}</option>
                         @endforeach
                     </select>
-                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                        style=" padding: 9px">Allotment Class</button>
+                </div>
+            </div>
+
+            <div class="col-span-6 flex justify-end items-center mt-5">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text"
+                                class="input w-full h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange"
+                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Date Range
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -142,34 +163,65 @@
 </div>
 
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        renderAllotmentClassesSelect();
-        renderResponsibilityCentersSelect();
-    });
-</script>
-<script>
-    $('#source_responsibility_center_id').on('change', function (e) {
-        @this.set('responsibilityCenter', e.target.value);
-    });
-    $('#allotment_class_id').on('change', function (e) {
-        @this.set('allotmentClass', e.target.value);
-    });
-</script>
-<script>
-    function renderResponsibilityCentersSelect() {
-        $('#source_responsibility_center_id').select2({
-            placeholder: 'Select a responsibility center.',
-            width: "400px"
-        });
-    }
+    <script>
+        $(document).ready(function() {
+            renderAllotmentClassesSelect();
+            renderResponsibilityCentersSelect();
+            renderDateRangeInput();
 
-    function renderAllotmentClassesSelect() {
-        $('#allotment_class_id').select2({
-            placeholder: 'Select a allotment class.',
-            width: "400px"
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
+            })
         });
-    }
-</script>
+
+        $('#source_responsibility_center_id').on('change', function(e) {
+            @this.set('responsibilityCenter', e.target.value);
+        });
+        
+        $('#allotment_class_id').on('change', function(e) {
+            @this.set('allotmentClass', e.target.value);
+        });
+
+        function renderResponsibilityCentersSelect() {
+            $('#source_responsibility_center_id').select2({
+                placeholder: 'Select a responsibility center.',
+                width: "400px"
+            });
+        }
+
+        function renderAllotmentClassesSelect() {
+            $('#allotment_class_id').select2({
+                placeholder: 'Select a allotment class.',
+                width: "400px"
+            });
+        }
+
+        function renderDateRangeInput() {
+            console.log(@this.selectedYear);
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
+            });
+        }
+    </script>
 @endpush
-
