@@ -18,13 +18,12 @@
                         </h2>
                     </div>
 
-                    
                     <div class="p-5">
-                        <label class="text-small text-gray-700">Amount</label>
+                        <label class="text-small text-gray-700">Checklist</label>
                         <select class="input border w-full mt-2" name="checklist">
                             <option value="">Select Checklist</option>
                             @foreach ($task->checklists as $checklist)
-                                <option value="{{ $checklist->id }}">{{ $checklist->name }}</option>
+                                <option value="{{ $checklist->id }}">{{ $checklist->code }} - {{ $checklist->description }}</option>
                             @endforeach
                         </select>
 

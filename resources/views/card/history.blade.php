@@ -7,17 +7,17 @@
                     <div class="report-timeline__image">
                         <div class="w-10 h-10 flex-none image-fit rounded-full overflow-hidden">
                             <img alt="{{ $history->user->name }} profile photo." class="rounded-full" src="@if($history->user->profilePhoto()->first()) 
-                                        {{ Storage::url($history->user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $history->user->profilePhoto()->first()->file_name) }}
-                                                @else 
-                                                    {{ asset('dist/images/blank.png') }} 
-                                                @endif">
+								{{ Storage::url($history->user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $history->user->profilePhoto()->first()->file_name) }}
+								@else 
+									{{ asset('dist/images/blank.png') }} 
+								@endif">
                         </div>
                     </div>
                     <div class="box px-5 py-3 ml-4 flex-1 zoom-in">
                         <div class="flex items-center">
                             <div class="font-medium">{{ $history->user->name }}</div>
                             <div class="text-xs text-gray-500 ml-auto">
-                            {{ \Carbon\Carbon::createFromTimeStamp(strtotime($history->created_at))->diffForHumans() }}
+                            	{{ \Carbon\Carbon::createFromTimeStamp(strtotime($history->created_at))->diffForHumans() }}
                             </div>
                         </div>
                         <div class="text-gray-600 mt-1">

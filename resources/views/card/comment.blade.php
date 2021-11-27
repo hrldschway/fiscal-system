@@ -36,7 +36,7 @@
                         </div>
                     </div>
                     <div class="text-gray-600 mt-1">
-                        <p>{!! $comment->checklist ? '<b>Checklist:</b>'.$comment->checklist->name.'':"" !!}</p>
+                        <p>{!! $comment->checklist ? 'Checklist <b>'.$comment->checklist->code . ' - ' . $comment->checklist->description.'</b>':"" !!}</p>
                         <p>{!! nl2br($comment->message) !!}</p>
                     </div>
                 </div>
