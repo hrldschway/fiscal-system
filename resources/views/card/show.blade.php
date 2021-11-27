@@ -133,7 +133,7 @@
         <div class="intro-y mr-5">
             <div class="pos__tabs nav-tabs justify-center flex">
                 <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
-                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
+                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">History</a>
             </div>
         </div>
         <div class="tab-content">

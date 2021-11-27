@@ -16,36 +16,27 @@ class History extends Model
     public function getDescriptionAttribute($value)
     {
         if(strpos($value, 'task-') !== false) {
-            $taskId = $this->extractId($value, strpos($value, 'task-'));
-            $task = Task::find($taskId);
-            $taskLink = '<a class="px-2 py-1 rounded-full bg-theme-1 text-white mr-1" href="' . route("boards.board", $task->board->id) . '#task-' . $task->id . '">task.</a>';
-            $value = str_replace('task-' . $taskId, $taskLink, $value);
+            $taskLink = '<a class="underline" href="' . route("boards.board", $this->board->id) . '#task-' . $this->task->id . '"> ' . $this->task->name .' </a>';
+            $value = str_replace('task-' . $this->task->id, $taskLink, $value);
         }
 
         if(strpos($value, 'card-') !== false) {
             $cardId = $this->extractId($value, strpos($value, 'card-'));
-            $card = Card::find($cardId);
-            $task = $card->tasks()->first();
-            $board = $task->board;
-            $cardLink = '<a class="px-2 py-1 rounded-full bg-theme-1 text-white mr-1" href="' . route("cards.show", [$board->id, $task->id, $card->id]) . '">obligation request.</a>';
+            $cardLink = '<a class="underline" href="' . route("cards.show", [$this->board->id, $this->task->id, $this->card->id]) . '">card.</a>';
             $value = str_replace('card-' . $cardId, $cardLink, $value);
         }
 
         if(strpos($value, 'comment-') !== false) {
             $commentId = $this->extractId($value, strpos($value, 'comment-'));
             $comment = Comment::find($commentId);
-            $card = $comment->commentable;
-            $task = $card->tasks()->first();
-            $board = $task->board;
-            $commentLink = '<a class="px-2 py-1 rounded-full bg-theme-1 text-white mr-1" href="' . route("cards.show", [$board->id, $task->id, $card->id]) . '#comment-' . $comment->id . '">comment.</a>';
+            $commentLink = '<a class="underline" href="' . route("cards.show", [$this->board->id, $this->task->id, $this->card->id]) . '#comment-' . $comment->id . '">comment.</a>';
             $value = str_replace('comment-' . $commentId, $commentLink, $value);
         }
         
         if(strpos($value, 'checklist-') !== false) {
             $checklistId = $this->extractId($value, strpos($value, 'checklist-'));
             $checklist = Checklist::find($checklistId);
-            // $checklistLink = "<span class='font-medium'>$checklist->name</span> of <span class='font-medium'>" . $checklist->task->name . "</span> of <span class='font-medium'>" . $checklist->task->board->name . "</span>";
-			$checklistLink = "<span class='font-medium'>$checklist->name</span> of <span class='font-medium'>TaskName</span> of <span class='font-medium'>BoardName</span>";
+            $checklistLink = "<span class='font-medium'>$checklist->code - $checklist->description</span> of <span class='font-medium'>" . $this->task->name . "</span> of <span class='font-medium'>" . $this->board->name . "</span>";
             $value = str_replace('checklist-' . $checklistId, $checklistLink, $value);
         }
 

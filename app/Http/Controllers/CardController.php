@@ -207,19 +207,18 @@ class CardController extends Controller
         $card->state = CardState::INPROGRESS();
         $card->save();
         
-        // Todo: add to history
-        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+        $this->createHistories(['inprogress'], $board, $task, $card);
 
         // move to trait
-        $smsNotification = new SmsNotification;
+        // $smsNotification = new SmsNotification;
 
-        $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
-        $smsNotification->reciever_type = get_class($card->payeeable);
-        $smsNotification->reciever_id = $card->payeeable->id;
-        $smsNotification->card_type = get_class($card);
-        $smsNotification->card_id = $card->id;
-        $smsNotification->send_at = now();
-        $smsNotification->save();
+        // $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
+        // $smsNotification->reciever_type = get_class($card->payeeable);
+        // $smsNotification->reciever_id = $card->payeeable->id;
+        // $smsNotification->card_type = get_class($card);
+        // $smsNotification->card_id = $card->id;
+        // $smsNotification->send_at = now();
+        // $smsNotification->save();
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as In-Progess.');
     }
@@ -240,28 +239,10 @@ class CardController extends Controller
         switch($board->name) {
             case Department::BUDGET:
                 $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_ACCOUNTING;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
                 break;
             case Department::ACCOUNTING:
                 $nextBoard = Board::where('name', Department::TREASURY)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_TREASURY;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
                 break;
-            // case Department::TREASURY:
-            //     $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
-
-            //     // $smsNotification->notification_type = SmsNotificationType::CARD_IN_MAYORS_OFFICE;
-            //     // $smsNotification->content_type = get_class($nextBoard);
-            //     // $smsNotification->content_id = $nextBoard->id;
-            //     // $smsNotification->save();
-            //     break;
         }
 
         if ($board->name !== Department::TREASURY) {
@@ -276,9 +257,9 @@ class CardController extends Controller
             $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
 
             $this->boardRunningDay($board, $card, "end");
-            $this->boardRunningDay($nextBoard, $card, "start");
+            // $this->boardRunningDay($nextBoard, $card, "start");
             $this->taskRunningDay($task, $card, "end");
-            $this->taskRunningDay($nextTask, $card, "start");
+            // $this->taskRunningDay($nextTask, $card, "start");
         }
         
         return redirect()->route('boards.completed', [$board, $card]);
