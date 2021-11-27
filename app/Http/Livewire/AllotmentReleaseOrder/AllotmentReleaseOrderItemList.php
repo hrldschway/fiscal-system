@@ -2,9 +2,13 @@
 
 namespace App\Http\Livewire\AllotmentReleaseOrder;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Enums\AppropriationSourceType;
 use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
+use App\Models\AllotmentReleaseOrderItemTransaction;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -24,6 +28,13 @@ class AllotmentReleaseOrderItemList extends Component
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
         $allotmentReleaseOrderItem->state = AroState::APPROVED;
         $allotmentReleaseOrderItem->save();
+
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
+        $allotmentReleaseOrderItemTransaction->allotment_release_order_item_id = $allotmentReleaseOrderItem->id;
+        $allotmentReleaseOrderItemTransaction->user_id = Auth::user()->id;
+        $allotmentReleaseOrderItemTransaction->amount = $allotmentReleaseOrderItem->present_release;
+        $allotmentReleaseOrderItemTransaction->state = AppropriateAdjustmentTransactionState::ADD;
+        $allotmentReleaseOrderItemTransaction->save();
     }
 
     public function rejected($allotmentReleaseOrderItemId) 
