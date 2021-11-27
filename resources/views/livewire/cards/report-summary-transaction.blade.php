@@ -49,7 +49,7 @@
                                 <tr class="intro-x">
                                     <td class="text-left">{{ $card->obligation_number }}</td>
                                     <td class="text-left">
-                                        {{ date('F j, Y', strtotime($card->obligation_number)) }}</td>
+                                        {{ date('F j, Y', strtotime($card->created_at)) }}</td>
                                     <td class="text-left">{{ $card->disbursement_voucher_number }}</td>
                                     <td class="text-left">{{ $card->accounting_received_date }}</td>
                                     <td class="text-left">
