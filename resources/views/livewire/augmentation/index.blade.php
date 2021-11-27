@@ -33,7 +33,7 @@
                             </option>
                         @endforeach
                     </select>
-                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
                         style=" padding: 9px">Responsibility Center</button>
                 </div>
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
@@ -45,7 +45,7 @@
                                 {{ $allotmentClass->class }}</option>
                         @endforeach
                     </select>
-                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
                         style=" padding: 9px">Allotment Class</button>
                 </div>
             </div>
