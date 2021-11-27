@@ -42,7 +42,7 @@
                         <span class="font-medium">Responsibility Center</span>
                         <div class="text-gray-600">
                             @if($card->responsibilityCenter)
-                                {{ $card->responsibilityCenter->code }}
+                                {{ $card->responsibilityCenter->code . ' | ' . $card->responsibilityCenter->title }}
                             @endif
                         </div>
                     </div>
@@ -50,9 +50,9 @@
         
                 <div class="flex items-center mb-3">
                     <div class="border-l-2 pl-4">
-                        <span class="font-medium">Transaction Type</span>
+                        <span class="font-medium">Chart Of Account</span>
                         <div class="text-gray-600">
-                            {{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}
+                            {{ $card->chartOfAccount->code . ' | ' . $card->chartOfAccount->name }}
                         </div>
                     </div>
                 </div>
