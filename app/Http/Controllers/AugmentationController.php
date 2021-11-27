@@ -174,19 +174,19 @@ class AugmentationController extends Controller
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
                 as text");
+
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
         }
+        
         if($request->except) {
             $chartOfAccounts->where('id', '!=', $request->except);
         }
 
         if ($responsibilityCenter) {
-            $chartOfAccounts->whereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenter) {
-                $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenter) {
-                    $query->where('responsibility_center_id', $responsibilityCenter->id);
-                });
+            $chartOfAccounts->whereHas('appropriationAdjustments', function ($query) use ($responsibilityCenter) {
+                $query->where('responsibility_center_id', $responsibilityCenter->id);
             });
         }
 
