@@ -307,7 +307,7 @@
             $('#destination_responsibility_center_id').on('change', function(e) {
                 @this.set('augmentation.destination_responsibility_center_id', e.target.value);
                 $('#destination_chart_of_account_id').empty();
-                renderDestinationChartOfAccountsSelect(null, e.target.value);
+                renderDestinationChartOfAccountsSelect();
             });
 
             $('#destination_chart_of_account_id').on('change', function(e) {
@@ -319,6 +319,7 @@
             });
         });
     </script>
+
     <script>
         function renderSourceResponsibilityCentersSelect(exception = null) {
             $('#source_responsibility_center_id').select2({
