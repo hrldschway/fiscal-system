@@ -28,7 +28,7 @@
                             <option value="{{ $title }}">{{ $title }}</option>
                         @endforeach
                     </select>
-                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Appropriation Source</button>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Appropriation Source</button>
                 </div>
             </div>
             
