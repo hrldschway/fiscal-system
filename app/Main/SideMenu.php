@@ -109,12 +109,6 @@ class SideMenu
                         'params' => [],
                         'title' => 'Allotment Release Order'
                     ],
-                    'report-summary-transaction' => [
-                        'icon' => '',
-                        'route_name' => 'cards.reportSummaryTransactions',
-                        'params' => [],
-                        'title' => 'Report Summary Transaction'
-                    ],
                 ],
             ],
 
@@ -154,6 +148,12 @@ class SideMenu
                         'route_name' => 'reports.summaryOfAllotmentReleases',
                         'params' => [],
                         'title' => 'Summary of Allotment Releases'
+                    ],
+                    'budget-report' => [
+                        'icon' => '',
+                        'route_name' => 'cards.reportSummaryTransactions',
+                        'params' => [],
+                        'title' => 'Budget Report'
                     ],
                 ],
             ],
