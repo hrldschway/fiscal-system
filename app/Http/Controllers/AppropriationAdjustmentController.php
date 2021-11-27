@@ -53,10 +53,10 @@ class AppropriationAdjustmentController extends Controller
                 'appropriation_source_id' => $request->validated()['appropriation_source_id'],
                 'chart_of_account_id' => $request->validated()['chart_of_account_id'],
                 'responsibility_center_id' => $request->validated()['responsibility_center_id'],
-                'reference' => $request->validated()['reference']
             ],
         );
-        
+
+        $appropriationAdjustment->reference = $request->validated()['reference'];
         $appropriationAdjustment->date_of_entry = $appropriationAdjustment->date_of_entry ?? $request->validated()['date_of_entry'];
         $appropriationAdjustment->year = $appropriationAdjustment->year ?? 2021; //todo
 

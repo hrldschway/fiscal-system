@@ -56,7 +56,6 @@
                         <thead>
                             <tr>
                                 <th class="text-left">DATE OF ENTRY</th>
-                                <th class="text-left">REFERENCE</th>
                                 <th class="text-left">APPROPRIATION SOURCE</th>
                                 <th class="text-left">RESPONSIBILITY CENTER</th>
                                 <th class="text-left">CHART OF ACCOUNT</th>
@@ -69,7 +68,6 @@
                             @foreach ($appropriationAdjustments as $appropriationAdjustment)
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry )) }}</td>
-                                <td class="text-left">{{ $appropriationAdjustment->reference }}</td>
                                 <td class="text-left">{{ $appropriationAdjustment->appropriationSource->title }}</td>
                                 <td class="text-left">
                                     {{ $appropriationAdjustment->responsibilityCenter->code }} | {{ $appropriationAdjustment->responsibilityCenter->title }}
