@@ -8,6 +8,7 @@ use Optix\Media\HasMedia;
 use App\Traits\RunningDay;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Scopes\YearRecordScope;
 
 class Card extends Model
 {
@@ -23,6 +24,11 @@ class Card extends Model
         'amount',
         'obligation_number',
     ];
+
+	protected static function booted()
+    {
+        static::addGlobalScope(new YearRecordScope);
+    }
 
     public function payeeable()
     {

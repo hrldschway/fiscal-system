@@ -14,6 +14,6 @@ class YearRecordScope implements Scope
     {
         $selectedYearService = resolve(SelectedYearService::class)->getSelectedyear();
                 
-        $builder->whereYear('created_at', '=', $selectedYearService);
+        $builder->whereYear($model->getTable() . '.created_at', '=', $selectedYearService);
     }
 }

@@ -62,6 +62,7 @@ class Create extends Component
         $card->amount = $validatedData['amount'];
         $card->remarks = $validatedData['remarks'];
         $card->state = CardState::INPROGRESS;
+		$card->year = date('Y');
 
         // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
         $card->reference_number = date('Y-m-d') . '-';
