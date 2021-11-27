@@ -70,9 +70,21 @@ class AugmentationForm extends Component
 
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->source_chart_of_account_id);
 
-        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+        if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
+            $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
-        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+        } else {
+            $this->appropriationDetails = [
+                'total_appropriation' => 0,
+                'reserved' => 0,
+                'net_program' => 0,
+                'prior_release' => 0,
+                'present_release' => 0,
+                'total_release' => 0,
+                'balance_appropriation' => 0,
+            ];
+        }
     }
 
     public function updatedAugmentationDestinationResponsibilityCenterId()
@@ -89,6 +101,16 @@ class AugmentationForm extends Component
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
             
             $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+        } else {
+            $this->destinationAppropriationDetails = [
+                'total_appropriation' => 0,
+                'reserved' => 0,
+                'net_program' => 0,
+                'prior_release' => 0,
+                'present_release' => 0,
+                'total_release' => 0,
+                'balance_appropriation' => 0,
+            ];
         }
     }
 
