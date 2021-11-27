@@ -23,6 +23,8 @@ class Card extends Model
         'remarks',
         'amount',
         'obligation_number',
+        'accounting_user_id',
+        'treasury_user_id',
     ];
 
 	protected static function booted()
@@ -125,5 +127,15 @@ class Card extends Model
             "days" => $numberofDays,
             "text" => $text
         ];
+    }
+
+    public function accountingUser()
+    {
+        return $this->belongsTo(User::class, 'accounting_user_id');
+    }
+
+    public function treasuryUser()
+    {
+        return $this->belongsTo(User::class, 'treasury_user_id');
     }
 }
