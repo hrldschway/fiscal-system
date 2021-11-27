@@ -139,17 +139,18 @@ class Card extends Model
     {
         $reviewer = '';
 
-        $task = $this->tasks()->first();
+        if ($this->accountingUser && !$this->treasuryUser) {
+            $reviewer = $this->accountingUser->name;
+        } elseif ($this->treasuryUser) {
+            $reviewer = $this->treasuryUser->name;
+        } else {
+            $task = $this->tasks()->first();
 
-        if ($this->treasury_received_date == null &&
-            $task->board->department != Department::BUDGET && $task->board->department != Department::ACCOUNTING) {
-            return $reviewer;
-        }
+            if ($task->users->isNotEmpty()) {
+                $user = $task->users()->first();
 
-        if ($task->users->isNotEmpty()) {
-            $user = $task->users()->first();
-
-            $reviewer = $user->name;
+                $reviewer = $user->name;
+            }
         }
 
         return $reviewer;
@@ -195,7 +196,7 @@ class Card extends Model
 
     /**
      * Get fund account used
-     * * Check Fund Account connection to Card
+     * * Check Fund Account relationship to Card
      * 
      * @return void
      */
@@ -235,7 +236,7 @@ class Card extends Model
 
         return $forwardedDate;
     }
-    
+
     public function accountingUser()
     {
         return $this->belongsTo(User::class, 'accounting_user_id');
