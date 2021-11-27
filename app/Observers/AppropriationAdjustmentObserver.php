@@ -22,6 +22,7 @@ class AppropriationAdjustmentObserver
         $appropriationAdjustmentTransaction->appropriation_adjustment_id = $appropriationAdjustment->id;
         $appropriationAdjustmentTransaction->amount = $appropriationAdjustment->amount;
         $appropriationAdjustmentTransaction->state = AppropriateAdjustmentTransactionState::ADD();
+        $appropriationAdjustmentTransaction->reference = $appropriationAdjustment->reference;
         $appropriationAdjustmentTransaction->save();
     }
 
@@ -44,6 +45,7 @@ class AppropriationAdjustmentObserver
         $appropriationAdjustmentTransaction->amount = $appropriationAdjustment->amount - $amount;
 
         $appropriationAdjustmentTransaction->state = AppropriateAdjustmentTransactionState::ADD();
+        $appropriationAdjustmentTransaction->reference = $appropriationAdjustment->reference;
         $appropriationAdjustmentTransaction->save();
     }
 }

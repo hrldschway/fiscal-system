@@ -19,6 +19,7 @@ class AppropriationAdjustmentRequest extends FormRequest
             'chart_of_account_id' =>  ['bail', 'required', 'exists:chart_of_accounts,id'],
             'responsibility_center_id' =>  ['bail', 'required', 'exists:responsibility_centers,id'],
             'amount' => ['bail', 'required', 'numeric', 'min:0.01'],
+            'reference' => ['bail', 'nullable']
         ];
     }
 }

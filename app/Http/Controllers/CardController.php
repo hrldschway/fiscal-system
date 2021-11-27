@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
 use App\Enums\SmsNotificationType;
 use App\Exports\CardsExport;
+use App\Models\AllotmentClass;
 use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
 
@@ -30,6 +31,11 @@ class CardController extends Controller
     public function index()
     {
         return view('card.index');
+    }
+
+    public function reportSummaryTransactions()
+    {
+        return view('card.report-summary-transaction');
     }
 
     public function create(Board $board)
@@ -345,6 +351,7 @@ class CardController extends Controller
     public function getChartOfAccounts(Request $request)
     {
         $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
+        $allotmentClass = AllotmentClass::find($request->selectedAllotmentClass);
 
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
@@ -352,7 +359,8 @@ class CardController extends Controller
                 IFNULL(code, ''),
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
-                as text");
+                as text")
+                ->whereHas('appropriationAdjustments');
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
@@ -370,10 +378,14 @@ class CardController extends Controller
             $chartOfAccounts->whereIn('id', $chartOfAccountIds->unique());
         }
 
+        if ($allotmentClass) {
+            $chartOfAccounts->where('allotment_class_id', $allotmentClass->id);
+        }
+
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
         return response()->json([
-            'results' => $chartOfAccounts->items(),
+            'results' => collect($chartOfAccounts->items())->prepend(['id' => 'All', 'text' => 'All'])->toArray(),
             'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }

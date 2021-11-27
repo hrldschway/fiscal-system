@@ -170,31 +170,31 @@
                 <h2 class="p-5 mt-4 text-lg font-medium truncate">
                     Allotment Release Order Items
                 </h2>
-                <table class="table table-report sm:mt-2">
+                <table class="table table-auto table-report sm:mt-2">
                     <thead>
                         <tr>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Object of Expenditures
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Total Appropriation
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Reserved
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Net Program
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Prior Release
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 This Release
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Total Release
                             </th>
-                            <th class="text-center whitespace">
+                            <th class="text-center">
                                 Balance Appropriation
                             </th>
                             <th class="text-center"></th>

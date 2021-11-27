@@ -27,7 +27,7 @@ class AllotmentReleaseOrderForm extends Component
     protected function rules()
     {
         $validations = [];
-        foreach($this->inputs as $input) {
+        foreach ($this->inputs as $input) {
             $validations = array_merge([
                 'chartOfAccountId.' . $input => ['required'],
                 'totalAppropriation.' . $input => ['required'],
@@ -89,6 +89,16 @@ class AllotmentReleaseOrderForm extends Component
         $this->validateOnly($propertyName);
     }
 
+    public function updatedAllotmentReleaseOrderResponsibilityCenterId()
+    {
+        if (is_array($this->chartOfAccountId) && array_key_exists(0, $this->chartOfAccountId)) {
+            $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+        }
+        foreach ($this->inputs as $input) {
+            $this->setChartOfAccount($input, $this->chartOfAccountId[$input]);
+        }
+    }
+
     public function initializeAllotmentReleaseOrder($allotmentReleaseOrderId = null)
     {
         $allotmentReleaseOrder = AllotmentReleaseOrder::firstOrNew(['id' => $allotmentReleaseOrderId]);
@@ -116,7 +126,7 @@ class AllotmentReleaseOrderForm extends Component
     public function removeInput($input)
     {
         $inputKey = array_search($input, $this->inputs);
-        if($inputKey !== false) {
+        if ($inputKey !== false) {
             unset(
                 $this->chartOfAccountId[$input],
                 $this->totalAppropriation[$input],
@@ -132,9 +142,10 @@ class AllotmentReleaseOrderForm extends Component
         $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input]);
     }
 
-    public function setChartOfAccount($inputIndex, $chartOfAccountId) {
+    public function setChartOfAccount($inputIndex, $chartOfAccountId)
+    {
         $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
-        $this->totalAppropriation[$inputIndex] = object_get($chartOfAccount, 'totalAppropriationAdjustmentAmount', 0);
+        $this->totalAppropriation[$inputIndex] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($this->allotmentReleaseOrder->responsibility_center_id);
         $this->netProgram[$inputIndex] = $this->totalAppropriation[$inputIndex] - $this->reserved[$inputIndex];
         $this->priorRelease[$inputIndex] = $chartOfAccount->priorRelease;
         $this->totalRelease[$inputIndex] = $this->priorRelease[$inputIndex] + $this->presentRelease[$inputIndex];
@@ -144,7 +155,7 @@ class AllotmentReleaseOrderForm extends Component
     public function updatedReserved()
     {
         $this->netProgram[0] = $this->totalAppropriation[0] - $this->reserved[0];
-        foreach($this->inputs as $input) {
+        foreach ($this->inputs as $input) {
             $this->netProgram[$input] = $this->totalAppropriation[$input] - $this->reserved[$input];
         }
     }
@@ -153,7 +164,7 @@ class AllotmentReleaseOrderForm extends Component
     {
         $this->totalRelease[0] = $this->priorRelease[0] + $this->presentRelease[0];
         $this->balanceAppropriation[0] = $this->totalAppropriation[0] - $this->totalRelease[0];
-        foreach($this->inputs as $input) {
+        foreach ($this->inputs as $input) {
             $this->totalRelease[$input] = $this->priorRelease[$input] + $this->presentRelease[$input];
             $this->balanceAppropriation[$input] = $this->totalAppropriation[$input] - $this->totalRelease[$input];
         }
@@ -207,7 +218,7 @@ class AllotmentReleaseOrderForm extends Component
         ]);
         $allotmentReleaseOrderItem->save();
 
-        foreach($this->inputs as $input) {
+        foreach ($this->inputs as $input) {
             $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
                 'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
                 'chart_of_account_id' => $this->chartOfAccountId[$input],

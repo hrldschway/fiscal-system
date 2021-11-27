@@ -92,8 +92,32 @@
                 </div>
             </div>
 
-            <div class="col-span-12 flex justify-end mt-5">
-                <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
+            <div class="col-span-12 flex justify-between items-center mt-5">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($responsibilityCenters as $responsibilityCenter)
+                            <option value="{{ $responsibilityCenter->id }}">{{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($allotmentClasses as $allotmentClass)
+                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} - {{ $allotmentClass->class }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                    </select>
+                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
+                </div>
+                <div class="flex items-center sm:ml-auto sm:mt-0">
                     <Label>Sort by Date Created: </Label>
                     <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -113,11 +137,12 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
+                                <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
                                 <th class="text-left whitespace-no-wrap">OBR #</th>
                                 <th class="text-left whitespace-no-wrap">PAYEE</th>
+                                <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace-no-wrap">AMOUNT</th>
                                 <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
-                                <th class="text-left whitespace-no-wrap">TASK</th>
                                 <th class="text-left whitespace-no-wrap">STATE</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
@@ -126,6 +151,7 @@
                             <tbody>
                                 @foreach ($cards as $card)
                                     <tr class="intro-x">
+                                        <td class="text-left">{{ date('F j, Y', strtotime($card->obligation_number)) }}</td>
                                         <td class="text-left">{{ $card->obligation_number }}</td>
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate"
@@ -137,15 +163,17 @@
                                                 {{ $card->payeeable->name }}
                                             </a>
                                         </td>
-                                        <td class="text-left">{{ $card->amount }}</td>
+                                        <td class="text-left">
+                                            @if ($card->chartOfAccount)
+                                                {{ $card->chartOfAccount->name }}
+                                            @endif
+                                        </td>
+                                        <td class="text-left">@money($card->amount ?? 0, 'PHP')</td>
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
                                         </td>
                                         <td class="text-left">
-                                            {{ $card->tasks->first()->name ?? "" }}
-                                        </td>
-                                        <td class="text-left">
-                                            <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
+                                            <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
                                         </td>
                                         <td class="text-right">
                                             <div class="flex justify-end">
@@ -177,21 +205,66 @@
 </div>
 
 @push('scripts')
-    <script>
-        new Litepicker({
-            element: document.getElementById('daterange'),
-            startDate: new Date(),
-            numberOfMonths: 2,
-            numberOfColumns: 2,
-            lang: "it-IT",
-            singleMode: false,
-            setup: (picker) => {
+<script>
+    $(document).ready(function() {
+        renderResponsibilityCentersSelect();
+        renderAllotmentClassesSelect();
+        renderChartOfAccountsSelect();
+    });
+</script>
+<script>
+    $('#responsibility_center_id').on('change', function (e) {
+        @this.set('responsibilityCenter', e.target.value);
+    });
+    $('#chart_of_account_id').on('change', function (e) {
+        @this.set('chartOfAccount', e.target.value);
+    });
+    $('#allotment_class_id').on('change', function (e) {
+        @this.set('allotmentClass', e.target.value);
+        $('#chart_of_account_id').empty();
+        renderChartOfAccountsSelect(e.target.value);
+    });
+</script>
+<script>
+    function renderResponsibilityCentersSelect() {
+        $('#responsibility_center_id').select2({
+            placeholder: 'Select a responsibility center.',
+            width: "200px"
+        });
+    }
 
-                picker.on('selected', (d1, d2) => {
-                    console.log(d1);
-                })
-            }
+    function renderAllotmentClassesSelect() {
+        $('#allotment_class_id').select2({
+            placeholder: 'Select a allotment class.',
+            width: "200px"
+        });
+    }
 
-        })
-    </script>
+    function renderChartOfAccountsSelect(allotmentClassId = null) {
+        $('#chart_of_account_id').select2({
+            width: "200px",
+            ajax: {
+                url: "{{ route('cards.chartOfAccounts') }}",
+                data: function(params) {
+                    var query = {
+                        selectedAllotmentClass: allotmentClassId,
+                        search: params.term,
+                        page: params.page || 1
+                    }
+
+                    return query;
+                },
+                processResults: function(data) {
+                    console.log(data.results);
+                    return {
+                        results: data.results,
+                        pagination: {
+                            more: data.hasMorePages,
+                        },
+                    };
+                }
+            },
+        });
+    }
+</script>
 @endpush

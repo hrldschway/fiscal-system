@@ -109,6 +109,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Allotment Release Order'
                     ],
+                    'report-summary-transaction' => [
+                        'icon' => '',
+                        'route_name' => 'cards.reportSummaryTransactions',
+                        'params' => [],
+                        'title' => 'Report Summary Transaction'
+                    ],
                 ],
             ],
 
@@ -128,6 +134,26 @@ class SideMenu
                         'route_name' => 'employees.index',
                         'params' => [],
                         'title' => 'Employee',
+                    ],
+                ],
+            ],
+
+            'report' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Report',
+                'sub_menu' => [
+                    'saaob' => [
+                        'icon' => '',
+                        'route_name' => 'reports.saaob.index',
+                        'params' => [],
+                        'title' => 'SAAOB'
+                    ],
+                    'soar' => [
+                        'icon' => '',
+                        'route_name' => 'reports.summaryOfAllotmentReleases',
+                        'params' => [],
+                        'title' => 'Summary of Allotment Releases'
                     ],
                 ],
             ],

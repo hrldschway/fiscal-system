@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AroState;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +21,11 @@ class AllotmentReleaseOrder extends Model
         'type',
         'aro_number'
     ];
+
+    public function getApprovedAllotmentReleaseOrderItemAmountAttribute()
+    {
+        $this->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->sum('present_release');
+    }
 
     public function functionProgramProject()
     {

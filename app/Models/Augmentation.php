@@ -18,6 +18,7 @@ class Augmentation extends Model
         'amount',
         'date_entry',
         'reference_number',
+        'year'
     ];
 
     public function scopeSearchAugmentations($query, $searchQuery = '')
