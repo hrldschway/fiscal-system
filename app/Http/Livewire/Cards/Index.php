@@ -9,6 +9,7 @@ use App\Models\ChartOfAccount;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\ResponsibilityCenter;
+use Illuminate\Support\Facades\Cookie;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -36,7 +37,27 @@ class Index extends Component
     public $allotmentClass = 'All';
 
     public $chartOfAccount = 'All';
+    
+    public $dateRange;
 
+    public $startDate;
+
+    public $endDate;
+
+    public $selectedYear;
+
+    public function setDateRange()
+    {
+        $this->dispatchBrowserEvent('set-date-range');
+    }
+
+    public function getDateRange()
+    {
+        $startDate = trim(strtok($this->dateRange, '-'));
+        $this->startDate = date('Y-m-d', strtotime($startDate));
+        $endDate = trim(substr(strrchr($this->dateRange, "-"), 1));
+        $this->endDate = date('Y-m-d', strtotime($endDate));
+    }
     public function updatedSearch()
     {
         $this->resetPage();
@@ -52,8 +73,16 @@ class Index extends Component
         $this->sort = $sort;
     }
 
+    public function mount()
+    {
+        $this->selectedYear = Cookie::has('selected-year') ? (string) Cookie::get('selected-year') : date('Y');
+    }
+
     public function render()
     {
+        $dateRange = $this->startDate && $this->endDate
+            ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
+
         $cardStates = CardState::getValues();
 
         $responsibilityCenters = ResponsibilityCenter::whereHas('card')->get();
@@ -84,7 +113,11 @@ class Index extends Component
                 $query->where('responsibility_center_id', $this->responsibilityCenter);
             })->when($this->chartOfAccount != 'All', function($query) {
                 $query->where('chart_of_account_id', $this->chartOfAccount);
-            })->paginate();
+            })->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                    ->whereDate('created_at', '<=', $dateRange['endDate']);
+            })
+            ->paginate();
 
         return view('livewire.cards.index', compact('cards', 'totalAmount', 'inProgressTotalAmount', 
         'suspendedTotalAmount', 'approvedTotalAmount', 'responsibilityCenters', 'chartOfAccounts', 'allotmentClasses'));
