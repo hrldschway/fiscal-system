@@ -31,22 +31,7 @@
                             <option value="{{ $title }}">{{ $title }}</option>
                         @endforeach
                     </select>
-                    <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 whitespace-no-wrap"
-                        style=" padding: 9px">Appropriation Source</button>
-                </div>
-
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                        <div class="flex justify-start items-center w-full">
-                            <input wire:ignore id="dateRange" type="text"
-                                class="input w-full h-10 form-control w-56 block mx-auto">
-                            <button wire:click="setDateRange"
-                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
-                                style=" padding: 9px">
-                                Apply Date Range
-                            </button>
-                        </div>
-                    </div>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Appropriation Source</button>
                 </div>
             </div>
 
