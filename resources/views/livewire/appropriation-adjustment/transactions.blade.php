@@ -12,6 +12,7 @@
                     <thead>
                         <tr>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Date Entry</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Reference</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Augmentation</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Amount</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">User</th>
@@ -23,6 +24,10 @@
                                 <tr>
                                     <td class="border-b dark:border-dark-5">
                                         {{ $appropriationAdjustmentTransaction->appropriationAdjustment->date_of_entry }}
+                                    </td>
+                                    
+                                    <td class="border-b dark:border-dark-5">
+                                        {{ $appropriationAdjustmentTransaction->reference }}
                                     </td>
 
                                     <td class="border-b dark:border-dark-5">

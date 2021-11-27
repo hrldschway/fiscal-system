@@ -21,6 +21,8 @@ class Card extends Model
         'remarks',
         'amount',
         'obligation_number',
+        'accounting_user_id',
+        'treasury_user_id',
     ];
 
     protected $appends = [
@@ -224,13 +226,23 @@ class Card extends Model
         $forwardedDate = '';
 
         $history = $this->histories()->whereHas('board', function ($query) {
-                $query->where('department', Department::TREASURY);
-            })->first();
+            $query->where('department', Department::TREASURY);
+        })->first();
 
         if ($history) {
             $forwardedDate = Carbon::parse($history->created_at)->format('F j, Y');
         }
 
         return $forwardedDate;
+    }
+    
+    public function accountingUser()
+    {
+        return $this->belongsTo(User::class, 'accounting_user_id');
+    }
+
+    public function treasuryUser()
+    {
+        return $this->belongsTo(User::class, 'treasury_user_id');
     }
 }

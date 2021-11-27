@@ -37,4 +37,9 @@ class AllotmentReleaseOrderItem extends Model
     {
         static::addGlobalScope(new YearRecordScope);
     }
+
+    public function allotmentReleaseOrderItemTransaction()
+    {
+        return $this->hasOne(AllotmentReleaseOrderItemTransaction::class);
+    }
 }

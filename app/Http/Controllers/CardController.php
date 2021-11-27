@@ -33,6 +33,11 @@ class CardController extends Controller
         return view('card.index');
     }
 
+    public function reportSummaryTransactions()
+    {
+        return view('card.report-summary-transaction');
+    }
+
     public function create(Board $board)
     {
         return view('card.create', compact('board'));

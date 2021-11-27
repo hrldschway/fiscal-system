@@ -7,7 +7,7 @@
                         <div wire:ignore class="flex justify-end items-center w-full">
                             <select id="responsibilityCenterId" class="input rounded-l-md box border h-10"
                                 name="responsibility_center_id"></select>
-                            <span class="rounded-r-md text-white bg-theme-1 shadow-md mr-1 whitespace-no-wrap"
+                            <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-1 whitespace-no-wrap"
                                 style="padding: 9px">
                                 Responsibility Center
                             </span>
@@ -17,7 +17,7 @@
                                 name="allotment_class_id">
                                 <option value="">All</option>
                             </select>
-                            <span class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                            <span class="rounded-r-md text-gray bg-theme-8 shadow-md whitespace-no-wrap"
                                 style=" padding: 9px">
                                 Allotment Class
                             </span>

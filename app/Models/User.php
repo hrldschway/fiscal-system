@@ -181,4 +181,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(AppropriationAdjustmentTransaction::class);
     }
+
+    public function accountingCards()
+    {
+        return $this->hasMany(Card::class, 'accounting_user_id');
+    }
+
+    public function treasuryCards()
+    {
+        return $this->hasMany(Card::class, 'treasury_user_id');
+    }
 }

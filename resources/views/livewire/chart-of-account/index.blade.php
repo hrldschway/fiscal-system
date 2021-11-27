@@ -26,7 +26,7 @@
                                 <option value="{{ $revision->id }}">{{ $revision->title }} - {{ $revision->year }}</option>
                             @endforeach
                         </select>
-                        <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2" style=" padding: 9px">Revision</button>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2" style=" padding: 9px">Revision</button>
                     </div>
                     <div>
                         <a href="{{ route('chartOfAccounts.importForm') }}" class="button box flex items-center text-gray-700 dark:text-gray-300">

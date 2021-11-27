@@ -1,45 +1,44 @@
-@if ($parentChartOfAccounts->isNotEmpty())
-
-    <div class="mt-3">
-        <label class="text-small text-gray-700">Allotment Class</label>
-        <div class="mt-1">
-            <select id="allotment_class_id" name="allotment_class_id" class="w-full"
-                value="{{ old('allotment_class_id', $chartOfAccount->allotment_class_id ?? null) }}">
-                @if ($chartOfAccount->allotment_class_id)
-                    @foreach ($allotmentClasses as $allotmentClass)
-                        <option value="{{ $allotmentClass->id }}"
-                            {{ isset($chartOfAccount) && $chartOfAccount->allotment_class_id == $allotmentClass->id ? 'selected' : null }}>
-                            {{ $allotmentClass->code }} - {{ $allotmentClass->class }}
-                        </option>
-                    @endforeach
-                @endif
-            </select>
-        </div>
-        @error('allotment_class_id')
-            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-        @enderror
-    </div>
-
-    <div class="mt-3">
-        <label class="text-small text-gray-700">Revision</label>
-        <div class="mt-1">
-            <select id="revision_id" name="revision_id" class="w-full"
-                value="{{ old('revision_id', $chartOfAccount->revision_id ?? null) }}">
-                @if ($chartOfAccount->revision_id)
-                    @foreach ($revisions as $revision)
-                    <option value="{{ $revision->id }}"
-                        {{ isset($chartOfAccount) && $chartOfAccount->revision_id == $revision->id ? 'selected' : null }}>
-                        {{ $revision->title }} - {{ $revision->year }}
+<div class="mt-3">
+    <label class="text-small text-gray-700">Allotment Class</label>
+    <div class="mt-1">
+        <select id="allotment_class_id" name="allotment_class_id" class="w-full"
+            value="{{ old('allotment_class_id', $chartOfAccount->allotment_class_id ?? null) }}">
+            @if ($chartOfAccount->allotment_class_id)
+                @foreach ($allotmentClasses as $allotmentClass)
+                    <option value="{{ $allotmentClass->id }}"
+                        {{ isset($chartOfAccount) && $chartOfAccount->allotment_class_id == $allotmentClass->id ? 'selected' : null }}>
+                        {{ $allotmentClass->code }} - {{ $allotmentClass->class }}
                     </option>
-                    @endforeach
-                @endif
-            </select>
-        </div>
-        @error('revision_id')
-            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-        @enderror
+                @endforeach
+            @endif
+        </select>
     </div>
+    @error('allotment_class_id')
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+    @enderror
+</div>
 
+<div class="mt-3">
+    <label class="text-small text-gray-700">Revision</label>
+    <div class="mt-1">
+        <select id="revision_id" name="revision_id" class="w-full"
+            value="{{ old('revision_id', $chartOfAccount->revision_id ?? null) }}">
+            @if ($chartOfAccount->revision_id)
+                @foreach ($revisions as $revision)
+                <option value="{{ $revision->id }}"
+                    {{ isset($chartOfAccount) && $chartOfAccount->revision_id == $revision->id ? 'selected' : null }}>
+                    {{ $revision->title }} - {{ $revision->year }}
+                </option>
+                @endforeach
+            @endif
+        </select>
+    </div>
+    @error('revision_id')
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+    @enderror
+</div>
+
+@if ($parentChartOfAccounts->isNotEmpty())
     <div class="mt-3">
         <div>
             <label class="text-small text-gray-700">Chart of Account</label>

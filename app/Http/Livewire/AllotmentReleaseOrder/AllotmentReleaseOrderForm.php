@@ -91,7 +91,9 @@ class AllotmentReleaseOrderForm extends Component
 
     public function updatedAllotmentReleaseOrderResponsibilityCenterId()
     {
-        $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+        if (is_array($this->chartOfAccountId) && array_key_exists(0, $this->chartOfAccountId)) {
+            $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+        }
         foreach ($this->inputs as $input) {
             $this->setChartOfAccount($input, $this->chartOfAccountId[$input]);
         }

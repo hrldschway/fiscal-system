@@ -15,6 +15,7 @@ class AppropriationAdjustmentTransaction extends Model
         'augmentation_id',
         'amount',
         'state',
+        'reference',
     ];
 
     public function user()

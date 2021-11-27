@@ -141,6 +141,7 @@ Route::middleware('auth')->group(function () {
     Route::name('reports.')->prefix('reports')->group(function() {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
         Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
+        Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->name('summaryOfAllotmentReleases');
         Route::name('saaob.')->prefix('saaob')->group(function() {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
         });
@@ -188,6 +189,7 @@ Route::middleware('auth')->group(function () {
     Route::name('cards.')->group(function () {
         Route::get('obligation-requests/public/search', [CardController::class, 'public'])->name('public');
         Route::get('cards', [CardController::class, 'index'])->name('index');
+        Route::get('cards/report-summary-transactions', [CardController::class, 'reportSummaryTransactions'])->name('reportSummaryTransactions');
         Route::get('cards/payees', [CardController::class, 'getPayees'])->name('payees');
         Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');

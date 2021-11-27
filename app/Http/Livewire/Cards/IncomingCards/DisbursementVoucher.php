@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Cards\IncomingCards;
 use App\Enums\Department;
 use App\Models\Board;
 use App\Models\Card;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class DisbursementVoucher extends Component
@@ -42,9 +43,11 @@ class DisbursementVoucher extends Component
 
                 $card->disbursement_voucher_number = $validated['voucher'][$cardId];
                 $card->accounting_received_date = today();
+                $card->accounting_user_id = Auth::user()->id;
             }
         } elseif ($board->department == Department::TREASURY) {
             $card->treasury_received_date = today();
+            $card->treasury_user_id = Auth::user()->id;
         }
         
         $card->save();

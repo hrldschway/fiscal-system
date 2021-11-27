@@ -13,6 +13,11 @@ class ReportController extends Controller
         return view('report.saaob.index');
     }
 
+    public function summaryOfAllotmentReleases()
+    {
+        return view('report.statement-of-allotment-releases');
+    }
+
     public function responsiblityCenters(Request $request)
     {
         $responsibilityCenters = ResponsibilityCenter::query();
