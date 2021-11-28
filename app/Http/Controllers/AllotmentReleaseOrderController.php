@@ -8,6 +8,7 @@ use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
 use App\Models\FunctionProgramProject;
+use App\Models\FundAccount;
 use App\Models\ResponsibilityCenter;
 use App\Services\AppropriationAdjustmentService;
 use Illuminate\Http\Request;
@@ -143,5 +144,28 @@ class AllotmentReleaseOrderController extends Controller
         $allotmentReleaseOrderItem->save();
 
         return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
+    }
+
+    public function getFundAccounts(Request $request)
+    {
+        $fundAccounts = FundAccount::query();
+        $fundAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        
+        if ($request->search) {
+            $fundAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $fundAccounts = $fundAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $fundAccounts->items(),
+            'hasMorePages' => $fundAccounts->hasMorePages()
+        ]);
     }
 }
