@@ -9,13 +9,13 @@ class CompletedChecklist extends Model
 {
     use HasFactory;
 
-	protected $fillable = [
+    protected $fillable = [
         'card_id',
         'checklist_id',
-		'task_id'
+        'task_id'
     ];
 
-	public function card()
+    public function card()
     {
         return $this->belongsTo(Card::class);
     }
