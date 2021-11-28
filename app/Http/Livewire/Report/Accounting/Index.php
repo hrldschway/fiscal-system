@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Report\Accounting;
 use App\Enums\AroState;
 use App\Enums\Department;
 use App\Models\Card;
+use App\Models\FundAccount;
 use Illuminate\Support\Facades\Cookie;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -15,13 +16,9 @@ class Index extends Component
 
     public $search;
 
-    public $dateRange;
+    public $dateRange, $startDate, $endDate, $selectedYear;
 
-    public $startDate;
-
-    public $endDate;
-
-    public $selectedYear;
+    public $selectedFundAccount = 'All';
 
     public function setDateRange()
     {
@@ -57,24 +54,25 @@ class Index extends Component
             ->when($this->search, function ($query) {
                 $query->where(function ($query) {
                     $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%')
-                        ->orWhereHas('chartOfAccount', function ($query) {
-                            $query->whereHas('allotmentReleaseOrderItems', function ($query) {
-                                $query->where('state', AroState::APPROVED)
-                                    ->whereHas('allotmentReleaseOrder', function ($query) {
-                                        $query->whereHas('fundAccount', function ($query) {
-                                            $query->where('code', 'LIKE', '%' . $this->search . '%')
-                                                ->orWhere('name', 'LIKE', '%' . $this->search . '%');
-                                        });
-                                    });
-                            });
-                        });
+                        ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%');
                 });
             })->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                 $query->whereDate('created_at', '>=', $dateRange['startDate'])
                     ->whereDate('created_at', '<=', $dateRange['endDate']);
+            })
+            ->when($this->selectedFundAccount != 'All', function ($query) {
+                $query->whereHas('chartOfAccount', function ($query) {
+                    $query->whereHas('allotmentReleaseOrderItems', function ($query) {
+                        $query->where('state', AroState::APPROVED)
+                            ->whereHas('allotmentReleaseOrder', function ($query) {
+                                $query->where('fund_account_id', $this->selectedFundAccount);
+                            });
+                    });
+                });
             })->get();
 
-        return view('livewire.report.accounting.index', compact('cards'));
+        $fundAccounts = FundAccount::whereHas('fundAccountItems')->get();
+
+        return view('livewire.report.accounting.index', compact('cards', 'fundAccounts'));
     }
 }

@@ -17,6 +17,18 @@
                 </div>
 
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                        <select wire:model="selectedFundAccount" name="fund_account_id" id="fund_account_id" class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach ($fundAccounts as $fundAccount)
+                                <option value="{{ $fundAccount->id }}">
+                                    {{ $fundAccount->code }} - {{ $fundAccount->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Fund Account</button>
+                    </div>
+
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                         <div class="flex justify-start items-center w-full">
                             <input wire:ignore id="dateRange" type="text" class="input w-full h-10 form-control w-56 block mx-auto">
@@ -98,12 +110,17 @@
     <script>
         $(document).ready(function() {
             renderDateRangeInput();
+            renderFundAccountsSelect();
 
             window.addEventListener('set-date-range', event => {
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
                 console.log($('#dateRange').val());
             })
+
+            $('#fund_account_id').on('change', function (e) {
+                @this.set('selectedFundAccount', e.target.value);
+            });
         });
 
         function renderDateRangeInput() {
@@ -130,6 +147,13 @@
             const dateRangePicker = new Litepicker({
                 element: document.getElementById('dateRange'),
                 ...options,
+            });
+        }
+
+        function renderFundAccountsSelect() {
+            $('#fund_account_id').select2({
+                placeholder: 'Select a fund account.',
+                width: "200px"
             });
         }
     </script>
