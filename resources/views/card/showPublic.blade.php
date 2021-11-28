@@ -42,7 +42,7 @@
                         <span class="font-medium">Responsibility Center</span>
                         <div class="text-gray-600">
                             @if($card->responsibilityCenter)
-                                {{ $card->responsibilityCenter->code }}
+                                {{ $card->responsibilityCenter->code . ' | ' . $card->responsibilityCenter->title }}
                             @endif
                         </div>
                     </div>
@@ -50,9 +50,9 @@
         
                 <div class="flex items-center mb-3">
                     <div class="border-l-2 pl-4">
-                        <span class="font-medium">Transaction Type</span>
+                        <span class="font-medium">Chart Of Account</span>
                         <div class="text-gray-600">
-                            {{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}
+                            {{ $card->chartOfAccount->code . ' | ' . $card->chartOfAccount->name }}
                         </div>
                     </div>
                 </div>
@@ -64,6 +64,21 @@
                     </div>
                 </div>
             </div>
+
+			<div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
+				<div class="w-full mb-4 lg:mb-0 mr-auto">
+					<div class="flex">
+						<div class="text-gray-600 text-xs mr-auto">Progress</div>
+						<div class="text-xs font-medium">
+							{{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+						</div>
+					</div>
+					<div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
+						<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%"></div>
+					</div>
+				</div>
+			</div>
+			
         </div>
         
         <div class="intro-x flex items-center">
@@ -73,14 +88,15 @@
         <div class="flex items-left">
             <div class="intro-x flex">
                 @if($card->tasks()->first())
-                    @foreach($card->tasks()->first()->users()->orderBy('name')->take(5)->get() as $user)
+                    @foreach($card->tasks()->first()->users()->orderBy('name')->get() as $user)
                         <div class="intro-x w-6 h-6 image-fit -mr-2">
                             <a href="{{ route('users.show', $user->id) }}">
-                                <img alt="{{ $user->name }} profile photo." class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="@if($user->profilePhoto()->first()) 
-                                    {{ Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) }}
-                                @else 
-                                    {{ asset('dist/images/blank.png') }} 
-                                @endif">
+								@php
+									$avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/profile-1.jpg');
+								@endphp
+								<div class="intro-x w-8 h-8 sm:w-10 sm:h-10 image-fit">
+									<img class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
+								</div>
                             </a>
                         </div>
                     @endforeach

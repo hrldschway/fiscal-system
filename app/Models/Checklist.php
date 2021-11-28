@@ -19,6 +19,7 @@ class Checklist extends Model
         return $this->belongsToMany(Task::class)->withTimestamps();
     }
 
+    // Todo: is this still in use?
     public function cards()
     {
         return $this->belongsToMany(Card::class)->withTimestamps();

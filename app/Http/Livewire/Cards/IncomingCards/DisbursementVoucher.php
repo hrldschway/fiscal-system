@@ -7,9 +7,13 @@ use App\Models\Board;
 use App\Models\Card;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use App\Traits\Historable;
+use App\Traits\RunningDay;
 
 class DisbursementVoucher extends Component
 {
+	use Historable, RunningDay;
+
     public $boardId, $voucher;
     public $inputs = [];
 
@@ -35,8 +39,10 @@ class DisbursementVoucher extends Component
     {
         $board = $this->getBoard();
 
-        $card = Card::find($cardId);
+		$task = $board->tasks->first();
 
+        $card = Card::find($cardId);
+		
         if ($board->department == Department::ACCOUNTING) {
             if (!empty($this->validate())) {
                 $validated = $this->validate();
@@ -44,14 +50,22 @@ class DisbursementVoucher extends Component
                 $card->disbursement_voucher_number = $validated['voucher'][$cardId];
                 $card->accounting_received_date = today();
                 $card->accounting_user_id = Auth::user()->id;
+				
+				$card->save();
+				$this->boardRunningDay($board, $card, "start");
+				$this->taskRunningDay($task, $card, "start");
+				$this->createHistories(['voucher-created'], $board, $task, $card, null, null, $card->disbursement_voucher_number);
             }
         } elseif ($board->department == Department::TREASURY) {
             $card->treasury_received_date = today();
-            $card->treasury_user_id = Auth::user()->id;
-        }
-        
-        $card->save();
+			$card->treasury_user_id = Auth::user()->id;
 
+			$card->save();
+			$this->boardRunningDay($board, $card, "start");
+			$this->taskRunningDay($task, $card, "start");
+			$this->createHistories(['voucher-created'], $board, $task, $card, null, null, $card->disbursement_voucher_number);
+        }
+		
         return redirect()->route('boards.board', $board->id);
     }
 

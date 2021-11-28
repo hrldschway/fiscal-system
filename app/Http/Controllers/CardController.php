@@ -23,6 +23,7 @@ use App\Exports\CardsExport;
 use App\Models\AllotmentClass;
 use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
+use App\Models\ChecklistTask;
 
 class CardController extends Controller
 {
@@ -40,6 +41,9 @@ class CardController extends Controller
 
     public function create(Board $board)
     {
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an obligation request for year ' . getSelectedYear() . '.');
+        }
         return view('card.create', compact('board'));
     }
 
@@ -64,11 +68,11 @@ class CardController extends Controller
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-		$card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
+        $card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
-		$this->createHistories(['card', 'task'], $board, $task, $card);
+        $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
 
@@ -89,8 +93,9 @@ class CardController extends Controller
     public function show(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
+        $totalChecklist = ChecklistTask::count();
 
-        return view('card.show', compact('card', 'task', 'checklists', 'board'));
+        return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist'));
     }
 
     public function trails(Board $board, Task $task, Card $card)
@@ -131,7 +136,8 @@ class CardController extends Controller
 
     public function showPublic(Card $card)
     {
-        return view('card.showPublic', compact('card'));
+        $totalChecklist = ChecklistTask::count();
+        return view('card.showPublic', compact('card', 'totalChecklist'));
     }
     
     public function suspendForm(Board $board, Task $task, Card $card)
@@ -207,27 +213,26 @@ class CardController extends Controller
         $card->state = CardState::INPROGRESS();
         $card->save();
         
-        // Todo: add to history
-        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+        $this->createHistories(['inprogress'], $board, $task, $card);
 
         // move to trait
-        $smsNotification = new SmsNotification;
+        // $smsNotification = new SmsNotification;
 
-        $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
-        $smsNotification->reciever_type = get_class($card->payeeable);
-        $smsNotification->reciever_id = $card->payeeable->id;
-        $smsNotification->card_type = get_class($card);
-        $smsNotification->card_id = $card->id;
-        $smsNotification->send_at = now();
-        $smsNotification->save();
+        // $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
+        // $smsNotification->reciever_type = get_class($card->payeeable);
+        // $smsNotification->reciever_id = $card->payeeable->id;
+        // $smsNotification->card_type = get_class($card);
+        // $smsNotification->card_id = $card->id;
+        // $smsNotification->send_at = now();
+        // $smsNotification->save();
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as In-Progess.');
     }
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
-		// Todo: This code can be improve and make it more dynamic with unlimited board
-		
+        // Todo: This code can be improve and make it more dynamic with unlimited board
+        
         // move to trait
         // $smsNotification = new SmsNotification;
 
@@ -237,31 +242,13 @@ class CardController extends Controller
         // $smsNotification->card_id = $card->id;
         // $smsNotification->send_at = now();
         
-        switch($board->name) {
+        switch ($board->name) {
             case Department::BUDGET:
                 $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_ACCOUNTING;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
                 break;
             case Department::ACCOUNTING:
                 $nextBoard = Board::where('name', Department::TREASURY)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_TREASURY;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
                 break;
-            // case Department::TREASURY:
-            //     $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
-
-            //     // $smsNotification->notification_type = SmsNotificationType::CARD_IN_MAYORS_OFFICE;
-            //     // $smsNotification->content_type = get_class($nextBoard);
-            //     // $smsNotification->content_id = $nextBoard->id;
-            //     // $smsNotification->save();
-            //     break;
         }
 
         if ($board->name !== Department::TREASURY) {
@@ -276,9 +263,9 @@ class CardController extends Controller
             $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
 
             $this->boardRunningDay($board, $card, "end");
-            $this->boardRunningDay($nextBoard, $card, "start");
+            // $this->boardRunningDay($nextBoard, $card, "start");
             $this->taskRunningDay($task, $card, "end");
-            $this->taskRunningDay($nextTask, $card, "start");
+            // $this->taskRunningDay($nextTask, $card, "start");
         }
         
         return redirect()->route('boards.completed', [$board, $card]);
@@ -330,9 +317,11 @@ class CardController extends Controller
     public function cancel(Request $request, Board $board, Task $task, Card $card)
     {
         Validator::make(
-            $request->all(), [
+            $request->all(),
+            [
                 'message' => ['bail', 'required']
-            ], ['message.required' => 'Please leave a comment.']
+            ],
+            ['message.required' => 'Please leave a comment.']
         )->validate();
 
         $card->state = CardState::CANCELED;
@@ -441,7 +430,7 @@ class CardController extends Controller
 
         $payees = collect();
 
-        foreach($employees as $employee) {
+        foreach ($employees as $employee) {
             $payees->push([
                 'id' => $employee->id . '-' . class_basename($employee),
                 'payeeable_id' => $employee->id,
@@ -453,7 +442,7 @@ class CardController extends Controller
         $creditors = Creditor::where('name', 'LIKE', '%' . $request->search . '%')
         ->orderBy('name')->get();
 
-        foreach($creditors as $creditor) {
+        foreach ($creditors as $creditor) {
             $payees->push([
                 'id' => $creditor->id . '-' . class_basename($creditor),
                 'payeeable_id' => $creditor->id,

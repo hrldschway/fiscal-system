@@ -23,6 +23,9 @@ class AllotmentReleaseOrderController extends Controller
 
     public function create()
     {
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an allotment release order for year ' . getSelectedYear() . '.');
+        }
         return view('allotmentReleaseOrder.create');
     }
 
@@ -30,7 +33,7 @@ class AllotmentReleaseOrderController extends Controller
     {
         $allotmentReleaseOrder->functionProgramProject;
         $allotmentReleaseOrder->responsibilityCenter;
-        
+
         return view('allotmentReleaseOrder.show', compact('allotmentReleaseOrder'));
     }
 
@@ -113,34 +116,17 @@ class AllotmentReleaseOrderController extends Controller
         ]);
     }
 
-    public function editItem(AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
+    public function editItem(AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
     {
         return view('allotmentReleaseOrderItem.edit', compact('allotmentReleaseOrder', 'allotmentReleaseOrderItem'));
     }
 
-    public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem) 
+    public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
     {
-        $balance = $allotmentReleaseOrderItem->balance_appropriation + $allotmentReleaseOrderItem->present_release;
-
-        Validator::make($request->all(), [
-            'present_release' => ['required', 'numeric', 'min:0.1', 'lte:' . $balance],
-        ])->validate();
-
-        $appropriationAdjustment = $allotmentReleaseOrderItem->chartOfAccount->appropriationAdjustments()
-            ->where('amount', $allotmentReleaseOrderItem->total_appropriation)->first();
-
         $allotmentReleaseOrderItem->fill($request->validated());
+        $allotmentReleaseOrderItem->total_release = $allotmentReleaseOrderItem->prior_release + $request->present_release;
+        $allotmentReleaseOrderItem->balance_appropriation = $allotmentReleaseOrderItem->total_appropriation - $allotmentReleaseOrderItem->total_release;
         $allotmentReleaseOrderItem->state = AroState::FOR_APPROVAL;
-        $allotmentReleaseOrderItem->save();
-
-        $updatedData = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $allotmentReleaseOrderItem->chartOfAccount->id);
-
-        $allotmentReleaseOrderItem->total_appropriation = $updatedData['total_appropriation'];
-        $allotmentReleaseOrderItem->reserved = $updatedData['reserved'];
-        $allotmentReleaseOrderItem->net_program = $updatedData['net_program'];
-        $allotmentReleaseOrderItem->prior_release = $updatedData['prior_release'];
-        $allotmentReleaseOrderItem->total_release = $updatedData['total_release'];
-        $allotmentReleaseOrderItem->balance_appropriation = $updatedData['balance_appropriation'];
         $allotmentReleaseOrderItem->save();
 
         return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');

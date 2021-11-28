@@ -110,22 +110,39 @@
         <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
     </div>
     <div class="clearfix"></div>
-    <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
+    <div class="flex items-center px-5 py-3 border-gray-200 dark:border-dark-5">
         <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
     </div>
 
-    <div class="flex items-center px-5 py-3 border-t border-gray-200 dark:border-dark-5">
-        <div class="intro-x flex mr-3">
-            @foreach ($task->users as $user)
-                @php
-                    $avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/profile-1.jpg');
-                @endphp
-                <div class="intro-x w-8 h-8 sm:w-10 sm:h-10 image-fit">
-                    <img class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
-                </div>
-            @endforeach
-        </div>
-    </div>
+	<div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
+		<div class="w-full mb-4 lg:mb-0 mr-auto">
+			<div class="flex">
+				<div class="text-gray-600 text-xs mr-auto">Progress</div>
+				<div class="text-xs font-medium">
+					{{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+				</div>
+			</div>
+			<div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
+				<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="pt-5">
+	<h1 class="text-lg font-medium truncate mr-5 mt-5">Reviewers</h1>
+	<div class="px-5 py-3 border-t border-gray-200 dark:border-dark-5">
+		<div class="intro-x flex mr-3">
+			@foreach ($task->users as $user)
+				@php
+					$avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/profile-1.jpg');
+				@endphp
+				<div class="intro-x w-8 h-8 sm:w-10 sm:h-10 image-fit">
+					<img class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
+				</div>
+			@endforeach
+		</div>
+	</div>
 </div>
 
 <div class="grid grid-cols-12 gap-6">
@@ -133,7 +150,7 @@
         <div class="intro-y mr-5">
             <div class="pos__tabs nav-tabs justify-center flex">
                 <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
-                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
+                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">History</a>
             </div>
         </div>
         <div class="tab-content">

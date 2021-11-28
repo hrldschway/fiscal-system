@@ -46,7 +46,18 @@
                         </div>
                     </div>
                 </div>
-                <input data-daterange="true" class="datepicker text-center input form-control w-56 block">
+
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text" class="input w-full h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange" class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Date Range
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="col-span-12 mb-6">
@@ -145,8 +156,14 @@
                             <tbody>
                                 @foreach ($cards as $card)
                                     <tr class="intro-x">
-                                        <td class="text-left">{{ date('F j, Y', strtotime($card->obligation_number)) }}</td>
-                                        <td class="text-left">{{ $card->obligation_number }}</td>
+                                        <td class="text-left">
+                                            {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
+                                        </td>
+
+                                        <td class="text-left">
+                                            {{ $card->obligation_number }}
+                                        </td>
+
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate"
                                                 @if ($card->payeeable_type == 'App\Models\Employee')
@@ -157,18 +174,27 @@
                                                 {{ $card->payeeable->name }}
                                             </a>
                                         </td>
+
                                         <td class="text-left">
                                             @if ($card->chartOfAccount)
                                                 {{ $card->chartOfAccount->name }}
                                             @endif
                                         </td>
-                                        <td class="text-left">@money($card->amount ?? 0, 'PHP')</td>
+
                                         <td class="text-left">
-                                            <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+                                            @money($card->amount ?? 0, 'PHP')
                                         </td>
+
+                                        <td class="text-left">
+											@if ($card->boards->first())
+											<a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+											@endif
+                                        </td>
+                                        
                                         <td class="text-left">
                                             <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
                                         </td>
+
                                         <td class="text-right">
                                             <div class="flex justify-end">
                                                 @if ($card->tasks->first())
@@ -177,7 +203,7 @@
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                         </svg>
-                                                    </a>  
+                                                    </a> 
                                                 @endif
                                             </div>
                                         </td>
@@ -199,66 +225,100 @@
 </div>
 
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        renderResponsibilityCentersSelect();
-        renderAllotmentClassesSelect();
-        renderChartOfAccountsSelect();
-    });
-</script>
-<script>
-    $('#responsibility_center_id').on('change', function (e) {
-        @this.set('responsibilityCenter', e.target.value);
-    });
-    $('#chart_of_account_id').on('change', function (e) {
-        @this.set('chartOfAccount', e.target.value);
-    });
-    $('#allotment_class_id').on('change', function (e) {
-        @this.set('allotmentClass', e.target.value);
-        $('#chart_of_account_id').empty();
-        renderChartOfAccountsSelect(e.target.value);
-    });
-</script>
-<script>
-    function renderResponsibilityCentersSelect() {
-        $('#responsibility_center_id').select2({
-            placeholder: 'Select a responsibility center.',
-            width: "200px"
-        });
-    }
+    <script>
+        $(document).ready(function() {
+            renderResponsibilityCentersSelect();
+            renderAllotmentClassesSelect();
+            renderChartOfAccountsSelect();
+            renderDateRangeInput();
 
-    function renderAllotmentClassesSelect() {
-        $('#allotment_class_id').select2({
-            placeholder: 'Select a allotment class.',
-            width: "200px"
-        });
-    }
+            $('#responsibility_center_id').on('change', function (e) {
+                @this.set('responsibilityCenter', e.target.value);
+            });
 
-    function renderChartOfAccountsSelect(allotmentClassId = null) {
-        $('#chart_of_account_id').select2({
-            width: "200px",
-            ajax: {
-                url: "{{ route('cards.chartOfAccounts') }}",
-                data: function(params) {
-                    var query = {
-                        selectedAllotmentClass: allotmentClassId,
-                        search: params.term,
-                        page: params.page || 1
+            $('#chart_of_account_id').on('change', function (e) {
+                @this.set('chartOfAccount', e.target.value);
+            });
+            
+            $('#allotment_class_id').on('change', function (e) {
+                @this.set('allotmentClass', e.target.value);
+                $('#chart_of_account_id').empty();
+                renderChartOfAccountsSelect(e.target.value);
+            });
+            
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
+                console.log($('#dateRange').val());
+            })
+        });
+        
+        function renderResponsibilityCentersSelect() {
+            $('#responsibility_center_id').select2({
+                placeholder: 'Select a responsibility center.',
+                width: "200px"
+            });
+        }
+
+        function renderAllotmentClassesSelect() {
+            $('#allotment_class_id').select2({
+                placeholder: 'Select a allotment class.',
+                width: "200px"
+            });
+        }
+
+        function renderChartOfAccountsSelect(allotmentClassId = null) {
+            $('#chart_of_account_id').select2({
+                width: "200px",
+                ajax: {
+                    url: "{{ route('cards.chartOfAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            selectedAllotmentClass: allotmentClassId,
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
                     }
-
-                    return query;
                 },
-                processResults: function(data) {
-                    console.log(data.results);
-                    return {
-                        results: data.results,
-                        pagination: {
-                            more: data.hasMorePages,
-                        },
-                    };
-                }
-            },
-        });
-    }
-</script>
+            });
+        }
+
+        function renderDateRangeInput() {
+            console.log(@this.selectedYear);
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
+            });
+        }
+    </script>
 @endpush

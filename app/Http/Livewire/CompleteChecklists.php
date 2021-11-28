@@ -44,7 +44,7 @@ class CompleteChecklists extends Component
 			CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $id)->where('task_id', $this->task->id)->delete();
 			
 			// Todo: Create history
-			// $this->createHistories(['checklist-incomplete'], $this->board, $this->task, $this->card, null, $key);
+			$this->createHistories(['checklist-incomplete'], $this->board, $this->task, $this->card, null, $id);
 		} else {
 			// Todo: Create history
 			$completedChecklist = new CompletedChecklist();
@@ -53,7 +53,7 @@ class CompleteChecklists extends Component
 			$completedChecklist->checklist_id = $id;
 			$completedChecklist->task_id = $this->task->id;
 			$completedChecklist->save();
-			// $this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $key);
+			$this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $id);
 		}
     }
 

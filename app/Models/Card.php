@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Optix\Media\HasMedia;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
+use App\Scopes\YearRecordScope;
 
 class Card extends Model
 {
@@ -32,6 +34,11 @@ class Card extends Model
         'fund_account',
         'accounting_forwarded_date',
     ];
+    
+	protected static function booted()
+    {
+        static::addGlobalScope(new YearRecordScope);
+    }
 
     public function payeeable()
     {
@@ -254,5 +261,10 @@ class Card extends Model
     public function treasuryUser()
     {
         return $this->belongsTo(User::class, 'treasury_user_id');
+    }
+
+	public function cardCompletedChecklists()
+    {
+        return $this->hasMany(CompletedChecklist::class, 'card_id');
     }
 }
