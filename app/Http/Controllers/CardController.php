@@ -23,6 +23,7 @@ use App\Exports\CardsExport;
 use App\Models\AllotmentClass;
 use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
+use App\Models\ChecklistTask;
 
 class CardController extends Controller
 {
@@ -89,8 +90,9 @@ class CardController extends Controller
     public function show(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
+		$totalChecklist = ChecklistTask::count();
 
-        return view('card.show', compact('card', 'task', 'checklists', 'board'));
+        return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist'));
     }
 
     public function trails(Board $board, Task $task, Card $card)
@@ -131,7 +133,8 @@ class CardController extends Controller
 
     public function showPublic(Card $card)
     {
-        return view('card.showPublic', compact('card'));
+		$totalChecklist = ChecklistTask::count();
+        return view('card.showPublic', compact('card', 'totalChecklist'));
     }
     
     public function suspendForm(Board $board, Task $task, Card $card)

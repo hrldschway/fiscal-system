@@ -138,4 +138,9 @@ class Card extends Model
     {
         return $this->belongsTo(User::class, 'treasury_user_id');
     }
+
+	public function cardCompletedChecklists()
+    {
+        return $this->hasMany(CompletedChecklist::class, 'card_id');
+    }
 }

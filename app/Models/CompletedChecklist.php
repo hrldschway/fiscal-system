@@ -14,4 +14,9 @@ class CompletedChecklist extends Model
         'checklist_id',
 		'task_id'
     ];
+
+	public function card()
+    {
+        return $this->belongsTo(Card::class);
+    }
 }

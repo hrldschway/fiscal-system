@@ -3,7 +3,7 @@
 namespace App\Http\Livewire\Cards;
 
 use App\Models\Card;
-use App\Models\Checklist;
+use App\Models\ChecklistTask;
 use App\Models\Creditor;
 use App\Models\Employee;
 use Livewire\Component;
@@ -20,7 +20,7 @@ class PublicSearch extends Component
 
     public function mount()
     {
-        $this->totalChecklist = Checklist::count();
+        $this->totalChecklist = ChecklistTask::count();
         
         $this->searchQuery = request()->query('searchQuery', $this->searchQuery);
     }
@@ -45,7 +45,6 @@ class PublicSearch extends Component
                         }
                     })->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
             })
-            ->where('state', '<>', 'Approved')
             ->get();
         }
 

@@ -101,10 +101,12 @@
                                     <div class="w-full mb-4 lg:mb-0 mr-auto">
                                         <div class="flex">
                                             <div class="text-gray-600 text-xs mr-auto">Progress</div>
-                                            <div class="text-xs font-medium">{{ intVal((count($card->checklists)/$totalChecklist) * 100) }}%</div>
+                                            <div class="text-xs font-medium">
+												{{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+											</div>
                                         </div>
                                         <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-                                            <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ (count($card->checklists)/$totalChecklist) * 100 }}%"></div>
+                                            <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%"></div>
                                         </div>
                                     </div>
                                 </div>
