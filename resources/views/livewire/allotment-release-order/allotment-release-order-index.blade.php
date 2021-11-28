@@ -38,6 +38,9 @@
                                     Type
                                 </th>
                                 <th class="text-left whitespace-no-wrap">
+                                    Fund Account
+                                </th>
+                                <th class="text-left whitespace-no-wrap">
                                     FPP
                                 </th>
                                 <th class="text-left whitespace-no-wrap">
@@ -65,6 +68,12 @@
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->type }}
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($allotmentReleaseOrder->fundAccount)
+                                            {{ $allotmentReleaseOrder->fundAccount->code }}
+                                            ({{ $allotmentReleaseOrder->fundAccount->name }})
+                                        @endif
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->functionProgramProject->name }}
