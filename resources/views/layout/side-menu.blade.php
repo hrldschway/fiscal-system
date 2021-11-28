@@ -70,6 +70,12 @@
                     @endif
                 @endforeach
             </ul>
+            <div class="side-nav__devider my-40"></div>
+            <a href="https://sprintydigital.com/" class="intro-x flex items-center justify-center pt-4">
+                <span class="hidden xl:block text-white text-xs ml-3">
+                    &copy; SprintyDigital IT Solutions 2021
+                </span>
+            </a>
         </nav>
         <!-- END: Side Menu -->
         <!-- BEGIN: Content -->
