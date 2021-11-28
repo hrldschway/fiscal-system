@@ -29,6 +29,9 @@ class AugmentationController extends Controller
      */
     public function create(Augmentation $augmentation)
     {
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an augmentation for year ' . getSelectedYear() . '.');
+        }
         $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
         $functionProgramProjects = FunctionProgramProject::all('id', 'name', 'code');
         $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
