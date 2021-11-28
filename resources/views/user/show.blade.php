@@ -14,7 +14,7 @@
 <div class="content">
     <div class="grid grid-cols-12 gap-6">
         <!-- BEGIN: Profile Menu -->
-        <div class="col-span-12 lg:col-span-4 xxl:col-span-3 flex lg:block flex-col-reverse">
+        <div class="col-span-12 lg:col-span-4 flex lg:block flex-col-reverse">
             <div class="intro-y box mt-5">
                 <div class="relative flex items-center p-5">
                     <div class="w-12 h-12 image-fit">
