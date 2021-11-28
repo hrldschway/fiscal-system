@@ -93,14 +93,20 @@
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry)) }}</td>
                                     <td class="text-left">
-                                        {{ $appropriationAdjustment->appropriationSource->title }}</td>
+                                        <a href="{{ route('appropriationSources.show', $appropriationAdjustment->appropriationSource->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $appropriationAdjustment->appropriationSource->title }}</td>
+                                        </a>    
                                     <td class="text-left">
-                                        {{ $appropriationAdjustment->responsibilityCenter->code }} |
-                                        {{ $appropriationAdjustment->responsibilityCenter->title }}
+                                        <a href="{{ route('responsibilityCenters.show', $appropriationAdjustment->responsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $appropriationAdjustment->responsibilityCenter->code }} |
+                                            {{ $appropriationAdjustment->responsibilityCenter->title }}
+                                        </a>
                                     </td>
                                     <td class="text-left">
-                                        {{ $appropriationAdjustment->chartOfAccount->code }} |
-                                        {{ $appropriationAdjustment->chartOfAccount->name }}
+                                        <a href="{{ route('chartOfAccounts.show', $appropriationAdjustment->chartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $appropriationAdjustment->chartOfAccount->code }} |
+                                            {{ $appropriationAdjustment->chartOfAccount->name }}
+                                        </a>
                                     </td>
                                     <td class="text-left">@money($appropriationAdjustment->amount ?? 0, 'PHP')</td>
                                     <td class="text-left">{{ $appropriationAdjustment->reference_number }}</td>

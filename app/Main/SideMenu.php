@@ -112,6 +112,39 @@ class SideMenu
                 ],
             ],
 
+            'report' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Budget Report',
+                'sub_menu' => [
+                    'saaob' => [
+                        'icon' => '',
+                        'route_name' => 'reports.saaob.index',
+                        'params' => [],
+                        'title' => 'SAAOB'
+                    ],
+                    'soar' => [
+                        'icon' => '',
+                        'route_name' => 'reports.summaryOfAllotmentReleases',
+                        'params' => [],
+                        'title' => 'Summary of Allotment Releases'
+                    ],
+                    'budget-report' => [
+                        'icon' => '',
+                        'route_name' => 'cards.reportSummaryTransactions',
+                        'params' => [],
+                        'title' => 'Summary of Transactions'
+                    ],
+                ],
+            ],
+
+            'obligation-request' => [
+                'icon' => 'inbox',
+                'route_name' => 'cards.index',
+                'params' => [],
+                'title' => 'Obligation Request'
+            ],
+            
             'payee' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -130,39 +163,6 @@ class SideMenu
                         'title' => 'Employee',
                     ],
                 ],
-            ],
-
-            'report' => [
-                'icon' => 'inbox',
-                'params' => [],
-                'title' => 'Report',
-                'sub_menu' => [
-                    'saaob' => [
-                        'icon' => '',
-                        'route_name' => 'reports.saaob.index',
-                        'params' => [],
-                        'title' => 'SAAOB'
-                    ],
-                    'soar' => [
-                        'icon' => '',
-                        'route_name' => 'reports.summaryOfAllotmentReleases',
-                        'params' => [],
-                        'title' => 'Summary of Allotment Releases'
-                    ],
-                    'budget-report' => [
-                        'icon' => '',
-                        'route_name' => 'cards.reportSummaryTransactions',
-                        'params' => [],
-                        'title' => 'Budget Report'
-                    ],
-                ],
-            ],
-
-            'obligation-request' => [
-                'icon' => 'inbox',
-                'route_name' => 'cards.index',
-                'params' => [],
-                'title' => 'Obligation Request'
             ],
 
             'obligation-request search' => [

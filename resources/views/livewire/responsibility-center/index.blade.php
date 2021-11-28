@@ -49,7 +49,9 @@
                             <tr class="intro-x">
                                 <td class="text-left">
                                     @if ($responsibilityCenter->responsibilityCenterType)
-                                        {{ $responsibilityCenter->responsibilityCenterType->name }}
+                                        <a href="{{ route('responsibilityCenterTypes.show', $responsibilityCenter->responsibilityCenterType->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $responsibilityCenter->responsibilityCenterType->name }}
+                                        </a>
                                     @endif
                                 </td>
                                 <td class="text-left">{{ $responsibilityCenter->code }}</td>
