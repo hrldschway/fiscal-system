@@ -71,7 +71,7 @@ class Index extends Component
                 });
             })->get();
 
-        $fundAccounts = FundAccount::whereHas('fundAccountItems')->get();
+        $fundAccounts = FundAccount::all();
 
         return view('livewire.report.accounting.index', compact('cards', 'fundAccounts'));
     }
