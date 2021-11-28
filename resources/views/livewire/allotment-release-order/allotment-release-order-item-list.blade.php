@@ -47,8 +47,10 @@
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                             <tr class="intro-x">
                                 <td class="text-left">
-                                    {{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'code', null) }}
-                                    ({{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'name', null) }})
+                                    <a href="{{ route('chartOfAccounts.show', $allotmentReleaseOrderItem->chartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                        {{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'code', null) }}
+                                        ({{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'name', null) }})
+                                    </a>
                                 </td>
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->total_appropriation }}

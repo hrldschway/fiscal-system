@@ -70,8 +70,10 @@
                                         {{ $allotmentReleaseOrder->functionProgramProject->name }}
                                     </td>
                                     <td class="text-left">
-                                        {{ $allotmentReleaseOrder->responsibilityCenter->code }}
-                                        ({{ $allotmentReleaseOrder->responsibilityCenter->title }})
+                                        <a href="{{ route('responsibilityCenters.show', $allotmentReleaseOrder->responsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $allotmentReleaseOrder->responsibilityCenter->code }}
+                                            ({{ $allotmentReleaseOrder->responsibilityCenter->title }})
+                                        </a>
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->appropriation_source_type }}
