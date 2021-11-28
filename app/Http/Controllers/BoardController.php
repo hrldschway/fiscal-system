@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Models\ChecklistTask;
 
 class BoardController extends Controller
 {
@@ -19,23 +20,25 @@ class BoardController extends Controller
         $assignedCards = [];
         $progress = [];
 
-        foreach($boards as $board) {
+        foreach ($boards as $board) {
             $cardsCount = 0;
             $totalChecklists = 0;
             $totalCheckedChecklist = 0;
-            foreach($board->tasks as $task) {
+            foreach ($board->tasks as $task) {
                 $cardsCount += $task->cards->count();
                 $totalChecklists += $task->checklists->count();
-                foreach($task->checklists as $checklist) {
-                    $totalCheckedChecklist += $checklist->cards->count();
+                
+                foreach ($task->cards as $card) {
+                    $totalCheckedChecklist += $card->cardCompletedChecklists->count();
                 }
             }
+
             $assignedCards[$board->name] = $cardsCount;
             $totalCardsChecklists = $cardsCount * $totalChecklists;
-            if($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
-                $progress[$board->name] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
+            if ($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
+                $progress[$board->id] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
             } else {
-                $progress[$board->name] = 0;
+                $progress[$board->id] = 0;
             }
         }
         return view('board.index', compact('assignedCards', 'boards', 'progress'));
@@ -43,11 +46,12 @@ class BoardController extends Controller
 
     public function board(Board $board)
     {
+        $totalChecklist = ChecklistTask::count();
         $tasks = Task::whereHas('board', function ($query) use ($board) {
-            $query->where('id', $board->id);   
+            $query->where('id', $board->id);
         })->get();
 
-        return view('board.board', compact('tasks', 'board'));
+        return view('board.board', compact('tasks', 'board', 'totalChecklist'));
     }
 
     public function boardUser(Request $request, Board $board)
