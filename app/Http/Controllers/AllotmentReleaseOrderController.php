@@ -22,6 +22,9 @@ class AllotmentReleaseOrderController extends Controller
 
     public function create()
     {
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an allotment release order for year ' . getSelectedYear() . '.');
+        }
         return view('allotmentReleaseOrder.create');
     }
 

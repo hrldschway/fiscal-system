@@ -31,6 +31,9 @@ class AppropriationAdjustmentController extends Controller
      */
     public function create(AppropriationAdjustment $appropriationAdjustment)
     {
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an appropriation adjustment for year ' . getSelectedYear() . '.');
+        }
         $appropriationSources = AppropriationSource::all('id', 'title');
 
         $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');

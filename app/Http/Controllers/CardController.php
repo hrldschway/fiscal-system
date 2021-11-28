@@ -41,6 +41,9 @@ class CardController extends Controller
 
     public function create(Board $board)
     {
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an obligation request for year ' . getSelectedYear() . '.');
+        }
         return view('card.create', compact('board'));
     }
 
