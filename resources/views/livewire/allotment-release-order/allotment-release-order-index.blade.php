@@ -59,7 +59,7 @@
                         </thead>
                         <tbody>
                             @foreach ($allotmentReleaseOrders as $allotmentReleaseOrder)
-                                <tr class="intro-x">
+                                <tr class="intro-x" style="{{ $allotmentReleaseOrder->allotmentReleaseOrderItemUnapproved->count() > 0 ? 'color: red !important;' : '' }}">
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->id }}
                                     </td>

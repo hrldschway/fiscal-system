@@ -42,6 +42,11 @@ class AllotmentReleaseOrder extends Model
         return $this->hasMany(AllotmentReleaseOrderItem::class);
     }
 
+    public function allotmentReleaseOrderItemUnapproved()
+    {
+        return $this->allotmentReleaseOrderItems()->where('state', AroState::FOR_APPROVAL);
+    }
+
     public function scopeSearchAllotmentReleaseOrders($query, $search = '')
     {
         $query->where(function ($query) use ($search) {
