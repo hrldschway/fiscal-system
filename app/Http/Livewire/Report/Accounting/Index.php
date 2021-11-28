@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Report\Accounting;
 
+use App\Enums\AroState;
 use App\Enums\Department;
 use App\Models\Card;
 use Illuminate\Support\Facades\Cookie;
@@ -56,7 +57,18 @@ class Index extends Component
             ->when($this->search, function ($query) {
                 $query->where(function ($query) {
                     $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%');
+                        ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%')
+                        ->orWhereHas('chartOfAccount', function ($query) {
+                            $query->whereHas('allotmentReleaseOrderItems', function ($query) {
+                                $query->where('state', AroState::APPROVED)
+                                    ->whereHas('allotmentReleaseOrder', function ($query) {
+                                        $query->whereHas('fundAccount', function ($query) {
+                                            $query->where('code', 'LIKE', '%' . $this->search . '%')
+                                                ->orWhere('name', 'LIKE', '%' . $this->search . '%');
+                                        });
+                                    });
+                            });
+                        });
                 });
             })->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                 $query->whereDate('created_at', '>=', $dateRange['startDate'])
