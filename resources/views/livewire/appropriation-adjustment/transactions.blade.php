@@ -5,7 +5,7 @@
         </h2>
     </div>
 
-    <div class="p-5" id="basic-table">
+    <div class="p-5 overflow-x-auto" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
                 <table class="table">
@@ -42,7 +42,7 @@
                                         @if ($appropriationAdjustmentTransaction->augmentation && $appropriationAdjustmentTransaction->state == 'Subtract')
                                             -
                                         @endif
-                                        {{ $appropriationAdjustmentTransaction->amount }}
+                                        @money($appropriationAdjustmentTransaction->amount ?? 0, 'PHP')
                                     </td>
 
                                     <td class="border-b dark:border-dark-5">

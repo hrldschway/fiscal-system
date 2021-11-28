@@ -36,8 +36,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 overflow-x-auto mt-6">
+                <div class="intro-y mt-8 sm:mt-0">
                     <div class="col-span-12 mt-6">
                         <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
                             @if ($responsibilityCenter)

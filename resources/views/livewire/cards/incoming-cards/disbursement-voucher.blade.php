@@ -1,5 +1,5 @@
 @if($incomingCards->count() > 0)
-<div>
+<div class="overflow-x-auto">
     <h2 class="intro-y text-xl font-medium mr-auto mt-2">Incoming Cards</h2>
     <table class="min-w-full">
         <thead>

@@ -97,7 +97,7 @@
                 </div>
             </div>
 
-            <div class="col-span-12 flex justify-between items-center mt-5">
+            <div class="col-span-12 flex overflow-x-auto justify-between items-center mt-5">
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                     <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
@@ -122,6 +122,9 @@
                     </select>
                     <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
                 </div>
+            </div>
+
+            <div class="col-span-12 flex justify-end mt-5">
                 <div class="flex items-center sm:ml-auto sm:mt-0">
                     <Label>Sort by Date Created: </Label>
                     <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
@@ -137,8 +140,8 @@
                 </div>
             </div>
     
-            <div class="col-span-12">
-                <div class="intro-y overflow-auto lg:overflow-visible sm:mt-0">
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>

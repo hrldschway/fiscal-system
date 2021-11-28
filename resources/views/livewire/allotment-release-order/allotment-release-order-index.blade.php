@@ -27,7 +27,7 @@
                     </div>
                 </div>
 
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+                <div class="intro-y overflow-x-auto mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
@@ -52,7 +52,7 @@
                                 <th class="text-left whitespace-no-wrap">
                                     Purpose
                                 </th>
-                                <th class="text-center whitespace-no-wrap text-right">
+                                <th class="whitespace-no-wrap text-right">
                                     Action
                                 </th>
                             </tr>
@@ -79,7 +79,7 @@
                                         {{ $allotmentReleaseOrder->appropriation_source_type }}
                                     </td>
                                     <td class="text-left">
-                                        {{ $allotmentReleaseOrder->date_of_issue }}
+                                        {{ date('F j, Y', strtotime($allotmentReleaseOrder->date_of_issue)) }}
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->purpose }}
