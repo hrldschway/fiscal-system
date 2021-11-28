@@ -27,10 +27,19 @@ class DashboardController extends Controller
         $suspendedTotalAmount = Card::where('state', CardState::SUSPENDED)->sum('amount');
         $approvedTotalAmount = Card::where('state', CardState::APPROVED)->sum('amount');
 
-		$totalAllotmentReleaseOrderItemUnapproved = AllotmentReleaseOrderItem::where('state', AroState::FOR_APPROVAL())->count();
+        $totalAllotmentReleaseOrderItemUnapproved = AllotmentReleaseOrderItem::where('state', AroState::FOR_APPROVAL())->count();
 
-        return view('dashboard/index', compact('budget', 'accounting', 'treasury', 
-            'cardsInProgressCount', 'cardsSuspendedCount', 'cardsApprovedCount', 'inProgressTotalAmount', 
-            'suspendedTotalAmount', 'approvedTotalAmount', 'totalAllotmentReleaseOrderItemUnapproved'));
+        return view('dashboard/index', compact(
+            'budget',
+            'accounting',
+            'treasury',
+            'cardsInProgressCount',
+            'cardsSuspendedCount',
+            'cardsApprovedCount',
+            'inProgressTotalAmount',
+            'suspendedTotalAmount',
+            'approvedTotalAmount',
+            'totalAllotmentReleaseOrderItemUnapproved'
+        ));
     }
 }
