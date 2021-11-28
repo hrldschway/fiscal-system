@@ -30,10 +30,12 @@ class PublicSearch extends Component
         $cards = [];
 
         if (!empty($this->searchQuery)) {
-            $cards = Card::where(function($query) {
+            $cards = Card::where(function ($query) {
                 $query->where('amount', $this->searchQuery)
-                    ->orWhereHasMorph('payeeable', 
-                    [Creditor::class, Employee::class], function ($query, $type) {
+                    ->orWhereHasMorph(
+                        'payeeable',
+                        [Creditor::class, Employee::class],
+                        function ($query, $type) {
                         if ($type == Creditor::class) {
                             $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
                         }
@@ -43,7 +45,8 @@ class PublicSearch extends Component
                                 ->orWhere('last_name', 'LIKE', '%' . $this->searchQuery . '%')
                                 ->orWhere('middle_name', 'LIKE', '%' . $this->searchQuery . '%');
                         }
-                    })->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
+                    }
+                    )->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
             })
             ->get();
         }

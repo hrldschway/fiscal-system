@@ -20,22 +20,22 @@ class BoardController extends Controller
         $assignedCards = [];
         $progress = [];
 
-        foreach($boards as $board) {
+        foreach ($boards as $board) {
             $cardsCount = 0;
             $totalChecklists = 0;
             $totalCheckedChecklist = 0;
-            foreach($board->tasks as $task) {
+            foreach ($board->tasks as $task) {
                 $cardsCount += $task->cards->count();
                 $totalChecklists += $task->checklists->count();
-				
-                foreach($task->cards as $card) {
+                
+                foreach ($task->cards as $card) {
                     $totalCheckedChecklist += $card->cardCompletedChecklists->count();
                 }
             }
 
             $assignedCards[$board->name] = $cardsCount;
             $totalCardsChecklists = $cardsCount * $totalChecklists;
-            if($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
+            if ($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
                 $progress[$board->id] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
             } else {
                 $progress[$board->id] = 0;
@@ -46,9 +46,9 @@ class BoardController extends Controller
 
     public function board(Board $board)
     {
-		$totalChecklist = ChecklistTask::count();
+        $totalChecklist = ChecklistTask::count();
         $tasks = Task::whereHas('board', function ($query) use ($board) {
-            $query->where('id', $board->id);   
+            $query->where('id', $board->id);
         })->get();
 
         return view('board.board', compact('tasks', 'board', 'totalChecklist'));

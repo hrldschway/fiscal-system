@@ -65,11 +65,11 @@ class CardController extends Controller
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-		$card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
+        $card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
-		$this->createHistories(['card', 'task'], $board, $task, $card);
+        $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
 
@@ -90,7 +90,7 @@ class CardController extends Controller
     public function show(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
-		$totalChecklist = ChecklistTask::count();
+        $totalChecklist = ChecklistTask::count();
 
         return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist'));
     }
@@ -133,7 +133,7 @@ class CardController extends Controller
 
     public function showPublic(Card $card)
     {
-		$totalChecklist = ChecklistTask::count();
+        $totalChecklist = ChecklistTask::count();
         return view('card.showPublic', compact('card', 'totalChecklist'));
     }
     
@@ -228,8 +228,8 @@ class CardController extends Controller
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
-		// Todo: This code can be improve and make it more dynamic with unlimited board
-		
+        // Todo: This code can be improve and make it more dynamic with unlimited board
+        
         // move to trait
         // $smsNotification = new SmsNotification;
 
@@ -239,7 +239,7 @@ class CardController extends Controller
         // $smsNotification->card_id = $card->id;
         // $smsNotification->send_at = now();
         
-        switch($board->name) {
+        switch ($board->name) {
             case Department::BUDGET:
                 $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
                 break;
@@ -314,9 +314,11 @@ class CardController extends Controller
     public function cancel(Request $request, Board $board, Task $task, Card $card)
     {
         Validator::make(
-            $request->all(), [
+            $request->all(),
+            [
                 'message' => ['bail', 'required']
-            ], ['message.required' => 'Please leave a comment.']
+            ],
+            ['message.required' => 'Please leave a comment.']
         )->validate();
 
         $card->state = CardState::CANCELED;
@@ -425,7 +427,7 @@ class CardController extends Controller
 
         $payees = collect();
 
-        foreach($employees as $employee) {
+        foreach ($employees as $employee) {
             $payees->push([
                 'id' => $employee->id . '-' . class_basename($employee),
                 'payeeable_id' => $employee->id,
@@ -437,7 +439,7 @@ class CardController extends Controller
         $creditors = Creditor::where('name', 'LIKE', '%' . $request->search . '%')
         ->orderBy('name')->get();
 
-        foreach($creditors as $creditor) {
+        foreach ($creditors as $creditor) {
             $payees->push([
                 'id' => $creditor->id . '-' . class_basename($creditor),
                 'payeeable_id' => $creditor->id,
