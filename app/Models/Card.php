@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AroState;
 use App\Enums\Department;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -204,14 +205,22 @@ class Card extends Model
     {
         $fundUsed = '';
 
-        $fundAccountItem = FundAccountItem::where('function_program_project_id', $this->functionProgramProject->id)
-            ->where('responsibility_center_id', $this->responsibilityCenter->id)
+        $chartOfAccount = $this->chartOfAccount;
+
+        $allotmentReleasOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+            ->whereHas('allotmentReleaseOrder', function ($query) {
+                $query->where('responsibility_center_id', $this->responsibilityCenter->id);
+            })
+            ->where('state', AroState::APPROVED)
+            ->latest()
             ->first();
 
-        if($fundAccountItem) {
-            $fundAccount = $fundAccountItem->fundAccount;
+        $allotmentReleaseOrder = $allotmentReleasOrderItem->allotmentReleaseOrder;
 
-            $fundUsed = $fundAccount->name;
+        if ($allotmentReleaseOrder->fundAccount) {
+            $fundAccount = $allotmentReleaseOrder->fundAccount;
+
+            $fundUsed = $fundAccount->code . ' (' . $fundAccount->name . ')';
         }
 
         return $fundUsed;
