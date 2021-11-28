@@ -19,6 +19,10 @@
             </a>
         </div>
 			<div class="p-3">
+				<div class="flex items-center text-black font-bold">
+                    OBR #: &nbsp; <span class="font-medium"> {{ $card->obligation_number }}</span>
+                </div>
+
 				<div class="flex items-center mt-4 text-gray-700">
 					<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -39,11 +43,17 @@
 				</div>
 			</div>
         <div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
-            <div class="w-full flex text-gray-600 text-xs sm:text-sm">
-                <div class="mr-2">
-                    OBR #: <span class="font-medium">{{ $card->obligation_number }}</span>
-                </div>
-            </div>
+			<div class="w-full mb-4 lg:mb-0 mr-auto">
+				<div class="flex">
+					<div class="text-gray-600 text-xs mr-auto">Progress</div>
+					<div class="text-xs font-medium">
+						{{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+					</div>
+				</div>
+				<div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
+					<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%"></div>
+				</div>
+			</div>
         </div>
     </div>
 @endforeach
