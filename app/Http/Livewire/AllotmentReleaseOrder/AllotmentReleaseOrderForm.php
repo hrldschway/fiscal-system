@@ -104,6 +104,10 @@ class AllotmentReleaseOrderForm extends Component
                 $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
             } else {
                 $this->initializeFirstAllotmentReleaseOrderItem();
+                $shiftedInput = array_shift($this->inputs);
+                $this->chartOfAccountId[0] = $this->chartOfAccountId[$shiftedInput];
+                $this->setChartOfAccount(0, $this->chartOfAccountId[$shiftedInput]);
+                $this->removeInput($shiftedInput);
             }
         }
         foreach ($this->inputs as $input) {
