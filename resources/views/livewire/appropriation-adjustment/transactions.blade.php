@@ -32,7 +32,9 @@
 
                                     <td class="border-b dark:border-dark-5">
                                         @if ($appropriationAdjustmentTransaction->augmentation)
-                                            {{ $appropriationAdjustmentTransaction->augmentation->reference_number }}
+                                            <a href="{{ route('augmentations.show', $appropriationAdjustmentTransaction->augmentation->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $appropriationAdjustmentTransaction->augmentation->reference_number }}
+                                            </a>
                                         @endif
                                     </td>
 

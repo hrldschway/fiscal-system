@@ -38,6 +38,9 @@
                                     Type
                                 </th>
                                 <th class="text-left whitespace-no-wrap">
+                                    Fund Account
+                                </th>
+                                <th class="text-left whitespace-no-wrap">
                                     FPP
                                 </th>
                                 <th class="text-left whitespace-no-wrap">
@@ -59,7 +62,7 @@
                         </thead>
                         <tbody>
                             @foreach ($allotmentReleaseOrders as $allotmentReleaseOrder)
-                                <tr class="intro-x">
+                                <tr class="intro-x" style="{{ $allotmentReleaseOrder->allotmentReleaseOrderItemUnapproved->count() > 0 ? 'color: red !important;' : '' }}">
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->id }}
                                     </td>
@@ -67,11 +70,19 @@
                                         {{ $allotmentReleaseOrder->type }}
                                     </td>
                                     <td class="text-left">
+                                        @if ($allotmentReleaseOrder->fundAccount)
+                                            {{ $allotmentReleaseOrder->fundAccount->code }}
+                                            ({{ $allotmentReleaseOrder->fundAccount->name }})
+                                        @endif
+                                    </td>
+                                    <td class="text-left">
                                         {{ $allotmentReleaseOrder->functionProgramProject->name }}
                                     </td>
                                     <td class="text-left">
-                                        {{ $allotmentReleaseOrder->responsibilityCenter->code }}
-                                        ({{ $allotmentReleaseOrder->responsibilityCenter->title }})
+                                        <a href="{{ route('responsibilityCenters.show', $allotmentReleaseOrder->responsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $allotmentReleaseOrder->responsibilityCenter->code }}
+                                            ({{ $allotmentReleaseOrder->responsibilityCenter->title }})
+                                        </a>
                                     </td>
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->appropriation_source_type }}

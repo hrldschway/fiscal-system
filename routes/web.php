@@ -146,6 +146,8 @@ Route::middleware('auth')->group(function () {
         Route::name('saaob.')->prefix('saaob')->group(function() {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
         });
+
+        Route::get('accounting', [ReportController::class, 'accounting'])->name('accounting');
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
@@ -390,6 +392,7 @@ Route::middleware('auth')->group(function () {
         Route::get('responsibility-centers', [AllotmentReleaseOrderController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('function-program-projects', [AllotmentReleaseOrderController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('chart-of-accounts', [AllotmentReleaseOrderController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('fund-accounts', [AllotmentReleaseOrderController::class, 'getFundAccounts'])->name('fundAccounts');
         Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
         Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/edit', [AllotmentReleaseOrderController::class, 'editItem'])->name('editItem');

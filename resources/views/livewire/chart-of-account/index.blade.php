@@ -57,12 +57,16 @@
                                 <tr class="intro-x">
                                     <td class="text-left">
                                         @if ($chartOfAccount->allotmentClass)
-                                            {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                            <a href="{{ route('allotmentClasses.show', $chartOfAccount->allotmentClass->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                            </a>
                                         @endif
                                     </td>
                                     <td class="text-left">
                                         @if ($chartOfAccount->revision)
-                                            {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}     
+                                            <a href="{{ route('revisions.show', $chartOfAccount->revision->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}     
+                                            </a>
                                         @endif
                                     </td>
                                     <td class="text-left">{{ $chartOfAccount->code }}</td>

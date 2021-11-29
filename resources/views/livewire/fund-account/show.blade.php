@@ -41,11 +41,15 @@
                             @foreach ($fundAccountItems as $fundAccountItem)
                                 <tr>
                                     <td class="border-b dark:border-dark-5">
-                                        {{ $fundAccountItem->responsibilityCenter->code }}
+                                        <a href="{{ route('responsibilityCenters.show', $fundAccountItem->responsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $fundAccountItem->responsibilityCenter->code }}
+                                        </a>
                                     </td>
 
                                     <td class="border-b dark:border-dark-5">
-                                        {{ $fundAccountItem->responsibilityCenter->title }}
+                                        <a href="{{ route('responsibilityCenters.show', $fundAccountItem->responsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $fundAccountItem->responsibilityCenter->title }}
+                                        </a>
                                     </td>
                                     
                                     <td class="border-b dark:border-dark-5">

@@ -11,7 +11,7 @@ class AllotmentReleaseOrder extends Model
     use HasFactory;
 
     protected $fillable = [
-        'fund_code_id',
+        'fund_account_id',
         'function_program_project_id',
         'responsibility_center_id',
         'appropriation_source_type',
@@ -42,6 +42,11 @@ class AllotmentReleaseOrder extends Model
         return $this->hasMany(AllotmentReleaseOrderItem::class);
     }
 
+    public function allotmentReleaseOrderItemUnapproved()
+    {
+        return $this->allotmentReleaseOrderItems()->where('state', AroState::FOR_APPROVAL);
+    }
+
     public function scopeSearchAllotmentReleaseOrders($query, $search = '')
     {
         $query->where(function ($query) use ($search) {
@@ -55,5 +60,10 @@ class AllotmentReleaseOrder extends Model
                         ->orWhere('title', 'LIKE', '%' . $search . '%');
                 });
         });
+    }
+
+    public function fundAccount()
+    {
+        return $this->belongsTo(FundAccount::class);
     }
 }

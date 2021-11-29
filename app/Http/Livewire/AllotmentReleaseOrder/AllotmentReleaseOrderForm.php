@@ -48,6 +48,7 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.purpose' => ['required'],
             'allotmentReleaseOrder.notes' => ['required'],
             'allotmentReleaseOrder.type' => ['required', new EnumValue(AllotmentReleaseOrderType::class)],
+            'allotmentReleaseOrder.fund_account_id' => ['required', 'exists:fund_accounts,id'],
 
             'chartOfAccountId.0' => ['required'],
             'totalAppropriation.0' => ['required'],
@@ -72,6 +73,8 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.purpose.required' => 'Please enter the purpose.',
             'allotmentReleaseOrder.type.required' => 'Please select a type.',
             'allotmentReleaseOrder.type.exists' => 'Please select a valid type.',
+            'allotmentReleaseOrder.fund_account_id.required' => 'Please select a fund account.',
+            'allotmentReleaseOrder.fund_account_id.exists' => 'Please select a valid fund account.',
 
             'chartOfAccountId.*.required' => 'Please select a chart of account.',
             'totalAppropriation.*.required' => 'Please enter the total appropriation.',

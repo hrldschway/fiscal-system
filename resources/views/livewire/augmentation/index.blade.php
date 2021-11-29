@@ -88,23 +88,31 @@
                                         {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
                                     </td>
                                     <td class="text-left">
-                                        {{ $augmentation->sourceResponsibilityCenter->code }} -
-                                        {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                        <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->sourceResponsibilityCenter->code }} -
+                                            {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                        </a>
                                     </td>
                                     <td class="text-left">
-                                        {{ $augmentation->sourceChartOfAccount->code }} -
-                                        {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                                        <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->sourceChartOfAccount->code }} -
+                                            {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                                        </a>
                                     </td>
                                     <td class="text-left">
                                         @if ($augmentation->destinationResponsibilityCenter)
-                                            {{ $augmentation->destinationResponsibilityCenter->code }} -
-                                            {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                            <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                                {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                            </a>
                                         @endif
                                     </td>
                                     <td class="text-left">
                                         @if ($augmentation->destinationChartOfAccount)
-                                            {{ $augmentation->destinationChartOfAccount->code }} -
-                                            {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                            <a href="{{ route('chartOfAccounts.show', $augmentation->destinationChartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $augmentation->destinationChartOfAccount->code }} -
+                                                {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                            </a>
                                         @endif
                                     </td>
                                     <td class="text-left">
