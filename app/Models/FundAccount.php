@@ -24,4 +24,9 @@ class FundAccount extends Model
     {
         return $this->hasMany(FundAccountItem::class);
     }
+
+    public function allotmentReleaseOrders()
+    {
+        return $this->hasMany(AllotmentReleaseOrder::class);
+    }
 }
