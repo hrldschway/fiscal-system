@@ -6,6 +6,7 @@ use App\Enums\AllotmentReleaseOrderType;
 use App\Enums\AppropriationSourceType;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
+use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
 use BenSampo\Enum\Rules\EnumValue;
 use Livewire\Component;
@@ -94,11 +95,23 @@ class AllotmentReleaseOrderForm extends Component
 
     public function updatedAllotmentReleaseOrderResponsibilityCenterId()
     {
+        $responsiblityCenterChartOfAccounts = AppropriationAdjustment::select('chart_of_account_id')
+            ->where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id)
+            ->distinct()->pluck('chart_of_account_id')->toArray();
+
         if (is_array($this->chartOfAccountId) && array_key_exists(0, $this->chartOfAccountId)) {
-            $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+            if (in_array($this->chartOfAccountId[0], $responsiblityCenterChartOfAccounts)) {
+                $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+            } else {
+                $this->initializeFirstAllotmentReleaseOrderItem();
+            }
         }
         foreach ($this->inputs as $input) {
-            $this->setChartOfAccount($input, $this->chartOfAccountId[$input]);
+            if (in_array($this->chartOfAccountId[$input], $responsiblityCenterChartOfAccounts)) {
+                $this->setChartOfAccount($input, $this->chartOfAccountId[$input]);
+            } else {
+                $this->removeInput($input);
+            }
         }
     }
 
