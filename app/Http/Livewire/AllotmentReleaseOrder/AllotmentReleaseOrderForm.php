@@ -107,7 +107,9 @@ class AllotmentReleaseOrderForm extends Component
                 $shiftedInput = array_shift($this->inputs);
                 $this->chartOfAccountId[0] = $this->chartOfAccountId[$shiftedInput];
                 $this->setChartOfAccount(0, $this->chartOfAccountId[$shiftedInput]);
-                $this->removeInput($shiftedInput);
+                $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId[0]);
+                $selectedChartOfAccount = $chartOfAccount->code . ' (' . $chartOfAccount->name . ')';
+                $this->removeInput(0, $selectedChartOfAccount);
             }
         }
         foreach ($this->inputs as $input) {
@@ -143,7 +145,7 @@ class AllotmentReleaseOrderForm extends Component
         $this->dispatchBrowserEvent('render-select', ['inputIndex' => $input]);
     }
 
-    public function removeInput($input)
+    public function removeInput($input, $selectedChartOfAccount = null)
     {
         $inputKey = array_search($input, $this->inputs);
         if ($inputKey !== false) {
@@ -159,7 +161,7 @@ class AllotmentReleaseOrderForm extends Component
                 $this->inputs[$inputKey]
             );
         }
-        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input]);
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $selectedChartOfAccount]);
     }
 
     public function setChartOfAccount($inputIndex, $chartOfAccountId)
