@@ -522,6 +522,7 @@
                     data: function(params) {
                         var query = {
                             selected: @this.chartOfAccountId,
+                            responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -529,7 +530,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -550,6 +550,7 @@
                     data: function(params) {
                         var query = {
                             selected: @this.chartOfAccountId,
+                            responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                             search: params.term,
                             page: params.page || 1
                         }
