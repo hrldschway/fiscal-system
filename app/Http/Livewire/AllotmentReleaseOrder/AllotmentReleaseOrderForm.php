@@ -6,6 +6,7 @@ use App\Enums\AllotmentReleaseOrderType;
 use App\Enums\AppropriationSourceType;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
+use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
 use BenSampo\Enum\Rules\EnumValue;
 use Livewire\Component;
@@ -48,6 +49,7 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.purpose' => ['required'],
             'allotmentReleaseOrder.notes' => ['required'],
             'allotmentReleaseOrder.type' => ['required', new EnumValue(AllotmentReleaseOrderType::class)],
+            'allotmentReleaseOrder.fund_account_id' => ['required', 'exists:fund_accounts,id'],
 
             'chartOfAccountId.0' => ['required'],
             'totalAppropriation.0' => ['required'],
@@ -72,6 +74,8 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.purpose.required' => 'Please enter the purpose.',
             'allotmentReleaseOrder.type.required' => 'Please select a type.',
             'allotmentReleaseOrder.type.exists' => 'Please select a valid type.',
+            'allotmentReleaseOrder.fund_account_id.required' => 'Please select a fund account.',
+            'allotmentReleaseOrder.fund_account_id.exists' => 'Please select a valid fund account.',
 
             'chartOfAccountId.*.required' => 'Please select a chart of account.',
             'totalAppropriation.*.required' => 'Please enter the total appropriation.',
@@ -91,11 +95,29 @@ class AllotmentReleaseOrderForm extends Component
 
     public function updatedAllotmentReleaseOrderResponsibilityCenterId()
     {
+        $responsiblityCenterChartOfAccounts = AppropriationAdjustment::select('chart_of_account_id')
+            ->where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id)
+            ->distinct()->pluck('chart_of_account_id')->toArray();
+
         if (is_array($this->chartOfAccountId) && array_key_exists(0, $this->chartOfAccountId)) {
-            $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+            if (in_array($this->chartOfAccountId[0], $responsiblityCenterChartOfAccounts)) {
+                $this->setChartOfAccount(0, $this->chartOfAccountId[0]);
+            } else {
+                $this->initializeFirstAllotmentReleaseOrderItem();
+                $shiftedInput = array_shift($this->inputs);
+                $this->chartOfAccountId[0] = $this->chartOfAccountId[$shiftedInput];
+                $this->setChartOfAccount(0, $this->chartOfAccountId[$shiftedInput]);
+                $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId[0]);
+                $selectedChartOfAccount = $chartOfAccount->code . ' (' . $chartOfAccount->name . ')';
+                $this->removeInput(0, $selectedChartOfAccount);
+            }
         }
         foreach ($this->inputs as $input) {
-            $this->setChartOfAccount($input, $this->chartOfAccountId[$input]);
+            if (in_array($this->chartOfAccountId[$input], $responsiblityCenterChartOfAccounts)) {
+                $this->setChartOfAccount($input, $this->chartOfAccountId[$input]);
+            } else {
+                $this->removeInput($input);
+            }
         }
     }
 
@@ -123,7 +145,7 @@ class AllotmentReleaseOrderForm extends Component
         $this->dispatchBrowserEvent('render-select', ['inputIndex' => $input]);
     }
 
-    public function removeInput($input)
+    public function removeInput($input, $selectedChartOfAccount = null)
     {
         $inputKey = array_search($input, $this->inputs);
         if ($inputKey !== false) {
@@ -139,7 +161,7 @@ class AllotmentReleaseOrderForm extends Component
                 $this->inputs[$inputKey]
             );
         }
-        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input]);
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $selectedChartOfAccount]);
     }
 
     public function setChartOfAccount($inputIndex, $chartOfAccountId)

@@ -13,20 +13,20 @@
                     </button>
                 </div>
             </div>
-            
-            {{-- Type --}}
+
             <div class="mt-3 grid md:grid-cols-2 gap-4">
+                {{-- Type --}}
                 <div>
                     <label class="text-small text-gray-700">
                         Type
                     </label>
                     <div class="mt-2 flex items-center">
                         <div class="w-full" wire:ignore>
-                            <select id="type" name="type" value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
+                            <select id="type" name="type"
+                                value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
                                 @foreach ($allotmentReleaseOrderTypes as $allotmentReleaseOrderType)
                                     <option value="{{ $allotmentReleaseOrderType }}"
-                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType 
-                                            ? 'selected' : null }}>
+                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType ? 'selected' : null }}>
                                         {{ $allotmentReleaseOrderType }}
                                     </option>
                                 @endforeach
@@ -37,8 +37,34 @@
                         <div class="text-red-700">{{ $message }}</div>
                     @enderror
                 </div>
+                {{-- Type --}}
+
+                {{-- Fund Account --}}
+                <div>
+                    <label class="text-small text-gray-700">Fund Account</label>
+                    <div class="mt-2 flex items-center">
+                        <div class="w-full" wire:ignore>
+                            <select id="fund_account_id" name="fund_account_id"
+                                value="{{ old('fund_account_id', $allotmentReleaseOrder->fund_account_id ?? null) }}">
+                            </select>
+                        </div>
+
+                        <a href="{{ route('fundAccounts.create') }}" data-toggle="tab" title="Add Creditor"
+                            class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    @error('allotmentReleaseOrder.fund_account_id')
+                        <div class="text-red-700">{{ $message }}</div>
+                    @enderror
+                </div>
+                {{-- Fund Account --}}
             </div>
-            {{-- Type --}}
 
             <div class="mt-3 grid md:grid-cols-2 gap-4">
                 {{-- Function Program Project --}}
@@ -200,7 +226,7 @@
                             <th class="text-center"></th>
                         </tr>
                     </thead>
-                    
+
                     <tbody>
                         <tr>
                             <td>
@@ -329,6 +355,7 @@
             renderAppropriationSourceTypeSelect();
             renderChartOfAccountSelect();
             renderTypeSelect();
+            renderFundAccountSelect()
 
             @this.set('allotmentReleaseOrder.appropriation_source_type', $('#appropriation_source_type').val());
             @this.set('allotmentReleaseOrder.type', $('#type').val());
@@ -354,6 +381,10 @@
                 @this.set('allotmentReleaseOrder.type', e.target.value);
             });
 
+            $('#fund_account_id').on('change', function(e) {
+                @this.set('allotmentReleaseOrder.fund_account_id', e.target.value);
+            });
+
             window.addEventListener('render-select', event => {
                 const index = event.detail.inputIndex;
                 $('#chart_of_account_' + index).select2({
@@ -364,6 +395,7 @@
                         data: function(params) {
                             var query = {
                                 selected: @this.chartOfAccountId,
+                                responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                                 search: params.term,
                                 page: params.page || 1
                             }
@@ -389,7 +421,8 @@
 
             window.addEventListener('reset-select', event => {
                 const index = event.detail.inputIndex;
-                resetChartOfAccountSelect(index);
+                const selectedChartOfAccount = event.detail.selectedChartOfAccount;
+                resetChartOfAccountSelect(index, selectedChartOfAccount);
             })
         });
     </script>
@@ -491,6 +524,7 @@
                     data: function(params) {
                         var query = {
                             selected: @this.chartOfAccountId,
+                            responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -498,7 +532,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -510,7 +543,7 @@
             });
         }
 
-        function resetChartOfAccountSelect(inputIndex) {
+        function resetChartOfAccountSelect(inputIndex, selectedChartOfAccount = null) {
             $('#chart_of_account_' + inputIndex).html('').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -519,6 +552,7 @@
                     data: function(params) {
                         var query = {
                             selected: @this.chartOfAccountId,
+                            responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -526,7 +560,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -536,6 +569,45 @@
                     }
                 },
             });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val(@this.chartOfAccountId[inputIndex])
+                .text(selectedChartOfAccount);
+            $('#chart_of_account_' + inputIndex).append($newOption).trigger('change');
+        }
+
+        function renderFundAccountSelect() {
+            $('#fund_account_id').select2({
+                placeholder: 'Select a fund account.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('allotmentReleaseOrders.fundAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val("{{ $allotmentReleaseOrder->fund_account_id }}")
+                .text(
+                    "{{ object_get($allotmentReleaseOrder->fundAccount, 'code', null) }} - ({{ object_get($allotmentReleaseOrder->fundAccount, 'name', null) }})"
+                );
+            $("#fund_account_id").append($newOption).trigger('change');
         }
     </script>
 @endpush

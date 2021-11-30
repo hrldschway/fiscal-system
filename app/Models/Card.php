@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\AroState;
+use App\Enums\Department;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Optix\Media\HasMedia;
-use App\Traits\RunningDay;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use App\Scopes\YearRecordScope;
@@ -27,6 +28,13 @@ class Card extends Model
         'treasury_user_id',
     ];
 
+    protected $appends = [
+        'reviewer',
+        'approver',
+        'fund_account',
+        'accounting_forwarded_date',
+    ];
+    
 	protected static function booted()
     {
         static::addGlobalScope(new YearRecordScope);
@@ -127,6 +135,122 @@ class Card extends Model
             "days" => $numberofDays,
             "text" => $text
         ];
+    }
+
+    /**
+     * Get user that reviews the cards
+     * ? What about multiple reviewers per task?
+     * 
+     * @return void
+     */
+    public function getReviewerAttribute()
+    {
+        $reviewer = '';
+
+        if ($this->accountingUser && !$this->treasuryUser) {
+            $reviewer = $this->accountingUser->name;
+        } elseif ($this->treasuryUser) {
+            $reviewer = $this->treasuryUser->name;
+        } else {
+            $task = $this->tasks()->first();
+
+            if ($task->users->isNotEmpty()) {
+                $user = $task->users()->first();
+
+                $reviewer = $user->name;
+            }
+        }
+
+        return $reviewer;
+    }
+
+    /**
+     * Get user that approves cards before sending to another board
+     *
+     * @return void
+     */
+    public function getApproverAttribute()
+    {
+        $approver = '';
+
+        $board = $this->boards()->first();
+
+        if ($board->department != Department::BUDGET && $board->department != Department::ACCOUNTING) {
+            $history = $this->histories()->whereHas('board', function ($query) {
+                $query->where('department', Department::ACCOUNTING);
+            })->latest()->first();
+
+            if ($history && $history->task->users->isNotEmpty()) {
+                $user = $history->task->users()->first();
+
+                $approver = $user->name;
+            }
+        }
+        
+        if ($board->department == Department::ACCOUNTING) {
+            $accountingBoard = Board::where('department', Department::ACCOUNTING)->first();
+
+            $task = $accountingBoard->tasks()->latest()->first();
+
+            if($task->users->isNotEmpty()) {
+                $user = $task->users()->first();
+                
+                $approver = $user->name;
+            }
+        }
+
+        return $approver;
+    }
+
+    /**
+     * Get fund account used
+     * * Check Fund Account relationship to Card
+     * 
+     * @return void
+     */
+    public function getFundAccountAttribute()
+    {
+        $fundUsed = '';
+
+        $chartOfAccount = $this->chartOfAccount;
+
+        $allotmentReleasOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+            ->whereHas('allotmentReleaseOrder', function ($query) {
+                $query->where('responsibility_center_id', $this->responsibilityCenter->id);
+            })
+            ->where('state', AroState::APPROVED)
+            ->latest()
+            ->first();
+
+        $allotmentReleaseOrder = $allotmentReleasOrderItem->allotmentReleaseOrder;
+
+        if ($allotmentReleaseOrder->fundAccount) {
+            $fundAccount = $allotmentReleaseOrder->fundAccount;
+
+            $fundUsed = $fundAccount->code . ' (' . $fundAccount->name . ')';
+        }
+
+        return $fundUsed;
+    }
+
+    /**
+     * Get date card was forwarded from accounting board
+     *
+     * @return void
+     */
+    public function getAccountingForwardedDateAttribute()
+    {
+        $forwardedDate = '';
+
+        $history = $this->histories()->whereHas('board', function ($query) {
+            $query->where('department', Department::TREASURY);
+        })->first();
+
+        if ($history) {
+            $forwardedDate = Carbon::parse($history->created_at)->format('F j, Y');
+        }
+
+        return $forwardedDate;
     }
 
     public function accountingUser()

@@ -53,4 +53,14 @@ class ReportController extends Controller
             'hasMorePages' => $allotmentClasses->hasMorePages()
         ]);
     }
+
+    public function appropriationSources()
+    {
+        return view('report.appropriation-source');
+    }
+    
+    public function accounting()
+    {
+        return view('report.accounting.index');
+    }
 }

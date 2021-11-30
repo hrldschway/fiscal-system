@@ -123,11 +123,23 @@ class SideMenu
                         'params' => [],
                         'title' => 'SAAOB'
                     ],
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'reports.accounting',
+                        'params' => [],
+                        'title' => 'Accounting'
+                    ],
                     'soar' => [
                         'icon' => '',
                         'route_name' => 'reports.summaryOfAllotmentReleases',
                         'params' => [],
                         'title' => 'Summary of Allotment Releases'
+                    ],
+                    'appropriation-source-report' => [
+                        'icon' => '',
+                        'route_name' => 'reports.appropriationSources',
+                        'params' => [],
+                        'title' => 'Appropriation Source Report'
                     ],
                     'budget-report' => [
                         'icon' => '',

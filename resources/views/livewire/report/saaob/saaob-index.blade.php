@@ -1,7 +1,7 @@
 <div>
     <div class="grid grid-cols-16 gap-6">
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-            <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+        <div class="col-span-12 grid grid-cols-12 gap-6">
+            <div class="col-span-12 grid grid-cols-12 gap-6">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                         <div wire:ignore class="flex justify-end items-center w-full">

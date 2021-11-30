@@ -6,12 +6,12 @@ use App\Enums\AroState;
 use App\Http\Requests\AllotmentReleaseOrderItemRequest;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
+use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
 use App\Models\FunctionProgramProject;
+use App\Models\FundAccount;
 use App\Models\ResponsibilityCenter;
-use App\Services\AppropriationAdjustmentService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 
 class AllotmentReleaseOrderController extends Controller
 {
@@ -22,7 +22,7 @@ class AllotmentReleaseOrderController extends Controller
 
     public function create()
     {
-        if(getSelectedYear() !== date('Y')) {
+        if (getSelectedYear() !== date('Y')) {
             abort(403, 'You cannot create an allotment release order for year ' . getSelectedYear() . '.');
         }
         return view('allotmentReleaseOrder.create');
@@ -94,6 +94,12 @@ class AllotmentReleaseOrderController extends Controller
 
     public function getChartOfAccounts(Request $request)
     {
+        $responsiblityCenterChartOfAccounts = [];
+        if ($request->responsibility_center) {
+            $responsiblityCenterChartOfAccounts = AppropriationAdjustment::select('chart_of_account_id')
+                ->where('responsibility_center_id', $request->responsibility_center)
+                ->distinct()->pluck('chart_of_account_id');
+        }
         $selected = $request->selected && is_array($request->selected) ? $request->selected : [];
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
@@ -106,6 +112,9 @@ class AllotmentReleaseOrderController extends Controller
         if ($request->search) {
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        if (!empty($responsiblityCenterChartOfAccounts)) {
+            $chartOfAccounts->whereIn('id', $responsiblityCenterChartOfAccounts);
         }
         $chartOfAccounts = $chartOfAccounts->simplePaginate(5);
 
@@ -129,5 +138,28 @@ class AllotmentReleaseOrderController extends Controller
         $allotmentReleaseOrderItem->save();
 
         return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
+    }
+
+    public function getFundAccounts(Request $request)
+    {
+        $fundAccounts = FundAccount::query();
+        $fundAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+
+        if ($request->search) {
+            $fundAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $fundAccounts = $fundAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $fundAccounts->items(),
+            'hasMorePages' => $fundAccounts->hasMorePages()
+        ]);
     }
 }
