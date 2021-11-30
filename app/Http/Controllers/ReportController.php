@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\AllotmentClass;
+use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
+use PDF;
 
 class ReportController extends Controller
 {
@@ -62,5 +64,24 @@ class ReportController extends Controller
     public function accounting()
     {
         return view('report.accounting.index');
+    }
+
+    public function printSaaob(Request $request, ResponsibilityCenter $responsibilityCenter)
+    {
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+        $dateRange = ['startDate' => $startDate, 'endDate' => $endDate];
+
+        $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
+            $responsibilityCenter->id,
+            $request->allotmentClassId,
+            $dateRange
+        )->get()->groupBy('allotment_class_id');
+
+        $pdf = PDF::loadView('report.pdf.saaob', compact(
+            'responsibilityCenter', 'allotmentClasses', 'startDate', 'endDate'
+        ));
+        $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->download($fileName);
     }
 }
