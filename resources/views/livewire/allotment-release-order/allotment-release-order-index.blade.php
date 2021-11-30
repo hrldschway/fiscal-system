@@ -31,31 +31,31 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     ARO Number
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     Type
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     Fund Account
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     FPP
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     Responsibility Center
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     Appropriation Source Type
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     Date of Issue
                                 </th>
-                                <th class="text-left whitespace-no-wrap">
+                                <th class="text-left">
                                     Purpose
                                 </th>
-                                <th class="text-center whitespace-no-wrap text-right">
+                                <th class="text-center text-right">
                                     Action
                                 </th>
                             </tr>

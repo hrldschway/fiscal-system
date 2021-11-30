@@ -13,7 +13,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <div class="mt-3 grid md:grid-cols-2 gap-4">
                 {{-- Type --}}
                 <div>
@@ -22,11 +22,11 @@
                     </label>
                     <div class="mt-2 flex items-center">
                         <div class="w-full" wire:ignore>
-                            <select id="type" name="type" value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
+                            <select id="type" name="type"
+                                value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
                                 @foreach ($allotmentReleaseOrderTypes as $allotmentReleaseOrderType)
                                     <option value="{{ $allotmentReleaseOrderType }}"
-                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType 
-                                            ? 'selected' : null }}>
+                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType ? 'selected' : null }}>
                                         {{ $allotmentReleaseOrderType }}
                                     </option>
                                 @endforeach
@@ -226,7 +226,7 @@
                             <th class="text-center"></th>
                         </tr>
                     </thead>
-                    
+
                     <tbody>
                         <tr>
                             <td>
@@ -395,6 +395,7 @@
                         data: function(params) {
                             var query = {
                                 selected: @this.chartOfAccountId,
+                                responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                                 search: params.term,
                                 page: params.page || 1
                             }
@@ -420,7 +421,8 @@
 
             window.addEventListener('reset-select', event => {
                 const index = event.detail.inputIndex;
-                resetChartOfAccountSelect(index);
+                const selectedChartOfAccount = event.detail.selectedChartOfAccount;
+                resetChartOfAccountSelect(index, selectedChartOfAccount);
             })
         });
     </script>
@@ -522,6 +524,7 @@
                     data: function(params) {
                         var query = {
                             selected: @this.chartOfAccountId,
+                            responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -529,7 +532,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -541,7 +543,7 @@
             });
         }
 
-        function resetChartOfAccountSelect(inputIndex) {
+        function resetChartOfAccountSelect(inputIndex, selectedChartOfAccount = null) {
             $('#chart_of_account_' + inputIndex).html('').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -550,6 +552,7 @@
                     data: function(params) {
                         var query = {
                             selected: @this.chartOfAccountId,
+                            responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -557,7 +560,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -567,6 +569,11 @@
                     }
                 },
             });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val(@this.chartOfAccountId[inputIndex])
+                .text(selectedChartOfAccount);
+            $('#chart_of_account_' + inputIndex).append($newOption).trigger('change');
         }
 
         function renderFundAccountSelect() {
