@@ -54,6 +54,11 @@ class ReportController extends Controller
         ]);
     }
 
+    public function appropriationSources()
+    {
+        return view('report.appropriation-source');
+    }
+    
     public function accounting()
     {
         return view('report.accounting.index');
