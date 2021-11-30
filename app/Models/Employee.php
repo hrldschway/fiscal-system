@@ -55,7 +55,12 @@ class Employee extends Model
         return $this->morphMany(Card::class, 'payeeable');
     }
 
-       public function scopeSearchEmployees($query, $searchQuery = '')
+    public function modeOfPayments()
+    {
+        return $this->hasMany(ModeOfPayment::class);
+    }
+
+    public function scopeSearchEmployees($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
             $query->where('first_name', 'LIKE', '%' . $searchQuery . '%')
