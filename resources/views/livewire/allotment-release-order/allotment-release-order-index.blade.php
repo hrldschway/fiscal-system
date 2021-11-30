@@ -55,7 +55,7 @@
                                 <th class="text-left">
                                     Purpose
                                 </th>
-                                <th class="text-center text-right">
+                                <th class="whitespace-no-wrap text-right">
                                     Action
                                 </th>
                             </tr>
