@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\ModelFilters\ChartOfAccountFilter;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use EloquentFilter\Filterable;
 
 class ChartOfAccount extends Model
 {
     use HasFactory;
+    use Filterable;
 
     protected $fillable = [
         'allotment_class_id',
@@ -16,6 +19,11 @@ class ChartOfAccount extends Model
         'code',
         'name'
     ];
+
+    public function modelFilter()
+    {
+        return $this->provideFilter(ChartOfAccountFilter::class);
+    }
 
     public function parent()
     {
