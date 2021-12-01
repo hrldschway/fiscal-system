@@ -35,10 +35,8 @@
                         </button>
                     </div>
                 </div>
-            </div>
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                    <div class="flex justify-start items-center w-full">
+                <div class="col-span-12 overflow-x-auto mt-6">
+                    <div class="intro-y mt-8 sm:mt-0">
                         @if ($responsibilityCenter)
                             <a href="{{ route('reports.print.saaob', ['responsibilityCenter' => $responsibilityCenter, 
                                 'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}"

@@ -29,8 +29,8 @@
             </div>
         </div>
 
-        <div class="col-span-12">
-            <div class="intro-y overflow-auto lg:overflow-visible sm:mt-0">
+        <div class="col-span-12 overflow-x-auto">
+            <div class="intro-y sm:mt-0">
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>

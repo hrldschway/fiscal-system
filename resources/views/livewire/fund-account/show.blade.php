@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    <div class="p-5" id="basic-table">
+    <div class="p-5 overflow-x-auto" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
                 <table class="table">

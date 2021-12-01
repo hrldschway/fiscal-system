@@ -53,25 +53,25 @@
                                     </a>
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->total_appropriation }}
+                                    @money($allotmentReleaseOrderItem->total_appropriation, 'PHP')
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->reserved }}
+                                    @money($allotmentReleaseOrderItem->reserved, 'PHP')
                                 </td>
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->net_program }}
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->prior_release }}
+                                    @money($allotmentReleaseOrderItem->prior_release ?? 0, 'PHP')
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->present_release }}
+                                    @money($allotmentReleaseOrderItem->present_release ?? 0, 'PHP')
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->total_release }}
+                                    @money($allotmentReleaseOrderItem->total_release ?? 0, 'PHP')
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->balance_appropriation }}
+                                    @money($allotmentReleaseOrderItem->balance_appropriation ?? 0, 'PHP')
                                 </td>
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->state }}
