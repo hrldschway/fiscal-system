@@ -73,7 +73,20 @@
                                 @if ($type == App\Enums\ModeOfPaymentType::CASH)
                                     <div class="mt-3">
                                         <label class="text-small text-gray-700">Name of Disbursement Officer</label>
-                                        <input id="name" type="text" value="" class="input w-full border mt-1 @error('name') is-invalid @enderror">
+                                        <div class="mt-1" wire:ignore>
+                                            <select wire:model="employeeId" id="employee_id" name="employee_id" class="w-full input border h-10">
+                                                <option value="{{ null }}">Please select a disbursement officer.</option>
+                                                @foreach ($employees as $employee)
+                                                    <option value="{{ $employee->id }}"
+                                                        {{ isset($modeOfPayment) && $modeOfPayment->employee_id == $employee->id ? 'selected' : null }}>
+                                                        {{ $employee->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('employeeId')
+                                                <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+                                            @enderror
+                                        </div>
                                     </div>
                                     
                                     <div class="mt-3">
@@ -139,21 +152,3 @@
         </div>
     </div>
 </div>
-
-@push('scripts')
-<script>
-    $(document).ready(function() {
-        renderModeOfPaymentTypesSelect();
-    });
-</script>
-<script>
-    function renderModeOfPaymentTypesSelect() {
-        $('#mode_of_payment').select2({
-            placeholder: 'Select a mode of payment.',
-            width: '100%',
-            allowClear: true,
-            dropdownAutoWidth: false,
-        });
-    }
-</script>
-@endpush
