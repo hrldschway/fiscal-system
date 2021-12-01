@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AroState;
+use App\Enums\AugmentationType;
 use App\Http\Requests\AugmentationRequest;
+use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\ChartOfAccount;
@@ -27,16 +30,13 @@ class AugmentationController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Augmentation $augmentation)
+    public function create($augmentationType = AugmentationType::APPROPRIATION)
     {
-        if(getSelectedYear() !== date('Y')) {
+        if (getSelectedYear() !== date('Y')) {
             abort(403, 'You cannot create an augmentation for year ' . getSelectedYear() . '.');
         }
-        $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
-        $functionProgramProjects = FunctionProgramProject::all('id', 'name', 'code');
-        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
 
-        return view('augmentation.create', compact('responsibilityCenters', 'functionProgramProjects', 'chartOfAccounts', 'augmentation'));
+        return view('augmentation.create', compact('augmentationType'));
     }
 
     /**
@@ -110,7 +110,7 @@ class AugmentationController extends Controller
     {
         $appropriationSources = AppropriationSource::query();
         $appropriationSources->select('id', 'title as text');
-        if($request->search) {
+        if ($request->search) {
             $appropriationSources->where('title', 'LIKE', '%' . $request->search . '%');
         }
         $appropriationSources = $appropriationSources->simplePaginate(5);
@@ -134,7 +134,7 @@ class AugmentationController extends Controller
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
-        if($request->except) {
+        if ($request->except) {
             $responsibilityCenters->where('id', '!=', $request->except);
         }
         $responsibilityCenters = $responsibilityCenters->paginate(5);
@@ -182,8 +182,8 @@ class AugmentationController extends Controller
             $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
         }
-        
-        if($request->except) {
+
+        if ($request->except) {
             $chartOfAccounts->where('id', '!=', $request->except);
         }
 
@@ -198,6 +198,30 @@ class AugmentationController extends Controller
         return response()->json([
             'results' => $chartOfAccounts->items(),
             'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
+
+    public function allotmentReleaseOrderItems(Request $request)
+    {
+        $allotments = AllotmentReleaseOrderItem::query();
+        $allotments->select('id')->selectRaw("CONCAT('# ', allotment_release_order_id) as text")
+            ->where('state', AroState::APPROVED);
+
+        if ($request->responsibilityCenter) {
+            $allotments->whereHas('allotmentReleaseOrder', function ($query) use ($request) {
+                $query->where('responsibility_center_id', $request->responsibilityCenter);
+            });
+        }
+
+        if ($request->chartOfAccount) {
+            $allotments->where('chart_of_account_id', $request->chartOfAccount);
+        }
+
+        $allotments = $allotments->paginate(5);
+
+        return response()->json([
+            'results' => $allotments->items(),
+            'hasMorePages' => $allotments->hasMorePages()
         ]);
     }
 }
