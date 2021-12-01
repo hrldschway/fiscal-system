@@ -10,6 +10,13 @@ use Livewire\Component;
 
 class SaaobIndex extends Component
 {
+    protected $queryString = [
+        'responsibilityCenterId' => ['except' => ''],
+        'allotmentClassId' => ['except' => ''],
+        'startDate' => ['except' => ''],
+        'endDate' => ['except' => ''],
+    ];
+
     public $responsibilityCenterId;
 
     public $allotmentClassId;
@@ -56,6 +63,11 @@ class SaaobIndex extends Component
         return $allotmentClasses;
     }
 
+    public function getAllotmentClass()
+    {
+        return AllotmentClass::find($this->allotmentClassId);
+    }
+
     public function getAllotmentClasses()
     {
         return AllotmentClass::with('chartOfAccounts')->get();
@@ -63,18 +75,20 @@ class SaaobIndex extends Component
 
     public function mount()
     {
-        $this->selectedYear = Cookie::has('selected-year') ? (string) Cookie::get('selected-year') : date('Y');
+        $this->selectedYear = getSelectedYear();
+        $this->startDate = $this->selectedYear . '-01-01';
+        $this->endDate = $this->selectedYear . '-12-31';
     }
 
     public function render()
     {
         $responsibilityCenter = $this->getResponsibilityCenter();
+        $allotmentClass = $this->getAllotmentClass();
         $allotmentClasses = $responsibilityCenter
             ? $this->getAllotmentWithChartOfAccounts($responsibilityCenter)
             : collect();
-        return view(
-            'livewire.report.saaob.saaob-index',
-            compact('allotmentClasses', 'responsibilityCenter')
+        return view('livewire.report.saaob.saaob-index',
+            compact('allotmentClass', 'allotmentClasses', 'responsibilityCenter')
         );
     }
 }

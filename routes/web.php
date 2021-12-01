@@ -148,6 +148,10 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->name('accounting');
+
+        Route::name('print.')->prefix('print')->group(function() {
+            Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
+        });
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
