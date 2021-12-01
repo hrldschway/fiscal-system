@@ -36,6 +36,7 @@ class ModeOfPayment extends Component
 
         if ($this->type == ModeOfPaymentType::CASH) {
             return [
+                'employeeId' => ['required'],
                 'paymentAt' => ['required'],
                 'amount' => ['required', 'numeric', 'min:0']
             ];
@@ -53,6 +54,7 @@ class ModeOfPayment extends Component
     protected function messages()
     {
         return [
+            'employee_id.required' => 'Disbursement officer is required.',
             'bank_name.required' => 'Bank name is required.',
             'bank_number.required' => 'Bank number is required.',
             'amount.required' => 'Enter a valid amount.',
@@ -79,7 +81,6 @@ class ModeOfPayment extends Component
             'payment_at' => $this->paymentAt,
             'amount' => $this->amount ?? 0
         ]);
-        // dd($modeOfPayment);
         $modeOfPayment->save();
 
         return redirect()->route('boards.completed', [$this->boardId, $this->cardId, $this->employeeId]);
@@ -103,8 +104,9 @@ class ModeOfPayment extends Component
     public function render()
     {
         $modeOfPayment = ModelsModeOfPayment::whereHas('card');
+        $employees = Employee::all('id', 'first_name', 'middle_name', 'last_name');
         $modeOfPaymentTypes = ModeOfPaymentType::getValues();
 
-        return view('livewire.cards.mode-of-payment', compact('modeOfPaymentTypes', 'modeOfPayment'));
+        return view('livewire.cards.mode-of-payment', compact('modeOfPaymentTypes', 'modeOfPayment', 'employees'));
     }
 }
