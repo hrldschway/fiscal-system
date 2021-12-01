@@ -34,34 +34,39 @@ class ChecklistIndex extends Component
 
     protected function getChecklists()
     {
-        $checklists = Checklist::query();
+        $task = $this->getTask();
+
+        // $checklists = Checklist::query();
+        $checklists = $task->checklists;
+
+        // dd($checklists);
 
         if ($this->search) {
             $checklists->where('code', 'LIKE', '%' . $this->search . '%')
                 ->orWhere('description', 'LIKE', '%' . $this->search . '%');
         }
 
-        switch ($this->category) {
-            case 'using':
-                $checklists->whereHas('tasks', function ($query) {
-                    $query->where('tasks.id', $this->taskId);
-                });
-                break;
-            case 'unused':
-                $checklists->whereDoesntHave('tasks', function ($query) {
-                    $query->where('tasks.id', $this->taskId);
-                });
-                break;
-        }
+        // switch ($this->category) {
+        //     case 'using':
+        //         $checklists->whereHas('tasks', function ($query) {
+        //             $query->where('tasks.id', $this->taskId);
+        //         });
+        //         break;
+        //     case 'unused':
+        //         $checklists->whereDoesntHave('tasks', function ($query) {
+        //             $query->where('tasks.id', $this->taskId);
+        //         });
+        //         break;
+        // }
 
         return $checklists->paginate();
     }
 
-    protected function getUsedChecklists()
-    {
-        $task = $this->getTask();
-        $this->usedChecklists = $task->checklists()->pluck('checklists.id');
-    }
+    // protected function getUsedChecklists()
+    // {
+    //     $task = $this->getTask();
+    //     $this->usedChecklists = $task->checklists()->pluck('checklists.id');
+    // }
 
     public function updatedSearch()
     {
@@ -73,15 +78,15 @@ class ChecklistIndex extends Component
         $this->reset(['page']);
     }
 
-    public function useChecklist($checklistId)
-    {
-        $task = $this->getTask();
-        if ($this->usedChecklists->containsStrict($checklistId)) {
-            $task->checklists()->detach($checklistId);
-        } else {
-            $task->checklists()->attach($checklistId);
-        }
-    }
+    // public function useChecklist($checklistId)
+    // {
+    //     $task = $this->getTask();
+    //     if ($this->usedChecklists->containsStrict($checklistId)) {
+    //         $task->checklists()->detach($checklistId);
+    //     } else {
+    //         $task->checklists()->attach($checklistId);
+    //     }
+    // }
 
     public function mount($boardId, $taskId)
     {
@@ -94,7 +99,9 @@ class ChecklistIndex extends Component
         $board = $this->getBoard();
         $task = $this->getTask();
         $checklists = $this->getChecklists();
-        $this->getUsedChecklists();
+        // dd($checklists);
+
+        // $this->getUsedChecklists();
         return view('livewire.checklist.checklist-index', compact('board', 'task', 'checklists'));
     }
 }

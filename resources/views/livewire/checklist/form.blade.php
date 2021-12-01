@@ -57,7 +57,7 @@
                                             </select>
                                         </div>
 
-                                        <a href="{{ route('responsibilityCenters.create') }}" data-toggle="tab"
+                                        {{-- <a href="{{ route('responsibilityCenters.create') }}" data-toggle="tab"
                                             title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
                                             style="background-color: #dfdede">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600"
@@ -65,10 +65,10 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                             </svg>
-                                        </a>
+                                        </a> --}}
                                     </div>
 
-                                    @error('chartOfAccountId')
+                                    @error('selectedChecklist')
                                         <div class="text-red-700">{{ $message }}</div>
                                     @enderror
                                 </div>
@@ -137,6 +137,14 @@
         $(document).ready(function() {
             renderChartOfAccountSelect();
             renderChecklistSelect();
+
+            $('#checklist_id').on('change', function (e) {
+                @this.set('selectedChecklist', e.target.value);
+            });
+
+            $('#chart_of_account_id').on('change', function (e) {
+                @this.set('chartOfAccountId', e.target.value);
+            });
         });
 
         function renderChartOfAccountSelect() {

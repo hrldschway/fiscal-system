@@ -13,7 +13,7 @@
                     </a>
                 </div>
                 <div class="flex justify-start items-center mt-8">
-                    <select wire:model="category" placeholder="Test" wire:model="category" name="category" id="category"
+                    {{-- <select wire:model="category" placeholder="Test" wire:model="category" name="category" id="category"
                         class="input rounded-l w-56 box border h-9">
                         <option value="All">All</option>
                         <option value="using">Using</option>
@@ -21,7 +21,7 @@
                     </select>
                     <button class="rounded-r-md text-white bg-theme-1 shadow-md mr-2 rounded-r p-2 h-9">
                         Category
-                    </button>
+                    </button> --}}
                     <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
                             <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
@@ -49,7 +49,11 @@
                                 Description
                             </th>
                             <th class="text-left whitespace-no-wrap">
-                                Is Used
+                                {{-- Is Used --}}
+                                Chart of Account
+                            </th>
+                            <th class="text-left whitespace-no-wrap">
+                                User
                             </th>
                             <th class="text-center whitespace-no-wrap text-right">
                                 Action
@@ -66,8 +70,14 @@
                                     {{ $checklist->description }}
                                 </td>
                                 <td class="text-left">
-                                    <input wire:click="useChecklist({{ $checklist->id }})"
-                                        class="input input--switch border" type="checkbox" @if ($usedChecklists->containsStrict($checklist->id)) checked @endif>
+                                    {{-- <input wire:click="useChecklist({{ $checklist->id }})"
+                                        class="input input--switch border" type="checkbox" @if ($usedChecklists->containsStrict($checklist->id)) checked @endif> --}}
+                                    {{ $checklist->chartOfAccounts()->first()->code }}
+                                    ({{ $checklist->chartOfAccounts()->first()->name }})
+                                </td>
+                                <td class="text-left">
+                                    {{-- {{ $checklist->chartOfAccounts()->first()->user }} --}}
+                                    {{ dump($checklist->chartOfAccounts()->first()->pivot) }}
                                 </td>
                                 <td>
                                     <div class="flex justify-end">

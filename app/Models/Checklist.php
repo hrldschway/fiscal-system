@@ -44,4 +44,11 @@ class Checklist extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function chartOfAccounts()
+    {
+        return $this->belongsToMany(ChartOfAccount::class)
+            ->withPivot('user_id')
+            ->withTimestamps();
+    }
 }

@@ -152,4 +152,16 @@ class ChartOfAccount extends Model
             });
         });
     }
+
+    public function checklists()
+    {
+        return $this->belongsToMany(Checklist::class)
+            ->withPivot('user_id')
+            ->withTimestamps();
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
