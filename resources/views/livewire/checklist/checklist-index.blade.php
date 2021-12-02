@@ -40,7 +40,6 @@
                                 Description
                             </th>
                             <th class="text-left whitespace-no-wrap">
-                                {{-- Is Used --}}
                                 Chart of Account
                             </th>
                             <th class="text-left whitespace-no-wrap">

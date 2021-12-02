@@ -205,7 +205,8 @@ class CardController extends Controller
         // $smsNotification->send_at = now();
         // $smsNotification->save();
 
-        return redirect()->route('boards.completed', [$board, $card]);
+        // return redirect()->route('boards.completed', [$board, $card]);
+        return redirect()->route('cards.modeOfPayment', [$board, $card]);
     }
 
     public function inProgress(Request $request, Board $board, Task $task, Card $card)
@@ -457,5 +458,10 @@ class CardController extends Controller
             'results' => $payees->items(),
             'hasMorePages' => $payees->hasMorePages(),
         ]);
+    }
+
+    public function modeOfPayment(Board $board, Card $card, Employee $employee)
+    {
+        return view('card.mode-of-payment', compact('board', 'card', 'employee'));
     }
 }

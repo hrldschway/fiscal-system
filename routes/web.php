@@ -31,6 +31,7 @@ use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\YearController;
 use Illuminate\Support\Facades\Route;
 
@@ -143,6 +144,10 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->name('accounting');
+
+        Route::name('print.')->prefix('print')->group(function() {
+            Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
+        });
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
@@ -452,5 +457,19 @@ Route::middleware('auth')->group(function () {
         Route::put('revisions/{revision}', [RevisionController::class, 'update'])->name('update');
 
         Route::delete('revisions/{revision}', [RevisionController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('vouchers.')->group(function () {
+        Route::get('vouchers', [VoucherController::class, 'index'])->name('index');
+        Route::get('vouchers/create', [VoucherController::class, 'create'])->name('create');
+        Route::get('boards/{board}/cards/{card}/attach-voucher', [VoucherController::class, 'attachVoucher'])->name('attachVoucher');
+        Route::get('vouchers/{voucher}', [VoucherController::class, 'show'])->name('show');
+        Route::get('vouchers/{voucher}/edit', [VoucherController::class, 'edit'])->name('edit');
+
+        Route::post('vouchers', [VoucherController::class, 'store'])->name('store');
+
+        Route::put('vouchers/{voucher}', [VoucherController::class, 'update'])->name('update');
+
+        Route::delete('vouchers/{voucher}', [VoucherController::class, 'destroy'])->name('destroy');
     });
 });

@@ -190,9 +190,9 @@
         </div>
     </div>
 
-    <div class="mt-4 intro-y box">
+    <div class="mt-4 intro-y box overflow-x-auto">
         <div class="intro-x">
-            <div class="intro-y col-span-12 overflow-auto lg:overflow-visible">
+            <div class="intro-y col-span-12">
                 <h2 class="p-5 mt-4 text-lg font-medium truncate">
                     Allotment Release Order Items
                 </h2>
@@ -518,7 +518,7 @@
         function renderChartOfAccountSelect() {
             $('#chart_of_account_0').select2({
                 placeholder: 'Select a chart of account.',
-                width: "100%",
+                width: "250px",
                 ajax: {
                     url: "{{ route('allotmentReleaseOrders.chartOfAccounts') }}",
                     data: function(params) {

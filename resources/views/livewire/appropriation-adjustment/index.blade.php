@@ -23,7 +23,7 @@
                 </div>
             </div>
 
-            <div class="col-span-12 flex justify-start items-center mt-5">
+            <div class="col-span-12 flex justify-start items-center mt-5 overflow-x-auto">
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                     <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter"
                         id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
@@ -73,8 +73,8 @@
             </div>
 
             <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 mt-6 overflow-x-auto">
+                <div class="intro-y mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>

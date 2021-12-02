@@ -28,10 +28,15 @@
                 </svg>
             </a>
         </div>
-        <div class="p-3">
-            <div class="flex items-center text-black font-bold">
-                OBR #: &nbsp; <span class="font-medium"> {{ $card->obligation_number }}</span>
-            </div>
+			<div class="p-3">
+				@if ($card->voucher)
+					<div class="flex items-center text-black font-bold">
+						VOUCHER #: &nbsp; <span class="font-medium"> {{ $card->voucher->reference_number }}</span>
+					</div>
+				@endif
+				<div class="flex items-center text-black font-bold">
+                    OBR #: &nbsp; <span class="font-medium"> {{ $card->obligation_number }}</span>
+                </div>
 
             <div class="flex items-center mt-4 text-gray-700">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
