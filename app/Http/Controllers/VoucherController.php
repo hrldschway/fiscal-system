@@ -54,7 +54,9 @@ class VoucherController extends Controller
      */
     public function show(Voucher $voucher)
     {
-        return view('voucher.show', compact('voucher'));
+        $cards = $voucher->cards()->paginate();
+
+        return view('voucher.show', compact('voucher', 'cards'));
     }
 
     /**
