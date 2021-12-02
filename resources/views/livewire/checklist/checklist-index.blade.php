@@ -8,7 +8,7 @@
             <div class="col-span-12 flex justify-between items-center">
                 <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center mt-8">
                     <a href="{{ route('checklists.create', [$board->id, $task->id]) }}"
-                        class="button text-white bg-theme-1 shadow-md mr-2" target="_blank">
+                        class="button text-white bg-theme-1 shadow-md mr-2">
                         Create checklist
                     </a>
                 </div>
