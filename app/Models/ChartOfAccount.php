@@ -160,8 +160,8 @@ class ChartOfAccount extends Model
             ->withTimestamps();
     }
 
-    public function user()
+    public function checklistTasks()
     {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(ChecklistTask::class);
     }
 }

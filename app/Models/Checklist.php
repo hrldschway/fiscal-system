@@ -45,10 +45,8 @@ class Checklist extends Model
         return $this->hasMany(Comment::class);
     }
 
-    public function chartOfAccounts()
+    public function checklistTasks()
     {
-        return $this->belongsToMany(ChartOfAccount::class)
-            ->withPivot('user_id')
-            ->withTimestamps();
+        return $this->hasMany(ChecklistTask::class);
     }
 }
