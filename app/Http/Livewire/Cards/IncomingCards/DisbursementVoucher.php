@@ -14,26 +14,7 @@ class DisbursementVoucher extends Component
 {
 	use Historable, RunningDay;
 
-    public $boardId, $voucher;
-    public $inputs = [];
-
-    protected $rules = [
-        'voucher.*' => ['required', 'alpha_dash'],
-    ];
-
-    protected $messages = [
-        'voucher.*.required' => 'The Voucher number cannot be empty.',
-        'voucher.*.alph_dash' => 'The Voucher number may only contain alpha-numeric characters, as well as dashes and underscores.'
-    ];
-    
-    protected $validationAttributes = [
-        'voucher.*' => 'voucher number'
-    ];
-
-    public function updated($propertyName)
-    {
-        $this->validateOnly($propertyName);
-    }
+    public $boardId;
 
     public function acceptCard($cardId)
     {
@@ -44,18 +25,13 @@ class DisbursementVoucher extends Component
         $card = Card::find($cardId);
 		
         if ($board->department == Department::ACCOUNTING) {
-            if (!empty($this->validate())) {
-                $validated = $this->validate();
-
-                $card->disbursement_voucher_number = $validated['voucher'][$cardId];
-                $card->accounting_received_date = today();
-                $card->accounting_user_id = Auth::user()->id;
-				
-				$card->save();
-				$this->boardRunningDay($board, $card, "start");
-				$this->taskRunningDay($task, $card, "start");
-				$this->createHistories(['voucher-created'], $board, $task, $card, null, null, $card->disbursement_voucher_number);
-            }
+            $card->accounting_received_date = today();
+            $card->accounting_user_id = Auth::user()->id;
+            
+            $card->save();
+            $this->boardRunningDay($board, $card, "start");
+            $this->taskRunningDay($task, $card, "start");
+            $this->createHistories(['voucher-attached'], $board, $task, $card, null, null, $card->voucher_id);
         } elseif ($board->department == Department::TREASURY) {
             $card->treasury_received_date = today();
 			$card->treasury_user_id = Auth::user()->id;
@@ -63,7 +39,7 @@ class DisbursementVoucher extends Component
 			$card->save();
 			$this->boardRunningDay($board, $card, "start");
 			$this->taskRunningDay($task, $card, "start");
-			$this->createHistories(['voucher-created'], $board, $task, $card, null, null, $card->disbursement_voucher_number);
+			$this->createHistories(['voucher-attached'], $board, $task, $card, null, null, $card->voucher_id);
         }
 		
         return redirect()->route('boards.board', $board->id);
@@ -72,12 +48,6 @@ class DisbursementVoucher extends Component
     public function getBoard()
     {
         return Board::find($this->boardId);
-    }
-
-    public function hydrate()
-    {
-        $this->resetErrorBag();
-        $this->resetValidation();
     }
 
     public function mount($boardId)
@@ -93,8 +63,7 @@ class DisbursementVoucher extends Component
             ->whereHas('boards', function ($query) use ($board) {
                 $query->where('id', $board->id);
             })->when($board->department == Department::ACCOUNTING, function ($query) {
-                $query->where('disbursement_voucher_number', null)
-                    ->where('accounting_received_date', null);
+                $query->where('accounting_received_date', null);
             })->when($board->department == Department::TREASURY, function ($query) {
                 $query->where('treasury_received_date', null);
             })->get();
