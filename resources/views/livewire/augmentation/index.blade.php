@@ -76,6 +76,7 @@
                         <thead>
                             <tr>
                                 <th class="text-left whitespace">DATE ENTRY</th>
+                                <th class="text-left whitespace">APPROPRIATION SOURCE</th>
                                 <th class="text-left whitespace">SOURCE RESPONSIBILITY CENTER</th>
                                 <th class="text-left whitespace">SOURCE CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace">DESTINATION RESPONSIBILITY CENTER</th>
@@ -89,6 +90,11 @@
                                 <tr class="intro-x h-auto">
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                    </td>
+                                    <td class="text-left">
+                                        <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->AppropriationSource->title }}
+                                        </a>
                                     </td>
                                     <td class="text-left">
                                         <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
