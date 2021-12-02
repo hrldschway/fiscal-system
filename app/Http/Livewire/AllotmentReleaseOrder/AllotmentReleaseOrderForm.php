@@ -226,7 +226,7 @@ class AllotmentReleaseOrderForm extends Component
         $this->validate();
 
         $message = 'The allotment release order was created.';
-        if($this->allotmentReleaseOrder) {
+        if($this->allotmentReleaseOrder->id) {
             $message = 'The allotment release order was updated.';
         }
 
