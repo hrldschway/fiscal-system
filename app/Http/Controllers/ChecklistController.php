@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ChecklistRequest;
 use App\Models\Board;
+use App\Models\ChartOfAccount;
 use App\Models\Checklist;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -74,5 +75,74 @@ class ChecklistController extends Controller
         $checklist->delete();
 
         return redirect()->back()->withStatus('Acceptance criteria was deleted!');
+    }
+
+    public function chartOfAccounts(Request $request)
+    {
+        $chartOfAccounts = ChartOfAccount::filter($request->all());
+        $chartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+            IFNULL(code, ''),
+            IF(name IS NULL, '',
+            CONCAT(' (', name , ')')))
+            as text");
+        $chartOfAccounts = $chartOfAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $chartOfAccounts->items(),
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
+
+    public function checklists(Request $request)
+    {
+        $chartOfAccounts = Checklist::filter($request->all());
+        $chartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+            IFNULL(code, ''),
+            IF(description IS NULL, '',
+            CONCAT(' (', description , ')')))
+            as text");
+        $chartOfAccounts = $chartOfAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $chartOfAccounts->items(),
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
+
+    /**
+     * Show all checklists
+     *
+     * @return void
+     */
+    public function index()
+    {
+        return view('checklist.index');
+    }
+
+    public function createChecklist()
+    {
+        return view('checklist.create_checklist');
+    }
+
+    public function storeChecklist(ChecklistRequest $request)
+    {
+        $checklist = new Checklist($request->validated());
+        $checklist->save();
+
+        return redirect()->route('checklists.index')->withStatus('Checklist was added!');
+    }
+
+    public function editChecklist(Checklist $checklist)
+    {
+        return view('checklist.edit', compact('checklist'));
+    }
+
+    public function updateChecklist(ChecklistRequest $request, Checklist $checklist)
+    {
+        $checklist->fill($request->validated());
+
+        return redirect()->route('checklists.index')->withStatus('Checklist was updated!');
     }
 }

@@ -22,7 +22,8 @@
         "laravel/tinker": "^2.0",
         "livewire/livewire": "^2.3",
         "maatwebsite/excel": "^3.1",
-        "optix/media": "^0.5.0"
+        "optix/media": "^0.5.0",
+        "tucker-eric/eloquentfilter": "^3.0"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",

@@ -2,17 +2,25 @@
 
 namespace App\Models;
 
+use App\ModelFilters\ChecklistFilter;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use EloquentFilter\Filterable;
 
 class Checklist extends Model
 {
     use HasFactory;
+    use Filterable;
 
     protected $fillable = [
         'code',
         'description'
     ];
+
+    public function modelFilter()
+    {
+        return $this->provideFilter(ChecklistFilter::class);
+    }
 
     public function tasks()
     {
@@ -35,5 +43,10 @@ class Checklist extends Model
     public function comments()
     {
         return $this->hasMany(Comment::class);
+    }
+
+    public function checklistTasks()
+    {
+        return $this->hasMany(ChecklistTask::class);
     }
 }

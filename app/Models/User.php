@@ -191,4 +191,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Card::class, 'treasury_user_id');
     }
+
+    public function checklistTasks()
+    {
+        return $this->hasMany(ChecklistTask::class);
+    }
 }
