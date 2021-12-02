@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Augmentation;
 
 use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\Augmentation;
@@ -39,6 +40,7 @@ class AllotmentAugmentationForm extends Component
             'augmentation.source_chart_of_account_id' => ['required', 'exists:chart_of_accounts,id'],
             'augmentation.destination_responsibility_center_id' => ['required', 'exists:responsibility_centers,id'],
             'augmentation.destination_chart_of_account_id' => ['required', 'exists:chart_of_accounts,id'],
+            'augmentation.appropriation_source_id' => ['required', 'exists:appropriation_sources,id'],
             'augmentation.allotment_release_order_item_id' => ['required', 'exists:allotment_release_order_items,id'],
             'augmentation.amount' => ['required', 'numeric', 'gt:0', 'lte:' . $this->allowedAmount],
             'augmentation.date_entry' => ['required', 'date'],
@@ -59,19 +61,18 @@ class AllotmentAugmentationForm extends Component
     public function updatedAugmentationSourceResponsibilityCenterId()
     {
         $this->reset(['appropriationDetails', 'allowedAmount']);
-
         $this->calculateAllowedAmount();
     }
 
     public function updatedAugmentationSourceChartOfAccountId()
     {
         $this->calculateAllowedAmount();
+        $this->dispatchBrowserEvent('reset-allotment-release-order-item');
 
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->source_chart_of_account_id);
 
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-
             $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
         } else {
             $this->appropriationDetails = [
@@ -95,7 +96,6 @@ class AllotmentAugmentationForm extends Component
     {
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->destination_chart_of_account_id);
 
-
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
@@ -113,27 +113,16 @@ class AllotmentAugmentationForm extends Component
         }
     }
 
-    public function updatedAugmentationAppropriationSourceId()
+    public function updatedAugmentationAllotmentReleaseOrderItemId()
     {
-        $this->reset('allowedAmount');
-
+        $this->allowedAmount = 0;
         $this->calculateAllowedAmount();
     }
 
     public function calculateAllowedAmount()
     {
-        $appropriationAdjusment = AppropriationAdjustment::where('appropriation_source_id', $this->augmentation->appropriation_source_id)
-            ->where('chart_of_account_id', $this->augmentation->source_chart_of_account_id)
-            ->where('responsibility_center_id', $this->augmentation->source_responsibility_center_id)
-            ->first();
-
-        if ($appropriationAdjusment) {
-            $addedAmount = AppropriationAdjustmentTransaction::where('state', AppropriateAdjustmentTransactionState::ADD)
-                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)->sum('amount');
-            $subtractedAmount = AppropriationAdjustmentTransaction::where('state', AppropriateAdjustmentTransactionState::SUBTRACT)
-                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)->sum('amount');
-            $this->allowedAmount = $addedAmount - $subtractedAmount;
-        }
+        $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($this->augmentation->allotment_release_order_item_id);
+        $this->allowedAmount = object_get($allotmentReleaseOrderItem, 'present_release', 0);
     }
 
     public function save()
@@ -152,13 +141,10 @@ class AllotmentAugmentationForm extends Component
             if ($this->augmentation->id) {
                 $message = 'The augmentation was updated.';
             }
-
             $this->augmentation->year = now()->year;
-
             $this->augmentation->save();
 
             session()->flash('status', $message);
-
             return redirect()->route('augmentations.index');
         }
     }
