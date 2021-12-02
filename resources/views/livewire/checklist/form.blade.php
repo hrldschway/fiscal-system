@@ -58,7 +58,7 @@
                                         </div>
 
                                         <a href="{{ route('checklists.createChecklist') }}" data-toggle="tab"
-                                            title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
+                                            title="Add Checklist" class="btn btn-secondary ml-2 rounded-md"
                                             style="background-color: #dfdede">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600"
                                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
