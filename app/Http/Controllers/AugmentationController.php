@@ -204,7 +204,7 @@ class AugmentationController extends Controller
     public function allotmentReleaseOrderItems(Request $request)
     {
         $allotments = AllotmentReleaseOrderItem::query();
-        $allotments->select('id')->selectRaw("CONCAT('# ', allotment_release_order_id) as text")
+        $allotments->select('id')->selectRaw("CONCAT('ARO #', allotment_release_order_id) as text")
             ->where('state', AroState::APPROVED);
 
         if ($request->responsibilityCenter) {
