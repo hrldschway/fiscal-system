@@ -5,9 +5,9 @@ namespace App\Http\Livewire\Checklist;
 use App\Models\Board;
 use App\Models\ChartOfAccount;
 use App\Models\Checklist;
+use App\Models\ChecklistTask;
 use App\Models\Task;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Validator;
 use Livewire\Component;
 
 class Form extends Component
@@ -25,10 +25,8 @@ class Form extends Component
     protected function rules()
     {
         return [
-            'checklist.code' => ['nullable', 'digits:4', 'unique:checklists,code,' . object_get($this->checklist, 'id', null)],
-            'checklist.description' => ['nullable'],
             'chartOfAccountId' => ['required', 'exists:chart_of_accounts,id'],
-            'selectedChecklist' => ['nullable', 'exists:checklists,id'],
+            'selectedChecklist' => ['required', 'exists:checklists,id'],
         ];
     }
 
@@ -49,39 +47,16 @@ class Form extends Component
 
     public function save()
     {
-        $validatedData = $this->withValidator(function (Validator $validator) {
-            $validator->sometimes('checklist.code', 'required', function ($input) {
-                return $input->selectedChecklist == null;
-            });
+        $this->validate();
 
-            $validator->sometimes('checklist.description', 'required', function ($input) {
-                return $input->selectedChecklist == null;
-            });
-        })->validate();
+        $checklistTask = new ChecklistTask();
+        $checklistTask->checklist_id = $this->validate()['selectedChecklist'];
+        $checklistTask->task_id = $this->task->id;
+        $checklistTask->chart_of_account_id = $this->validate()['chartOfAccountId'];
+        $checklistTask->user_id = Auth::user()->id;
+        $checklistTask->save();
 
-        // dd($validatedData);
-
-        // $this->validate();
-
-        if ($validatedData['selectedChecklist']) {
-            $checklist = Checklist::find($validatedData['selectedChecklist']);
-        } else {
-            $checklist = Checklist::firstOrNew(
-                ['code' => $validatedData['checklist']['code']],
-            );
-            $checklist->description = $validatedData['checklist']['description'];
-            $checklist->save();
-        }
-
-        $checklist->chartOfAccounts()->attach($validatedData['chartOfAccountId'], ['user_id' => Auth::user()->id]);
-        $checklist->tasks()->attach($this->task->id);
-
-        // dd('wtf');
-        if ($this->checklist) {
-            session()->flash('status', 'The checklist was updated.');
-        } else {
-            session()->flash('status', 'The checklist was attached successfully.');
-        }
+        session()->flash('status', 'The checklist was attached successfully.');
 
         return redirect()->route('tasks.checklist', [$this->board->id, $this->task->id]);
     }
