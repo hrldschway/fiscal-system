@@ -137,7 +137,7 @@ class AllotmentAugmentationForm extends Component
         if (($isResponsibilityCenterNotEmpty && $isResponsibilityCenterEqual) && ($isChartOfAccountNotEmpty && $isChartOfAccountEqual)) {
             $this->isInvalid = true;
         } else {
-            $message = 'The message was created.';
+            $message = 'The augmentation was created.';
             if ($this->augmentation->id) {
                 $message = 'The augmentation was updated.';
             }
