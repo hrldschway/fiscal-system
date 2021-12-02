@@ -49,10 +49,11 @@ class Form extends Component
     {
         $this->validate();
 
-        $checklistTask = new ChecklistTask();
-        $checklistTask->checklist_id = $this->validate()['selectedChecklist'];
-        $checklistTask->task_id = $this->task->id;
-        $checklistTask->chart_of_account_id = $this->validate()['chartOfAccountId'];
+        $checklistTask = ChecklistTask::firstOrNew([
+            'checklist_id' => $this->validate()['selectedChecklist'],
+            'chart_of_account_id' => $this->validate()['chartOfAccountId'],
+            'task_id' => $this->task->id,
+        ]);
         $checklistTask->user_id = Auth::user()->id;
         $checklistTask->save();
 
