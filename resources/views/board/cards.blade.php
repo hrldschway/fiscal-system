@@ -19,6 +19,11 @@
             </a>
         </div>
 			<div class="p-3">
+				@if ($card->voucher)
+					<div class="flex items-center text-black font-bold">
+						VOUCHER #: &nbsp; <span class="font-medium"> {{ $card->voucher->reference_number }}</span>
+					</div>
+				@endif
 				<div class="flex items-center text-black font-bold">
                     OBR #: &nbsp; <span class="font-medium"> {{ $card->obligation_number }}</span>
                 </div>

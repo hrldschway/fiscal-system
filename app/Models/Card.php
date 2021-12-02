@@ -26,6 +26,7 @@ class Card extends Model
         'obligation_number',
         'accounting_user_id',
         'treasury_user_id',
+        'voucher_id'
     ];
 
     protected $appends = [
@@ -58,6 +59,11 @@ class Card extends Model
     public function responsibilityCenter()
     {
         return $this->belongsTo(ResponsibilityCenter::class);
+    }
+
+    public function voucher()
+    {
+        return $this->belongsTo(Voucher::class);
     }
 
     public function functionProgramProject()
