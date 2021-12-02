@@ -31,7 +31,7 @@
 
                             <tr class="w-full flex items-start justify-between">
                                 <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
-                                    Title:
+                                    Reference Number:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
                                     {{ $voucher->reference_number }}
@@ -40,10 +40,19 @@
 
                             <tr class="w-full flex items-start justify-between">
                                 <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
-                                    Year:
+                                    Amount:
                                 </td>
                                 <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
-                                    {{ $voucher->amount }}
+                                    @money($voucher->amount ?? 0, 'PHP')
+                                </td>
+                            </tr>
+
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                    Total Amount from Cards:
+                                </td>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                    @money($totalAmountCard ?? 0, 'PHP')
                                 </td>
                             </tr>
 
