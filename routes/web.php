@@ -200,7 +200,6 @@ Route::middleware('auth')->group(function () {
         Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
-        Route::get('boards/{board}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->name('modeOfPayment');
         Route::get('cards/responsibility-centers', [CardController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('cards/function-program-projects', [CardController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
@@ -454,7 +453,7 @@ Route::middleware('auth')->group(function () {
     Route::name('vouchers.')->group(function () {
         Route::get('vouchers', [VoucherController::class, 'index'])->name('index');
         Route::get('vouchers/create', [VoucherController::class, 'create'])->name('create');
-        Route::get('vouchers/attach-voucher', [VoucherController::class, 'attachVoucher'])->name('attachVoucher');
+        Route::get('boards/{board}/cards/{card}/attach-voucher', [VoucherController::class, 'attachVoucher'])->name('attachVoucher');
         Route::get('vouchers/{voucher}', [VoucherController::class, 'show'])->name('show');
         Route::get('vouchers/{voucher}/edit', [VoucherController::class, 'edit'])->name('edit');
 
