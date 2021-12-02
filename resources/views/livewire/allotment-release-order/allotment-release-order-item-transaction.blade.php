@@ -54,7 +54,11 @@
                                     {{ object_get($transaction->user, 'name', 'Unknown User') }}
                                 </td>
                                 <td>
-                                    ₱{{ number_format($transaction->amount, '2') }}
+                                    @if ($transaction->state === App\Enums\AllotmentReleaseOrderItemTransactionState::SUBTRACT)
+                                        @money(-$transaction->amount ?? 0, 'PHP')
+                                    @else
+                                        @money($transaction->amount ?? 0, 'PHP')
+                                    @endif
                                 </td>
                                 <td>
                                     {{ $transaction->state }}
