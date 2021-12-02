@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Livewire\AllotmentReleaseOrder;
+
+use App\Enums\AllotmentReleaseOrderItemTransactionState;
+use App\Models\AllotmentReleaseOrderItemTransaction as AllotmentReleaseOrderItemTransactionModel;
+use Livewire\Component;
+
+class AllotmentReleaseOrderItemTransaction extends Component
+{
+    public $allotmentReleaseOrderItemId;
+
+    public $search;
+
+    public $state;
+
+    public function getStates()
+    {
+        return AllotmentReleaseOrderItemTransactionState::getValues();
+    }
+
+    public function getTransactions()
+    {
+        $transactions = AllotmentReleaseOrderItemTransactionModel::query();
+        $transactions->where('allotment_release_order_item_id', $this->allotmentReleaseOrderItemId);
+        if ($this->state && $this->state !== 'All') {
+            $transactions->where('state', $this->state);
+        }
+        if ($this->search) {
+            $transactions->whereHas('user', function ($query) {
+                $query->where('name', 'LIKE', '%' . $this->search . '%');
+            })->orWhere('amount', $this->search);
+        }
+        $transactions = $transactions->paginate();
+
+        return $transactions;
+    }
+
+    public function mount($allotmentReleaseOrderItem)
+    {
+        $this->allotmentReleaseOrderItemId = $allotmentReleaseOrderItem;
+    }
+
+    public function render()
+    {
+        $states = $this->getStates();
+
+        $transactions = $this->getTransactions();
+
+        return view(
+            'livewire.allotment-release-order.allotment-release-order-item-transaction',
+            compact('states', 'transactions')
+        );
+    }
+}
