@@ -89,6 +89,11 @@ class Card extends Model
     {
         return $this->getMedia('images');
     }
+
+    public function modeOfPayments()
+    {
+        return $this->hasMany(ModeOfPayment::class);
+    }
     
     public function comments()
     {
