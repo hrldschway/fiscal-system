@@ -3,8 +3,11 @@
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center">
-                    <a href="{{ route('augmentations.create') }}">
-                        <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Augmentation</button>
+                    <a href="{{ route('augmentations.create', ['augmentationType' => Str::kebab('AppropriationSource')]) }}">
+                        <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Appropriation Augmentation</button>
+                    </a>
+                    <a href="{{ route('augmentations.create', ['augmentationType' => Str::kebab('Allotment')]) }}">
+                        <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Allotment Augmentation</button>
                     </a>
                     <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
@@ -73,6 +76,7 @@
                         <thead>
                             <tr>
                                 <th class="text-left whitespace">DATE ENTRY</th>
+                                <th class="text-left whitespace">APPROPRIATION SOURCE</th>
                                 <th class="text-left whitespace">SOURCE RESPONSIBILITY CENTER</th>
                                 <th class="text-left whitespace">SOURCE CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace">DESTINATION RESPONSIBILITY CENTER</th>
@@ -86,6 +90,11 @@
                                 <tr class="intro-x h-auto">
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                    </td>
+                                    <td class="text-left">
+                                        <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->AppropriationSource->title }}
+                                        </a>
                                     </td>
                                     <td class="text-left">
                                         <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">

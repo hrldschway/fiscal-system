@@ -401,6 +401,7 @@ Route::middleware('auth')->group(function () {
         Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
         Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/edit', [AllotmentReleaseOrderController::class, 'editItem'])->name('editItem');
+        Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/transactions', [AllotmentReleaseOrderController::class, 'itemTransactions'])->name('itemTransactions');
 
         Route::put('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}', [AllotmentReleaseOrderController::class, 'updateItem'])->name('updateItem');
 
@@ -409,11 +410,13 @@ Route::middleware('auth')->group(function () {
 
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
-        Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/create/{augmentationType}', [AugmentationController::class, 'create'])->name('create');
         Route::get('augmentations/appropriation-sources', [AugmentationController::class, 'getAppropriationSources'])->name('appropriationSources');
         Route::get('augmentations/responsibility-centers', [AugmentationController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('augmentations/function-program-projects', [AugmentationController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('augmentations/chart-of-accounts', [AugmentationController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('augmentations/allotments', [AugmentationController::class, 'allotmentReleaseOrderItems'])->name('allotmentReleaseOrderItems');
+
         Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
         Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
 

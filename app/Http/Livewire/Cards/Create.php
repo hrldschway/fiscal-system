@@ -2,7 +2,11 @@
 
 namespace App\Http\Livewire\Cards;
 
+use App\Enums\AllotmentReleaseOrderItemTransactionState;
+use App\Enums\AroState;
 use App\Enums\CardState;
+use App\Models\AllotmentReleaseOrderItemTransaction;
+use App\Models\AppropriationAdjustment;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
@@ -42,6 +46,26 @@ class Create extends Component
         $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
     }
 
+    public function saveAllotmentReleaseOrderItemTransaction()
+    {
+        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
+        if ($chartOfAccount) {
+            $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+                ->where('state', AroState::APPROVED)->latest()->first();
+        }
+
+        if ($allotmentReleaseOrderItem) {
+            $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
+                'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
+                'user_id' => auth()->user()->id,
+                'amount' => $this->amount,
+                'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
+            ]);
+
+            $allotmentReleaseOrderItemTransaction->save();
+        }
+    }
+
     public function saveCard()
     {
         $validatedData = $this->validate();
@@ -62,7 +86,7 @@ class Create extends Component
         $card->amount = $validatedData['amount'];
         $card->remarks = $validatedData['remarks'];
         $card->state = CardState::INPROGRESS;
-		$card->year = date('Y');
+        $card->year = date('Y');
 
         // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
         $card->reference_number = date('Y-m-d') . '-';
@@ -71,14 +95,15 @@ class Create extends Component
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-		$card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
+        $card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
-		$this->createHistories(['card', 'task'], $board, $task, $card);
+        $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
-        
+        $this->saveAllotmentReleaseOrderItemTransaction();
+
         return redirect()->route('boards.board', $board->id);
     }
 
