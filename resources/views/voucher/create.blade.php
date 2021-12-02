@@ -15,7 +15,9 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('vouchers.store') }}" method="POST">
+                <form action="{{ route('vouchers.store', [
+                    'from' => request()->from,
+                ]) }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
                         <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
                             Voucher Create Form
