@@ -110,4 +110,39 @@ class ChecklistController extends Controller
             'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }
+
+    /**
+     * Show all checklists
+     *
+     * @return void
+     */
+    public function index()
+    {
+        return view('checklist.index');
+    }
+
+    public function createChecklist()
+    {
+        return view('checklist.create_checklist');
+    }
+
+    public function storeChecklist(ChecklistRequest $request)
+    {
+        $checklist = new Checklist($request->validated());
+        $checklist->save();
+
+        return redirect()->route('checklists.index')->withStatus('Checklist was added!');
+    }
+
+    public function editChecklist(Checklist $checklist)
+    {
+        return view('checklist.edit', compact('checklist'));
+    }
+
+    public function updateChecklist(ChecklistRequest $request, Checklist $checklist)
+    {
+        $checklist->fill($request->validated());
+
+        return redirect()->route('checklists.index')->withStatus('Checklist was updated!');
+    }
 }
