@@ -40,8 +40,14 @@ class VoucherController extends Controller
      */
     public function store(VoucherRequest $request)
     {
+        // dd($request->all());
         $voucher = new Voucher($request->validated());
         $voucher->save();
+
+        if ($request->from) {
+            // return redirect($request->from)->withStatus('Voucher was added.');
+            return redirect($request->from . '?voucherId=' . $voucher->id)->with(['status' => 'Voucher was added.']);
+        } 
 
         return redirect()->route('vouchers.index')->withStatus('Voucher was created!');
     }
@@ -55,8 +61,9 @@ class VoucherController extends Controller
     public function show(Voucher $voucher)
     {
         $cards = $voucher->cards()->paginate();
+        $totalAmountCard = $voucher->cards()->sum('amount');
 
-        return view('voucher.show', compact('voucher', 'cards'));
+        return view('voucher.show', compact('voucher', 'cards', 'totalAmountCard'));
     }
 
     /**
