@@ -61,55 +61,62 @@
                     @if ($appropriationDetails)
                         <h3 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-2">
                             Appropriation
-                        </h2>
-                
+                        </h3>
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Total Appropriation
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_appropriation'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['total_appropriation'] }}" readonly>
                         </div>
 
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Reserved
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['reserved'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['reserved'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Net Program
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['net_program'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['net_program'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Prior Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['prior_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['prior_release'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Present Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['present_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['present_release'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Total Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['total_release'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Balance Appropriation
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['balance_appropriation'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $appropriationDetails['balance_appropriation'] }}" readonly>
                         </div>
                     @endif
                 </div>
@@ -154,58 +161,81 @@
                         @enderror
                     </div>
 
+                    <div class="mt-3">
+                        <label class="text-small text-gray-700">
+                            Appropriation Source
+                        </label>
+                        <div class="w-full mt-1" wire:ignore>
+                            <select id="appropriation_source_id" name="appropriation_source_id"
+                                value="{{ old('appropriation_source_id', $augmentation->appropriation_source_id ?? null) }}">
+                            </select>
+                        </div>
+                        @error('augmentation.appropriation_source_id')
+                            <span class="mr-2 mt-2 text-theme-6">
+                                {{ $message }}
+                            </span>
+                        @enderror
+                    </div>
+
                     @if ($destinationAppropriationDetails)
                         <h3 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-2">
                             Appropriation
-                        </h2>
-                
+                        </h3>
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Total Appropriation
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['total_appropriation'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['total_appropriation'] }}" readonly>
                         </div>
 
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Reserved
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['reserved'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['reserved'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Net Program
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['net_program'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['net_program'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Prior Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['prior_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['prior_release'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Present Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['present_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['present_release'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Total Release
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['total_release'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['total_release'] }}" readonly>
                         </div>
-                        
+
                         <div class="mt-3">
                             <label class="text-small text-gray-700">
                                 Balance Appropriation
                             </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['balance_appropriation'] }}" readonly>
+                            <input class="input w-full border mt-1" name="amount"
+                                value="{{ $destinationAppropriationDetails['balance_appropriation'] }}" readonly>
                         </div>
                     @endif
                 </div>
@@ -293,6 +323,7 @@
             renderDestinationResponsibilityCentersSelect();
             renderDestinationChartOfAccountsSelect();
             renderAllotmentReleaseOrderItemId();
+            renderAppropriationSourceSelect();
 
             $('#source_responsibility_center_id').on('change', function(e) {
                 @this.set('augmentation.source_responsibility_center_id', e.target.value);
@@ -317,10 +348,18 @@
             $('#allotment_release_order_item_id').on('change', function(e) {
                 @this.set('augmentation.allotment_release_order_item_id', e.target.value);
             });
-        });
-    </script>
 
-    <script>
+            $('#appropriation_source_id').on('change', function(e) {
+                @this.set('augmentation.appropriation_source_id', e.target.value);
+            });
+
+            window.addEventListener('reset-allotment-release-order-item', event => {
+                clearAllotmentReleaseOrderItemId();
+                @this.set('augmentation.allotment_release_order_item_id', null);
+                @this.set('allowedAmount', 0);
+            })
+        });
+
         function renderSourceResponsibilityCentersSelect(exception = null) {
             $('#source_responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
@@ -406,7 +445,8 @@
             });
         }
 
-        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null, responsibilityCenterId = null) {
+        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null, responsibilityCenterId =
+            null) {
             $('#destination_chart_of_account_id').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
@@ -446,6 +486,62 @@
                         var query = {
                             responsibilityCenter: @this.augmentation.source_responsibility_center_id,
                             chartOfAccount: @this.augmentation.source_chart_of_account_id,
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+
+        function clearAllotmentReleaseOrderItemId() {
+            $('#allotment_release_order_item_id').html('').select2({
+                placeholder: 'Select an allotment release order item.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('augmentations.allotmentReleaseOrderItems') }}",
+                    data: function(params) {
+                        var query = {
+                            responsibilityCenter: @this.augmentation.source_responsibility_center_id,
+                            chartOfAccount: @this.augmentation.source_chart_of_account_id,
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+
+        function renderAppropriationSourceSelect() {
+            $('#appropriation_source_id').select2({
+                placeholder: 'Select an appropriation source.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('augmentations.appropriationSources') }}",
+                    data: function(params) {
+                        var query = {
                             search: params.term,
                             page: params.page || 1
                         }
