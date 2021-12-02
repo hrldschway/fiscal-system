@@ -49,10 +49,8 @@ class AttachVoucher extends Component
     public function mount($boardId, $cardId)
     {
         $this->boardId = $boardId;
-        $boardId = Board::find($this->boardId);
 
         $this->cardId = $cardId;
-        $cardId = Card::find($this->cardId);
     }
 
     public function render()
