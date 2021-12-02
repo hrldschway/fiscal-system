@@ -140,6 +140,11 @@ class AllotmentReleaseOrderController extends Controller
         return redirect()->route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id)->withStatus('Allotment Release Order Item was updated!');
     }
 
+    public function itemTransactions(AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
+    {
+        return view('allotmentReleaseOrderItem.item-transaction', compact('allotmentReleaseOrder', 'allotmentReleaseOrderItem'));
+    }
+
     public function getFundAccounts(Request $request)
     {
         $fundAccounts = FundAccount::query();
