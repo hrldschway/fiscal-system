@@ -150,6 +150,20 @@ class SideMenu
                 ],
             ],
 
+            'Accounting' => [
+                'icon' => 'archive',
+                'params' => [],
+                'title' => 'Accounting',
+                'sub_menu' => [
+                    'voucher' => [
+                        'icon' => '',
+                        'route_name' => 'vouchers.index',
+                        'params' => [],
+                        'title' => 'Voucher'
+                    ],
+                ],
+            ],
+
             'obligation-request' => [
                 'icon' => 'inbox',
                 'route_name' => 'cards.index',
