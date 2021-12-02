@@ -12,7 +12,7 @@
                                 <div
                                     class="flex flex-col sm:flex-row items-center p-5 border-b border-gray-200 dark:border-dark-5">
                                     <h2 class="font-medium text-base mr-auto">
-                                        @if ($checklist->id) Update Checklist @else Add Checklist @endif
+                                        @if ($checklist->id) Update Checklist @else Attach Checklist @endif
                                     </h2>
                                 </div>
 
@@ -57,7 +57,7 @@
                                             </select>
                                         </div>
 
-                                        {{-- <a href="{{ route('responsibilityCenters.create') }}" data-toggle="tab"
+                                        <a href="{{ route('checklists.createChecklist') }}" data-toggle="tab"
                                             title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
                                             style="background-color: #dfdede">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600"
@@ -65,7 +65,7 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                             </svg>
-                                        </a> --}}
+                                        </a>
                                     </div>
 
                                     @error('selectedChecklist')
@@ -73,49 +73,6 @@
                                     @enderror
                                 </div>
                                 {{-- Checklist --}}
-
-                                <div class="px-5 py-2 mt-2">
-                                    <div style="width: 100%; 
-                                    text-align: center; 
-                                    border-bottom: 1px solid #000; 
-                                    line-height: 0.1em;
-                                    margin: 10px 0 10px;">
-                                        <span style="background: #fff; padding: 0 10px;">OR CREATE CHECKLIST BELOW</span>
-                                    </div>
-                                </div>
-
-                                <!-- Code -->
-                                <div class="px-5 py-2 mt-2">
-                                    <label class="text-small text-gray-700">
-                                        Code
-                                    </label>
-                                    <input wire:model="checklist.code" type="text" class="input w-full border mt-2"
-                                        name="code" placeholder="Enter code">
-                                    @error('checklist.code')
-                                        <span class="mr-2 mt-2 text-theme-6">
-                                            {{ $message }}
-                                        </span>
-                                    @enderror
-                                </div>
-                                <!-- Code -->
-
-                                <!-- Description -->
-                                <div class="px-5 py-2 mt-2">
-                                    <label for="description" class="text-small text-gray-700">
-                                        Description:
-                                    </label>
-
-                                    <div class="mt-2">
-                                        <textarea wire:model="checklist.description" name="description" rows="4"
-                                            class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
-                                            placeholder="Enter description"></textarea>
-
-                                        @error('checklist.description')
-                                            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-                                        @enderror
-                                    </div>
-                                </div>
-                                <!-- Description -->
 
                                 <div class="grid justify-items-stretch p-5 mt-2">
                                     <button type="submit" class="button w-24 bg-theme-1 text-white justify-self-end">
