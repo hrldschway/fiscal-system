@@ -195,6 +195,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Task'
                     ],
+                    'checklist' => [
+                        'icon' => '',
+                        'route_name' => 'checklists.index',
+                        'params' => [],
+                        'title' => 'Checklist'
+                    ],
                     'user' => [
                         'icon' => '',
                         'route_name' => 'users.index',
