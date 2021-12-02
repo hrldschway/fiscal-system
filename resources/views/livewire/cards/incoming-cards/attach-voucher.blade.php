@@ -18,13 +18,17 @@
                                             <option value="{{ null }}">Please select a voucher.</option>
                                             @foreach ($vouchers as $voucher)
                                                 <option value="{{ $voucher->id }}"
-                                                    {{ isset($card) && $card->voucher_id == $voucher->id ? 'selected' : null }}>
+                                                    @if ((isset($card) && $card->voucher_id == $voucher->id)
+                                                    || (request('voucherId') && request('voucherId') == $voucher->id))
+                                                    selected="selected" 
+                                                    @endif>
                                                     {{ $voucher->reference_number }} -  @money($voucher->amount ?? 0, 'PHP')
                                                 </option>
                                             @endforeach
                                         </select>
-                                        <a href="{{ route('vouchers.create') }}" data-toggle="tab" title="Add Creditor" class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        
+                                        <a href="{{ route('vouchers.create', ['from' => url()->current()]) }}" title="Add New Voucher" class="btn   btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
+                                               <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                                 </svg>
                                         </a>
@@ -55,7 +59,7 @@
 
     $('#voucher_id').on('change', function (e) {
         @this.set('voucherId', e.target.value);
-        });
+    });
 </script>
 <script>
     function renderVouchersSelect() {
