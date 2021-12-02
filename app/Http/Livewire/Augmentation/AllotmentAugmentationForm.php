@@ -2,8 +2,10 @@
 
 namespace App\Http\Livewire\Augmentation;
 
+use App\Enums\AllotmentReleaseOrderItemTransactionState;
 use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AllotmentReleaseOrderItem;
+use App\Models\AllotmentReleaseOrderItemTransaction;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\Augmentation;
@@ -121,8 +123,15 @@ class AllotmentAugmentationForm extends Component
 
     public function calculateAllowedAmount()
     {
+        $this->allowedAmount = 0;
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($this->augmentation->allotment_release_order_item_id);
-        $this->allowedAmount = object_get($allotmentReleaseOrderItem, 'present_release', 0);
+        if ($allotmentReleaseOrderItem) {
+            $addedTransaction = AllotmentReleaseOrderItemTransaction::where('allotment_release_order_item_id', $allotmentReleaseOrderItem->id)
+                ->where('state', AllotmentReleaseOrderItemTransactionState::ADD)->sum('amount');
+            $deductedTransaction = AllotmentReleaseOrderItemTransaction::where('allotment_release_order_item_id', $allotmentReleaseOrderItem->id)
+                ->where('state', AllotmentReleaseOrderItemTransactionState::SUBTRACT)->sum('amount');
+            $this->allowedAmount = $addedTransaction - $deductedTransaction;
+        }
     }
 
     public function save()
