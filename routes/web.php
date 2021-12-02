@@ -400,6 +400,7 @@ Route::middleware('auth')->group(function () {
         Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
         Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/edit', [AllotmentReleaseOrderController::class, 'editItem'])->name('editItem');
+        Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/transactions', [AllotmentReleaseOrderController::class, 'itemTransactions'])->name('itemTransactions');
 
         Route::put('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}', [AllotmentReleaseOrderController::class, 'updateItem'])->name('updateItem');
 
