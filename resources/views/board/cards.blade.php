@@ -20,6 +20,9 @@
         </div>
 			<div class="p-3">
 				<div class="flex items-center text-black font-bold">
+                    VOUCHER #: &nbsp; <span class="font-medium"> {{ $card->voucher->reference_number }}</span>
+                </div>
+				<div class="flex items-center text-black font-bold">
                     OBR #: &nbsp; <span class="font-medium"> {{ $card->obligation_number }}</span>
                 </div>
 
