@@ -224,7 +224,13 @@ class AllotmentReleaseOrderForm extends Component
     public function save()
     {
         $this->validate();
-        $this->allotmentReleaseOrder->year = 2021; //todo
+
+        $message = 'The allotment release order was created.';
+        if($this->allotmentReleaseOrder) {
+            $message = 'The allotment release order was updated.';
+        }
+
+        $this->allotmentReleaseOrder->year = getSelectedYear();
         $this->allotmentReleaseOrder->save();
 
         $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
@@ -257,9 +263,9 @@ class AllotmentReleaseOrderForm extends Component
         }
 
         if ($this->allotmentReleaseOrder->id) {
-            session()->flash('status', 'The allotment release order was updated.');
+            session()->flash('status', $message);
         } else {
-            session()->flash('status', 'The allotment release order was created.');
+            session()->flash('status', $message);
         }
 
         return redirect()->route('allotmentReleaseOrders.show', $this->allotmentReleaseOrder->id);
