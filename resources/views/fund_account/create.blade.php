@@ -15,7 +15,7 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('fundAccounts.store') }}" method="POST">
+                <form action="{{ route('fundAccounts.store', ['parentFundAccountId' => request()->parentFundAccountId]) }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
                         <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Fund Account Create Form

@@ -28,6 +28,16 @@
                     <table
                         class="min-w-max w-3/4 table-auto">
                         <tbody>
+                            @if ($fundAccount->parent)
+                                <tr class="w-full flex items-start justify-between">
+                                    <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                        Parent Fund Account:
+                                    </td>
+                                    <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                        {{ $fundAccount->parent->code }} ({{ $fundAccount->parent->name }})
+                                    </td>
+                                </tr>
+                            @endif
 
                             <tr class="w-full flex items-start justify-between">
                                 <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
@@ -52,6 +62,10 @@
                 </div>
             </div>
         </div>
+    </div>
+    
+    <div class="col-span-12 intro-y box mt-3">
+        @livewire('fund-account.sub-fund-account',['fundAccountId' => $fundAccount->id])
     </div>
 
     <div class="col-span-12 intro-y box mt-3">

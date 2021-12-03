@@ -24,7 +24,8 @@ class FundAccountRequest extends FormRequest
     public function rules()
     {
         return [
-            'code' => ['required'],
+            'parent_id' => ['nullable', 'exists:fund_accounts,id'],
+            'code' => ['bail', 'required'],
             'name' => ['bail', 'required'],
         ];
     }
