@@ -17,7 +17,7 @@
             <div class="card-body">
                 <form action="{{ route('employees.store') }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Employee Create
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Employee Create
                             Form</h2>
                     </div>
                     <div class="intro-y box w-3/4 p-5 mt-5">

@@ -11,7 +11,7 @@
     <i data-feather="chevron-right" class="w-5 h-5"></i>
     <a href="{{ route('cards.show', [$task->board->id, $task->id, $card->id]) }}" class="breadcrumb--active">{{ $card->payeeable->name }}</a>
     <i data-feather="chevron-right" class="w-5 h-5"></i>
-    <a class="breadcrumb text-gray-600">Cancel Card2</a>
+    <a class="breadcrumb text-gray-600">Cancel Card</a>
 @endsection
 
 @section('subcontent')
@@ -21,7 +21,7 @@
             <div class="card-body">
                 <form action="{{ route('cards.cancel', [$board->id, $task->id, $card->id]) }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Cancel Card Form
                         </h2>
                     </div>

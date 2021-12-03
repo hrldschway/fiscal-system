@@ -17,7 +17,7 @@
             <div class="mt-3 grid md:grid-cols-2 gap-4">
                 {{-- Type --}}
                 <div>
-                    <label class="text-small text-gray-700">
+                    <label class="text-small text-gray-800">
                         Type
                     </label>
                     <div class="mt-2 flex items-center">
@@ -34,14 +34,14 @@
                         </div>
                     </div>
                     @error('allotmentReleaseOrder.type')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
                 {{-- Type --}}
 
                 {{-- Fund Account --}}
                 <div>
-                    <label class="text-small text-gray-700">Fund Account</label>
+                    <label class="text-small text-gray-800">Fund Account</label>
                     <div class="mt-2 flex items-center">
                         <div class="w-full" wire:ignore>
                             <select id="fund_account_id" name="fund_account_id"
@@ -60,7 +60,7 @@
                     </div>
 
                     @error('allotmentReleaseOrder.fund_account_id')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
                 {{-- Fund Account --}}
@@ -69,7 +69,7 @@
             <div class="mt-3 grid md:grid-cols-2 gap-4">
                 {{-- Function Program Project --}}
                 <div>
-                    <label class="text-small text-gray-700">Function Program Project</label>
+                    <label class="text-small text-gray-800">Function Program Project</label>
                     <div class="mt-2 flex items-center">
                         <div class="w-full" wire:ignore>
                             <select id="function_program_project_id" name="function_program_project_id"
@@ -88,14 +88,14 @@
                     </div>
 
                     @error('allotmentReleaseOrder.function_program_project_id')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
                 {{-- Function Program Project --}}
 
                 {{-- Responsibility Center - (Department / Office) --}}
                 <div>
-                    <label class="text-small text-gray-700">Responsibility Center - (Department / Office)</label>
+                    <label class="text-small text-gray-800">Responsibility Center - (Department / Office)</label>
                     <div class="mt-2 flex items-center">
                         <div class="w-full" wire:ignore>
                             <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
@@ -114,14 +114,14 @@
                     </div>
 
                     @error('allotmentReleaseOrder.responsibility_center_id')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
                 {{-- Responsibility Center - (Department / Office) --}}
 
                 {{-- Appropriation Source Type --}}
                 <div>
-                    <label class="text-small text-gray-700">
+                    <label class="text-small text-gray-800">
                         Appropriation Source Type
                     </label>
                     <div class="mt-2 flex items-center">
@@ -138,19 +138,19 @@
                         </div>
                     </div>
                     @error('allotmentReleaseOrder.appropriation_source_type')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
                 {{-- Appropriation Source Type --}}
 
                 {{-- Date of Issue --}}
                 <div>
-                    <label class="text-small text-gray-700">Date of Issue</label>
+                    <label class="text-small text-gray-800">Date of Issue</label>
                     <input wire:model="allotmentReleaseOrder.date_of_issue" id="date_of_issue" type="date"
                         class="input w-full border mt-2 @error('date_of_issue') is-invalid @enderror"
                         name="date_of_issue">
                     @error('allotmentReleaseOrder.date_of_issue')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
                 {{-- Date of Issue --}}
@@ -158,15 +158,15 @@
 
             {{-- Purpose --}}
             <div class="mt-3">
-                <label for="purpose" class="text-small text-gray-700">Purpose</label>
+                <label for="purpose" class="text-small text-gray-800">Purpose</label>
 
                 <div class="mt-2">
                     <textarea wire:model="allotmentReleaseOrder.purpose" id="purpose" placeholder="Enter purpose."
-                        class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('purpose') is-invalid @enderror"
+                        class="w-full px-3 py-2 text-gray-800 border rounded-lg focus:outline-none @error('purpose') is-invalid @enderror"
                         rows="4" name="purpose" autofocus>{{ old('purpose') }}</textarea>
 
                     @error('allotmentReleaseOrder.purpose')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
             </div>
@@ -174,15 +174,15 @@
 
             {{-- Notes --}}
             <div class="mt-3">
-                <label for="notes" class="text-small text-gray-700">Notes:</label>
+                <label for="notes" class="text-small text-gray-800">Notes:</label>
 
                 <div class="mt-2">
                     <textarea wire:model="allotmentReleaseOrder.notes" id="notes" placeholder="Enter notes..."
-                        class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('notes') is-invalid @enderror"
+                        class="w-full px-3 py-2 text-gray-800 border rounded-lg focus:outline-none @error('notes') is-invalid @enderror"
                         rows="4" name="notes" autofocus>{{ old('notes') }}</textarea>
 
                     @error('allotmentReleaseOrder.notes')
-                        <div class="text-red-700">{{ $message }}</div>
+                        <div class="text-red-800">{{ $message }}</div>
                     @enderror
                 </div>
             </div>
@@ -236,7 +236,7 @@
                                     </select>
                                 </div>
                                 @error('chartOfAccountId.0')
-                                    <div class="text-red-700">{{ $message }}</div>
+                                    <div class="text-red-800">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td class="text-center">
@@ -284,7 +284,7 @@
                                         </select>
                                     </div>
                                     @error('chartOfAccountId.' . $value)
-                                        <div class="text-red-700">{{ $message }}</div>
+                                        <div class="text-red-800">{{ $message }}</div>
                                     @enderror
                                 </td>
                                 <td class="text-center">

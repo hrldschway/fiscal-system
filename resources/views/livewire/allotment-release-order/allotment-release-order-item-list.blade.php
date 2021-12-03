@@ -1,6 +1,6 @@
 <div>
     <div class="intro-y flex mt-8">
-        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
             Allotment Release Order Items
         </h2>
     </div>

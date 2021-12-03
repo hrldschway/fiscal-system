@@ -11,13 +11,13 @@
             <div class="card-body">
                 <form action="{{ route('employees.import') }}" method="POST" enctype="multipart/form-data">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Import Employee</h2>
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Import Employee</h2>
                     </div>
                     <div class="intro-y box w-1/2 p-5">
                         <div class="intro-y col-span-6 lg:col-span-6">
                             @csrf
                             <div class="pl-2 pt-4">
-                                <label class="text-small text-gray-700">Upload File:</label>
+                                <label class="text-small text-gray-800">Upload File:</label>
 
                                 <input id="file" type="file" class="@error('file') is-invalid @enderror" name="file" placeholder="Import file." required>
                             </div>

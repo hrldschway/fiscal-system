@@ -24,7 +24,7 @@
 									</svg>
 								</div>
 								<div class="text-3xl font-bold leading-8 mt-6">{{ $totalAllotmentReleaseOrderItemUnapproved }}</div>
-								<div class="text-base text-gray-600 mt-1">Number of Allotment Release Order for approval</div>
+								<div class="text-base text-gray-800 mt-1">Number of Allotment Release Order for approval</div>
 							</a>
                         </div>
                     </div>
@@ -50,7 +50,7 @@
                                 <i data-feather="play" class="report-box__icon text-theme-10"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsInProgressCount }}</div>
-                            <div class="text-base text-gray-600 mt-1">In-Progress Cards</div>
+                            <div class="text-base text-gray-800 mt-1">In-Progress Cards</div>
                         </div>
                     </div>
                 </div>
@@ -61,7 +61,7 @@
                                 <i data-feather="alert-triangle" class="report-box__icon text-theme-11"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
-                            <div class="text-base text-gray-600 mt-1">Suspended Cards</div>
+                            <div class="text-base text-gray-800 mt-1">Suspended Cards</div>
                         </div>
                     </div>
                 </div>
@@ -72,7 +72,7 @@
                                 <i data-feather="award" class="report-box__icon text-green-500"></i>
                             </div>
                             <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsApprovedCount }}</div>
-                            <div class="text-base text-gray-600 mt-1">Approved Cards</div>
+                            <div class="text-base text-gray-800 mt-1">Approved Cards</div>
                         </div>
                     </div>
                 </div>
@@ -94,7 +94,7 @@
                                     {{ $totalDepartmentCards }}
                                 @endif
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Cards in Budget</div>
+                            <div class="text-base text-gray-800 mt-1">Cards in Budget</div>
                         </div>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                                     {{ $totalDepartmentCards }}
                                 @endif
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Cards in Accounting</div>
+                            <div class="text-base text-gray-800 mt-1">Cards in Accounting</div>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                                     {{ $totalDepartmentCards }}
                                 @endif
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Cards in Treasury</div>
+                            <div class="text-base text-gray-800 mt-1">Cards in Treasury</div>
                         </div>
                     </div>
                 </div>
@@ -151,7 +151,7 @@
                                     {{ $totalDepartmentCards }}
                                 @endif
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Cards in Mayor's Office</div>
+                            <div class="text-base text-gray-800 mt-1">Cards in Mayor's Office</div>
                         </div>
                     </div>
                 </div> --}}
@@ -169,7 +169,7 @@
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 @money($inProgressTotalAmount ?? 0, 'PHP')
                             </div>
-                            <div class="text-base text-gray-600 mt-1">In-Progress Total Amount</div>
+                            <div class="text-base text-gray-800 mt-1">In-Progress Total Amount</div>
                         </div>
                     </div>
                     <div class="report-box zoom-in">
@@ -177,7 +177,7 @@
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 @money($suspendedTotalAmount ?? 0, 'PHP')
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Suspended Total Amount</div>
+                            <div class="text-base text-gray-800 mt-1">Suspended Total Amount</div>
                         </div>
                     </div>
                     <div class="report-box zoom-in">
@@ -185,7 +185,7 @@
                             <div class="text-3xl font-bold leading-8 mt-6">
                                 @money($approvedTotalAmount ?? 0, 'PHP')
                             </div>
-                            <div class="text-base text-gray-600 mt-1">Approved Total Amount</div>
+                            <div class="text-base text-gray-800 mt-1">Approved Total Amount</div>
                         </div>
                     </div>
                 </div>

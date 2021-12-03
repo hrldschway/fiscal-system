@@ -1,5 +1,5 @@
 <div class="mt-3">
-    <label class="text-small text-gray-700">Allotment Class</label>
+    <label class="text-small text-gray-800">Allotment Class</label>
     <div class="mt-1">
         <select id="allotment_class_id" name="allotment_class_id" class="w-full"
             value="{{ old('allotment_class_id', $chartOfAccount->allotment_class_id ?? null) }}">
@@ -19,7 +19,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Revision</label>
+    <label class="text-small text-gray-800">Revision</label>
     <div class="mt-1">
         <select id="revision_id" name="revision_id" class="w-full"
             value="{{ old('revision_id', $chartOfAccount->revision_id ?? null) }}">
@@ -41,7 +41,7 @@
 @if ($parentChartOfAccounts->isNotEmpty())
     <div class="mt-3">
         <div>
-            <label class="text-small text-gray-700">Chart of Account</label>
+            <label class="text-small text-gray-800">Chart of Account</label>
             <div class="mt-1">
                 @if (request()->parentChartOfAccountId)
                     @php
@@ -67,7 +67,7 @@
 
 <div class="mt-3">
     <div>
-        <label class="text-small text-gray-700">Code</label>
+        <label class="text-small text-gray-800">Code</label>
         <input type="text" id="code" value="{{ old('code', $chartOfAccount->code ?? null) }}" name="code" class="input w-full border mt-1" placeholder="Enter chart of account code" required>
     </div>
 
@@ -78,7 +78,7 @@
 
 <div class="mt-3">
     <div>
-        <label class="text-small text-gray-700">Name</label>
+        <label class="text-small text-gray-800">Name</label>
         <input type="text" id="name" value="{{ old('name', $chartOfAccount->name ?? null) }}" name="name" class="input w-full border mt-1" placeholder="Enter chart of account name" required>
     </div>
 

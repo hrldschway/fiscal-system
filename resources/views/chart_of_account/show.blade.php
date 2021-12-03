@@ -12,7 +12,7 @@
 
 @section('subcontent')
 <div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Chart of Account Details</h2>
+    <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Chart of Account Details</h2>
 </div>
 
 <div class="grid grid-cols-16 gap-6 mt-3">
@@ -30,10 +30,10 @@
                         <tbody>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Allotment Class:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     @if ($chartOfAccount->allotmentClass)
                                         {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}   
                                     @endif
@@ -41,10 +41,10 @@
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Revision:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     @if ($chartOfAccount->revision)
                                         {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}   
                                     @endif
@@ -52,19 +52,19 @@
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Code:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $chartOfAccount->code }}
                                 </td>
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Reference Number:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $chartOfAccount->name }}
                                 </td>
                             </tr>

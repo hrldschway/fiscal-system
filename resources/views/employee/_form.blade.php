@@ -2,7 +2,7 @@
 <div class="flex justify-around">
     <div>
         <div>
-            <label class="text-small text-gray-700">Employee Number</label>
+            <label class="text-small text-gray-800">Employee Number</label>
             <input type="text" id="employee_number" value="{{ old('employee_number', $employee->employee_number ?? null) }}" name="employee_number" class="input w-full border mt-1" placeholder="Enter employee number">
             @error('employee_number')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -10,7 +10,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">First Name</label>
+            <label class="text-small text-gray-800">First Name</label>
             <input type="text" id="first_name" value="{{ old('first_name', $employee->first_name ?? null) }}" name="first_name" class="input w-full border mt-2" placeholder="Enter First name">
         </div>
         @error('first_name')
@@ -18,7 +18,7 @@
         @enderror
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Middle Name</label>
+            <label class="text-small text-gray-800">Middle Name</label>
             <input type="text" id="middle_name" value="{{ old('middle_name', $employee->middle_name ?? null) }}" name="middle_name" class="input w-full border mt-2" placeholder="Enter Middle name">
         </div>
         @error('middle_name')
@@ -26,7 +26,7 @@
         @enderror
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Last Name</label>
+            <label class="text-small text-gray-800">Last Name</label>
             <input type="text" id="last_name" value="{{ old('last_name', $employee->last_name ?? null) }}" name="last_name" class="input w-full border mt-2" placeholder="Enter Last name">
         </div>
         @error('last_name')
@@ -34,7 +34,7 @@
         @enderror
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Email</label>
+            <label class="text-small text-gray-800">Email</label>
             <input type="text" id="email" value="{{ old('email', $employee->email ?? null) }}" name="email" class="input w-full border mt-1" placeholder="Enter email">
             @error('email')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -42,7 +42,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Contact Number</label>
+            <label class="text-small text-gray-800">Contact Number</label>
             <input type="tel" id="contact_number" value="{{ old('contact_number', $employee->contact_number ?? null) }}" name="contact_number" class="input w-full border mt-1" placeholder="Enter contact number">
             @error('contact_number')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -50,7 +50,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Office</label>
+            <label class="text-small text-gray-800">Office</label>
             <input type="text" id="office" value="{{ old('office', $employee->office ?? null) }}" name="office" class="input w-full border mt-1" placeholder="Enter office">
             @error('office')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -58,7 +58,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Address</label>
+            <label class="text-small text-gray-800">Address</label>
             <input type="text" id="address" value="{{ old('address', $employee->address ?? null) }}" name="address" class="input w-full border mt-1" placeholder="Enter address">
             @error('address')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -69,7 +69,7 @@
     </div>
     <div class="ml-10">
         <div>
-            <label class="text-small text-gray-700">Gender</label>
+            <label class="text-small text-gray-800">Gender</label>
             <div class="mt-1">
                 <select id="gender" name="gender"
                     value="{{ old('gender', $employee->gender ?? null) }}">
@@ -87,7 +87,7 @@
         </div>
 
          <div class="mt-3">
-            <label class="text-small text-gray-700">Job Title</label>
+            <label class="text-small text-gray-800">Job Title</label>
             <input type="text" id="job_title" value="{{ old('job_title', $employee->job_title ?? null) }}" name="job_title" class="input w-full border mt-1" placeholder="Enter job title">
             @error('job_title')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -95,7 +95,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Job Description</label>
+            <label class="text-small text-gray-800">Job Description</label>
             <input type="text" id="job_description" value="{{ old('job_description', $employee->job_description ?? null) }}" name="job_description" class="input w-full border mt-1" placeholder="Enter job description">
             @error('job_description')
                 <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -103,7 +103,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Job State</label>
+            <label class="text-small text-gray-800">Job State</label>
             <div class="mt-1">
                 <select id="job_state" name="job_state"
                     value="{{ old('job_state', $employee->job_state ?? null) }}">
@@ -121,7 +121,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Grade</label>
+            <label class="text-small text-gray-800">Grade</label>
             <div class="mt-1">
                 <select id="grade" name="grade"
                 value="{{ old('grade', $employee->grade ?? null) }}">
@@ -139,7 +139,7 @@
         </div>
 
         <div class="mt-3">
-            <label class="text-small text-gray-700">Responsibility Center</label>
+            <label class="text-small text-gray-800">Responsibility Center</label>
             <div class="mt-1">
                 <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
                     value="{{ old('responsibility_center_id', $employee->responsibility_center_id ?? null) }}">

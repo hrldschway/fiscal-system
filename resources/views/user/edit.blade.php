@@ -15,9 +15,9 @@
     <div class="col-md-8">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('users.update',  $user->id) }}"  method="POST">
+                <form action="{{ route('users.update',  $user->id) }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Edit User Details
                         </h2>
                     </div>

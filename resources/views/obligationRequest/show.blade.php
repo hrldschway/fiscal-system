@@ -5,7 +5,7 @@
 @endsection
 @section('subcontent')
 <div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Obligation Request Details</h2>
+    <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Obligation Request Details</h2>
 </div>
 
 <div class="grid grid-cols-16 gap-6 mt-5">
@@ -23,7 +23,7 @@
                         <tbody>
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Payee:</h2>
+                                    <h2 class="text-base text-gray-800 leading-none mt-3">Payee:</h2>
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
@@ -34,7 +34,7 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
+                                    <h2 class="text-base text-gray-800 leading-none mt-3">Office:</h2>
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
@@ -45,7 +45,7 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
+                                    <h2 class="text-base text-gray-800 leading-none mt-3">Address:</h2>
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">
@@ -56,7 +56,7 @@
 
                             <tr>
                                 <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Contact Number:</h2>
+                                    <h2 class="text-base text-gray-800 leading-none mt-3">Contact Number:</h2>
                                 </td>
                                 <td>
                                     <h2 class="text-base text-gray-600 leading-none mt-1">

@@ -1,6 +1,6 @@
  <!-- BEGIN: Form Layout -->
 <div class="mt-3">
-    <label class="text-small text-gray-700">Name</label>
+    <label class="text-small text-gray-800">Name</label>
     <input type="text" id="name" value="{{ old('name', $functionProgramProject->name ?? null) }}" name="name" class="input w-full border mt-1" placeholder="Enter name" autofocus required>
     @error('name')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -8,7 +8,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Code</label>
+    <label class="text-small text-gray-800">Code</label>
     <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" value="{{ old('code', $functionProgramProject->code ?? null) }}" 
     placeholder="Enter code" @if ($functionProgramProject->code != null) readonly @endif required autofocus>
 
@@ -18,7 +18,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Description</label>
+    <label class="text-small text-gray-800">Description</label>
     <input type="text" id="description" value="{{ old('description', $functionProgramProject->description ?? null) }}" name="description" class="input w-full border mt-1" placeholder="Enter description">
     @error('description')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
