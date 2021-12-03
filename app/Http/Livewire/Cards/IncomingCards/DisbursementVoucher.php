@@ -15,6 +15,23 @@ class DisbursementVoucher extends Component
 	use Historable, RunningDay;
 
     public $boardId;
+    
+    public function getBoard()
+    {
+        return Board::find($this->boardId);
+    }
+
+    public function findCard($cardId)
+    {
+        return Card::find($cardId);
+    }
+
+    public function detachVoucher($cardId)
+    {
+        $card = $this->findCard($cardId);
+        $card->voucher_id = null;
+        $card->save();
+    }
 
     public function acceptCard($cardId)
     {
@@ -22,7 +39,7 @@ class DisbursementVoucher extends Component
 
 		$task = $board->tasks->first();
 
-        $card = Card::find($cardId);
+        $card = $this->findCard($cardId);
 		
         if ($board->department == Department::ACCOUNTING) {
             $card->accounting_received_date = today();
@@ -43,11 +60,6 @@ class DisbursementVoucher extends Component
         }
 		
         return redirect()->route('boards.board', $board->id);
-    }
-
-    public function getBoard()
-    {
-        return Board::find($this->boardId);
     }
 
     public function mount($boardId)
