@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AllotmentClass;
 use App\Models\AppropriationSource;
+use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
@@ -83,7 +84,7 @@ class ReportController extends Controller
             'responsibilityCenter', 'allotmentClasses', 'startDate', 'endDate'
         ));
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->download($fileName);
+        return $pdf->stream($fileName);
     }
 
     public function printAppropriationSource(Request $request)
@@ -102,6 +103,28 @@ class ReportController extends Controller
             'appropriationSources', 'appropriationSource', 'startDate', 'endDate'
         ));
         $fileName = 'appropriation-source-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->download($fileName);
+        return $pdf->stream($fileName);
+    }
+
+    public function printSummaryTransaction(Request $request)
+    {
+        $isPaid = $request->isPaid;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $cards = Card::whereBetween('created_at', [$startDate, $endDate])
+                ->when($isPaid == 'paid', function ($query) {
+                    $query->whereHas('modeOfPayments');
+                })
+                ->when($isPaid == 'unpaid', function ($query) {
+                    $query->whereDoesntHave('modeOfPayments');
+                })
+                ->get();
+
+        $pdf = PDF::loadView('report.pdf.summary-transaction', compact(
+            'cards', 'isPaid', 'startDate', 'endDate'
+        ));
+        $fileName = 'summary-transaction-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
     }
 }
