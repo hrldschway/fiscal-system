@@ -63,15 +63,13 @@
             </div>
         </div>
     </div>
+    
+    <div class="col-span-12 intro-y box mt-3">
+        @livewire('fund-account.sub-fund-account',['fundAccountId' => $fundAccount->id])
+    </div>
 
     <div class="col-span-12 intro-y box mt-3">
         @livewire('fund-account.show', ['fundAccountId' => $fundAccount->id])
     </div>
-
-    @if ($fundAccount->childrens->isNotEmpty())
-        <div class="col-span-12 intro-y box mt-3">
-            @livewire('fund-account.sub-fund-account',['fundAccountId' => $fundAccount->id])
-        </div>
-    @endif
 </div>
 @endsection
