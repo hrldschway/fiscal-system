@@ -15,6 +15,14 @@
             </div>
 
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                <div class="flex justify-start items-center">
+                    <select wire:model.lazy="isPaid" name="isPaid" id="isPaid" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        <option value="paid">Paid</option>
+                        <option value="unpaid">Unpaid</option>
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2" style=" padding: 9px">Paid/Unpaid</button>
+                </div>
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                     <div class="flex justify-end items-center w-full">
                         <input wire:ignore id="dateRange" type="text"
@@ -28,6 +36,32 @@
                 </div>
             </div>
         </div>
+
+        @if ($cards->isNotEmpty())
+            <div class="col-span-12 overflow-x-auto mt-6">
+                <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                    <a href="{{ route('reports.print.summaryTransaction', [
+                            'isPaid' => $isPaid,
+                            'startDate' => $startDate,
+                            'endDate' => $endDate
+                        ]) }}"
+                        class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
+                    transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                    dark:hover:bg-gray-700 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path
+                                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                            </path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print
+                    </a>
+                </div>
+            </div>
+        @endif
 
         <div class="col-span-12 overflow-x-auto">
             <div class="intro-y sm:mt-0">
@@ -50,26 +84,35 @@
                                     <td class="text-left">{{ $card->obligation_number }}</td>
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($card->created_at)) }}</td>
-                                    <td class="text-left">{{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP')</td>
+                                    <td class="text-left">
+                                        @if ($card->voucher)
+                                            {{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP')
+                                        @endif
+                                    </td>
                                     <td class="text-left">{{ $card->accounting_received_date }}</td>
                                     <td class="text-left">
-                                        <a class="text-theme-1 dark:text-theme-10 truncate" @if ($card->payeeable_type == 'App\Models\Employee')
-                                            href="{{ route('employees.show', $card->payeeable_id) }}"
-                                        @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                            href="{{ route('creditors.show', $card->payeeable_id) }}"
-                            @endif>
-                            {{ $card->payeeable->name }}
-                            </a>
-                            </td>
-                            <td class="text-left">
-                                @if ($card->chartOfAccount)
-                                    {{ $card->chartOfAccount->name }}
-                                @endif
-                            </td>
-                            <td class="text-right">@money($card->amount ?? 0, 'PHP')</td>
-                            </tr>
-                    @endforeach
-                    </tbody>
+                                        <a class="text-theme-1 dark:text-theme-10 truncate" 
+                                            @if ($card->payeeable_type == 'App\Models\Employee')
+                                                href="{{ route('employees.show', $card->payeeable_id) }}"
+                                            @elseif ($card->payeeable_type == 'App\Models\Creditor')
+                                                href="{{ route('creditors.show', $card->payeeable_id) }}"
+                                            @endif>
+                                            {{ $card->payeeable->name }}
+                                        </a>
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($card->chartOfAccount)
+                                            {{ $card->chartOfAccount->name }}
+                                        @endif
+                                    </td>
+                                    <td class="text-right">@money($card->amount ?? 0, 'PHP')
+                                        @if ($card->modeOfPayments->isNotEmpty())
+                                            <span class="text-green-500">&check;</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
                     @endif
                 </table>
 
@@ -92,6 +135,11 @@
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
             })
+        });
+
+        
+        $('#isPaid').on('change', function (e) {
+            @this.set('isPaid', e.target.value);
         });
 
         function renderDateRangeInput() {
