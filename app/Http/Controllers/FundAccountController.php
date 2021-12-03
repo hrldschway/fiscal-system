@@ -41,6 +41,10 @@ class FundAccountController extends Controller
         $fundAccount = new FundAccount($request->validated());
         $fundAccount->save();
 
+        if ($request->parentFundAccountId) {
+            return redirect()->route('fundAccounts.show', $request->parentFundAccountId)->withStatus('Sub fund account was added!');
+        }
+
         return redirect()->route('fundAccounts.show', $fundAccount->id)->withStatus('Fund Account was created!');
     }
 
