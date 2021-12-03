@@ -148,6 +148,7 @@ Route::middleware('auth')->group(function () {
         Route::name('print.')->prefix('print')->group(function() {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
+            Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
         });
     });
    
@@ -201,6 +202,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
+        Route::get('boards/{board}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->name('modeOfPayment');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->name('cancelForm');
 
