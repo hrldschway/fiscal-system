@@ -11,8 +11,20 @@
 @endsection
 
 @section('subcontent')
-<div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Adjustments Details</h2>
+<div class="intro-y flex mt-8 col-span-12">
+    <div class="w-full flex justify-between items-center">
+        <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center">
+            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Adjustments Details</h2>
+        </div>
+
+        <div class="flex justify-end items-center">
+            <a href="{{ route('appropriationAdjustments.addFund', $appropriationAdjustment->id) }}">
+                <button class="button text-white bg-theme-1 shadow-md mr-2">
+                    Add Fund
+                </button>
+            </a>
+        </div>
+    </div>
 </div>
 
 <div class="grid grid-cols-16 gap-6 mt-3">

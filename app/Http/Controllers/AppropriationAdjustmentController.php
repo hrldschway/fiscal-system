@@ -71,6 +71,10 @@ class AppropriationAdjustmentController extends Controller
 
         $appropriationAdjustment->save();
 
+        if ($request->appropriationAdjustmentId) {
+            return redirect()->route('appropriationAdjustments.show', $appropriationAdjustment->id)->withStatus('Fund was added!');
+        }
+
         return redirect()->route('appropriationAdjustments.index');
     }
 
@@ -127,6 +131,11 @@ class AppropriationAdjustmentController extends Controller
         $appropriationAdjustment->delete();
 
         return redirect()->route('appropriationAdjustments.index');
+    }
+
+    public function addFund(AppropriationAdjustment $appropriationAdjustment)
+    {
+        return view('appropriationAdjustment.add.fund', compact('appropriationAdjustment'));
     }
 
     public function getappropriationSources(Request $request)
