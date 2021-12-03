@@ -395,6 +395,7 @@ Route::middleware('auth')->group(function () {
         Route::get('appropriation-adjustments/responsibility-centers', [AppropriationAdjustmentController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
         Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}/add-fund', [AppropriationAdjustmentController::class, 'addFund'])->name('addFund');
 
         Route::post('appropriation-adjustments', [AppropriationAdjustmentController::class, 'store'])->name('store');
 
