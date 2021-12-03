@@ -200,6 +200,7 @@ Route::middleware('auth')->group(function () {
         Route::get('cards/function-program-projects', [CardController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/edit-amount', [CardController::class, 'editAmount'])->name('editAmount');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->name('cancelForm');
@@ -211,6 +212,7 @@ Route::middleware('auth')->group(function () {
         
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
         
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/update-amount', [CardController::class, 'updateAmount'])->name('updateAmount');
         Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
         Route::put('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancel'])->name('cancel');
     });
