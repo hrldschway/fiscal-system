@@ -291,6 +291,7 @@ Route::middleware('auth')->group(function () {
     Route::name('fundAccounts.')->group(function () {
         Route::get('fund-accounts', [FundAccountController::class, 'index'])->name('index');
         Route::get('fund-accounts/create', [FundAccountController::class, 'create'])->name('create');
+        Route::get('fund-accounts/parent-fund-accounts', [FundAccountController::class, 'getParentFundAccounts'])->name('parentFundAccounts');
         Route::get('fund-accounts/{fundAccount}', [FundAccountController::class, 'show'])->name('show');
         Route::get('fund-accounts/{fundAccount}/edit', [FundAccountController::class, 'edit'])->name('edit');
 
@@ -299,6 +300,7 @@ Route::middleware('auth')->group(function () {
         Route::put('fund-accounts/{fundAccount}', [FundAccountController::class, 'update'])->name('update');
         
         Route::delete('fund-accounts/{fundAccount}', [FundAccountController::class, 'destroy'])->name('destroy');
+        Route::delete('fund-accounts/{fundAccount}/sub-fund-accounts/{subFundAccount}/detach', [FundAccountController::class, 'detachSubFundAccount'])->name('detachSubFundAccount');
     });
 
     Route::name('fundAccountItems.')->group(function () {
