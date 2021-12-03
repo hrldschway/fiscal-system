@@ -38,6 +38,11 @@
                 {{-- Todo: move to scss --}}
                 <div class="dropdown-box" style="width: 250px">
                     <div class="dropdown-box__content box dark:bg-dark-2 p-2">
+                        @if ($board->department == App\Enums\Department::BUDGET)
+                            <a href="{{ route('cards.editAmount', [$board->id, $task->id, $card->id]) }}" class="flex items-center p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="edit" class="w-4 h-4 mr-2"></i> Edit Amount
+                            </a>
+                        @endif
                         @if ($card->state !== "Suspended")
                             <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspend
