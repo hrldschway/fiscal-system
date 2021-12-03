@@ -1,4 +1,4 @@
-<div class="inbox__item inbox__item--active inline-block sm:block text-gray-700" >
+<div class="inbox__item inbox__item--active inline-block sm:block text-gray-800" >
     @foreach ($checklists as $checklist)
         <div class="flex px-5 py-2">
             <div class="flex-none flex items-center">

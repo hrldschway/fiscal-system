@@ -17,7 +17,7 @@
             <div class="card-body">
                 <form action="{{ route('allotmentClasses.store') }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Allotment Class Create Form
                         </h2>
                     </div>

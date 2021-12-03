@@ -1,6 +1,6 @@
 <div class="mt-3">
     <div>
-        <label class="text-small text-gray-700">Code</label>
+        <label class="text-small text-gray-800">Code</label>
         <input type="text" id="code" value="{{ old('code', $fundAccount->code ?? null) }}" name="code" class="input w-full border mt-1" placeholder="Enter code" required>
     </div>
 
@@ -11,7 +11,7 @@
 
 <div class="mt-3">
     <div>
-        <label class="text-small text-gray-700">Name</label>
+        <label class="text-small text-gray-800">Name</label>
         <input type="text" id="name" value="{{ old('name', $fundAccount->name ?? null) }}" name="name" class="input w-full border mt-1" placeholder="Enter name" required>
     </div>
 

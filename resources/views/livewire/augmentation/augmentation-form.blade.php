@@ -1,7 +1,7 @@
 <div>
     <form wire:submit.prevent="save" method="POST">
         <div class="flex justify-between">
-            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-6">
+            <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap mt-6">
                 Augmentation Create Form
             </h2>
             <div class="text-right mt-5 col-span-6 mx-5">
@@ -24,12 +24,12 @@
             {{-- Source --}}
             <div class="intro-y col-span-12 md:col-span-6">
                 <div class="intro-y box p-5">
-                    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                    <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                         Source
                     </h2>
 
                     <div class="mt-3">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Responsibility Center
                         </label>
                         <div class="w-full mt-1" wire:ignore>
@@ -44,7 +44,7 @@
                     </div>
 
                     <div class="mt-3">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Chart of Account
                         </label>
                         <div class="w-full mt-1" wire:ignore>
@@ -59,54 +59,54 @@
                     </div>
 
                     @if ($appropriationDetails)
-                        <h3 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-2">
+                        <h3 class="text-lg font-medium text-gray-800 whitespace-no-wrap mt-2">
                             Appropriation
                         </h2>
                 
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Total Appropriation
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_appropriation'] }}" readonly>
                         </div>
 
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Reserved
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['reserved'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Net Program
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['net_program'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Prior Release
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['prior_release'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Present Release
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['present_release'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Total Release
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_release'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Balance Appropriation
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['balance_appropriation'] }}" readonly>
@@ -119,12 +119,12 @@
             {{-- Destination --}}
             <div class="intro-y col-span-12 md:col-span-6">
                 <div class="intro-y box p-5">
-                    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                    <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                         Destination
                     </h2>
 
                     <div class="mt-3">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Responsibility Center
                         </label>
                         <div class="mt-1 w-full" wire:ignore>
@@ -140,7 +140,7 @@
                     </div>
 
                     <div class="mt-3">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Chart of Account
                         </label>
                         <div class="w-full mt-1" wire:ignore>
@@ -155,54 +155,54 @@
                     </div>
 
                     @if ($destinationAppropriationDetails)
-                        <h3 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-2">
+                        <h3 class="text-lg font-medium text-gray-800 whitespace-no-wrap mt-2">
                             Appropriation
                         </h2>
                 
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Total Appropriation
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['total_appropriation'] }}" readonly>
                         </div>
 
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Reserved
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['reserved'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Net Program
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['net_program'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Prior Release
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['prior_release'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Present Release
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['present_release'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Total Release
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['total_release'] }}" readonly>
                         </div>
                         
                         <div class="mt-3">
-                            <label class="text-small text-gray-700">
+                            <label class="text-small text-gray-800">
                                 Balance Appropriation
                             </label>
                             <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['balance_appropriation'] }}" readonly>
@@ -217,7 +217,7 @@
             <div class="intro-y col-span-12">
                 <div class="grid grid-cols-12 intro-y box p-5">
                     <div class="mt-3 col-span-5 mr-2">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Date Entry
                         </label>
                         <input wire:model="augmentation.date_entry" id="date_entry" type="date"
@@ -232,7 +232,7 @@
                     </div>
 
                     <div class="mt-3 col-span-7 ml-2">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Appropriation Source
                         </label>
                         <div class="w-full mt-1" wire:ignore>
@@ -248,7 +248,7 @@
                     </div>
 
                     <div class="mt-3 col-span-6 mr-4">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Reference No.
                         </label>
                         <input wire:model="augmentation.reference_number" id="reference_number" type="text"
@@ -261,7 +261,7 @@
                     </div>
 
                     <div class="mt-3 col-span-6">
-                        <label class="text-small text-gray-700">
+                        <label class="text-small text-gray-800">
                             Amount
                         </label>
                         <input wire:model="augmentation.amount" id="amount" type="text"

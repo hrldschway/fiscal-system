@@ -1,6 +1,6 @@
 <div class="mt-3">
     <div>
-        <label class="text-small text-gray-700">Responsibility Center Type</label>
+        <label class="text-small text-gray-800">Responsibility Center Type</label>
         <div class="mt-1">
             @if (request()->responsibilityCenterTypeId)
                 @php
@@ -23,7 +23,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Code</label>
+    <label class="text-small text-gray-800">Code</label>
     <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" placeholder="Enter code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" @if ($responsibilityCenter->code != null) readonly @endif required autofocus>
 
     @error('code')
@@ -32,7 +32,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Title</label>
+    <label class="text-small text-gray-800">Title</label>
     <input type="text" id="title" name="title" value="{{ old('title', $responsibilityCenter->title ?? null) }}" class="input w-full border mt-1" placeholder="Input title" required>
     @error('title')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -40,7 +40,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Acronym</label>
+    <label class="text-small text-gray-800">Acronym</label>
     <input type="text" id="acronym" name="acronym" value="{{ old('acronym', $responsibilityCenter->acronym ?? null) }}" class="input w-full border mt-1" placeholder="Input Acronym" required>
     @error('acronym')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -48,7 +48,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Description</label>
+    <label class="text-small text-gray-800">Description</label>
     <input type="text" id="description" name="description" value="{{ old('description', $responsibilityCenter->description ?? null) }}" class="input w-full border mt-1" placeholder="Input Description" required>
     @error('description')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -56,7 +56,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Type</label>
+    <label class="text-small text-gray-800">Type</label>
 
     <div class="mt-1">
         <select id="type" name="type"

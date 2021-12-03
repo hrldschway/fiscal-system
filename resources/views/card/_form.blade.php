@@ -1,7 +1,7 @@
 <!-- BEGIN: Form Layout -->
     <!-- Chart of Account -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Chart of Account</label>
+        <label class="text-small text-gray-800">Chart of Account</label>
         <div class="mt-1">
             <select id="chart_of_account_id" name="chart_of_account_id" class="w-full"
                 value="{{ old('chart_of_account_id', $card->chart_of_account_id ?? null) }}">
@@ -15,7 +15,7 @@
 
     <!-- Payee -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Payee</label>
+        <label class="text-small text-gray-800">Payee</label>
         <div class="mt-1 flex items-center">
             <select id="payeeable" name="payeeable" class="w-full"></select>
             <a href="{{ route('creditors.create') }}" data-toggle="tab" title="Add Creditor" class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
@@ -32,7 +32,7 @@
 
     <!-- Responsibility Center -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Responsibility Center</label>
+        <label class="text-small text-gray-800">Responsibility Center</label>
         <div class="mt-1 flex items-center">
             <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
                 value="{{ old('responsibility_center_id', $card->responsibility_center_id ?? null) }}">
@@ -51,7 +51,7 @@
 
     <!-- Function Program Project -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Function Program Project</label>
+        <label class="text-small text-gray-800">Function Program Project</label>
 
         <div class="mt-1 flex items-center">
             <select id="function_program_project_id" name="function_program_project_id" class="w-full"
@@ -72,7 +72,7 @@
 
     <!-- Amount -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Amount</label>
+        <label class="text-small text-gray-800">Amount</label>
         <input id="amount" type="text" class="input w-full border mt-1 @error('amount') is-invalid @enderror" name="amount" value="{{ old('amount', $card->amount ?? null) }}" placeholder="Enter amount" required autofocus>
         @error('amount')
             <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
@@ -83,10 +83,10 @@
 
     <!-- Remarks -->
     <div class="mt-3">
-        <label for="remarks" class="text-small text-gray-700">Remarks:</label>
+        <label for="remarks" class="text-small text-gray-800">Remarks:</label>
 
         <div class="mt-1">
-            <textarea id="remarks" placeholder="Enter remarks" class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none @error('remarks') is-invalid @enderror" rows="4" name="remarks" autofocus>{{ old('remarks') }}</textarea>
+            <textarea id="remarks" placeholder="Enter remarks" class="w-full px-3 py-2 text-gray-800 border rounded-lg focus:outline-none @error('remarks') is-invalid @enderror" rows="4" name="remarks" autofocus>{{ old('remarks') }}</textarea>
 
             @error('remarks')
                 <span class="invalid-feedback" role="alert">

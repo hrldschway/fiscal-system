@@ -17,7 +17,7 @@
             <div class="card-body">
                 <form action="{{ route('responsibilityCenters.store', ['from' => request()->from, 'responsibilityCenterTypeId' => request()->responsibilityCenterTypeId]) }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Responsibility Center Create Form
                         </h2>
                     </div>

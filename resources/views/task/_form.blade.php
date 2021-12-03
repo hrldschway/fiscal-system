@@ -2,7 +2,7 @@
  
      <!-- Board -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Board</label>
+        <label class="text-small text-gray-800">Board</label>
         <div class="col-md-6">
             <select id="board_id" class="input w-full border mt-1" name="board_id">
                 @foreach ($boards as $board)
@@ -18,7 +18,7 @@
 
      <!-- Name -->
     <div class="mt-3">
-        <label class="text-small text-gray-700">Name</label>
+        <label class="text-small text-gray-800">Name</label>
         <input id="name" type="text" class="input w-full border mt-1 @error('name') is-invalid @enderror" name="name" value="{{ old('name', $task->name ?? null) }}" placeholder="Enter name" required autofocus>
         @error('name')
             <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>

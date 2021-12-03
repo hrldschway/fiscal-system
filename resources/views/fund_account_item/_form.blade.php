@@ -8,7 +8,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Responsibility Center</label>
+    <label class="text-small text-gray-800">Responsibility Center</label>
     <div class="mt-1">
         <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
             value="{{ old('responsibility_center_id', $fundAccountItem->responsibility_center_id ?? null) }}">
@@ -21,7 +21,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Function Program Project</label>
+    <label class="text-small text-gray-800">Function Program Project</label>
 
     <div class="mt-1">
         <select id="function_program_project_id" name="function_program_project_id" class="w-full"
