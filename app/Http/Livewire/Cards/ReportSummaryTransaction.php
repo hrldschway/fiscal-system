@@ -14,7 +14,8 @@ class ReportSummaryTransaction extends Component
     use WithPagination;
 
     protected $queryString = [
-        'search' => ['except' => '']
+        'search' => ['except' => ''],
+        'isPaid' => ['except' => 'All']
     ];
 
     public $search;
@@ -26,6 +27,8 @@ class ReportSummaryTransaction extends Component
     public $endDate;
 
     public $selectedYear;
+
+    public $isPaid = 'All';
 
     public function setDateRange()
     {
@@ -61,7 +64,11 @@ class ReportSummaryTransaction extends Component
             });
         })->whereDate('created_at', '>=', $this->startDate)
         ->whereDate('created_at', '<=', $this->endDate)
-        ->paginate();
+        ->when($this->isPaid == 'paid', function ($query) {
+            $query->whereHas('modeOfPayments');
+        })->when($this->isPaid == 'unpaid', function ($query) {
+            $query->whereDoesntHave('modeOfPayments');
+        })->paginate();
     }
 
     public function updatedSearch()
