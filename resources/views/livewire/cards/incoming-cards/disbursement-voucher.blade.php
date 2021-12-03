@@ -60,25 +60,29 @@
                         </div>
                     </td>
 
-                    <td wire:key="voucher-input-{{ $incomingCard->id }}" class="px-6 py-1 border-b border-gray-500">
-                        @if ($board->department == app\Enums\Department::ACCOUNTING)
-                            <input wire:model.lazy="voucher.{{ $incomingCard->id }}" type="text" class="py-1 px-2 rounded border border-gray-500 outline-none w-full focus:border focus:border-blue-500" placeholder="Enter voucher #" required autofocus>
-                        @elseif ($board->department == app\Enums\Department::TREASURY)
-                            <div class="text-sm leading-5 text-blue-900">
-                                {{ $incomingCard->disbursement_voucher_number }}
-                            </div>
-                        @endif
-                        
-                        @error('voucher.{{ $incomingCard->id }}')
-                            <div class="text-red-700">{{ $message }}</div>
-                        @enderror
+                    <td class="px-6 py-1 border-b border-gray-500">
+                        <div class="text-sm leading-5 text-blue-900">
+                            @if ($incomingCard->voucher)
+                                {{ $incomingCard->voucher->reference_number }} - @money($incomingCard->voucher->amount ?? 0, 'PHP')
+                            @else
+                                No voucher attached.
+                            @endif
+                        </div>
                     </td>
 
-                    <td wire:key="accept-button-{{ $incomingCard->id }}" class="px-6 py-1 whitespace-no-wrap border-b border-gray-500 text-right">
-                        <button wire:click="acceptCard('{{ $incomingCard->id }}')" class="px-3 py-1 border-blue-500 border text-blue-500 rounded transition duration-300 mr-1 hover:bg-blue-700 hover:text-white focus:outline-none">
-                            Accept
-                        </button>
-                    </td>
+                    @if ($incomingCard->voucher)
+                        <td wire:key="accept-button-{{ $incomingCard->id }}" class="px-6 py-1 whitespace-no-wrap border-b border-gray-500 text-right">
+                            <button wire:click="acceptCard('{{ $incomingCard->id }}')" class="px-3 py-1 border-blue-500 border text-blue-500 rounded transition duration-300 mr-1 hover:bg-blue-700 hover:text-white focus:outline-none">
+                                Accept
+                            </button>
+                        </td>
+                    @else
+                        <td class="px-6 py-1 whitespace-no-wrap border-b border-gray-500 text-right">
+                            <a href="{{ route('vouchers.attachVoucher', [$board->id, $incomingCard->id]) }}" class="px-3 py-1 border-blue-500 border text-blue-500 rounded transition duration-300 mr-1 hover:bg-blue-700 hover:text-white focus:outline-none">
+                                Attach Voucher
+                            </a>
+                        </td>
+                    @endif
                 </tr>
             @endforeach
         </tbody>

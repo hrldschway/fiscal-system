@@ -167,6 +167,7 @@ return [
          */
         Akaunting\Money\Provider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
+        EloquentFilter\ServiceProvider::class,
         Barryvdh\DomPDF\ServiceProvider::class,
 
         /*

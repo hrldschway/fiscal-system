@@ -150,6 +150,20 @@ class SideMenu
                 ],
             ],
 
+            'Accounting' => [
+                'icon' => 'archive',
+                'params' => [],
+                'title' => 'Accounting',
+                'sub_menu' => [
+                    'voucher' => [
+                        'icon' => '',
+                        'route_name' => 'vouchers.index',
+                        'params' => [],
+                        'title' => 'Voucher'
+                    ],
+                ],
+            ],
+
             'obligation-request' => [
                 'icon' => 'inbox',
                 'route_name' => 'cards.index',
@@ -194,6 +208,12 @@ class SideMenu
                         'route_name' => 'tasks.index',
                         'params' => [],
                         'title' => 'Task'
+                    ],
+                    'checklist' => [
+                        'icon' => '',
+                        'route_name' => 'checklists.index',
+                        'params' => [],
+                        'title' => 'Checklist'
                     ],
                     'user' => [
                         'icon' => '',

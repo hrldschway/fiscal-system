@@ -50,7 +50,7 @@
                                     <td class="text-left">{{ $card->obligation_number }}</td>
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($card->created_at)) }}</td>
-                                    <td class="text-left">{{ $card->disbursement_voucher_number }}</td>
+                                    <td class="text-left">{{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP')</td>
                                     <td class="text-left">{{ $card->accounting_received_date }}</td>
                                     <td class="text-left">
                                         <a class="text-theme-1 dark:text-theme-10 truncate" @if ($card->payeeable_type == 'App\Models\Employee')

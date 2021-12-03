@@ -53,4 +53,9 @@ class Task extends Model
             $query->where('name', 'LIKE', '%' . $searchQuery . '%');
         });
     }
+
+    public function checklistTasks()
+    {
+        return $this->hasMany(ChecklistTask::class);
+    }
 }

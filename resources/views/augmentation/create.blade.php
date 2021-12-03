@@ -1,7 +1,7 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-    <title>Create Augmentation</title>
+    <title>Create {{ Str::title(Str::replace('-', ' ', $augmentationType)) }} Augmentation</title>
 @endsection
 
 @section('breadcrumbs')
@@ -11,5 +11,12 @@
 @endsection
 
 @section('subcontent')
-    @livewire('augmentation.augmentation-form', key('augmentation-form'))
+    @switch($augmentationType)
+        @case('appropriation-source')
+            @livewire('augmentation.augmentation-form', key('augmentation-form'))
+        @break
+        @case('allotment')
+            @livewire('augmentation.allotment-augmentation-form', key('allotment-augmentation-form'))
+        @break
+    @endswitch
 @endsection

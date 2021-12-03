@@ -5,18 +5,14 @@ use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
-use App\Http\Controllers\AccountingController;
 use App\Http\Controllers\AllotmentClassController;
 use App\Http\Controllers\AllotmentReleaseOrderController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\AugmentationController;
 use App\Http\Controllers\BoardController;
-use App\Http\Controllers\TreasuryController;
-use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ChartOfAccountController;
-use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
@@ -35,8 +31,8 @@ use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\YearController;
-use App\Models\AllotmentReleaseOrder;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -234,10 +230,24 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('checklists.')->group(function () {
-        Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
+        Route::get('checklists', [ChecklistController::class, 'index'])->name('index');
+        Route::get('checklists/create', [ChecklistController::class, 'createChecklist'])->name('createChecklist');
+
+        Route::get('boards/{board}/tasks/{task}/checklists/attach', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}/chart-of-accounts', [ChecklistController::class, 'chartOfAccounts'])->middleware('can:create,' . Checklist::class)->name('chartOfAccounts');
+        Route::get('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'checklists'])->middleware('can:create,' . Checklist::class)->name('checklists');
         Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
+
+        Route::get('checklists/{checklist}/edit', [ChecklistController::class, 'editChecklist'])->name('editChecklist');
+
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
+
+        Route::post('checklists', [ChecklistController::class, 'storeChecklist'])->name('storeChecklist');
+
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
+
+        Route::put('checklists/{checklist}', [ChecklistController::class, 'updateChecklist'])->name('updateChecklist');
+
         Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:forceDelete,checklist')->name('destroy');
     });
 
@@ -400,6 +410,7 @@ Route::middleware('auth')->group(function () {
         Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
         Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/edit', [AllotmentReleaseOrderController::class, 'editItem'])->name('editItem');
+        Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/transactions', [AllotmentReleaseOrderController::class, 'itemTransactions'])->name('itemTransactions');
 
         Route::put('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}', [AllotmentReleaseOrderController::class, 'updateItem'])->name('updateItem');
 
@@ -408,11 +419,13 @@ Route::middleware('auth')->group(function () {
 
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
-        Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/create/{augmentationType}', [AugmentationController::class, 'create'])->name('create');
         Route::get('augmentations/appropriation-sources', [AugmentationController::class, 'getAppropriationSources'])->name('appropriationSources');
         Route::get('augmentations/responsibility-centers', [AugmentationController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('augmentations/function-program-projects', [AugmentationController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('augmentations/chart-of-accounts', [AugmentationController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('augmentations/allotments', [AugmentationController::class, 'allotmentReleaseOrderItems'])->name('allotmentReleaseOrderItems');
+
         Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
         Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
 
@@ -447,5 +460,19 @@ Route::middleware('auth')->group(function () {
         Route::put('revisions/{revision}', [RevisionController::class, 'update'])->name('update');
 
         Route::delete('revisions/{revision}', [RevisionController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('vouchers.')->group(function () {
+        Route::get('vouchers', [VoucherController::class, 'index'])->name('index');
+        Route::get('vouchers/create', [VoucherController::class, 'create'])->name('create');
+        Route::get('boards/{board}/cards/{card}/attach-voucher', [VoucherController::class, 'attachVoucher'])->name('attachVoucher');
+        Route::get('vouchers/{voucher}', [VoucherController::class, 'show'])->name('show');
+        Route::get('vouchers/{voucher}/edit', [VoucherController::class, 'edit'])->name('edit');
+
+        Route::post('vouchers', [VoucherController::class, 'store'])->name('store');
+
+        Route::put('vouchers/{voucher}', [VoucherController::class, 'update'])->name('update');
+
+        Route::delete('vouchers/{voucher}', [VoucherController::class, 'destroy'])->name('destroy');
     });
 });

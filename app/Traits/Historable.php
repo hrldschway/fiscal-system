@@ -45,7 +45,7 @@ trait Historable {
                 $history->description = 'Marked this card as in-progress';
             } elseif($historyType == 'cancel-card') {
                 $history->description = 'Canceled the card-' . $card->id;
-            }elseif($historyType == 'voucher-created') {
+            }elseif($historyType == 'voucher-attached') {
 				$history->description = 'Voucher number ' . $extra . ' added to this card';
 			}
 

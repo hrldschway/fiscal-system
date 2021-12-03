@@ -53,7 +53,7 @@ class User extends Authenticatable
      *
      * @var array
      */
-    public function getPhotoUrlAttribute()
+    public function getPhotoAttribute()
     {
         if ($this->foto !== null) {
             return url('media/user/' . $this->id . '/' . $this->foto);
@@ -190,5 +190,10 @@ class User extends Authenticatable
     public function treasuryCards()
     {
         return $this->hasMany(Card::class, 'treasury_user_id');
+    }
+
+    public function checklistTasks()
+    {
+        return $this->hasMany(ChecklistTask::class);
     }
 }

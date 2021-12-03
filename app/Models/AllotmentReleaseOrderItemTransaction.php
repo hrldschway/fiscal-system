@@ -20,4 +20,9 @@ class AllotmentReleaseOrderItemTransaction extends Model
     {
         return $this->belongsTo(AllotmentReleaseOrderItem::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

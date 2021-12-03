@@ -40,8 +40,7 @@
                                     @php
                                         $cards = $task->cards()->where('state', '!=', 'Canceled')
                                             ->when($task->board->department == 'Accounting', function ($query) {
-                                                $query->where('disbursement_voucher_number', '!=', null)
-                                                    ->where('accounting_received_date', '!=', null);
+                                                $query->where('accounting_received_date', '!=', null);
                                             })->when($task->board->department == 'Treasury', function ($query) {
                                                 $query->where('treasury_received_date', '!=', null);
                                             })->get();
