@@ -10,6 +10,7 @@ class FundAccount extends Model
     use HasFactory;
 
     protected $fillable = [
+        'parent_id',
         'code',
         'name'
     ];
@@ -28,5 +29,15 @@ class FundAccount extends Model
     public function allotmentReleaseOrders()
     {
         return $this->hasMany(AllotmentReleaseOrder::class);
+    }
+    
+    public function parent()
+    {
+        return $this->belongsTo(FundAccount::class, 'parent_id');
+    }
+
+    public function childrens()
+    {
+        return $this->hasMany(FundAccount::class, 'parent_id', 'id');
     }
 }
