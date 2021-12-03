@@ -151,6 +151,7 @@ Route::middleware('auth')->group(function () {
 
         Route::name('print.')->prefix('print')->group(function() {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
+            Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
         });
     });
    
