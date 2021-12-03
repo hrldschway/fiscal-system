@@ -25,7 +25,9 @@ class FundAccountController extends Controller
      */
     public function create()
     {
-        return view('fund_account.create');
+        $parentFundAccounts = FundAccount::all();
+
+        return view('fund_account.create', compact('parentFundAccounts'));
     }
 
     /**
@@ -61,7 +63,9 @@ class FundAccountController extends Controller
      */
     public function edit(FundAccount $fundAccount)
     {
-        return view('fund_account.edit', compact('fundAccount'));
+        $parentFundAccounts = FundAccount::all();
+
+        return view('fund_account.edit', compact('fundAccount', 'parentFundAccounts'));
     }
 
     /**
@@ -89,5 +93,37 @@ class FundAccountController extends Controller
         $fundAccount->delete();
 
         return redirect()->route('fundAccounts.index')->withStatus('Fund Account was deleted!');
+    }
+
+    public function detachSubFundAccount(FundAccount $fundAccount, FundAccount $subFundAccount)
+    {
+        $subFundAccount->parent_id = null;
+        $subFundAccount->save();
+
+        return redirect()->route('fundAccounts.show', $fundAccount->id)->withStatus('Sub fund account was detached!');
+    }
+
+    public function getParentFundAccounts(Request $request)
+    {
+        $parentFundAccounts = FundAccount::query();
+
+        $parentFundAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+
+        if ($request->search) {
+            $parentFundAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $parentFundAccounts = $parentFundAccounts->paginate(5);
+
+        return response()->json([
+            'results' => $parentFundAccounts->items(),
+            'hasMorePages' => $parentFundAccounts->hasMorePages()
+        ]);
     }
 }
