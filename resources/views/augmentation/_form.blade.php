@@ -1,7 +1,7 @@
 <!-- BEGIN: Form Layout -->
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Responsibility Center</label>
+    <label class="text-small text-gray-800">Responsibility Center</label>
     <div class="mt-1">
         <select id="responsibility_center_id" name="responsibility_center_id" class="w-full"
             value="{{ old('responsibility_center_id', $augmentation->responsibility_center_id ?? null) }}">
@@ -21,7 +21,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Function Program Project</label>
+    <label class="text-small text-gray-800">Function Program Project</label>
     <div class="mt-1">
         <select id="function_program_project_id" name="function_program_project_id" class="w-full"
             value="{{ old('function_program_project_id', $augmentation->function_program_project_id ?? null) }}">
@@ -41,7 +41,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Chart of Account</label>
+    <label class="text-small text-gray-800">Chart of Account</label>
     <div class="mt-1">
         <select id="chart_of_account_id" name="chart_of_account_id" class="w-full"
             value="{{ old('chart_of_account_id', $augmentation->chart_of_account_id ?? null) }}">
@@ -61,7 +61,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Particulars</label>
+    <label class="text-small text-gray-800">Particulars</label>
     <input id="particulars" type="text" class="input w-full border mt-1 @error('particulars') is-invalid @enderror" name="particulars" placeholder="Enter particulars" value="{{ old('particulars', $augmentation->particulars ?? null) }}" required autofocus>
     @error('particulars')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
@@ -69,7 +69,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Date Entry</label>
+    <label class="text-small text-gray-800">Date Entry</label>
     <input id="date_entry" type="date" class="input w-full border mt-1 @error('date_entry') is-invalid @enderror" name="date_entry" placeholder="Enter date entry" value="{{ old('date_entry', $augmentation->date_entry ?? null) }}" required autofocus>
     @error('date_entry')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
@@ -77,7 +77,7 @@
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Reference Number</label>
+    <label class="text-small text-gray-800">Reference Number</label>
     <input id="reference_number" type="text" class="input w-full border mt-1 @error('reference_number') is-invalid @enderror" name="reference_number" placeholder="Enter reference number" value="{{ old('reference_number', $augmentation->reference_number ?? null) }}" required autofocus>
     @error('reference_number')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>

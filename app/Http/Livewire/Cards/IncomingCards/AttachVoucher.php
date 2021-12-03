@@ -2,7 +2,6 @@
 
 namespace App\Http\Livewire\Cards\IncomingCards;
 
-use App\Models\Board;
 use App\Models\Card;
 use App\Models\Voucher;
 use Livewire\Component;
@@ -10,9 +9,7 @@ use Livewire\Component;
 class AttachVoucher extends Component
 {
 
-    public $boardId;
-    public $cardId;
-    public $card;
+    public $boardId, $cardId;
     public $voucherId;
 
     protected function rules() 
@@ -33,17 +30,44 @@ class AttachVoucher extends Component
             'voucherId.required' => 'Voucher is required.'
         ];
     }
+
+    public function updatedVoucherId()
+    {
+        $this->resetErrorBag();
+        $this->checkAmount();
+    }
+
+    public function getCard()
+    {
+        return Card::find($this->cardId);
+    }
+
+    public function checkAmount()
+    {
+        $card = $this->getCard();
+        $voucher = Voucher::find($this->voucherId);
+        $amountUsed = $voucher->cards()->sum('amount');
+        
+        $remainingBalance = $voucher->amount - $amountUsed;
+
+        if ($card->amount > $remainingBalance) {
+            $this->addError('voucherId', 'The amount should be less than or equal ' . $remainingBalance);
+            $this->reset('voucherId');
+        }
+    }
     
     public function attachVoucherToCard()
     {
         $this->validate();
-        $card = Card::find($this->cardId);
+        $this->checkAmount();
+
+        $card = $this->getCard();
         $card->voucher_id = $this->validate()['voucherId'];
         $card->save();
 
         session()->flash('status', 'Voucher attached!');
         
-        return redirect()->route('boards.board', [$this->boardId, $this->cardId]);
+        return redirect()->route('boards.board', $this->boardId);
     }
 
     public function mount($boardId, $cardId)

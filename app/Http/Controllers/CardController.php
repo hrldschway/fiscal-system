@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AllotmentReleaseOrderItemTransactionState;
+use App\Enums\AroState;
 use App\Enums\CardState;
 use App\Http\Requests\CardRequest;
 use App\Models\Board;
@@ -21,9 +23,12 @@ use App\Enums\Department;
 use App\Enums\SmsNotificationType;
 use App\Exports\CardsExport;
 use App\Models\AllotmentClass;
+use App\Models\AllotmentReleaseOrderItemTransaction;
 use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
 use App\Models\ChecklistTask;
+use App\Services\AppropriationAdjustmentService;
+use Illuminate\Support\Facades\Auth;
 
 class CardController extends Controller
 {
@@ -463,5 +468,52 @@ class CardController extends Controller
     public function modeOfPayment(Board $board, Card $card, Employee $employee)
     {
         return view('card.mode-of-payment', compact('board', 'card', 'employee'));
+    }
+
+    public function editAMount( Board $board, Task $task, Card $card)
+    {
+        return view('card.edit-amount', compact('board', 'task', 'card'));
+    }
+
+    public function updateAmount(Request $request, Board $board, Task $task, Card $card)
+    {
+        $chartOfAccount = $card->chartOfAccount;
+
+        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+
+        $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+
+        $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
+            ->where('responsibility_center_id', $card->responsibilityCenter->id)
+            ->where('state', '!=', CardState::CANCELED)
+            ->sum('amount');
+
+        $presentRelease = ($appropriationDetails['present_release'] - $cardTotalAmount) + $card->amount;
+        
+        Validator::make($request->all(), [
+            'amount' => ['bail', 'required', 'numeric', 'lte:' . $presentRelease]
+        ])->validate();
+
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+                ->where('state', AroState::APPROVED)->latest()->first();
+
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
+        $allotmentReleaseOrderItemTransaction->allotment_release_order_item_id = $allotmentReleaseOrderItem->id;
+        $allotmentReleaseOrderItemTransaction->user_id = auth()->user()->id;
+
+        if ($card->amount > $request->amount) {
+            $allotmentReleaseOrderItemTransaction->amount = $card->amount - $request->amount;
+            $allotmentReleaseOrderItemTransaction->state = AllotmentReleaseOrderItemTransactionState::ADD;
+        } else {
+            $allotmentReleaseOrderItemTransaction->amount = $request->amount - $card->amount;
+            $allotmentReleaseOrderItemTransaction->state = AllotmentReleaseOrderItemTransactionState::SUBTRACT;
+        }
+
+        $allotmentReleaseOrderItemTransaction->save();
+
+        $card->amount = $request->amount;
+        $card->save();
+
+        return redirect()->route('cards.show', [$board->id, $task->id, $card->id])->withStatus('Card amount was updated!');
     }
 }

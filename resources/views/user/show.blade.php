@@ -74,23 +74,23 @@
                     <h2 class="font-medium text-base mr-auto">Personal Information</h2>
                 </div>
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40 ">Name: </h3>
-                    <h3 class="font-small text-gray-600">{{ $user->name }}</h3>
+                    <h3 class="font-small text-gray-800 w-40 ">Name: </h3>
+                    <h3 class="font-small text-gray-800">{{ $user->name }}</h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Email: </h3>
-                    <h3 class="font-small text-gray-600">{{ $user->email }}</h3>
+                    <h3 class="font-small text-gray-800 w-40">Email: </h3>
+                    <h3 class="font-small text-gray-800">{{ $user->email }}</h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Contact Number: </h3>
-                    <h3 class="font-small text-gray-600">{{ $user->contact_number }}</h3>
+                    <h3 class="font-small text-gray-800 w-40">Contact Number: </h3>
+                    <h3 class="font-small text-gray-800">{{ $user->contact_number }}</h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Department: </h3>
-                    <h3 class="font-small text-gray-600">@if($user->department) {{ $user->department->name }} @endif</h3>
+                    <h3 class="font-small text-gray-800 w-40">Department: </h3>
+                    <h3 class="font-small text-gray-800">@if($user->department) {{ $user->department->name }} @endif</h3>
                 </div>
             </div>
             <!-- END: Personal Information -->
@@ -128,7 +128,7 @@
                                         <div class="px-5 tns-item tns-slide-active" aria-hidden="true" tabindex="-1">
                                             <a href="#">
                                                 <div class="font-medium text-lg">{{ $card->payee->name }} - {{ $card->accountCode->name }}</div>
-                                                <div class="text-gray-700 dark:text-gray-600 mt-2">{{ $card->remarks }}</div>
+                                                <div class="text-gray-700 dark:text-gray-800 mt-2">{{ $card->remarks }}</div>
                                             </a>
                                         </div>
                                     @endforeach
@@ -136,7 +136,7 @@
                                 <div class="px-5 tns-item tns-slide-cloned" aria-hidden="true" tabindex="-1">
                                     <a href="#">
                                         <div class="font-medium text-lg">Midone Admin Template</div>
-                                        <div class="text-gray-700 dark:text-gray-600 mt-2">Lorem Ipsum is simply dummy
+                                        <div class="text-gray-700 dark:text-gray-800 mt-2">Lorem Ipsum is simply dummy
                                             text
                                             of the printing and typesetting industry. Lorem Ipsum has been the
                                             industry's
@@ -146,7 +146,7 @@
                                 <div class="px-5 tns-item tns-slide-active" id="projects-item1">
                                     <a href="#">
                                         <div class="font-medium text-lg">sadsadasd</div>
-                                        <div class="text-gray-700 dark:text-gray-600 mt-2">Lorem Ipsum is simply dummy
+                                        <div class="text-gray-700 dark:text-gray-800 mt-2">Lorem Ipsum is simply dummy
                                             text
                                             of the printing and typesetting industry. Lorem Ipsum has been the
                                             industry's
@@ -203,25 +203,25 @@
                             <div class="flex items-center">
                                 <div class="border-l-2 border-theme-1 pl-4">
                                     <a href="" class="font-medium">Create New Campaign</a>
-                                    <div class="text-gray-600">10:00 AM</div>
+                                    <div class="text-gray-800">10:00 AM</div>
                                 </div>
                             </div>
                             <div class="flex items-center mt-5">
                                 <div class="border-l-2 border-theme-1 pl-4">
                                     <a href="" class="font-medium">Meeting With Client</a>
-                                    <div class="text-gray-600">02:00 PM</div>
+                                    <div class="text-gray-800">02:00 PM</div>
                                 </div>
                             </div>
                             <div class="flex items-center mt-5">
                                 <div class="border-l-2 border-theme-1 pl-4">
                                     <a href="" class="font-medium">Create New Repository</a>
-                                    <div class="text-gray-600">04:00 PM</div>
+                                    <div class="text-gray-800">04:00 PM</div>
                                 </div>
                             </div>
                         </div>
 
                         <a href=""
-                            class="button w-40 mx-auto justify-center block bg-gray-200 dark:bg-dark-5 dark:text-gray-300 text-gray-600 mt-5">View
+                            class="button w-40 mx-auto justify-center block bg-gray-200 dark:bg-dark-5 dark:text-gray-300 text-gray-800 mt-5">View
                             More Details</a>
                     </div>
                 </div>

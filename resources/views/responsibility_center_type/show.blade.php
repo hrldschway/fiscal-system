@@ -30,10 +30,10 @@
                         <tbody>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Name:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $responsibilityCenterType->name }}
                                 </td>
                             </tr>

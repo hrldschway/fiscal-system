@@ -51,7 +51,7 @@
                                                 </svg>
                                             </a>
 
-                                            @if ($fundAccount->fundAccountItems->isEmpty())
+                                            @if ($fundAccount->fundAccountItems->isEmpty() && $fundAccount->childrens->isEmpty())
                                                 <form action="{{ route('fundAccounts.destroy', $fundAccount->id) }}" method="POST">
                                                     @csrf
                                                     @method('DELETE')

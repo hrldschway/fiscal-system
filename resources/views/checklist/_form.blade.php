@@ -1,6 +1,6 @@
 <!-- Code -->
 <div class="px-5 py-2 mt-2">
-    <label class="text-small text-gray-700">
+    <label class="text-small text-gray-800">
         Code
     </label>
     <input id="code" type="text" class="input w-full border mt-2 @error('code') is-invalid @enderror" name="code"
@@ -13,7 +13,7 @@
 
 <!-- Description -->
 <div class="px-5 py-2 mt-2">
-    <label for="description" class="text-small text-gray-700">Description:</label>
+    <label for="description" class="text-small text-gray-800">Description:</label>
 
     <div class="mt-2">
         <textarea id="description" placeholder="Enter description"

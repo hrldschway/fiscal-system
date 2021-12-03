@@ -30,46 +30,46 @@
                         <tbody>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Name:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $creditor->name }}
                                 </td>
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Office:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $creditor->office }}
                                 </td>
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Address:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $creditor->address }}
                                 </td>
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     TIN:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $creditor->tin }}
                                 </td>
                             </tr>
 
                             <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-700 leading-none">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
                                     Contact Number:
                                 </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-600 leading-5">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
                                     {{ $creditor->contact_number }}
                                 </td>
                             </tr>

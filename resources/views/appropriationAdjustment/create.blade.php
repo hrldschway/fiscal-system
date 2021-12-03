@@ -17,7 +17,7 @@
             <div class="card-body">
                 <form action="{{ route('appropriationAdjustments.store') }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Appropriation Adjustment Create Form
                         </h2>
                     </div>
@@ -34,7 +34,7 @@
                     </div>
                 </form>
             </div>
-        </form>
+        </div>
     </div>
 </div>
 @endsection
