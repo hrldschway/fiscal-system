@@ -16,8 +16,8 @@
                     </div>
                 </div>
 
-                <div class="flex justify-end items-center">
-                    <div wire:ignore class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center" style="width: 330px; max-width: 330px">
+                <div class="flex justify-between items-center w-2/3">
+                    <div wire:ignore class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center" style="width: 400px; max-width: 400px">
                         <select wire:model.lazy="appropriationSource" name="appropriationSource" id="title"
                             class="input rounded-l-md w-full box border h-10">
                             <option value="All">All</option>
@@ -34,7 +34,7 @@
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                         <div class="flex justify-start items-center w-full">
                             <input wire:ignore id="dateRange" type="text"
-                                class="input w-full h-10 form-control w-56 block mx-auto">
+                                class="input text-center h-10 form-control w-64 block mx-auto">
                             <button wire:click="setDateRange"
                                 class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
                                 style=" padding: 9px">
@@ -44,6 +44,32 @@
                     </div>
                 </div>
             </div>
+
+            @if ($appropriationSources->isNotEmpty())
+                <div class="col-span-12 overflow-x-auto mt-6">
+                    <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                        <a href="{{ route('reports.print.appropriationSource', [
+                                'appropriationSource' => $appropriationSource,
+                                'startDate' => $startDate,
+                                'endDate' => $endDate
+                            ]) }}"
+                            class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
+                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                        dark:hover:bg-gray-700 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path
+                                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                </path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            Print
+                        </a>
+                    </div>
+                </div>
+            @endif
 
             <div class="col-span-12">
                 <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
@@ -137,7 +163,7 @@
         function renderAppropriationSourcesSelect() {
             $('#title').select2({
                 placeholder: 'Select a appropriation source.',
-                width: "200px"
+                width: "400px"
             });
         }
 

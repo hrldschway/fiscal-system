@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AllotmentClass;
+use App\Models\AppropriationSource;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
@@ -82,6 +83,25 @@ class ReportController extends Controller
             'responsibilityCenter', 'allotmentClasses', 'startDate', 'endDate'
         ));
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->download($fileName);
+    }
+
+    public function printAppropriationSource(Request $request)
+    {
+        $appropriationSource = $request->appropriationSource;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $appropriationSources = AppropriationSource::when($appropriationSource != 'All', function ($query) use ($appropriationSource) {
+                $query->where('title', $appropriationSource);
+            })->whereHas('appropriationAdjustments', function($query) use ($startDate, $endDate) {
+                $query->whereBetween('date_of_entry', [$startDate, $endDate]);
+            })->get();
+
+        $pdf = PDF::loadView('report.pdf.appropriation-source', compact(
+            'appropriationSources', 'appropriationSource', 'startDate', 'endDate'
+        ));
+        $fileName = 'appropriation-source-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->download($fileName);
     }
 }
