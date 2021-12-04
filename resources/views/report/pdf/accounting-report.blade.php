@@ -84,6 +84,9 @@
                     OBR No.
                 </th>
                 <th class="text-center">
+                    VOUCHER No.
+                </th>
+                <th class="text-center">
                     REVIEWER
                 </th>
                 <th class="text-center">
@@ -101,15 +104,17 @@
                 <th class="text-center">
                     DATE FORWARDED
                 </th>
-                <th class="text-center">
-                    DISBURSEMENT VOUCHER
-                </th>
             </tr>
         </thead>
         <tbody>
             @foreach ($cards as $card)
                 <tr class="intro-x">
                     <td class="text-left">{{ $card->obligation_number }}</td>
+                    <td class="text-left">
+                        @if ($card->voucher)
+                            {{ $card->voucher->reference_number }}
+                        @endif
+                    </td>
                     <td class="text-left">{{ $card->reviewer }}</td>
                     <td class="text-left">{{ $card->approver }}</td>
                     <td class="text-left">{{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}</td>
@@ -119,11 +124,6 @@
                     </td>
                     <td class="text-left">
                         {{ $card->accounting_forwarded_date }}
-                    </td>
-                    <td class="text-right">
-                        @if ($card->voucher)
-                            {{ $card->voucher->reference_number }}
-                        @endif
                     </td>
                 </tr>
             @endforeach
