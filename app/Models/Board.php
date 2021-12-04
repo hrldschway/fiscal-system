@@ -38,4 +38,9 @@ class Board extends Model
     {
         return $this->hasMany(CardBoardRunningDay::class);
     }
+
+    public function signatories()
+    {
+        return $this->hasMany(Signatory::class);
+    }
 }
