@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        Accounting Report for {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }}
+    </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <style>
+        * {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        table,
+        td,
+        th {
+            border: 1px solid black;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th {
+            font-weight: normal;
+            font-size: 10px;
+        }
+
+        .d-block {
+            display: block;
+        }
+
+        .d-inline {
+            display: inline;
+        }
+
+        .d-inline-block {
+            display: inline-block;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-left {
+            text-align: start;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .blank-space {
+            line-height: 3;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="text-center">
+        <span class="d-block">Republic of the Philippines</span>
+        <span class="d-block">Province of Palawan</span>
+        <span class="d-block">Municipality of Dr. Jose P. Rizal</span>
+        <span class="d-block">MUNICIPAL BUDGET OFFICE</span>
+        <span class="d-block blank-space font-bold">
+            Accounting Report
+        </span>
+        <span class="text-center">
+            {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }}
+        </span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th class="text-center" style="width: 10%">
+                    OBR No.
+                </th>
+                <th class="text-center">
+                    REVIEWER
+                </th>
+                <th class="text-center">
+                    APPROVER
+                </th>
+                <th class="text-center">
+                    TRANSACTION DATE
+                </th>
+                <th class="text-center">
+                    FUND
+                </th>
+                <th class="text-center">
+                    DATE RECEIVED
+                </th>
+                <th class="text-center">
+                    DATE FORWARDED
+                </th>
+                <th class="text-center">
+                    DISBURSEMENT VOUCHER
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($cards as $card)
+                <tr class="intro-x">
+                    <td class="text-left">{{ $card->obligation_number }}</td>
+                    <td class="text-left">{{ $card->reviewer }}</td>
+                    <td class="text-left">{{ $card->approver }}</td>
+                    <td class="text-left">{{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}</td>
+                    <td class="text-left">{{ $card->fund_account }}</td>
+                    <td class="text-left">
+                        {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
+                    </td>
+                    <td class="text-left">
+                        {{ $card->accounting_forwarded_date }}
+                    </td>
+                    <td class="text-right">
+                        @if ($card->voucher)
+                            {{ $card->voucher->reference_number }}
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</body>
+
+</html>
