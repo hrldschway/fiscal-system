@@ -104,6 +104,9 @@
                 <th class="text-center">
                     DATE FORWARDED
                 </th>
+                <th class="text-center">
+                    AMOUNT
+                </th>
             </tr>
         </thead>
         <tbody>
@@ -124,6 +127,9 @@
                     </td>
                     <td class="text-left">
                         {{ $card->accounting_forwarded_date }}
+                    </td>
+                    <td class="text-right">
+                        {{ $card->amount }}
                     </td>
                 </tr>
             @endforeach

@@ -79,7 +79,8 @@
                                 <th class="text-left whitespace-no-wrap">Transaction Date</th>
                                 <th class="text-left whitespace-no-wrap">Fund</th>
                                 <th class="text-left whitespace-no-wrap">Date Received</th>
-                                <th class="text-right whitespace-no-wrap">Date Forwarded</th>
+                                <th class="text-left whitespace-no-wrap">Date Forwarded</th>
+                                <th class="text-right whitespace-no-wrap">Amount</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -115,8 +116,12 @@
                                     {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
                                 </td>
 
-                                <td class="text-right">
+                                <td class="text-left">
                                     {{ $card->accounting_forwarded_date }}
+                                </td>
+
+                                <td class="text-right">
+                                    @money($card->amount ?? 0, 'PHP')
                                 </td>
                                 @endforeach
                         </tbody>
