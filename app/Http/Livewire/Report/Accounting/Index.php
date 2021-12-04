@@ -14,6 +14,13 @@ class Index extends Component
 {
     use WithPagination;
 
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'selectedFundAccount' => ['except' => 'All'],
+        'startDate' => ['except' => ''],
+        'endDate' => ['except' => '']
+    ];
+
     public $search;
 
     public $dateRange, $startDate, $endDate, $selectedYear;
@@ -41,6 +48,8 @@ class Index extends Component
     public function mount()
     {
         $this->selectedYear = Cookie::has('selected-year') ? (string) Cookie::get('selected-year') : date('Y');
+        $this->startDate = $this->selectedYear . '-01-01';
+        $this->endDate = $this->selectedYear . '-12-31';
     }
 
     public function render()
@@ -49,24 +58,26 @@ class Index extends Component
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
         $cards = Card::whereHas('boards', function ($query) {
-                $query->where('department', '!=', Department::BUDGET);
-            })->where('accounting_received_date', '!=', null)
-            ->when($this->search, function ($query) {
-                $query->where(function ($query) {
-                    $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%');
-                });
-            })->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
-                $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                    ->whereDate('created_at', '<=', $dateRange['endDate']);
-            })
-            ->when($this->selectedFundAccount != 'All', function ($query) {
-                $query->whereHas('chartOfAccount', function ($query) {
-                    $query->whereHas('allotmentReleaseOrderItems', function ($query) {
-                        $query->where('state', AroState::APPROVED)
-                            ->whereHas('allotmentReleaseOrder', function ($query) {
-                                $query->where('fund_account_id', $this->selectedFundAccount);
-                            });
+                        $query->where('department', '!=', Department::BUDGET);
+                    })
+                    ->where('accounting_received_date', '!=', null)
+                    ->when($this->search, function ($query) {
+                        $query->where(function ($query) {
+                            $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
+                                ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%');
+                        });
+                     })
+                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                        ->whereDate('created_at', '<=', $dateRange['endDate']);
+                    })
+                    ->when($this->selectedFundAccount != 'All', function ($query) {
+                        $query->whereHas('chartOfAccount', function ($query) {
+                            $query->whereHas('allotmentReleaseOrderItems', function ($query) {
+                                $query->where('state', AroState::APPROVED)
+                                    ->whereHas('allotmentReleaseOrder', function ($query) {
+                                        $query->where('fund_account_id', $this->selectedFundAccount);
+                        });
                     });
                 });
             })->get();
