@@ -39,7 +39,7 @@
                     <div class="intro-y mt-8 sm:mt-0">
                         @if ($responsibilityCenter)
                             <a href="{{ route('reports.print.saaob', ['responsibilityCenter' => $responsibilityCenter, 
-                                'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}"
+                                'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
                                 class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
                             transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
                             dark:hover:bg-gray-700 focus:outline-none">
