@@ -42,8 +42,8 @@
             </div>
 
             @if ($cards->isNotEmpty())
-                <div class="col-span-12 overflow-x-auto mt-6">
-                    <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                <div class="col-span-12 overflow-x-auto">
+                    <div class="intro-y sm:mt-0 flex justify-end">
                         <a href="{{ route('reports.print.accountingReport', [
                                 'selectedFundAccount' => $selectedFundAccount,
                                 'startDate' => $startDate,
@@ -67,19 +67,19 @@
                 </div>
             @endif
             
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">OBR#</th>
+                                <th class="text-left whitespace-no-wrap">OBR No.</th>
+                                <th class="text-left whitespace-no-wrap">Voucher No.</th>
                                 <th class="text-left whitespace-no-wrap">Reviewer</th>
                                 <th class="text-left whitespace-no-wrap">Approver</th>
                                 <th class="text-left whitespace-no-wrap">Transaction Date</th>
                                 <th class="text-left whitespace-no-wrap">Fund</th>
                                 <th class="text-left whitespace-no-wrap">Date Received</th>
-                                <th class="text-left whitespace-no-wrap">Date Forwarded</th>
-                                <th class="text-right whitespace-no-wrap">Disbursement Voucher</th>
+                                <th class="text-right whitespace-no-wrap">Date Forwarded</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -87,6 +87,12 @@
                             <tr class="intro-x h-auto">
                                 <td class="text-left">
                                     {{ $card->obligation_number }}
+                                </td>
+
+                                <td class="text-left">
+                                    @if ($card->voucher)
+                                        {{ $card->voucher->reference_number }}
+                                    @endif
                                 </td>
                                 
                                 <td class="text-left">
@@ -109,14 +115,8 @@
                                     {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
                                 </td>
 
-                                <td class="text-left">
-                                    {{ $card->accounting_forwarded_date }}
-                                </td>
-
                                 <td class="text-right">
-                                    @if ($card->voucher)
-                                        {{ $card->voucher->reference_number }}
-                                    @endif
+                                    {{ $card->accounting_forwarded_date }}
                                 </td>
                                 @endforeach
                         </tbody>

@@ -35,8 +35,8 @@
                         </button>
                     </div>
                 </div>
-                <div class="col-span-12 overflow-x-auto mt-6">
-                    <div class="intro-y mt-8 sm:mt-0">
+                <div class="col-span-12 overflow-x-auto ml-6">
+                    <div class="intro-y sm:mt-0">
                         @if ($responsibilityCenter)
                             <a href="{{ route('reports.print.saaob', ['responsibilityCenter' => $responsibilityCenter, 
                                 'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
@@ -58,8 +58,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y mt-8 sm:mt-0">
                     @if ($responsibilityCenter)
                         <table class="table table-report sm:mt-2">
                             <thead>

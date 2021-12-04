@@ -38,7 +38,7 @@
         </div>
 
         @if ($cards->isNotEmpty())
-            <div class="col-span-12 overflow-x-auto mt-6">
+            <div class="col-span-12 overflow-x-auto">
                 <div class="intro-y mt-8 sm:mt-0 flex justify-end">
                     <a href="{{ route('reports.print.summaryTransaction', [
                             'isPaid' => $isPaid,
