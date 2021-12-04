@@ -25,8 +25,8 @@
                 </div>
             </div>
 
-            <div class="col-span-6 flex justify-start items-center mt-5">
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+            <div class="col-span-12 flex justify-start items-center">
+                <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
                     <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter"
                         id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
@@ -53,7 +53,7 @@
                 </div>
             </div>
 
-            <div class="col-span-6 flex justify-end items-center mt-5">
+            <div class="col-span-12 flex justify-end items-center">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                         <div class="flex justify-start items-center w-full">
@@ -67,6 +67,29 @@
                         </div>
                     </div>
                 </div>
+
+                @if ($augmentations->isNotEmpty())
+                    <a href="{{ route('reports.print.augmentationReport', [
+                            'responsibilityCenter' => $responsibilityCenter,
+                            'allotmentClass' => $allotmentClass,
+                            'startDate' => $startDate,
+                            'endDate' => $endDate
+                        ]) }}" target="_blank"
+                        class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
+                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                        dark:hover:bg-gray-700 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path
+                                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                            </path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print
+                    </a>
+                @endif
             </div>
 
             <!-- BEGIN: Weekly Top Products -->
@@ -203,7 +226,7 @@
         function renderResponsibilityCentersSelect() {
             $('#source_responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
-                width: "400px"
+                width: "330px"
             });
         }
 
