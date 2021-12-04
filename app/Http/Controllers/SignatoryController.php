@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Department;
 use App\Http\Requests\SignatoryRequest;
 use App\Models\Board;
 use App\Models\Role;
@@ -62,7 +63,7 @@ class SignatoryController extends Controller
 
     public function boards(Request $request)
     {
-        $boards = Board::query();
+        $boards = Board::where('department', '!=', Department::MAYORS_OFFICE);
 
         $boards->select('id')
             ->selectRaw("CONCAT(
@@ -72,9 +73,12 @@ class SignatoryController extends Controller
                 as text");
 
         if ($request->search) {
-            $boards->where('name', 'LIKE', '%' . $request->search . '%')
-                ->orWhere('department', 'LIKE', '%' . $request->search . '%');
+            $boards->where(function ($query) use ($request) {
+                $query->where('name', 'LIKE', '%' . $request->search . '%')
+                    ->orWhere('department', 'LIKE', '%' . $request->search . '%');
+            });
         }
+
         $boards = $boards->paginate(5);
 
         return response()->json([
