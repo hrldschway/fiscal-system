@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Signatory;
 
+use App\Enums\Department;
 use App\Models\Board;
 use App\Models\Signatory;
 use Livewire\Component;
@@ -38,7 +39,7 @@ class Index extends Component
     public function render()
     {
         $signatories = $this->getSignatory();
-        $boards = Board::all();
+        $boards = Board::where('department', '!=', Department::MAYORS_OFFICE)->get();
 
         return view('livewire.signatory.index', compact('signatories', 'boards'));
     }
