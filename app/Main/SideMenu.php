@@ -221,6 +221,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'User'
                     ],
+                    'signatory' => [
+                        'icon' => '',
+                        'route_name' => 'signatories.index',
+                        'params' => [],
+                        'title' => 'Signatory'
+                    ],
                 ],
             ],
         ];
