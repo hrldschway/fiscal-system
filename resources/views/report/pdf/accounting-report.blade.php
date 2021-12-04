@@ -29,6 +29,11 @@
             font-size: 10px;
         }
 
+        td {
+            font-weight: normal;
+            font-size: 10px;
+        }
+
         .d-block {
             display: block;
         }
