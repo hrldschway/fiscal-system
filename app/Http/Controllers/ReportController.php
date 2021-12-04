@@ -6,6 +6,7 @@ use App\Enums\AroState;
 use App\Enums\Department;
 use App\Models\AllotmentClass;
 use App\Models\AppropriationSource;
+use App\Models\Augmentation;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
@@ -137,25 +138,50 @@ class ReportController extends Controller
         $endDate = $request->endDate;
 
         $cards = Card::whereHas('boards', function ($query) {
-                            $query->where('department', '!=', Department::BUDGET);
-                    })
-                    ->where('accounting_received_date', '!=', null)
-                    ->whereBetween('created_at', [$startDate, $endDate])
-                    ->when($selectedFundAccount != 'All', function ($query) use ($selectedFundAccount) {
-                    $query->whereHas('chartOfAccount', function ($query) use ($selectedFundAccount) {
-                        $query->whereHas('allotmentReleaseOrderItems', function ($query) use ($selectedFundAccount) {
-                            $query->where('state', AroState::APPROVED)
-                                ->whereHas('allotmentReleaseOrder', function ($query) use ($selectedFundAccount) {
-                                    $query->where('fund_account_id', $selectedFundAccount);
-                                });
-                        });
+                    $query->where('department', '!=', Department::BUDGET);
+                })
+                ->where('accounting_received_date', '!=', null)
+                ->whereBetween('created_at', [$startDate, $endDate])
+                ->when($selectedFundAccount != 'All', function ($query) use ($selectedFundAccount) {
+                $query->whereHas('chartOfAccount', function ($query) use ($selectedFundAccount) {
+                    $query->whereHas('allotmentReleaseOrderItems', function ($query) use ($selectedFundAccount) {
+                        $query->where('state', AroState::APPROVED)
+                            ->whereHas('allotmentReleaseOrder', function ($query) use ($selectedFundAccount) {
+                                $query->where('fund_account_id', $selectedFundAccount);
+                            });
                     });
-                })->get();
+                });
+            })->get();
 
         $pdf = PDF::loadView('report.pdf.accounting-report', compact(
             'cards', 'selectedFundAccount', 'startDate', 'endDate'
         ));
         $fileName = 'accounting-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
+    }
+
+    public function printAugmentationReport(Request $request)
+    {
+        $responsibilityCenter = $request->responsibilityCenter;
+        $allotmentClass = $request->allotmentClass;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $augmentations = Augmentation::when($responsibilityCenter != 'All', function ($query) use ($responsibilityCenter) {
+                    $query->where('source_responsibility_center_id', $responsibilityCenter);
+                })
+                ->when($allotmentClass != 'All', function ($query) use ($allotmentClass) {
+                    $query->whereHas('sourceChartOfAccount', function ($query) use ($allotmentClass) {
+                        $query->where('allotment_class_id', $allotmentClass);
+                    });
+                })
+                ->whereBetween('date_entry', [$startDate, $endDate])
+                ->get();
+
+        $pdf = PDF::loadView('report.pdf.augmentation-report', compact(
+            'augmentations', 'responsibilityCenter', 'allotmentClass', 'startDate', 'endDate'
+        ));
+        $fileName = 'augmentation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
 }
