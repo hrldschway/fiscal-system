@@ -40,20 +40,47 @@
                     </div>
                 </div>
             </div>
+
+            @if ($cards->isNotEmpty())
+                <div class="col-span-12 overflow-x-auto">
+                    <div class="intro-y sm:mt-0 flex justify-end">
+                        <a href="{{ route('reports.print.accountingReport', [
+                                'selectedFundAccount' => $selectedFundAccount,
+                                'startDate' => $startDate,
+                                'endDate' => $endDate
+                            ]) }}" target="_blank"
+                            class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
+                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                        dark:hover:bg-gray-700 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path
+                                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                </path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            Print
+                        </a>
+                    </div>
+                </div>
+            @endif
             
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">OBR#</th>
+                                <th class="text-left whitespace-no-wrap">OBR No.</th>
+                                <th class="text-left whitespace-no-wrap">Voucher No.</th>
                                 <th class="text-left whitespace-no-wrap">Reviewer</th>
                                 <th class="text-left whitespace-no-wrap">Approver</th>
                                 <th class="text-left whitespace-no-wrap">Transaction Date</th>
                                 <th class="text-left whitespace-no-wrap">Fund</th>
                                 <th class="text-left whitespace-no-wrap">Date Received</th>
                                 <th class="text-left whitespace-no-wrap">Date Forwarded</th>
-                                <th class="text-left whitespace-no-wrap">Disbursement Voucher</th>
+                                <th class="text-right whitespace-no-wrap">Amount</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -61,6 +88,12 @@
                             <tr class="intro-x h-auto">
                                 <td class="text-left">
                                     {{ $card->obligation_number }}
+                                </td>
+
+                                <td class="text-left">
+                                    @if ($card->voucher)
+                                        {{ $card->voucher->reference_number }}
+                                    @endif
                                 </td>
                                 
                                 <td class="text-left">
@@ -87,8 +120,8 @@
                                     {{ $card->accounting_forwarded_date }}
                                 </td>
 
-                                <td class="text-left">
-                                    {{ $card->disbursement_voucher_number }}
+                                <td class="text-right">
+                                    @money($card->amount ?? 0, 'PHP')
                                 </td>
                                 @endforeach
                         </tbody>

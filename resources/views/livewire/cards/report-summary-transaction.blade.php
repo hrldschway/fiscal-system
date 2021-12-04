@@ -38,13 +38,13 @@
         </div>
 
         @if ($cards->isNotEmpty())
-            <div class="col-span-12 overflow-x-auto mt-6">
+            <div class="col-span-12 overflow-x-auto">
                 <div class="intro-y mt-8 sm:mt-0 flex justify-end">
                     <a href="{{ route('reports.print.summaryTransaction', [
                             'isPaid' => $isPaid,
                             'startDate' => $startDate,
                             'endDate' => $endDate
-                        ]) }}"
+                        ]) }}" target="_blank"
                         class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
                     transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
                     dark:hover:bg-gray-700 focus:outline-none">

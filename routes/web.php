@@ -149,6 +149,7 @@ Route::middleware('auth')->group(function () {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
+            Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
         });
     });
    
