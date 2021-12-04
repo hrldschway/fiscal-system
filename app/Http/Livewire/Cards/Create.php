@@ -46,6 +46,29 @@ class Create extends Component
         $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
     }
 
+    public function updatedResponsibilityCenterId()
+    {
+        $this->cleanForm();
+    }
+
+    public function updatedChartOfAccountId()
+    {
+        $this->cleanForm();
+
+        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
+
+        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+
+        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+
+        $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
+            ->where('responsibility_center_id', $this->responsibilityCenterId)
+            ->where('state', '!=', CardState::CANCELED)
+            ->sum('amount');
+
+        $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
+    }
+
     public function saveAllotmentReleaseOrderItemTransaction()
     {
         $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
@@ -95,7 +118,11 @@ class Create extends Component
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-        $card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
+        $chartOfAccount = $card->chartOfAccount;
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->latest()->first();
+        $fundAccount = $allotmentReleaseOrderItem->allotmentReleaseOrder->fundAccount;
+
+        $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $card->id;
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
@@ -105,29 +132,6 @@ class Create extends Component
         $this->saveAllotmentReleaseOrderItemTransaction();
 
         return redirect()->route('boards.board', $board->id);
-    }
-
-    public function updatedResponsibilityCenterId()
-    {
-        $this->cleanForm();
-    }
-
-    public function updatedChartOfAccountId()
-    {
-        $this->cleanForm();
-
-        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
-
-        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-
-        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
-
-        $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
-            ->where('responsibility_center_id', $this->responsibilityCenterId)
-            ->where('state', '!=', CardState::CANCELED)
-            ->sum('amount');
-
-        $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
     }
 
     public function mount($boardId)
