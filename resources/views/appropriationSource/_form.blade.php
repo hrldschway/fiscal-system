@@ -1,17 +1,17 @@
 <!-- BEGIN: Form Layout -->
 <div class="mt-3">
-    <label class="text-small text-gray-700">Title</label>
-    <input id="title" type="text" class="input w-full border mt-2 @error('title') is-invalid @enderror" name="title" value="{{ old('title', $appropriationSource->title ?? null) }}" required autofocus>
+    <label class="text-small text-gray-800">Title</label>
+    <input id="title" type="text" class="input w-full border mt-1 @error('title') is-invalid @enderror" name="title" placeholder="Enter title" value="{{ old('title', $appropriationSource->title ?? null) }}" required autofocus>
     @error('title')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 
 <div class="mt-3">
-    <label class="text-small text-gray-700">Description</label>
-    <input id="description" type="text" class="input w-full border mt-2 @error('description') is-invalid @enderror" name="description" value="{{ old('description', $appropriationSource->description ?? null) }}"  autofocus>
+    <label class="text-small text-gray-800">Description</label>
+    <input id="description" type="text" class="input w-full border mt-1 @error('description') is-invalid @enderror" name="description" placeholder="Enter description" value="{{ old('description', $appropriationSource->description ?? null) }}"  autofocus>
     @error('description')
-        <div class="text-red-700">{{ $message }}</div>
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
 </div>
 

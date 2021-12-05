@@ -4,6 +4,12 @@
 <title>User Profile</title>
 @endsection
 
+@section('breadcrumbs')
+<a href="{{ route('users.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">User Profile</span>
+@endsection
+
 @section('subcontent')
 <div class="content">
     <div class="grid grid-cols-12 gap-6">
@@ -57,28 +63,28 @@
                     <h2 class="font-medium text-base mr-auto">Personal Information</h2>
                 </div>
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40 ">Name: </h3>
-                    <h3 class="font-small text-gray-600">{{ Auth::user()->name }}</h3>
+                    <h3 class="font-small text-gray-800 w-40 ">Name: </h3>
+                    <h3 class="font-small text-gray-800">{{ Auth::user()->name }}</h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Email: </h3>
-                    <h3 class="font-small text-gray-600">{{ Auth::user()->email }} </h3>
+                    <h3 class="font-small text-gray-800 w-40">Email: </h3>
+                    <h3 class="font-small text-gray-800">{{ Auth::user()->email }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Contact Number: </h3>
-                    <h3 class="font-small text-gray-600">{{ Auth::user()->contact_number }} </h3>
+                    <h3 class="font-small text-gray-800 w-40">Contact Number: </h3>
+                    <h3 class="font-small text-gray-800">{{ Auth::user()->contact_number }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Gender: </h3>
-                    <h3 class="font-small text-gray-600">{{ Auth::user()->gender }} </h3>
+                    <h3 class="font-small text-gray-800 w-40">Gender: </h3>
+                    <h3 class="font-small text-gray-800">{{ Auth::user()->gender }} </h3>
                 </div>
 
                 <div class="flex px-5 py-2">
-                    <h3 class="font-small text-gray-600 w-40">Department: </h3>
-                    <h3 class="font-small text-gray-600">@if(Auth::user()->department)
+                    <h3 class="font-small text-gray-800 w-40">Department: </h3>
+                    <h3 class="font-small text-gray-800">@if(Auth::user()->department)
                         {{ Auth::user()->department->name }} @endif </h3>
                 </div>
             </div>

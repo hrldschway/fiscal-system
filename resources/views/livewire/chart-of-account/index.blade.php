@@ -2,7 +2,7 @@
     <div class="grid grid-cols-16 gap-6">
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                     <a href="{{ route('chartOfAccounts.create') }}">
                         <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Chart of Account</button>
                     </a>
@@ -18,13 +18,34 @@
                         </div>
                     </div>
                 </div>
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                    <div class="flex justify-start items-center">
+                        <select wire:model.lazy="revision" name="revision" id="revision" class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach ($revisions as $revision)
+                                <option value="{{ $revision->id }}">{{ $revision->title }} - {{ $revision->year }}</option>
+                            @endforeach
+                        </select>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2" style=" padding: 9px">Revision</button>
+                    </div>
+                    <div>
+                        <a href="{{ route('chartOfAccounts.importForm') }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Import
+                        </a>
+                    </div>
+                </div>
             </div>
             
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 mt-6 overflow-x-auto">
+                <div class="intro-y mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
+                                <th class="text-left whitespace-no-wrap">ALLOTMENT CLASS</th>
+                                <th class="text-left whitespace-no-wrap">REVISION</th>
                                 <th class="text-left whitespace-no-wrap">CODE</th>
                                 <th class="text-left whitespace-no-wrap">ACCOUNT TITLE</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
@@ -34,6 +55,20 @@
                             <tbody>
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                 <tr class="intro-x">
+                                    <td class="text-left">
+                                        @if ($chartOfAccount->allotmentClass)
+                                            <a href="{{ route('allotmentClasses.show', $chartOfAccount->allotmentClass->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                            </a>
+                                        @endif
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($chartOfAccount->revision)
+                                            <a href="{{ route('revisions.show', $chartOfAccount->revision->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}     
+                                            </a>
+                                        @endif
+                                    </td>
                                     <td class="text-left">{{ $chartOfAccount->code }}</td>
                                     <td class="text-left">{{ $chartOfAccount->name }}</td>
                                     <td class="text-right">
@@ -78,3 +113,11 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $('#revision').on('change', function (e) {
+        @this.set('revision', e.target.value);
+        });
+</script>
+@endpush

@@ -47,6 +47,11 @@ class ResponsibilityCenter extends Model
             });
         });
     }
+    
+    public function allotmentReleaseOrders()
+    {
+        return $this->hasMany(AllotmentReleaseOrder::class);
+    }
 
     public function augmentations() 
     {
@@ -56,5 +61,15 @@ class ResponsibilityCenter extends Model
     public function responsibilityCenterType()
     {
         return $this->belongsTo(ModelsResponsibilityCenterType::class);
+    }
+
+    public function fundAccountItems()
+    {
+        return $this->hasMany(FundAccountItem::class);
+    }
+
+    public function appropriationAdjustments() 
+    {
+        return $this->hasMany(AppropriationAdjustment::class);
     }
 }

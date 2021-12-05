@@ -5,11 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-<a class="breadcrumb--active" href="{{ route('boards.board', $task->board->id) }}">{{ $board->name }}</a>
+<a class="breadcrumb--active" href="{{ route('boards.board', $task->board->id) }}">{{ $board->name }} Board</a>
 <i data-feather="chevron-right" class="w-5 h-5"></i>
-<a class="breadcrumb">{{ $card->payeeable->name }}</a>
-<i data-feather="chevron-right" class="w-5 h-5"></i>
-<a class="breadcrumb">{{ $task->name }}</a>
+<a class="breadcrumb text-gray-600">{{ $card->payeeable->name }}</a>
 @endsection
 
 @section('subcontent')
@@ -40,92 +38,176 @@
                 {{-- Todo: move to scss --}}
                 <div class="dropdown-box" style="width: 250px">
                     <div class="dropdown-box__content box dark:bg-dark-2 p-2">
-                        @if ($card->state !== "Suspended")
-                            <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspended
+                        @if ($board->department == App\Enums\Department::BUDGET)
+                            <a href="{{ route('cards.editAmount', [$board->id, $task->id, $card->id]) }}" class="flex items-center p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="edit" class="w-4 h-4 mr-2"></i> Edit Amount
                             </a>
                         @endif
+                        @if ($card->state !== "Suspended")
+                            <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspend
+                            </a>
+                        @endif
+                        
+                        @if ($card->state !== "Canceled")
+                            <a href="{{ route('cards.cancelForm', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <i data-feather="alert-triangle" class="w-4 h-4 mr-2"></i> Cancel
+                            </a>
+                        @endif
+
                         @if ($card->state !== "In Progress")
                             <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
                             </a>
                         @endif
                         
-                        @if ($board->tasks->last()->id == $task->id && $board->name != "Mayors Office" && $card->isChecklistCompleted($task))
-                            <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
-
-                                @if ($board->name == "Budget")
-                                    Send to Accounting Board
-                                @elseif ($board->name == "Accounting")
-                                    Send to Treasury Board
-                                @elseif ($board->name == "Treasury")
-                                    Send to Mayor's Office
-                                @endif
-                            </a>
+                        @if ($board->tasks->last()->id == $task->id && $card->isChecklistCompleted($task))
+							@if ($board->name == "Budget")
+								<a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+									<i data-feather="mail" class="w-4 h-4 mr-2"></i> 
+									Send to Accounting Board
+								</a>
+							@elseif ($board->name == "Accounting")
+								<a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+									<i data-feather="mail" class="w-4 h-4 mr-2"></i> 
+									Send to Treasury Board
+								</a>
+							@elseif ($board->name == "Treasury")
+								<a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+									<i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
+								</a>
+							@endif
+                            
                         @endif
 
-                        @if ($card->state !== "Approved" && $board->name == "Mayors Office" && $card->isChecklistCompleted($task))
+                        {{-- @if ($card->state !== "Approved" && $board->name == "Mayors Office" && $card->isChecklistCompleted($task))
                             <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                 <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
                             </a>
-                        @endif
+                        @endif --}}
                     </div>
                 </div>
             @endif
         </div>
     </div>
-    <div class="p-5">
-        <table class="table-auto">
-            <thead>
-                <tr>
-                  <th style="width:40%">&nbsp;</th>
-                  <th>&nbsp;</th>
-                </tr>
-              </thead>
-            <tbody>
-                <tr>
-                    <td class="font-medium">Responsibility Center</td>
-                    <td>
-                        @if($card->responsibilityCenter)
-                            {{ $card->responsibilityCenter->code }}
-                        @endif
-                    </td>
-                </tr>
-                <tr>
-                    <td class="font-medium">Transaction Type</td>
-                    <td>{{ $card->accountCode->code }} | {{ $card->accountCode->account_group }} | {{ $card->accountCode->major_account_group }}</td>
-                </tr>
-                <tr>
-                    <td class="font-medium">Amount</td>
-                    <td>@money($card->amount ?? 0, 'PHP')</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="p-5 flex justify-start col-span-12">
+        <div class="w-1/2">
+            @if ($card->voucher)
+                <div class="flex items-center mt-4 text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                    </svg>
+                    <h1 class="px-2 text-sm">{{ $card->voucher->reference_number }}</h1>
+                </div>
+            @endif
+            <div class="flex items-center mt-4 text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <h1 class="px-2 text-sm">{{ $card->responsibilityCenter->title }}</h1>
+            </div>
+            <div class="flex items-center mt-4 text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <h1 class="px-2 text-sm">{{ $card->chartOfAccount->name }} - {{ $card->chartOfAccount->code }}</h1>
+            </div>
+            <div class="flex items-center mt-4 text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+                <h1 class="px-2 text-sm text-gray-900 hover:text-gray-500 transition-colors duration-150">@money($card->amount ?? 0, 'PHP')</h1>
+            </div>
+        </div>
 
-        
+        @if ($card->state == 'Approved')
+            <div class="w-1/2">
+                <div class="flex items-center mt-4 text-gray-700 justify-start">
+                    <h1>Payment Type:</h1>
+                    <h1 class="px-2 text-sm">{{ $card->modeOfPayment->type }}</h1>
+                </div>
+
+                @switch($card->modeOfPayment->type)
+                    @case('Cheque')
+                            <div class="flex items-center mt-4 text-gray-700 justify-start">
+                                <h1>Bank:</h1>
+                                <h1 class="px-2 text-sm">
+                                    {{ $card->modeOfPayment->bank_name }}
+                                </h1>
+                            </div>
+
+                            <div class="flex items-center mt-4 text-gray-700 justify-start">
+                                <h1>Bank Number:</h1>
+                                <h1 class="px-2 text-sm">
+                                    {{ $card->modeOfPayment->bank_number }}
+                                </h1>
+                            </div>
+                        @break
+                    @case('Transfer')
+                            <div class="flex items-center mt-4 text-gray-700 justify-start">
+                                <h1>Batch Number:</h1>
+                                <h1 class="px-2 text-sm">
+                                    {{ $card->modeOfPayment->batch_number }}
+                                </h1>
+                            </div>
+                        @break
+                    @default
+                @endswitch
+
+                <div class="flex items-center mt-4 text-gray-700 justify-start">
+                    <h1>Payment Date:</h1>
+                    <h1 class="px-2 text-sm">
+                        {{ Carbon\Carbon::parse($card->modeOfPayment->payment_at)->format('F j, Y') }}
+                    </h1>
+                </div>
+
+                <div class="flex items-center mt-4 text-gray-700 justify-start">
+                    <h1>Amount:</h1>
+                    <h1 class="px-2 text-sm text-gray-900 hover:text-gray-500 transition-colors duration-150">
+                        @money($card->modeOfPayment->amount ?? 0, 'PHP')
+                    </h1>
+                </div>
+            </div>
+        @endif
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
         <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
     </div>
     <div class="clearfix"></div>
-    <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
+    <div class="flex items-center px-5 py-3 border-gray-200 dark:border-dark-5">
         <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
     </div>
 
-    <div class="flex items-center px-5 py-3 border-t border-gray-200 dark:border-dark-5">
-        <div class="intro-x flex mr-3">
-            @foreach ($task->users as $user)
-                @php
-                    $avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/profile-1.jpg');
-                @endphp
-                <div class="intro-x w-8 h-8 sm:w-10 sm:h-10 image-fit">
-                    <img class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
-                </div>
-            @endforeach
-        </div>
-    </div>
+	<div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
+		<div class="w-full mb-4 lg:mb-0 mr-auto">
+			<div class="flex">
+				<div class="text-gray-600 text-xs mr-auto">Progress</div>
+				<div class="text-xs font-medium">
+					{{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+				</div>
+			</div>
+			<div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
+				<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="pt-5">
+	<h1 class="text-lg font-medium truncate mr-5 mt-5">Reviewers</h1>
+	<div class="px-5 py-3 border-t border-gray-200 dark:border-dark-5">
+		<div class="intro-x flex mr-3">
+			@foreach ($task->users as $user)
+				@php
+					$avatar = $user->profilePhoto()->first() ? Storage::url($user->profilePhoto()->first()->id . '/conversions/thumbnail/' . $user->profilePhoto()->first()->file_name) : asset('dist/images/profile-1.jpg');
+				@endphp
+				<div class="intro-x w-8 h-8 sm:w-10 sm:h-10 image-fit">
+					<img class="rounded-full border border-white zoom-in tooltip" title="{{ $user->name }}" src="{{ $avatar }}">
+				</div>
+			@endforeach
+		</div>
+	</div>
 </div>
 
 <div class="grid grid-cols-12 gap-6">
@@ -133,7 +215,7 @@
         <div class="intro-y mr-5">
             <div class="pos__tabs nav-tabs justify-center flex">
                 <a data-toggle="tab" data-target="#comment" href="javascript:;" class="flex-1 py-2 text-center active">Comments</a>
-                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">Histories</a>
+                <a data-toggle="tab" data-target="#history" href="javascript:;" class="flex-1 py-2 text-center">History</a>
             </div>
         </div>
         <div class="tab-content">

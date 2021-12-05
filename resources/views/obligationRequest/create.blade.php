@@ -11,7 +11,7 @@
             <div class="card-body">
                 <form action="{{ route('obligationRequests.store') }}" method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Obligation Request
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Obligation Request
                             Form</h2>
                     </div>
                     <div class="intro-y box w-3/4 p-5">

@@ -3,13 +3,20 @@
 @section('subhead')
 <title>Employee Details</title>
 @endsection
+
+@section('breadcrumbs')
+<a href="{{ route('employees.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Details</span>
+@endsection
+
 @section('subcontent')
 <div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Employee Details</h2>
+    <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Employee Details</h2>
 </div>
 
-<div class="grid grid-cols-16 gap-6 mt-5">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+<div class="grid grid-cols-16 gap-6 mt-3">
+    <div class="col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
             <div class="report-box">
                 <div class="box p-5">
@@ -19,139 +26,119 @@
                         </a>
                     </div>
                     <table
-                        class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
+                        class="min-w-max w-3/4 table-auto">
                         <tbody>
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Employee Number:</h2>
+
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Employee Number:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->employee_number }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->employee_number }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Name:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Name:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->name }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->name }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Email:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Email:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->email }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->email }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Contact Number:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Contact Number:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->contact_number }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->contact_number }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Office:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->office }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->office }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Address:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Address:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->address }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->address }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Gender:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Gender:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->gender }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->gender }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Job Title:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Job Title:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->job_title }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->job_title }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Job Description:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Job Description:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->job_description }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->job_description }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Job State:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Job State:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->job_state }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->job_state }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Grade:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Grade:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $employee->grade }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $employee->grade }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Office:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Office:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    @if ($employee->responsibilityCenter)
                                         {{ $employee->responsibilityCenter->title }}
-                                    </h2>
+                                    @endif
                                 </td>
                             </tr>
+
                         </tbody>
                     </table>
                 </div>

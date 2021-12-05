@@ -29,50 +29,148 @@ class SideMenu
                 'title' => 'Boards'
             ],
 
-            'administrator' => [
-                'icon' => 'inbox',
+            'Budget' => [
+                'icon' => 'archive',
                 'params' => [],
-                'title' => 'Administrator',
+                'title' => 'Budget',
                 'sub_menu' => [
-                    'task' => [
+                    'allotment-class' => [
                         'icon' => '',
-                        'route_name' => 'tasks.index',
+                        'route_name' => 'allotmentClasses.index',
                         'params' => [],
-                        'title' => 'Task'
+                        'title' => 'Allotment Class'
                     ],
-                    'FPP' => [
+                    'revision' => [
                         'icon' => '',
-                        'route_name' => 'functionProgramProjects.index',
+                        'route_name' => 'revisions.index',
                         'params' => [],
-                        'title' => 'FPP'
+                        'title' => 'Revision'
                     ],
+                    
                     'chart-of-account' => [
                         'icon' => '',
                         'route_name' => 'chartOfAccounts.index',
                         'params' => [],
                         'title' => 'Chart Of Accounts'
                     ],
-                    'appropriation-source' => [
-                        'icon' => '',
-                        'route_name' => 'appropriationSources.index',
-                        'params' => [],
-                        'title' => 'Appropriation Source'
-                    ],
-                    'appropriation-adjustment' => [
-                        'icon' => '',
-                        'route_name' => 'appropriationAdjustments.index',
-                        'params' => [],
-                        'title' => 'Appropriation Adjustment'
-                    ],
+
                     'responsibility-center-type' => [
                         'icon' => '',
                         'route_name' => 'responsibilityCenterTypes.index',
                         'params' => [],
                         'title' => 'Responsibility Center Types'
                     ],
+
+                    'responsibility-center' => [
+                        'icon' => '',
+                        'route_name' => 'responsibilityCenters.index',
+                        'params' => [],
+                        'title' => 'Responsibility Center'
+                    ],
+
+                    'FPP' => [
+                        'icon' => '',
+                        'route_name' => 'functionProgramProjects.index',
+                        'params' => [],
+                        'title' => 'FPP'
+                    ],
+
+                    'fund-accounts' => [
+                        'icon' => '',
+                        'route_name' => 'fundAccounts.index',
+                        'params' => [],
+                        'title' => 'Fund Account'
+                    ],
+
+                    'appropriation-source' => [
+                        'icon' => '',
+                        'route_name' => 'appropriationSources.index',
+                        'params' => [],
+                        'title' => 'Appropriation Source'
+                    ],
+
+                    'appropriation-adjustment' => [
+                        'icon' => '',
+                        'route_name' => 'appropriationAdjustments.index',
+                        'params' => [],
+                        'title' => 'Appropriation Adjustment'
+                    ],
+
+                    'augmentation' => [
+                        'icon' => 'inbox',
+                        'route_name' => 'augmentations.index',
+                        'params' => [],
+                        'title' => 'Augmentation'
+                    ],
+
+                    'allotment-release-order' => [
+                        'icon' => '',
+                        'route_name' => 'allotmentReleaseOrders.index',
+                        'params' => [],
+                        'title' => 'Allotment Release Order'
+                    ],
                 ],
             ],
 
+            'report' => [
+                'icon' => 'inbox',
+                'params' => [],
+                'title' => 'Budget Report',
+                'sub_menu' => [
+                    'saaob' => [
+                        'icon' => '',
+                        'route_name' => 'reports.saaob.index',
+                        'params' => [],
+                        'title' => 'SAAOB'
+                    ],
+                    'soar' => [
+                        'icon' => '',
+                        'route_name' => 'reports.summaryOfAllotmentReleases',
+                        'params' => [],
+                        'title' => 'Summary of Allotment Releases'
+                    ],
+                    'appropriation-source-report' => [
+                        'icon' => '',
+                        'route_name' => 'reports.appropriationSources',
+                        'params' => [],
+                        'title' => 'Appropriation Source Report'
+                    ],
+                    'budget-report' => [
+                        'icon' => '',
+                        'route_name' => 'cards.reportSummaryTransactions',
+                        'params' => [],
+                        'title' => 'Summary of Transactions'
+                    ],
+                ],
+            ],
+
+            'Accounting' => [
+                'icon' => 'archive',
+                'params' => [],
+                'title' => 'Accounting',
+                'sub_menu' => [
+                    'voucher' => [
+                        'icon' => '',
+                        'route_name' => 'vouchers.index',
+                        'params' => [],
+                        'title' => 'Voucher'
+                    ],
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'reports.accounting',
+                        'params' => [],
+                        'title' => 'Accounting Report'
+                    ],
+                ],
+            ],
+
+            'obligation-request' => [
+                'icon' => 'inbox',
+                'route_name' => 'cards.index',
+                'params' => [],
+                'title' => 'Obligation Request'
+            ],
+            
             'payee' => [
                 'icon' => 'inbox',
                 'params' => [],
@@ -93,39 +191,43 @@ class SideMenu
                 ],
             ],
 
-            'responsibility-center' => [
-                'icon' => 'inbox',
-                'route_name' => 'responsibilityCenters.index',
-                'params' => [],
-                'title' => 'Responsibility Center'
-            ],
-            
-            'augmentation' => [
-                'icon' => 'inbox',
-                'route_name' => 'augmentations.index',
-                'params' => [],
-                'title' => 'Augmentation'
-            ],
-
-            'obligation-request' => [
-                'icon' => 'inbox',
-                'route_name' => 'cards.index',
-                'params' => [],
-                'title' => 'Obligation Request'
-            ],
-
             'obligation-request search' => [
                 'icon' => 'inbox',
                 'route_name' => 'cards.public',
                 'params' => [],
                 'title' => 'Obligation Request Search'
             ],
-
-            'user' => [
-                'icon' => 'user',
-                'route_name' => 'users.index',
+            
+            'administrator' => [
+                'icon' => 'inbox',
                 'params' => [],
-                'title' => 'User'
+                'title' => 'Administrator',
+                'sub_menu' => [
+                    'task' => [
+                        'icon' => '',
+                        'route_name' => 'tasks.index',
+                        'params' => [],
+                        'title' => 'Task'
+                    ],
+                    'checklist' => [
+                        'icon' => '',
+                        'route_name' => 'checklists.index',
+                        'params' => [],
+                        'title' => 'Checklist'
+                    ],
+                    'user' => [
+                        'icon' => '',
+                        'route_name' => 'users.index',
+                        'params' => [],
+                        'title' => 'User'
+                    ],
+                    'signatory' => [
+                        'icon' => '',
+                        'route_name' => 'signatories.index',
+                        'params' => [],
+                        'title' => 'Signatory'
+                    ],
+                ],
             ],
         ];
     }

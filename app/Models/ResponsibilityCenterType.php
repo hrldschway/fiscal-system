@@ -11,7 +11,7 @@ class ResponsibilityCenterType extends Model
 
     protected $fillable = ['name'];
 
-    public function responsibilityCenter()
+    public function responsibilityCenters()
     {
         return $this->hasMany(ResponsibilityCenter::class);
     }

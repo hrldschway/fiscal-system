@@ -46,7 +46,18 @@
                         </div>
                     </div>
                 </div>
-                <input data-daterange="true" class="datepicker text-center input form-control w-56 block">
+
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text" class="input w-full h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange" class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Date Range
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="col-span-12 mb-6">
@@ -86,8 +97,35 @@
                 </div>
             </div>
 
+            <div class="col-span-12 flex overflow-x-auto justify-between items-center mt-5">
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($responsibilityCenters as $responsibilityCenter)
+                            <option value="{{ $responsibilityCenter->id }}">{{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($allotmentClasses as $allotmentClass)
+                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} - {{ $allotmentClass->class }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
+                </div>
+            </div>
+
             <div class="col-span-12 flex justify-end mt-5">
-                <div class="flex items-center sm:ml-auto mt-3 sm:mt-0">
+                <div class="flex items-center sm:ml-auto sm:mt-0">
                     <Label>Sort by Date Created: </Label>
                     <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,16 +140,17 @@
                 </div>
             </div>
     
-            <div class="col-span-12">
-                <div class="intro-y overflow-auto lg:overflow-visible sm:mt-0">
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
+                                <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
                                 <th class="text-left whitespace-no-wrap">OBR #</th>
                                 <th class="text-left whitespace-no-wrap">PAYEE</th>
+                                <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
                                 <th class="text-left whitespace-no-wrap">AMOUNT</th>
                                 <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
-                                <th class="text-left whitespace-no-wrap">TASK</th>
                                 <th class="text-left whitespace-no-wrap">STATE</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
@@ -120,7 +159,14 @@
                             <tbody>
                                 @foreach ($cards as $card)
                                     <tr class="intro-x">
-                                        <td class="text-left">{{ $card->obligation_number }}</td>
+                                        <td class="text-left">
+                                            {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
+                                        </td>
+
+                                        <td class="text-left">
+                                            {{ $card->obligation_number }}
+                                        </td>
+
                                         <td class="text-left">
                                             <a class="text-theme-1 dark:text-theme-10 truncate"
                                                 @if ($card->payeeable_type == 'App\Models\Employee')
@@ -131,14 +177,29 @@
                                                 {{ $card->payeeable->name }}
                                             </a>
                                         </td>
-                                        <td class="text-left">{{ $card->amount }}</td>
+
                                         <td class="text-left">
-                                            <a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+                                            @if ($card->chartOfAccount)
+                                                <a href="{{ route('chartOfAccounts.show', $card->chartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                                    {{ $card->chartOfAccount->name }}
+                                                </a>
+                                            @endif
                                         </td>
+
                                         <td class="text-left">
-                                            {{ $card->tasks->first()->name ?? "" }}
+                                            @money($card->amount ?? 0, 'PHP')
                                         </td>
-                                        <td class="text-left">{{ $card->state }}</td>
+
+                                        <td class="text-left">
+											@if ($card->boards->first())
+											<a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+											@endif
+                                        </td>
+                                        
+                                        <td class="text-left">
+                                            <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
+                                        </td>
+
                                         <td class="text-right">
                                             <div class="flex justify-end">
                                                 @if ($card->tasks->first())
@@ -147,7 +208,7 @@
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                         </svg>
-                                                    </a>  
+                                                    </a> 
                                                 @endif
                                             </div>
                                         </td>
@@ -167,3 +228,102 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            renderResponsibilityCentersSelect();
+            renderAllotmentClassesSelect();
+            renderChartOfAccountsSelect();
+            renderDateRangeInput();
+
+            $('#responsibility_center_id').on('change', function (e) {
+                @this.set('responsibilityCenter', e.target.value);
+            });
+
+            $('#chart_of_account_id').on('change', function (e) {
+                @this.set('chartOfAccount', e.target.value);
+            });
+            
+            $('#allotment_class_id').on('change', function (e) {
+                @this.set('allotmentClass', e.target.value);
+                $('#chart_of_account_id').empty();
+                renderChartOfAccountsSelect(e.target.value);
+            });
+            
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
+                console.log($('#dateRange').val());
+            })
+        });
+        
+        function renderResponsibilityCentersSelect() {
+            $('#responsibility_center_id').select2({
+                placeholder: 'Select a responsibility center.',
+                width: "200px"
+            });
+        }
+
+        function renderAllotmentClassesSelect() {
+            $('#allotment_class_id').select2({
+                placeholder: 'Select a allotment class.',
+                width: "200px"
+            });
+        }
+
+        function renderChartOfAccountsSelect(allotmentClassId = null) {
+            $('#chart_of_account_id').select2({
+                width: "200px",
+                ajax: {
+                    url: "{{ route('cards.chartOfAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            selectedAllotmentClass: allotmentClassId,
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+
+        function renderDateRangeInput() {
+            console.log(@this.selectedYear);
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
+            });
+        }
+    </script>
+@endpush

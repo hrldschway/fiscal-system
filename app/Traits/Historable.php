@@ -12,7 +12,7 @@ use App\Models\Task;
 
 trait Historable {
 
-    public function createHistories($historyTypes = [], Board $board, Task $task, Card $card, $commentId = null, $checklistId = null)
+    public function createHistories($historyTypes = [], Board $board, Task $task, Card $card, $commentId = null, $checklistId = null, $extra = null)
     {
         if($commentId) {
             $comment = Comment::find($commentId);
@@ -28,6 +28,7 @@ trait Historable {
             $history->card_id = $card->id;
             $history->task_id = $task->id;
             $history->user_id = auth()->user()->id;
+
             if($historyType == 'card') {
                 $history->description = 'Created a new card-' . $card->id;
             } elseif($historyType == 'task') {
@@ -40,7 +41,14 @@ trait Historable {
                 $history->description = 'Marked the checklist-' . $checklist->id . ' as completed.';
             } elseif($historyType == 'checklist-incomplete' && $checklist) {
                 $history->description = 'Marked the checklist-' . $checklist->id . ' as incomplete.';
-            }
+			} elseif($historyType == 'inprogress') {
+                $history->description = 'Marked this card as in-progress';
+            } elseif($historyType == 'cancel-card') {
+                $history->description = 'Canceled the card-' . $card->id;
+            }elseif($historyType == 'voucher-attached') {
+				$history->description = 'Voucher number ' . $extra . ' added to this card';
+			}
+
             $history->save();
         }
     }

@@ -5,9 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="{{ route('boards.board', $board->id) }}" class="breadcrumb_label breadcrumb--active">{{ $board->name }} Board</a>
-    <i data-feather="chevron-right" class="breadcrumb__icon"></i>
-    <span class="breadcrumb">Reviewers</span>
+<a href="{{ route('boards.board', $board->id) }}" class="breadcrumb_label breadcrumb--active">{{ $board->name }} Board</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb">Reviewers</span>
 @endsection
 
 @section('subcontent')

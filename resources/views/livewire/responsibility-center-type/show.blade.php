@@ -23,7 +23,7 @@
         </div>
     </div>
 
-    <div class="p-5" id="basic-table">
+    <div class="p-5 overflow-x-auto" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
                 <table class="table">
@@ -34,7 +34,7 @@
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Acronym</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Description</th>
                             <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Type</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Action</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-right">Action</th>
                         </tr>
                     </thead>
                     @if ($responsibilityCenters->isNotEmpty())

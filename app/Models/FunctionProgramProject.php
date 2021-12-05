@@ -29,8 +29,18 @@ class FunctionProgramProject extends Model
         });
     }
 
+    public function allotmentReleaseOrders()
+    {
+        return $this->hasMany(AllotmentReleaseOrder::class);
+    }
+    
     public function augmentations() 
     {
         return $this->hasMany(Augmentation::class);
+    }
+
+    public function fundAccountItems()
+    {
+        return $this->hasMany(FundAccountItem::class);
     }
 }

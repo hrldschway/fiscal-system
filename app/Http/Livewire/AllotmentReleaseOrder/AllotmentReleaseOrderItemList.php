@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Livewire\AllotmentReleaseOrder;
+
+use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Enums\AppropriationSourceType;
+use App\Enums\AroState;
+use App\Models\AllotmentReleaseOrder;
+use App\Models\AllotmentReleaseOrderItem;
+use App\Models\AllotmentReleaseOrderItemTransaction;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
+use Livewire\WithPagination;
+
+class AllotmentReleaseOrderItemList extends Component
+{
+    use WithPagination;
+
+    public AllotmentReleaseOrder $allotmentReleaseOrder;
+
+    public function mount($allotmentReleaseOrderId)
+    {
+        $this->allotmentReleaseOrder = AllotmentReleaseOrder::find($allotmentReleaseOrderId);
+    }
+
+    public function approved($allotmentReleaseOrderItemId) 
+    {
+        $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
+        $allotmentReleaseOrderItem->state = AroState::APPROVED;
+        $allotmentReleaseOrderItem->save();
+
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
+        $allotmentReleaseOrderItemTransaction->allotment_release_order_item_id = $allotmentReleaseOrderItem->id;
+        $allotmentReleaseOrderItemTransaction->user_id = Auth::user()->id;
+        $allotmentReleaseOrderItemTransaction->amount = $allotmentReleaseOrderItem->present_release;
+        $allotmentReleaseOrderItemTransaction->state = AppropriateAdjustmentTransactionState::ADD;
+        $allotmentReleaseOrderItemTransaction->save();
+    }
+
+    public function rejected($allotmentReleaseOrderItemId) 
+    {
+        $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
+        $allotmentReleaseOrderItem->state = AroState::REJECTED;
+        $allotmentReleaseOrderItem->save();
+    }
+
+    public function render()
+    {
+        $allotmentReleaseOrderItems = $this->allotmentReleaseOrder
+            ->allotmentReleaseOrderItems()->paginate();
+
+        return view('livewire.allotment-release-order.allotment-release-order-item-list', compact('allotmentReleaseOrderItems'));
+    }
+}

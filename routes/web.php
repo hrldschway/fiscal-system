@@ -5,16 +5,14 @@ use App\Models\Task;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\DarkModeController;
-use App\Http\Controllers\AccountingController;
+use App\Http\Controllers\AllotmentClassController;
+use App\Http\Controllers\AllotmentReleaseOrderController;
 use App\Http\Controllers\AppropriationAdjustmentController;
 use App\Http\Controllers\AppropriationSourceController;
 use App\Http\Controllers\AugmentationController;
 use App\Http\Controllers\BoardController;
-use App\Http\Controllers\TreasuryController;
-use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\ChartOfAccountController;
-use App\Http\Controllers\MayorsOfficeController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
@@ -24,13 +22,20 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\RevisionController;
 use App\Http\Controllers\FunctionProgramProjectController;
+use App\Http\Controllers\FundAccountController;
+use App\Http\Controllers\FundAccountItemController;
 use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
+use App\Http\Controllers\SignatoryController;
 use App\Http\Controllers\TaskController;
 use App\Models\Creditor;
 use App\Models\Employee;
+use App\Http\Controllers\VoucherController;
+use App\Http\Controllers\YearController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -54,7 +59,6 @@ Route::middleware('loggedin')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-
     Route::get('/', [DashboardController::class, 'dashboard'])->name('dashboard');
 
     Route::name('medias.')->group(function () {
@@ -68,13 +72,21 @@ Route::middleware('auth')->group(function () {
         Route::get('{route}/{id}/medias/{document}/detach', [MediaController::class, 'detachMedia'])->name('detachMedia');
     });
 
-    Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('responsibilityCenters.index');
-    Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('responsibilityCenters.create');
-    Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('responsibilityCenters.show');
-    Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('responsibilityCenters.edit');
-    Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('responsibilityCenters.store');
-    Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('responsibilityCenters.update');
-    Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->name('responsibilityCenters.destroy');
+    Route::name('responsibilityCenters.')->group(function () {
+        Route::get('responsibility-centers', [ResponsibilityCenterController::class, 'index'])->name('index');
+        Route::get('responsibility-centers/create', [ResponsibilityCenterController::class, 'create'])->name('create');
+        Route::get('responsibility-centers/responsibility-center-types', [ResponsibilityCenterController::class, 'getResponsibilityCenterTypes'])->name('responsibilityCenterTypes');
+        Route::get('responsibility-centers/importForm', [ResponsibilityCenterController::class, 'importForm'])->name('importForm');
+        Route::get('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'show'])->name('show');
+        Route::get('responsibility-centers/{responsibilityCenter}/edit', [ResponsibilityCenterController::class, 'edit'])->name('edit');
+
+        Route::post('responsibility-centers/import', [ResponsibilityCenterController::class, 'import'])->name('import');
+        Route::post('responsibility-centers', [ResponsibilityCenterController::class, 'store'])->name('store');
+
+        Route::put('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'update'])->name('update');
+
+        Route::delete('responsibility-centers/{responsibilityCenter}', [ResponsibilityCenterController::class, 'destroy'])->middleware('can:forceDelete,responsibilityCenter')->name('destroy');
+    });
 
     Route::name('users.')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('index');
@@ -95,17 +107,20 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('employees.')->group(function () {
-        Route::get('employees', [EmployeeController::class, 'index'])->middleware('can:viewAny,' . Employee::class)->name('index');
-        Route::get('employees/export', [EmployeeController::class, 'export'])->middleware('can:viewAny,' . Employee::class)->name('export');
-        Route::get('employees/create', [EmployeeController::class, 'create'])->middleware('can:create,' . Employee::class)->name('create');
-        Route::get('employees/{employee}', [EmployeeController::class, 'show'])->middleware('can:view,employee')->name('show');
-        Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->middleware('can:update,employee')->name('edit');
+        Route::get('employees', [EmployeeController::class, 'index'])->name('index');
+        Route::get('employees/export', [EmployeeController::class, 'export'])->name('export');
+        Route::get('employees/importForm', [EmployeeController::class, 'importForm'])->name('importForm');
+        Route::get('employees/create', [EmployeeController::class, 'create'])->name('create');
+        Route::get('employees/responsibility-centers', [EmployeeController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('show');
+        Route::get('employees/{employee}/edit', [EmployeeController::class, 'edit'])->name('edit');
+        Route::post('employees/import', [EmployeeController::class, 'import'])->name('import');
 
         Route::post('employees', [EmployeeController::class, 'store'])->middleware('can:create,' . Employee::class)->name('store');
 
-        Route::put('employees/{employee}', [EmployeeController::class, 'update'])->middleware('can:update,employee')->name('update');
+        Route::put('employees/{employee}', [EmployeeController::class, 'update'])->name('update');
 
-        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:delete,employee')->name('destroy');
+        Route::delete('employees/{employee}', [EmployeeController::class, 'destroy'])->middleware('can:forceDelete,employee')->name('destroy');
     });
 
     Route::name('creditors.')->group(function () {
@@ -120,6 +135,25 @@ Route::middleware('auth')->group(function () {
         Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->middleware('can:update,creditor')->name('update');
         
         Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:delete,creditor')->name('destroy');
+    });
+    
+    Route::name('reports.')->prefix('reports')->group(function() {
+        Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
+        Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
+        Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->name('summaryOfAllotmentReleases');
+        Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->name('appropriationSources');
+        Route::name('saaob.')->prefix('saaob')->group(function() {
+            Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
+        });
+
+        Route::get('accounting', [ReportController::class, 'accounting'])->name('accounting');
+
+        Route::name('print.')->prefix('print')->group(function() {
+            Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
+            Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
+            Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
+            Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
+        });
     });
    
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
@@ -139,12 +173,16 @@ Route::middleware('auth')->group(function () {
     Route::get('obligation-request-items/show', [ObligationRequestItemsController::class, 'show'])->name('obligation_request_items.show');
     Route::get('obligation-request-items/create', [ObligationRequestItemsController::class, 'create'])->name('obligation_request_items.create');
 
-    Route::get('function-program-projects', [FunctionProgramProjectController::class, 'index'])->name('functionProgramProjects.index');
-    Route::get('function-program-projects/create', [FunctionProgramProjectController::class, 'create'])->name('functionProgramProjects.create');
-    Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('functionProgramProjects.edit');
-    Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('functionProgramProjects.store');
-    Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('functionProgramProjects.update');
-    Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->name('functionProgramProjects.destroy');
+    Route::name('functionProgramProjects.')->group(function () {
+        Route::get('function-program-projects', [FunctionProgramProjectController::class, 'index'])->name('index');
+        Route::get('function-program-projects/create', [FunctionProgramProjectController::class, 'create'])->name('create');
+        Route::get('function-program-projects/importForm', [FunctionProgramProjectController::class, 'importForm'])->name('importForm');
+        Route::get('function-program-projects/{functionProgramProject}/edit', [FunctionProgramProjectController::class, 'edit'])->name('edit');
+        Route::post('function-program-projects/import', [FunctionProgramProjectController::class, 'import'])->name('import');
+        Route::post('function-program-projects', [FunctionProgramProjectController::class, 'store'])->name('store');
+        Route::put('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'update'])->name('update');
+        Route::delete('function-program-projects/{functionProgramProject}', [FunctionProgramProjectController::class, 'destroy'])->middleware('can:forceDelete,functionProgramProject')->name('destroy');
+    });
 
     Route::get('boards', [BoardController::class, 'index'])->name('boards.index');
     Route::get('boards/{board}', [BoardController::class, 'board'])->name('boards.board');
@@ -153,22 +191,36 @@ Route::middleware('auth')->group(function () {
     Route::get('document/show', [DocumentController::class, 'show'])->name('document.show');
     Route::get('document/attach', [DocumentController::class, 'attach'])->name('document.attach');
 
+    Route::get('years/{year}', [YearController::class, 'selectedYear'])->name('year.selectedYear');
+
     Route::name('cards.')->group(function () {
         Route::get('obligation-requests/public/search', [CardController::class, 'public'])->name('public');
         Route::get('cards', [CardController::class, 'index'])->name('index');
+        Route::get('cards/report-summary-transactions', [CardController::class, 'reportSummaryTransactions'])->name('reportSummaryTransactions');
+        Route::get('cards/payees', [CardController::class, 'getPayees'])->name('payees');
+        Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->name('create');
+        Route::get('cards/responsibility-centers', [CardController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('cards/function-program-projects', [CardController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
         Route::get('boards/{board}/tasks/{task}/cards/{card}', [CardController::class, 'show'])->name('show');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/edit-amount', [CardController::class, 'editAmount'])->name('editAmount');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
+        Route::get('boards/{board}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->name('modeOfPayment');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
-        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->name('cancelForm');
 
         // state
-        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approved', [CardController::class, 'approved'])->name('approved');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/in-progress', [CardController::class, 'inProgress'])->name('inProgress');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/next-board', [CardController::class, 'nextBoard'])->name('nextBoard');
+        
+        Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
+        
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/update-amount', [CardController::class, 'updateAmount'])->name('updateAmount');
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
+        Route::put('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancel'])->name('cancel');
     });
 
     Route::name('tasks.')->group(function () {
@@ -187,14 +239,25 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('checklists.')->group(function () {
-        Route::get('boards/{board}/tasks/{task}/checklists/create', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
-        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:update,checklist')->name('edit');
+        Route::get('checklists', [ChecklistController::class, 'index'])->name('index');
+        Route::get('checklists/create', [ChecklistController::class, 'createChecklist'])->name('createChecklist');
+
+        Route::get('boards/{board}/tasks/{task}/checklists/attach', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
+        Route::get('boards/{board}/tasks/{task}/chart-of-accounts', [ChecklistController::class, 'chartOfAccounts'])->middleware('can:create,' . Checklist::class)->name('chartOfAccounts');
+        Route::get('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'checklists'])->middleware('can:create,' . Checklist::class)->name('checklists');
+        Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:edit,checklist')->name('edit');
+
+        Route::get('checklists/{checklist}/edit', [ChecklistController::class, 'editChecklist'])->name('editChecklist');
 
         Route::post('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'store'])->middleware('can:create,' . Checklist::class)->name('store');
 
+        Route::post('checklists', [ChecklistController::class, 'storeChecklist'])->name('storeChecklist');
+
         Route::put('boards/{board}/tasks/{task}/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:update,checklist')->name('update');
 
-        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:delete,checklist')->name('destroy');
+        Route::put('checklists/{checklist}', [ChecklistController::class, 'updateChecklist'])->name('updateChecklist');
+
+        Route::delete('checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:forceDelete,checklist')->name('destroy');
     });
 
     Route::name('cards.')->group(function () {
@@ -206,8 +269,13 @@ Route::middleware('auth')->group(function () {
     Route::name('chartOfAccounts.')->group(function () {
         Route::get('chart-of-accounts', [ChartOfAccountController::class, 'index'])->name('index');
         Route::get('chart-of-accounts/create', [ChartOfAccountController::class, 'create'])->name('create');
+        Route::get('chart-of-accounts/parent-chart-of-accounts', [ChartOfAccountController::class, 'getParentChartOfAccounts'])->name('parentChartOfAccounts');
+        Route::get('chart-of-accounts/allotment-classes', [ChartOfAccountController::class, 'getAllotmentClasses'])->name('allotmentClasses');
+        Route::get('chart-of-accounts/revisions', [ChartOfAccountController::class, 'getRevisions'])->name('revisions');
+        Route::get('chart-of-accounts/importForm', [ChartOfAccountController::class, 'importForm'])->name('importForm');
         Route::get('chart-of-accounts/{chartOfAccount}', [ChartOfAccountController::class, 'show'])->name('show');
         Route::get('chart-of-accounts/{chartOfAccount}/edit', [ChartOfAccountController::class, 'edit'])->name('edit');
+        Route::post('chart-of-accounts/import', [ChartOfAccountController::class, 'import'])->name('import');
 
         Route::post('chart-of-accounts', [ChartOfAccountController::class, 'store'])->name('store');
 
@@ -227,6 +295,34 @@ Route::middleware('auth')->group(function () {
         Route::put('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'update'])->name('update');
 
         Route::delete('responsibility-center-types/{responsibilityCenterType}', [ResponsibilityCenterTypeController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('fundAccounts.')->group(function () {
+        Route::get('fund-accounts', [FundAccountController::class, 'index'])->name('index');
+        Route::get('fund-accounts/create', [FundAccountController::class, 'create'])->name('create');
+        Route::get('fund-accounts/parent-fund-accounts', [FundAccountController::class, 'getParentFundAccounts'])->name('parentFundAccounts');
+        Route::get('fund-accounts/{fundAccount}', [FundAccountController::class, 'show'])->name('show');
+        Route::get('fund-accounts/{fundAccount}/edit', [FundAccountController::class, 'edit'])->name('edit');
+
+        Route::post('fund-accounts', [FundAccountController::class, 'store'])->name('store');
+        
+        Route::put('fund-accounts/{fundAccount}', [FundAccountController::class, 'update'])->name('update');
+        
+        Route::delete('fund-accounts/{fundAccount}', [FundAccountController::class, 'destroy'])->name('destroy');
+        Route::delete('fund-accounts/{fundAccount}/sub-fund-accounts/{subFundAccount}/detach', [FundAccountController::class, 'detachSubFundAccount'])->name('detachSubFundAccount');
+    });
+
+    Route::name('fundAccountItems.')->group(function () {
+        Route::get('fund-accounts/{fundAccount}/fund-account-items/create', [FundAccountItemController::class, 'create'])->name('create');
+        Route::get('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}/edit', [FundAccountItemController::class, 'edit'])->name('edit');
+        Route::get('fund-accounts/responsibility-centers', [FundAccountItemController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('fund-accounts/function-program-projects', [FundAccountItemController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+
+        Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->name('store');
+        
+        Route::put('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'update'])->name('update');
+        
+        Route::delete('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'destroy'])->name('destroy');
     });
 
     // Templates
@@ -302,8 +398,12 @@ Route::middleware('auth')->group(function () {
     Route::name('appropriationAdjustments.')->group(function () {
         Route::get('appropriation-adjustments', [AppropriationAdjustmentController::class, 'index'])->name('index');
         Route::get('appropriation-adjustments/create', [AppropriationAdjustmentController::class, 'create'])->name('create');
+        Route::get('appropriation-adjustments/appropriation-sources', [AppropriationAdjustmentController::class, 'getAppropriationSources'])->name('appropriationSources');
+        Route::get('appropriation-adjustments/chart-of-accounts', [AppropriationAdjustmentController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('appropriation-adjustments/responsibility-centers', [AppropriationAdjustmentController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
         Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}/add-fund', [AppropriationAdjustmentController::class, 'addFund'])->name('addFund');
 
         Route::post('appropriation-adjustments', [AppropriationAdjustmentController::class, 'store'])->name('store');
 
@@ -312,9 +412,32 @@ Route::middleware('auth')->group(function () {
         Route::delete('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'destroy'])->name('destroy');
     });
 
+    Route::name('allotmentReleaseOrders.')->prefix('allotment-release-orders')->group(function () {
+        Route::get('', [AllotmentReleaseOrderController::class, 'index'])->name('index');
+        Route::get('create', [AllotmentReleaseOrderController::class, 'create'])->name('create');
+        Route::get('responsibility-centers', [AllotmentReleaseOrderController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('function-program-projects', [AllotmentReleaseOrderController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('chart-of-accounts', [AllotmentReleaseOrderController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('fund-accounts', [AllotmentReleaseOrderController::class, 'getFundAccounts'])->name('fundAccounts');
+        Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->name('show');
+        Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->name('edit');
+        Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/edit', [AllotmentReleaseOrderController::class, 'editItem'])->name('editItem');
+        Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/transactions', [AllotmentReleaseOrderController::class, 'itemTransactions'])->name('itemTransactions');
+
+        Route::put('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}', [AllotmentReleaseOrderController::class, 'updateItem'])->name('updateItem');
+
+        Route::delete('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'destroy'])->name('destroy');
+    });
+
     Route::name('augmentations.')->group(function () {
         Route::get('augmentations', [AugmentationController::class, 'index'])->name('index');
-        Route::get('augmentations/create', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/create/{augmentationType}', [AugmentationController::class, 'create'])->name('create');
+        Route::get('augmentations/appropriation-sources', [AugmentationController::class, 'getAppropriationSources'])->name('appropriationSources');
+        Route::get('augmentations/responsibility-centers', [AugmentationController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
+        Route::get('augmentations/function-program-projects', [AugmentationController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
+        Route::get('augmentations/chart-of-accounts', [AugmentationController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
+        Route::get('augmentations/allotments', [AugmentationController::class, 'allotmentReleaseOrderItems'])->name('allotmentReleaseOrderItems');
+
         Route::get('augmentations/{augmentation}', [AugmentationController::class, 'show'])->name('show');
         Route::get('augmentations/{augmentation}/edit', [AugmentationController::class, 'edit'])->name('edit');
 
@@ -323,5 +446,56 @@ Route::middleware('auth')->group(function () {
         Route::put('augmentations/{augmentation}', [AugmentationController::class, 'update'])->name('update');
 
         Route::delete('augmentations/{augmentation}', [AugmentationController::class, 'destroy'])->name('destroy');
+    });
+    
+    Route::name('allotmentClasses.')->group(function () {
+        Route::get('allotment-classes', [AllotmentClassController::class, 'index'])->name('index');
+        Route::get('allotment-classes/create', [AllotmentClassController::class, 'create'])->name('create');
+        Route::get('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'show'])->name('show');
+        Route::get('allotment-classes/{allotmentClass}/edit', [AllotmentClassController::class, 'edit'])->name('edit');
+
+        Route::post('allotment-classes', [AllotmentClassController::class, 'store'])->name('store');
+
+        Route::put('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'update'])->name('update');
+
+        Route::delete('allotment-classes/{allotmentClass}', [AllotmentClassController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('revisions.')->group(function () {
+        Route::get('revisions', [RevisionController::class, 'index'])->name('index');
+        Route::get('revisions/create', [RevisionController::class, 'create'])->name('create');
+        Route::get('revisions/{revision}', [RevisionController::class, 'show'])->name('show');
+        Route::get('revisions/{revision}/edit', [RevisionController::class, 'edit'])->name('edit');
+
+        Route::post('revisions', [RevisionController::class, 'store'])->name('store');
+
+        Route::put('revisions/{revision}', [RevisionController::class, 'update'])->name('update');
+
+        Route::delete('revisions/{revision}', [RevisionController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('vouchers.')->group(function () {
+        Route::get('vouchers', [VoucherController::class, 'index'])->name('index');
+        Route::get('vouchers/create', [VoucherController::class, 'create'])->name('create');
+        Route::get('boards/{board}/cards/{card}/attach-voucher', [VoucherController::class, 'attachVoucher'])->name('attachVoucher');
+        Route::get('vouchers/{voucher}', [VoucherController::class, 'show'])->name('show');
+        Route::get('vouchers/{voucher}/edit', [VoucherController::class, 'edit'])->name('edit');
+
+        Route::post('vouchers', [VoucherController::class, 'store'])->name('store');
+
+        Route::put('vouchers/{voucher}', [VoucherController::class, 'update'])->name('update');
+
+        Route::delete('vouchers/{voucher}', [VoucherController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('signatories.')->group(function () {
+        Route::get('signatories', [SignatoryController::class, 'index'])->name('index');
+        Route::get('signatories/create', [SignatoryController::class, 'create'])->name('create');
+        Route::get('signatories/boards', [SignatoryController::class, 'boards'])->name('boards');
+        Route::get('signatories/positions', [SignatoryController::class, 'getPositions'])->name('positions');
+
+        Route::post('signatories', [SignatoryController::class, 'store'])->name('store');
+
+        Route::delete('signatories/{signatory}', [SignatoryController::class, 'destroy'])->name('destroy');
     });
 });

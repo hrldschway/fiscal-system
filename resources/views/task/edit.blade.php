@@ -8,7 +8,7 @@
     <a href="{{ route('boards.board', $board->id) }}" class="breadcrumb--active">{{ $board->name }} Board</a>
     <i data-feather="chevron-right" class="breadcrumb__icon"></i>
 
-    <a class="breadcrumb">{{ $task->name }}</a>
+    <span class="breadcrumb text-gray-600">{{ $task->name }}</span>
 @endsection
 
 @section('subcontent')

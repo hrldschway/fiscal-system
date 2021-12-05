@@ -1,0 +1,171 @@
+<div class="grid grid-cols-16">
+    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
+        <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-5 mb-6">
+            <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
+                <div class="w-56 relative text-gray-700 dark:text-gray-300">
+                    <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
+                        placeholder="Search...">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                <div class="flex justify-start items-center">
+                    <select wire:model.lazy="isPaid" name="isPaid" id="isPaid" class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        <option value="paid">Paid</option>
+                        <option value="unpaid">Unpaid</option>
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2" style=" padding: 9px">Paid/Unpaid</button>
+                </div>
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                    <div class="flex justify-end items-center w-full">
+                        <input wire:ignore id="dateRange" type="text"
+                            class="input w-full h-10 form-control w-56 block mx-auto">
+                        <button wire:click="setDateRange"
+                            class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                            style=" padding: 9px">
+                            Apply Period Covered
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if ($cards->isNotEmpty())
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                    <a href="{{ route('reports.print.summaryTransaction', [
+                            'isPaid' => $isPaid,
+                            'startDate' => $startDate,
+                            'endDate' => $endDate
+                        ]) }}" target="_blank"
+                        class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
+                    transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                    dark:hover:bg-gray-700 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path
+                                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                            </path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print
+                    </a>
+                </div>
+            </div>
+        @endif
+
+        <div class="col-span-12 overflow-x-auto">
+            <div class="intro-y sm:mt-0">
+                <table class="table table-report sm:mt-2">
+                    <thead>
+                        <tr>
+                            <th class="text-left">OBR No.</th>
+                            <th class="text-left">DATE OF ENTRY</th>
+                            <th class="text-left">VOUCHER No.</th>
+                            <th class="text-left">VOUCHER DATE</th>
+                            <th class="text-left">PAYEE</th>
+                            <th class="text-left">PARTICULARS</th>
+                            <th class="text-right">TOTAL AMOUNT</th>
+                        </tr>
+                    </thead>
+                    @if ($cards->isNotEmpty())
+                        <tbody>
+                            @foreach ($cards as $card)
+                                <tr class="intro-x">
+                                    <td class="text-left">{{ $card->obligation_number }}</td>
+                                    <td class="text-left">
+                                        {{ date('F j, Y', strtotime($card->created_at)) }}</td>
+                                    <td class="text-left">
+                                        @if ($card->voucher)
+                                            {{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP')
+                                        @endif
+                                    </td>
+                                    <td class="text-left">{{ $card->accounting_received_date }}</td>
+                                    <td class="text-left">
+                                        <a class="text-theme-1 dark:text-theme-10 truncate" 
+                                            @if ($card->payeeable_type == 'App\Models\Employee')
+                                                href="{{ route('employees.show', $card->payeeable_id) }}"
+                                            @elseif ($card->payeeable_type == 'App\Models\Creditor')
+                                                href="{{ route('creditors.show', $card->payeeable_id) }}"
+                                            @endif>
+                                            {{ $card->payeeable->name }}
+                                        </a>
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($card->chartOfAccount)
+                                            {{ $card->chartOfAccount->name }}
+                                        @endif
+                                    </td>
+                                    <td class="text-right">@money($card->amount ?? 0, 'PHP')
+                                        @if ($card->modeOfPayments->isNotEmpty())
+                                            <span class="text-green-500">&check;</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    @endif
+                </table>
+
+                @if (method_exists($cards, 'links'))
+                    <div class="flex  flex-start">
+                        {{ $cards->links() }}
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            renderDateRangeInput();
+
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
+            })
+        });
+
+        
+        $('#isPaid').on('change', function (e) {
+            @this.set('isPaid', e.target.value);
+        });
+
+        function renderDateRangeInput() {
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
+            });
+        }
+    </script>
+@endpush

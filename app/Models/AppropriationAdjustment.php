@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Scopes\YearRecordScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,17 +14,21 @@ class AppropriationAdjustment extends Model
 
     protected $fillable = [
         'appropriation_source_id',
-        'particulars',
         'date_of_entry',
-        'reference',
         'chart_of_account_id',
-        'amount'
+        'responsibility_center_id',
+        'amount', 
+        'year',
+        'reference'
+    ];
+
+    protected $appends = [
+        'reference_number',
     ];
 
     public function scopeSearchAppropriationAdjustments($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
-            $query->where('particulars', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('date_of_entry', 'LIKE', '%' . $searchQuery . '%');
             $query->orWhere('amount', 'LIKE', '%' . $searchQuery . '%');
         })->orWhereHas('appropriationSource', function ($query) use ($searchQuery) {
@@ -41,5 +47,33 @@ class AppropriationAdjustment extends Model
     public function chartOfAccount()
     {
         return $this->belongsTo(ChartOfAccount::class);
+    }
+
+    public function responsibilityCenter()
+    {
+        return $this->belongsTo(ResponsibilityCenter::class);
+    }
+    
+    protected static function booted()
+    {
+        static::addGlobalScope(new YearRecordScope);
+    }
+
+    public function appropriationAdjustmentTransactions()
+    {
+        return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
+
+    public function getReferenceNumberAttribute()
+    {
+        $reference = '';
+        $appropriationAdjustmentTransaction = $this->appropriationAdjustmentTransactions()->where('state', AppropriateAdjustmentTransactionState::ADD)
+            ->whereHas('augmentation')->latest()->first();
+
+        if ($appropriationAdjustmentTransaction) {
+            $reference = $appropriationAdjustmentTransaction->augmentation->reference_number;
+        }
+
+        return $reference;
     }
 }

@@ -2,18 +2,28 @@
 
 namespace App\Models;
 
+use App\ModelFilters\ChartOfAccountFilter;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use EloquentFilter\Filterable;
 
 class ChartOfAccount extends Model
 {
     use HasFactory;
+    use Filterable;
 
     protected $fillable = [
+        'allotment_class_id',
+        'revision_id',
         'parent_id',
         'code',
         'name'
     ];
+
+    public function modelFilter()
+    {
+        return $this->provideFilter(ChartOfAccountFilter::class);
+    }
 
     public function parent()
     {
@@ -25,19 +35,133 @@ class ChartOfAccount extends Model
         return $this->hasMany(ChartOfAccount::class, 'parent_id', 'id');
     }
 
-    public function scopeSearchChartOfAccounts($query, $search = '')
-    {
-        return $query->where('name', 'LIKE', '%' . $search . '%')
-                    ->OrWhere('code', 'LIKE', '%' . $search . '%');
-    }
-
-    public function augmentations() 
+    public function augmentations()
     {
         return $this->hasMany(Augmentation::class);
     }
-    
-    public function appropriationAdjustments() 
+
+    public function appropriationAdjustments()
     {
         return $this->hasMany(AppropriationAdjustment::class);
+    }
+
+    public function getResponsibilityCenterTotalAppropriationAmount($responsibilityCenterId, $dateRange = [])
+    {
+        return $this->appropriationAdjustments()
+            ->where('responsibility_center_id', $responsibilityCenterId)
+            ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
+            })->sum('amount');
+    }
+
+    public function getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId, $dateRange = [])
+    {
+        $latestAllotment = $this->allotmentReleaseOrderItems()
+            ->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId, $dateRange) {
+                $query->where('responsibility_center_id', $responsibilityCenterId)
+                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                        $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
+                    });
+            })->latest()->first();
+        return object_get($latestAllotment, 'total_release', 0);
+    }
+
+    public function getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange = [])
+    {
+        return $this->cards()->where('responsibility_center_id', $responsibilityCenterId)
+            ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                    ->whereDate('created_at', '<=', $dateRange['endDate']);
+            })->sum('amount');
+    }
+
+    public function getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenterId, $dateRange = [])
+    {
+        return $this->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenterId, $dateRange)
+            - $this->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId, $dateRange);
+    }
+
+    public function getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenterId, $dateRange = [])
+    {
+        return $this->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId, $dateRange)
+            - $this->getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange);
+    }
+
+    public function cards()
+    {
+        return $this->hasMany(Card::class);
+    }
+
+    public function allotmentReleaseOrderItems()
+    {
+        return $this->hasMany(AllotmentReleaseOrderItem::class);
+    }
+
+    public function getPriorReleaseAttribute()
+    {
+        return $this->allotmentReleaseOrderItems()->sum('present_release');
+    }
+
+    public function allotmentClass()
+    {
+        return $this->belongsTo(AllotmentClass::class);
+    }
+
+    public function revision()
+    {
+        return $this->belongsTo(Revision::class);
+    }
+
+    public function scopeSearchChartOfAccounts($query, $search = '')
+    {
+        return $query->where('name', 'LIKE', '%' . $search . '%')
+            ->OrWhere('code', 'LIKE', '%' . $search . '%')
+            ->orWhereHas('allotmentClass', function ($query) use ($search) {
+                $query->where('code', 'LIKE', '%' . $search . '%');
+                $query->orWhere('acronym', 'LIKE', '%' . $search . '%');
+                $query->orWhere('class', 'LIKE', '%' . $search . '%');
+            })->orWhereHas('revision', function ($query) use ($search) {
+                $query->where('title', 'LIKE', '%' . $search . '%');
+                $query->orWhere('year', 'LIKE', '%' . $search . '%');
+            });
+    }
+
+    public function scopeWithResponsibilityCenter($query, $responsibilityCenterId, $allotmentClassId = null, $dateRange = [])
+    {
+        return $query->when($allotmentClassId, function ($query) use ($allotmentClassId) {
+            $query->where('allotment_class_id', $allotmentClassId);
+        })->where(function ($query) use ($responsibilityCenterId, $dateRange) {
+            return $query->whereHas('cards', function ($query) use ($responsibilityCenterId, $dateRange) {
+                $query->where('responsibility_center_id', $responsibilityCenterId)
+                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                            ->whereDate('created_at', '<=', $dateRange['endDate']);
+                    });
+            })->orWhereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenterId, $dateRange) {
+                $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId, $dateRange) {
+                    $query->where('responsibility_center_id', $responsibilityCenterId)
+                        ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                            $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
+                        });
+                });
+            })->orWhereHas('appropriationAdjustments', function ($query) use ($responsibilityCenterId, $dateRange) {
+                $query->where('responsibility_center_id', $responsibilityCenterId)
+                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                        $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
+                    });
+            });
+        });
+    }
+
+    public function checklists()
+    {
+        return $this->belongsToMany(Checklist::class)
+            ->withPivot('user_id')
+            ->withTimestamps();
+    }
+
+    public function checklistTasks()
+    {
+        return $this->hasMany(ChecklistTask::class);
     }
 }

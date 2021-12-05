@@ -10,7 +10,7 @@
         <!-- BEGIN: Side Menu -->
         <nav class="side-nav">
             <a href="" class="intro-x flex items-center justify-center pt-4">
-                <img alt="Midone Tailwind HTML Admin Template" class="w-60 h-30" src="{{ asset('dist/images/final-fiscal-logo.png') }}">
+                <img alt="Midone Tailwind HTML Admin Template" class="w-60 h-30" src="{{ asset('dist/images/fiscal-logo.png') }}">
                 {{-- <span class="hidden xl:block text-white text-lg ml-3">
                     Fiscal<span class="font-medium">System</span>
                 </span> --}}

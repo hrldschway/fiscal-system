@@ -53,7 +53,7 @@ class User extends Authenticatable
      *
      * @var array
      */
-    public function getPhotoUrlAttribute()
+    public function getPhotoAttribute()
     {
         if ($this->foto !== null) {
             return url('media/user/' . $this->id . '/' . $this->foto);
@@ -107,5 +107,25 @@ class User extends Authenticatable
         return $query->where(function ($query) use ($searchQuery) {
             $query->where('name', 'LIKE', '%' . $searchQuery . '%');
         });
+    }
+
+    public function appropriationAdjustmentTransactions()
+    {
+        return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
+
+    public function accountingCards()
+    {
+        return $this->hasMany(Card::class, 'accounting_user_id');
+    }
+
+    public function treasuryCards()
+    {
+        return $this->hasMany(Card::class, 'treasury_user_id');
+    }
+
+    public function checklistTasks()
+    {
+        return $this->hasMany(ChecklistTask::class);
     }
 }

@@ -1,5 +1,15 @@
 @extends('../layout/' . $layout)
 
+@section('subhead')
+<title>Responsibility Center</title>
+@endsection
+
+@section('breadcrumbs')
+<a href="{{ route('responsibilityCenters.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Edit</span>
+@endsection
+
 @section('subcontent')
 <div class="row">
     <div class="col-md-8">
@@ -7,7 +17,7 @@
             <div class="card-body">
                 <form action="{{ route('responsibilityCenters.update', ['from' => request()->from, $responsibilityCenter->id]) }}"  method="POST">
                     <div class="intro-y flex items-center mt-8">
-                        <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
+                        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                             Edit Responsibility Center Details
                         </h2>
                     </div>
@@ -15,15 +25,10 @@
                         <div class="intro-y col-span-12 lg:col-span-6">
                             @csrf
                             @method('PUT')
-
                             <div class="intro-y box p-5">
                                 @include('responsibilityCenter._form')
                                 <div class="text-right mt-5">
-                                    <div>
-                                        <button type="submit" class="button w-24 bg-theme-1 text-white">
-                                            Update
-                                        </button>
-                                    </div>
+                                    <button type="submit" class="button w-24 bg-theme-1 text-white">Update</button>
                                 </div>
                             </div>
                         </div>
@@ -33,5 +38,4 @@
         </div>
     </div>
 </div>
-
 @endsection

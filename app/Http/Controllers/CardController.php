@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AllotmentReleaseOrderItemTransactionState;
+use App\Enums\AroState;
 use App\Enums\CardState;
 use App\Http\Requests\CardRequest;
-use App\Models\AccountCode;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\Comment;
@@ -21,7 +22,13 @@ use Illuminate\Support\Facades\Validator;
 use App\Enums\Department;
 use App\Enums\SmsNotificationType;
 use App\Exports\CardsExport;
+use App\Models\AllotmentClass;
+use App\Models\AllotmentReleaseOrderItemTransaction;
+use App\Models\ChartOfAccount;
 use App\Traits\RunningDay;
+use App\Models\ChecklistTask;
+use App\Services\AppropriationAdjustmentService;
+use Illuminate\Support\Facades\Auth;
 
 class CardController extends Controller
 {
@@ -32,35 +39,33 @@ class CardController extends Controller
         return view('card.index');
     }
 
+    public function reportSummaryTransactions()
+    {
+        return view('card.report-summary-transaction');
+    }
+
     public function create(Board $board)
     {
-        $functionProgramProjects = FunctionProgramProject::all('id', 'name');
-
-        $accountCodes = AccountCode::all('id', 'code', 'account_group', 'major_account_group');
-
-        $accountGroups = $accountCodes->groupBy('account_group');
-
-        $cardStates = CardState::getValues();
-
-        $employees = Employee::all('id', 'name');
-
-        $creditors = Creditor::all('id', 'name')->flatten(1);
-
-        $responsibilityCenters = ResponsibilityCenter::all('id', 'code');
-
-        $payees = collect(['employees' => $employees, 'creditors' => $creditors]);
-
-        return view('card.create', compact('functionProgramProjects', 'accountCodes', 'accountGroups', 'cardStates', 'board', 'payees', 'responsibilityCenters'));
+        if(getSelectedYear() !== date('Y')) {
+            abort(403, 'You cannot create an obligation request for year ' . getSelectedYear() . '.');
+        }
+        return view('card.create', compact('board'));
     }
 
     public function store(CardRequest $request, Board $board)
     {
         $task = $board->tasks()->first();
 
+        $payee = explode('-', $request->validated()['payeeable']);
+        $payeeableId = $payee[0];
+        $payeeableType = "App\Models\\" . $payee[1];
+
+
         $card = new Card($request->validated());
-        $card->payeeable_id = strrchr($request->validated()['payeeable'], ' ');
-        $card->payeeable_type = "App\Models\\" . strtok($request->validated()['payeeable'], ' ');
+        $card->payeeable_id = $payeeableId;
+        $card->payeeable_type = $payeeableType;
         $card->state = CardState::INPROGRESS;
+
         // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
         $card->reference_number = date('Y-m-d') . '-';
         $card->save();
@@ -68,11 +73,11 @@ class CardController extends Controller
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-		$card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
+        $card->obligation_number = date('Y') . '-' . date('m') . '-' . $card->id; // Todo: add fund id
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
-		$this->createHistories(['card', 'task'], $board, $task, $card);
+        $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
 
@@ -93,8 +98,9 @@ class CardController extends Controller
     public function show(Board $board, Task $task, Card $card)
     {
         $checklists = $task->checklists;
+        $totalChecklist = ChecklistTask::count();
 
-        return view('card.show', compact('card', 'task', 'checklists', 'board'));
+        return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist'));
     }
 
     public function trails(Board $board, Task $task, Card $card)
@@ -135,7 +141,8 @@ class CardController extends Controller
 
     public function showPublic(Card $card)
     {
-        return view('card.showPublic', compact('card'));
+        $totalChecklist = ChecklistTask::count();
+        return view('card.showPublic', compact('card', 'totalChecklist'));
     }
     
     public function suspendForm(Board $board, Task $task, Card $card)
@@ -203,7 +210,8 @@ class CardController extends Controller
         // $smsNotification->send_at = now();
         // $smsNotification->save();
 
-        return redirect()->route('boards.completed', [$board, $card]);
+        // return redirect()->route('boards.completed', [$board, $card]);
+        return redirect()->route('cards.modeOfPayment', [$board, $card]);
     }
 
     public function inProgress(Request $request, Board $board, Task $task, Card $card)
@@ -211,25 +219,26 @@ class CardController extends Controller
         $card->state = CardState::INPROGRESS();
         $card->save();
         
-        // Todo: add to history
-        // $this->createHistories(['suspended-comment'], $board, $task, $card, $comment->id);
+        $this->createHistories(['inprogress'], $board, $task, $card);
 
         // move to trait
-        $smsNotification = new SmsNotification;
+        // $smsNotification = new SmsNotification;
 
-        $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
-        $smsNotification->reciever_type = get_class($card->payeeable);
-        $smsNotification->reciever_id = $card->payeeable->id;
-        $smsNotification->card_type = get_class($card);
-        $smsNotification->card_id = $card->id;
-        $smsNotification->send_at = now();
-        $smsNotification->save();
+        // $smsNotification->notification_type = SmsNotificationType::CARD_IN_PROGRESS;
+        // $smsNotification->reciever_type = get_class($card->payeeable);
+        // $smsNotification->reciever_id = $card->payeeable->id;
+        // $smsNotification->card_type = get_class($card);
+        // $smsNotification->card_id = $card->id;
+        // $smsNotification->send_at = now();
+        // $smsNotification->save();
 
         return redirect()->route('cards.show', [$board, $task, $card])->withStatus('The card was successfully marked as In-Progess.');
     }
 
     public function nextBoard(Request $request, Board $board, Task $task, Card $card)
     {
+        // Todo: This code can be improve and make it more dynamic with unlimited board
+        
         // move to trait
         // $smsNotification = new SmsNotification;
 
@@ -239,34 +248,16 @@ class CardController extends Controller
         // $smsNotification->card_id = $card->id;
         // $smsNotification->send_at = now();
         
-        switch($board->name) {
+        switch ($board->name) {
             case Department::BUDGET:
                 $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_ACCOUNTING;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
                 break;
             case Department::ACCOUNTING:
                 $nextBoard = Board::where('name', Department::TREASURY)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_TREASURY;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
-                break;
-            case Department::TREASURY:
-                $nextBoard = Board::where('name', Department::MAYORS_OFFICE)->first();
-
-                // $smsNotification->notification_type = SmsNotificationType::CARD_IN_MAYORS_OFFICE;
-                // $smsNotification->content_type = get_class($nextBoard);
-                // $smsNotification->content_id = $nextBoard->id;
-                // $smsNotification->save();
                 break;
         }
 
-        if ($board->name !== Department::MAYORS_OFFICE) {
+        if ($board->name !== Department::TREASURY) {
             $card->boards()->detach();
             $card->tasks()->detach();
 
@@ -278,9 +269,9 @@ class CardController extends Controller
             $this->createHistories(['card', 'task'], $nextBoard, $nextTask, $card);
 
             $this->boardRunningDay($board, $card, "end");
-            $this->boardRunningDay($nextBoard, $card, "start");
+            // $this->boardRunningDay($nextBoard, $card, "start");
             $this->taskRunningDay($task, $card, "end");
-            $this->taskRunningDay($nextTask, $card, "start");
+            // $this->taskRunningDay($nextTask, $card, "start");
         }
         
         return redirect()->route('boards.completed', [$board, $card]);
@@ -305,5 +296,237 @@ class CardController extends Controller
     public function export(Request $request)
     {
         return new CardsExport($request);
+    }
+
+    /**
+     * Form for canceling card
+     *
+     * @param Board $board
+     * @param Task $task
+     * @param Card $card
+     * @return void
+     */
+    public function cancelForm(Board $board, Task $task, Card $card)
+    {
+        return view('card.cancel', compact('board', 'task', 'card'));
+    }
+
+    /**
+     * Cancel Card
+     *
+     * @param Request $request
+     * @param Board $board
+     * @param Task $task
+     * @param Card $card
+     * @return void
+     */
+    public function cancel(Request $request, Board $board, Task $task, Card $card)
+    {
+        Validator::make(
+            $request->all(),
+            [
+                'message' => ['bail', 'required']
+            ],
+            ['message.required' => 'Please leave a comment.']
+        )->validate();
+
+        $card->state = CardState::CANCELED;
+        $card->save();
+
+        $comment = new Comment();
+        $comment->message = $request->message;
+        $comment->user_id = $request->user()->id;
+        $card->comments()->save($comment);
+        
+        $this->createHistories(['cancel-card'], $board, $task, $card, $comment->id);
+
+        $chartOfAccount = $card->chartOfAccount;
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+            ->where('state', AroState::APPROVED)->latest()->first();
+
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
+            'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
+            'user_id' => auth()->user()->id,
+            'amount' => $card->amount,
+            'state' => AllotmentReleaseOrderItemTransactionState::ADD,
+        ]);
+
+        $allotmentReleaseOrderItemTransaction->save();
+        
+        return redirect()->route('boards.board', $board->id)->withStatus('Card was canceled!');
+    }
+
+    public function getChartOfAccounts(Request $request)
+    {
+        $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
+        $allotmentClass = AllotmentClass::find($request->selectedAllotmentClass);
+
+        $chartOfAccounts = ChartOfAccount::query();
+        $chartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text")
+                ->whereHas('appropriationAdjustments');
+        if ($request->search) {
+            $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        if ($responsibilityCenter) {
+            $chartOfAccountIds = collect();
+            
+            foreach ($responsibilityCenter->allotmentReleaseOrders as $allotmentReleasOrder) {
+                foreach ($allotmentReleasOrder->allotmentReleaseOrderItems as $allotmentReleasOrderItem) {
+                    $chartOfAccountIds->push($allotmentReleasOrderItem->chart_of_account_id);
+                }
+            }
+
+            $chartOfAccounts->whereIn('id', $chartOfAccountIds->unique());
+        }
+
+        if ($allotmentClass) {
+            $chartOfAccounts->where('allotment_class_id', $allotmentClass->id);
+        }
+
+        $chartOfAccounts = $chartOfAccounts->paginate(5);
+
+        return response()->json([
+            'results' => collect($chartOfAccounts->items())->prepend(['id' => 'All', 'text' => 'All'])->toArray(),
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
+
+    public function getResponsibilityCenters(Request $request)
+    {
+        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(title IS NULL, '',
+                CONCAT(' (', title , ')')))
+                as text");
+        if ($request->search) {
+            $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsibilityCenters = $responsibilityCenters->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCenters->items(),
+            'hasMorePages' => $responsibilityCenters->hasMorePages()
+        ]);
+    }
+
+    public function getFunctionProgramProjects(Request $request)
+    {
+        $functionProgramProjects = FunctionProgramProject::query();
+        $functionProgramProjects->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        if ($request->search) {
+            $functionProgramProjects->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $functionProgramProjects = $functionProgramProjects->paginate(5);
+
+        return response()->json([
+            'results' => $functionProgramProjects->items(),
+            'hasMorePages' => $functionProgramProjects->hasMorePages()
+        ]);
+    }
+
+    public function getPayees(Request $request)
+    {
+        $employees = Employee::where('first_name', 'LIKE', '%' . $request->search . '%')
+            ->orWhere('middle_name', 'LIKE', '%' . $request->search . '%')
+            ->orWhere('last_name', 'LIKE', '%' . $request->search . '%')
+            ->orderBy('first_name')->get();
+
+        $payees = collect();
+
+        foreach ($employees as $employee) {
+            $payees->push([
+                'id' => $employee->id . '-' . class_basename($employee),
+                'payeeable_id' => $employee->id,
+                'payeeable_type' => class_basename($employee),
+                'text' => $employee->name . ' (' . class_basename($employee) . ')',
+            ]);
+        }
+
+        $creditors = Creditor::where('name', 'LIKE', '%' . $request->search . '%')
+        ->orderBy('name')->get();
+
+        foreach ($creditors as $creditor) {
+            $payees->push([
+                'id' => $creditor->id . '-' . class_basename($creditor),
+                'payeeable_id' => $creditor->id,
+                'payeeable_type' => class_basename($creditor),
+                'text' => $creditor->name . ' (' . class_basename($creditor) . ')',
+            ]);
+        }
+        
+        $payees = $payees->paginate(5);
+
+        return response()->json([
+            'results' => $payees->items(),
+            'hasMorePages' => $payees->hasMorePages(),
+        ]);
+    }
+
+    public function modeOfPayment(Board $board, Card $card, Employee $employee)
+    {
+        return view('card.mode-of-payment', compact('board', 'card', 'employee'));
+    }
+
+    public function editAMount( Board $board, Task $task, Card $card)
+    {
+        return view('card.edit-amount', compact('board', 'task', 'card'));
+    }
+
+    public function updateAmount(Request $request, Board $board, Task $task, Card $card)
+    {
+        $chartOfAccount = $card->chartOfAccount;
+
+        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+
+        $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+
+        $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
+            ->where('responsibility_center_id', $card->responsibilityCenter->id)
+            ->where('state', '!=', CardState::CANCELED)
+            ->sum('amount');
+
+        $presentRelease = ($appropriationDetails['present_release'] - $cardTotalAmount) + $card->amount;
+        
+        Validator::make($request->all(), [
+            'amount' => ['bail', 'required', 'numeric', 'lte:' . $presentRelease]
+        ])->validate();
+
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+                ->where('state', AroState::APPROVED)->latest()->first();
+
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
+        $allotmentReleaseOrderItemTransaction->allotment_release_order_item_id = $allotmentReleaseOrderItem->id;
+        $allotmentReleaseOrderItemTransaction->user_id = auth()->user()->id;
+
+        if ($card->amount > $request->amount) {
+            $allotmentReleaseOrderItemTransaction->amount = $card->amount - $request->amount;
+            $allotmentReleaseOrderItemTransaction->state = AllotmentReleaseOrderItemTransactionState::ADD;
+        } else {
+            $allotmentReleaseOrderItemTransaction->amount = $request->amount - $card->amount;
+            $allotmentReleaseOrderItemTransaction->state = AllotmentReleaseOrderItemTransactionState::SUBTRACT;
+        }
+
+        $allotmentReleaseOrderItemTransaction->save();
+
+        $card->amount = $request->amount;
+        $card->save();
+
+        return redirect()->route('cards.show', [$board->id, $task->id, $card->id])->withStatus('Card amount was updated!');
     }
 }

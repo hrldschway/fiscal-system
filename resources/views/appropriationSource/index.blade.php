@@ -1,7 +1,11 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Appropriation Source</title>
+    <title>Appropriation Source</title>
+@endsection
+
+@section('breadcrumbs')
+    <span class="breadcrumb text-gray-600">Overview</span>
 @endsection
 
 @section('subcontent')

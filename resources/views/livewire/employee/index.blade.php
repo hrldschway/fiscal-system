@@ -19,8 +19,16 @@
                     </div>
                 </div>
 
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center ">
-                    <div class="flex items-center sm:ml-auto sm:mt-0">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                    <div class="mr-2">
+                        <a href="{{ route('employees.importForm') }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Import
+                        </a>
+                    </div>
+                    <div>
                         <a href="{{ route('employees.export') }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -32,16 +40,14 @@
             </div>
             
             <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 mt-6">
-                <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
+            <div class="col-span-12 overflow-x-auto mt-6">
+                <div class="intro-y mt-8 sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
                                 <th class="text-left whitespace-no-wrap">EMPLOYEE NUMBER</th>
                                 <th class="text-left whitespace-no-wrap">NAME</th>
                                 <th class="text-left whitespace-no-wrap">CONTACT NUMBER</th>
-                                <th class="text-left whitespace-no-wrap">OFFICE</th>
-                                <th class="text-left whitespace-no-wrap">EMAIL</th>
                                 <th class="text-left whitespace-no-wrap">RESPONSIBILITY CENTER</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
@@ -50,11 +56,13 @@
                             @foreach ($employees as $employee)
                             <tr class="intro-x h-auto">
                                 <td class="text-left">{{ $employee->employee_number }}</td>
-                                <td class="text-left">{{ $employee->name }}</td>
+                                <td class="text-left w-75">{{ $employee->name }}</td>
                                 <td class="text-left">{{ $employee->contact_number }}</td>
-                                <td class="text-left">{{ $employee->office }}</td>
-                                <td class="text-left">{{ $employee->email }}</td>
-                                <td class="text-left">{{ $employee->responsibilityCenter->title }}</td>
+                                <td class="text-left">
+                                    @if ($employee->responsibilityCenter)
+                                        {{ $employee->responsibilityCenter->title }}
+                                    @endif
+                                </td>
                                 <td class="text-right">
                                     <div class="flex justify-end">
                                         <a href="{{ route('employees.show', $employee->id) }}" class="mr-2">

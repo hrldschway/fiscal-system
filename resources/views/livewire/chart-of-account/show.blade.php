@@ -6,7 +6,7 @@
 
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-3">
-                <div class="w-56 relative text-gray-700 dark:text-gray-300">
+                <div class="w-56 relative text-gray-800 dark:text-gray-300">
                     <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -23,26 +23,40 @@
         </div>
     </div>
 
-    <div class="p-5" id="basic-table">
+    <div class="p-5 overflow-x-auto" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Code</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Account Title</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap">Action</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Allotment Class</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Revision</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Code</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Account Title</th>
+                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-right">Action</th>
                         </tr>
                     </thead>
                     @if ($subChartOfAccounts->isNotEmpty())
                         <tbody>
                             @foreach ($subChartOfAccounts as $subChartOfAccount)
                                 <tr>
-                                    <td class="border-b dark:border-dark-5">
+                                    <td class="border-b dark:border-dark-5 text-left">
+                                        @if ($subChartOfAccount->allotmentClass)
+                                            {{ $subChartOfAccount->allotmentClass->code }} - {{ $subChartOfAccount->allotmentClass->class }}     
+                                        @endif
+                                    </td>
+
+                                    <td class="border-b dark:border-dark-5 text-left">
+                                        @if ($subChartOfAccount->revision)
+                                            {{ $subChartOfAccount->revision->title }} - {{ $subChartOfAccount->revision->year }}     
+                                        @endif
+                                    </td>
+
+                                    <td class="border-b dark:border-dark-5 text-left">
                                         {{ $subChartOfAccount->code }}
                                     </td>
 
-                                    <td class="border-b dark:border-dark-5">
+                                    <td class="border-b dark:border-dark-5 text-left">
                                         {{ $subChartOfAccount->name }}
                                     </td>
 

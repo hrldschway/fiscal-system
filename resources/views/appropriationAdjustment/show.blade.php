@@ -3,13 +3,32 @@
 @section('subhead')
 <title>Appropriation Adjustments Details</title>
 @endsection
+
+@section('breadcrumbs')
+<a href="{{ route('appropriationAdjustments.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+<i data-feather="chevron-right" class="breadcrumb__icon"></i>
+<span class="breadcrumb text-gray-600">Details</span>
+@endsection
+
 @section('subcontent')
-<div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Adjustments Details</h2>
+<div class="intro-y flex mt-8 col-span-12">
+    <div class="w-full flex justify-between items-center">
+        <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center">
+            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Adjustments Details</h2>
+        </div>
+
+        <div class="flex justify-end items-center">
+            <a href="{{ route('appropriationAdjustments.addFund', $appropriationAdjustment->id) }}">
+                <button class="button text-white bg-theme-1 shadow-md mr-2">
+                    Add Fund
+                </button>
+            </a>
+        </div>
+    </div>
 </div>
 
-<div class="grid grid-cols-16 gap-6 mt-5">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+<div class="grid grid-cols-16 gap-6 mt-3">
+    <div class="col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
             <div class="report-box">
                 <div class="box p-5">
@@ -19,83 +38,69 @@
                         </a>
                     </div>
                     <table
-                        class="table table-separate table-head-custom table-checkable dataTable no-footer dtr-inline text-left border-bottom">
+                        class="min-w-max w-3/4 table-auto">
                         <tbody>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Appropriation Source:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Appropriate Source:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->appropriationSource->title }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $appropriationAdjustment->appropriationSource->title }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Particulars:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Date of Entry:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->particulars }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry )) }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Date of Entry:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Resposibility Center:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry )) }} 
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $appropriationAdjustment->responsibilityCenter->code }}  ({{ $appropriationAdjustment->responsibilityCenter->title }})
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Reference:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Chart of Account:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->reference }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $appropriationAdjustment->chartOfAccount->code }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Account Code:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Object of Expenditures:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->chartOfAccount->code }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $appropriationAdjustment->chartOfAccount->name }}
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Object of Expenditures:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Amount:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        {{ $appropriationAdjustment->chartOfAccount->name }}
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    @money($appropriationAdjustment->amount ?? 0, 'PHP')
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td style="width: 25%;">
-                                    <h2 class="text-base text-gray-700 leading-none mt-3">Amount:</h2>
+                            <tr class="w-full flex items-start justify-between">
+                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                    Year:
                                 </td>
-                                <td>
-                                    <h2 class="text-base text-gray-600 leading-none mt-1">
-                                        @money($appropriationAdjustment->amount ?? 0, 'PHP')
-                                    </h2>
+                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                    {{ $appropriationAdjustment->year }}
                                 </td>
                             </tr>
 
@@ -104,6 +109,9 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="col-span-12 intro-y box mt-3">
+        @livewire('appropriation-adjustment.transactions', ['appropriationAdjustmentId' => $appropriationAdjustment->id])
     </div>
 </div>
 @endsection
