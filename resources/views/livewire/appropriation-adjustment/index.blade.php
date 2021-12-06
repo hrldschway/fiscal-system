@@ -25,7 +25,7 @@
 
             <div class="col-span-12 flex justify-start items-center mt-5 overflow-x-auto">
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter"
+                    <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
                         id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($responsibilityCenters as $responsibilityCenter)
@@ -37,7 +37,7 @@
                     <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</span>
                 </div>
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
+                    <select wire:model.lazy="allotmentClassId" name="allotmentClass" id="allotment_class_id"
                         class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($allotmentClasses as $allotmentClass)
@@ -70,6 +70,29 @@
                         </div>
                     </div>
                 </div>
+                @if ($responsibilityCenter)
+                    <a href="{{ route('reports.print.appropriationAdjustment', [
+                        'responsibilityCenter' => $responsibilityCenter, 
+                        'responsibilityCenterId' => $responsibilityCenterId, 
+                        'chartOfAccountId' => $chartOfAccountId, 
+                        'allotmentClassId' => $allotmentClassId, 
+                        'startDate' => $startDate, 
+                        'endDate' => $endDate]) }}" target="_blank"
+                        class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
+                    transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                    dark:hover:bg-gray-700 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path
+                                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                            </path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print
+                    </a>
+                @endif
             </div>
 
             <!-- BEGIN: Weekly Top Products -->
@@ -172,15 +195,15 @@
             renderDateRangeInput();
 
             $('#responsibility_center_id').on('change', function(e) {
-                @this.set('responsibilityCenter', e.target.value);
+                @this.set('responsibilityCenterId', e.target.value);
             });
 
             $('#chart_of_account_id').on('change', function(e) {
-                @this.set('chartOfAccount', e.target.value);
+                @this.set('chartOfAccountId', e.target.value);
             });
 
             $('#allotment_class_id').on('change', function(e) {
-                @this.set('allotmentClass', e.target.value);
+                @this.set('allotmentClassId', e.target.value);
                 $('#chart_of_account_id').empty();
                 renderChartOfAccountsSelect(e.target.value);
             });
