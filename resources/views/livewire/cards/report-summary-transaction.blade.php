@@ -63,6 +63,37 @@
             </div>
         @endif
 
+        <div class="col-span-12 mb-6 mt-2">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount of All OBR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-2xl font-bold leading-8">@money($totalUnpaid ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount of Unpaid OBR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($totalPaid ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Paid Vouchers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="col-span-12 overflow-x-auto">
             <div class="intro-y sm:mt-0">
                 <table class="table table-report sm:mt-2">
