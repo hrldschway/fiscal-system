@@ -8,6 +8,7 @@ use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
+use App\Models\Board;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\Checklist;
@@ -29,6 +30,7 @@ use App\Policies\AllotmentReleaseOrderPolicy;
 use App\Policies\AppropriationAdjustmentPolicy;
 use App\Policies\AppropriationSourcePolicy;
 use App\Policies\AugmentationPolicy;
+use App\Policies\BoardPolicy;
 use App\Policies\CardPolicy;
 use App\Policies\ChartOfAccountPolicy;
 use App\Policies\ChecklistPolicy;
@@ -61,6 +63,7 @@ class AuthServiceProvider extends ServiceProvider
         AppropriationAdjustment::class => AppropriationAdjustmentPolicy::class,
         AppropriationSource::class => AppropriationSourcePolicy::class,
         Augmentation::class => AugmentationPolicy::class,
+        Board::class => BoardPolicy::class,
         Card::class => CardPolicy::class,
         ChartOfAccount::class => ChartOfAccountPolicy::class,
         Checklist::class => ChecklistPolicy::class,
