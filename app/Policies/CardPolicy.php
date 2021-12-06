@@ -103,4 +103,81 @@ class CardPolicy
     {
         return $user->hasRole(UserRole::SUPER_ADMIN);
     }
+
+    public function viewAccountingReport(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::ACCOUNTING_OFFICER,
+        ]);
+    }
+
+    public function printAccountingReport(User $user)
+    {
+        if ($user->can('print_accounting_report')) {
+            return true;
+        }
+    }
+
+    public function viewSummaryTransactions(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::ACCOUNTING_OFFICER,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+            UserRole::TREASURY_ADMIN,
+            UserRole::TREASURY_OFFICER,
+        ]);
+    }
+
+    public function printSummaryTransactions(User $user)
+    {
+        if ($user->can('print_summary_transactions')) {
+            return true;
+        }
+    }
+
+    public function viewAppropriationSources(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+        ]);
+    }
+
+    public function printAppropriationSourcesReport(User $user)
+    {
+        if ($user->can('print_appropriation_sources_report')) {
+            return true;
+        }
+    }
+
+    public function viewAllotmentReleasesSummary(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+        ]);
+    }
+
+    public function viewSaaobReport(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+        ]);
+    }
+
+    public function printSaaobReport(User $user)
+    {
+        if ($user->can('print_saaob_report')) {
+            return true;
+        }
+    }
 }
