@@ -88,9 +88,9 @@ class CreditorPolicy
     {
         return $user->hasAnyRole([
             UserRole::SUPER_ADMIN,
-            UserRole::BUDGET_OFFICER,
-            UserRole::ACCOUNTING_OFFICER,
-            UserRole::TREASURY_OFFICER
+            UserRole::BUDGET_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::TREASURY_ADMIN,
         ]);
     }
 
