@@ -1,5 +1,5 @@
 <div class="grid grid-cols-16">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
+    <div class="col-span-12 grid grid-cols-12">
         <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-5 mb-6">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-gray-700 dark:text-gray-300">
@@ -106,7 +106,7 @@
                                         @endif
                                     </td>
                                     <td class="text-right">@money($card->amount ?? 0, 'PHP')
-                                        @if ($card->modeOfPayments->isNotEmpty())
+                                        @if ($card->modeOfPayment)
                                             <span class="text-green-500">&check;</span>
                                         @endif
                                     </td>
