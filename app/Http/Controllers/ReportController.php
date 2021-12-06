@@ -25,6 +25,11 @@ class ReportController extends Controller
         return view('report.statement-of-allotment-releases');
     }
 
+    public function appropriationAdjustmentReport()
+    {
+        return view('report.appropriation-adjustment');
+    }
+
     public function responsiblityCenters(Request $request)
     {
         $responsibilityCenters = ResponsibilityCenter::query();
@@ -221,13 +226,15 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-    public function printAppropriationAdjustment(Request $request, ResponsibilityCenter $responsibilityCenter)
+    public function printAppropriationAdjustment(Request $request)
     {
         $responsibilityCenterId = $request->responsibilityCenterId;
         $allotmentClassId = $request->allotmentClassId;
         $chartOfAccountId = $request->chartOfAccountId;
         $startDate = $request->startDate;
         $endDate = $request->endDate;
+
+        $responsibilityCenter = ResponsibilityCenter::find($responsibilityCenterId);
 
         $appropriationAdjustments = AppropriationAdjustment::when($responsibilityCenterId != 'All', function ($query) use ($responsibilityCenterId) {
                     $query->where('responsibility_center_id', $responsibilityCenterId);
