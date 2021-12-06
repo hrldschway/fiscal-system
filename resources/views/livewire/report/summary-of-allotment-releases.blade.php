@@ -35,6 +35,24 @@
                         </button>
                     </div>
                 </div>
+                @if ($responsibilityCenter)
+                    <a href="{{ route('reports.print.allotmentRelease', ['responsibilityCenter' => $responsibilityCenter, 
+                        'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
+                        class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-5
+                    transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                    dark:hover:bg-gray-700 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path
+                                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                            </path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print
+                    </a>
+                @endif
             </div>
             <div class="col-span-12 overflow-x-auto mt-6">
                 <div class="intro-y mt-8 sm:mt-0">
