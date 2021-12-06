@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\AroState;
 use App\Enums\Department;
 use App\Models\AllotmentClass;
+use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
@@ -24,9 +25,14 @@ class ReportController extends Controller
         return view('report.statement-of-allotment-releases');
     }
 
+    public function appropriationAdjustmentReport()
+    {
+        return view('report.appropriation-adjustment');
+    }
+
     public function responsiblityCenters(Request $request)
     {
-        $responsibilityCenters = ResponsibilityCenter::whereHas('allotmentReleaseOrders');
+        $responsibilityCenters = ResponsibilityCenter::query();
         $responsibilityCenters->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
@@ -42,6 +48,48 @@ class ReportController extends Controller
         return response()->json([
             'results' => $responsibilityCenters->items(),
             'hasMorePages' => $responsibilityCenters->hasMorePages()
+        ]);
+    }
+
+    public function getResponsibilityCentersWithAro(Request $request)
+    {
+        $responsibilityCentersWithAro = ResponsibilityCenter::whereHas('allotmentReleaseOrders');
+        $responsibilityCentersWithAro->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(title IS NULL, '',
+                CONCAT(' (', title , ')')))
+                as text");
+        if($request->search) {
+            $responsibilityCentersWithAro->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsibilityCentersWithAro = $responsibilityCentersWithAro->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCentersWithAro->items(),
+            'hasMorePages' => $responsibilityCentersWithAro->hasMorePages()
+        ]);
+    }
+
+    public function getResponsiblityCentersWithAppropriationAdjustment(Request $request)
+    {
+        $responsiblityCentersWithAppropriationAdjustments = ResponsibilityCenter::whereHas('appropriationAdjustments');
+        $responsiblityCentersWithAppropriationAdjustments->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(title IS NULL, '',
+                CONCAT(' (', title , ')')))
+                as text");
+        if($request->search) {
+            $responsiblityCentersWithAppropriationAdjustments->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsiblityCentersWithAppropriationAdjustments = $responsiblityCentersWithAppropriationAdjustments->paginate(5);
+
+        return response()->json([
+            'results' => $responsiblityCentersWithAppropriationAdjustments->items(),
+            'hasMorePages' => $responsiblityCentersWithAppropriationAdjustments->hasMorePages()
         ]);
     }
 
@@ -173,6 +221,34 @@ class ReportController extends Controller
 
         $pdf = PDF::loadView('report.pdf.allotment-release', compact(
             'allotmentClasses', 'responsibilityCenter', 'startDate', 'endDate'
+        ));
+        $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
+    }
+
+    public function printAppropriationAdjustment(Request $request)
+    {
+        $responsibilityCenterId = $request->responsibilityCenterId;
+        $allotmentClassId = $request->allotmentClassId;
+        $chartOfAccountId = $request->chartOfAccountId;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $responsibilityCenter = ResponsibilityCenter::find($responsibilityCenterId);
+
+        $appropriationAdjustments = AppropriationAdjustment::when($responsibilityCenterId != 'All', function ($query) use ($responsibilityCenterId) {
+                    $query->where('responsibility_center_id', $responsibilityCenterId);
+                })->when($chartOfAccountId != 'All', function ($query) use ($chartOfAccountId) {
+                    $query->where('chart_of_account_id', $chartOfAccountId);
+                })->when($allotmentClassId != 'All', function ($query) use ($allotmentClassId) {
+                    $query->whereHas('chartOfAccount', function ($query) use ($allotmentClassId) {
+                        $query->where('allotment_class_id', $allotmentClassId);
+            });
+        })->whereBetween('date_of_entry', [$startDate, $endDate])->get();
+
+        $pdf = PDF::loadView('report.pdf.appropriation-adjustment', compact(
+            'appropriationAdjustments', 'responsibilityCenter', 'responsibilityCenterId',
+            'allotmentClassId', 'startDate', 'endDate'
         ));
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);

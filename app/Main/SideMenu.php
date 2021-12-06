@@ -135,6 +135,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Appropriation Source Report'
                     ],
+                    'appropriation-adjustment-report' => [
+                        'icon' => '',
+                        'route_name' => 'reports.appropriationAdjustmentReport',
+                        'params' => [],
+                        'title' => 'Appropriation Adjustment Report'
+                    ],
                     'budget-report' => [
                         'icon' => '',
                         'route_name' => 'cards.reportSummaryTransactions',

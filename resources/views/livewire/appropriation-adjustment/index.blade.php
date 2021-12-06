@@ -25,7 +25,7 @@
 
             <div class="col-span-12 flex justify-start items-center mt-5 overflow-x-auto">
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter"
+                    <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
                         id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($responsibilityCenters as $responsibilityCenter)
@@ -37,7 +37,7 @@
                     <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</span>
                 </div>
                 <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
+                    <select wire:model.lazy="allotmentClassId" name="allotmentClass" id="allotment_class_id"
                         class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($allotmentClasses as $allotmentClass)
@@ -73,8 +73,8 @@
             </div>
 
             <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 mt-6 overflow-x-auto">
-                <div class="intro-y mt-8 sm:mt-0">
+            <div class="col-span-12 overflow-x-auto">
+                <div class="intro-y sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
@@ -172,15 +172,15 @@
             renderDateRangeInput();
 
             $('#responsibility_center_id').on('change', function(e) {
-                @this.set('responsibilityCenter', e.target.value);
+                @this.set('responsibilityCenterId', e.target.value);
             });
 
             $('#chart_of_account_id').on('change', function(e) {
-                @this.set('chartOfAccount', e.target.value);
+                @this.set('chartOfAccountId', e.target.value);
             });
 
             $('#allotment_class_id').on('change', function(e) {
-                @this.set('allotmentClass', e.target.value);
+                @this.set('allotmentClassId', e.target.value);
                 $('#chart_of_account_id').empty();
                 renderChartOfAccountsSelect(e.target.value);
             });
