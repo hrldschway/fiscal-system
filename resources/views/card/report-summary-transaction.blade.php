@@ -5,7 +5,7 @@
 @endsection
 
 @section('breadcrumbs')
-<span class="breadcrumb text-gray-600">Overview</span>
+<span class="breadcrumb text-gray-600">Summary of Transaction Report</span>
 @endsection
 
 @section('subcontent')
