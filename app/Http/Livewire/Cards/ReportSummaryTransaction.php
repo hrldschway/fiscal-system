@@ -87,6 +87,17 @@ class ReportSummaryTransaction extends Component
     {
         $cards = $this->getCards();
 
-        return view('livewire.cards.report-summary-transaction', compact('cards'));
+        $totalAmount = Card::whereDate('created_at', '>=', $this->startDate)
+            ->whereDate('created_at', '<=', $this->endDate)->sum('amount');
+
+        $totalPaid = Card::whereHas('modeOfPayment')
+            ->whereDate('created_at', '>=', $this->startDate)
+            ->whereDate('created_at', '<=', $this->endDate)->sum('amount');
+
+        $totalUnpaid = Card::whereDoesntHave('modeOfPayment')
+            ->whereDate('created_at', '>=', $this->startDate)
+            ->whereDate('created_at', '<=', $this->endDate)->sum('amount');
+
+        return view('livewire.cards.report-summary-transaction', compact('cards', 'totalPaid', 'totalUnpaid', 'totalAmount'));
     }
 }
