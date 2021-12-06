@@ -199,12 +199,12 @@
                                     @endphp
                                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                                         <div>
-                                            	&#8369;{{ number_format($allotmentReleaseOrderItem->total_release, 2) }}
+                                            {{ number_format($allotmentReleaseOrderItem->total_release, 2) }}
                                         </div>
                                     @endforeach
                                     <div>
                                         Total {{ $chartOfAccount->code }}:
-                                        	&#8369;{{ number_format($allotmentReleaseOrderItems->sum('total_release'), 2) }}
+                                        {{ number_format($allotmentReleaseOrderItems->sum('total_release'), 2) }}
                                     </div>
                                 @endforeach
                             </div>
