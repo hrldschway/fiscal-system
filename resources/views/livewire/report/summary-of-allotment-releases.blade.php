@@ -1,7 +1,7 @@
 <div class="grid grid-cols-16 gap-6">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-end">
+    <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
+        <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                     <div wire:ignore class="flex justify-end items-center w-full">
                         <select id="responsibilityCenterId" class="input rounded-l-md box border h-10"
@@ -22,20 +22,39 @@
                         </span>
                     </div>
                 </div>
-            </div>
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                    <div class="flex justify-start items-center w-full">
-                        <input wire:ignore id="dateRange" type="text"
-                            class="input w-full h-10 form-control w-56 block mx-auto">
-                        <button wire:click="setDateRange"
-                            class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
-                            style=" padding: 9px">
-                            Apply Period Covered
-                        </button>
+                <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text"
+                                class="input w-full h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange"
+                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Period Covered
+                            </button>
+                        </div>
                     </div>
+                    @if ($responsibilityCenter)
+                        <a href="{{ route('reports.print.allotmentRelease', ['responsibilityCenter' => $responsibilityCenter, 
+                            'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
+                            class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
+                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                        dark:hover:bg-gray-700 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path
+                                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                </path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            Print
+                        </a>
+                    @endif
                 </div>
             </div>
+            
             <div class="col-span-12 overflow-x-auto mt-6">
                 <div class="intro-y mt-8 sm:mt-0">
                     <div class="col-span-12 mt-6">

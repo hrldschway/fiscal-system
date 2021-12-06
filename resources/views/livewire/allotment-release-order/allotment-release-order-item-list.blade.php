@@ -5,8 +5,8 @@
         </h2>
     </div>
 
-    <div class="grid grid-cols-16 gap-6 mt-3">
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="grid grid-cols-16 gap-6 overflow-x-auto">
+        <div class="col-span-12 grid grid-cols-12 gap-6">
             <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
                 <table class="table table-report sm:mt-2">
                     <thead>

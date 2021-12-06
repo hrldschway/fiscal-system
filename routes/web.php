@@ -151,6 +151,7 @@ Route::middleware('auth')->group(function () {
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
+            Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->name('allotmentRelease');
         });
     });
    
