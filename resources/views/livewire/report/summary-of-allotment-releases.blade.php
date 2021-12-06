@@ -234,7 +234,7 @@
                 width: "100%",
                 allowClear: true,
                 ajax: {
-                    url: "{{ route('reports.responsibilityCenters') }}",
+                    url: "{{ route('reports.responsibilityCentersWithAro') }}",
                     data: function(params) {
                         var query = {
                             search: params.term,

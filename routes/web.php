@@ -137,8 +137,11 @@ Route::middleware('auth')->group(function () {
     
     Route::name('reports.')->prefix('reports')->group(function() {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
+        Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
+        Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
         Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
         Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->name('summaryOfAllotmentReleases');
+        Route::get('appropriation-adjustments', [ReportController::class, 'appropriationAdjustmentReport'])->name('appropriationAdjustmentReport');
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->name('appropriationSources');
         Route::name('saaob.')->prefix('saaob')->group(function() {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
@@ -153,6 +156,7 @@ Route::middleware('auth')->group(function () {
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
             Route::get('augmentation', [ReportController::class, 'printAugmentationReport'])->name('augmentationReport');
             Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->name('allotmentRelease');
+            Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->name('appropriationAdjustment');
         });
     });
    
