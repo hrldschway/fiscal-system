@@ -63,7 +63,7 @@
             </div>
         @endif
 
-        <div class="col-span-12 mb-6">
+        <div class="col-span-12 mb-6 mt-2">
             <div class="grid grid-cols-12 gap-6">
                 <div class="col-span-12 sm:col-span-4 intro-y">
                     <div class="report-box zoom-in">

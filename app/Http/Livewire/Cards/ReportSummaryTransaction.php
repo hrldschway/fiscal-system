@@ -64,9 +64,9 @@ class ReportSummaryTransaction extends Component
         })->whereDate('created_at', '>=', $this->startDate)
         ->whereDate('created_at', '<=', $this->endDate)
         ->when($this->isPaid == 'paid', function ($query) {
-            $query->whereHas('modeOfPayments');
+            $query->whereHas('modeOfPayment');
         })->when($this->isPaid == 'unpaid', function ($query) {
-            $query->whereDoesntHave('modeOfPayments');
+            $query->whereDoesntHave('modeOfPayment');
         })->paginate();
     }
 
