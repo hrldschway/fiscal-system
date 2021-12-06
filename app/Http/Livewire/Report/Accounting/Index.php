@@ -64,7 +64,9 @@ class Index extends Component
                     ->when($this->search, function ($query) {
                         $query->where(function ($query) {
                             $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
-                                ->orWhere('disbursement_voucher_number', 'LIKE', '%' . $this->search . '%');
+                                ->orWhereHas('voucher', function ($query) {
+                                    $query->where('reference_number', 'LIKE', '%' . $this->search . '%');
+                                });
                         });
                      })
                     ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
