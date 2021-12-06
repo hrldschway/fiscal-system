@@ -3,9 +3,12 @@
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
-                    <a href=" {{ route('checklists.createChecklist') }}">
-                        <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Checklist</button>
-                    </a>
+                    @can('checklists_create')
+                        <a href=" {{ route('checklists.createChecklist') }}">
+                            <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Checklist</button>
+                        </a>
+                    @endcan
+
                     <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
                             <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
@@ -36,13 +39,15 @@
                                 <td class="text-left">{{ $checklist->code }}</td>
                                 <td class="text-left">{{ $checklist->description }}</td>
                                 <td class="text-right">
-                                    <div class="flex justify-end">
-                                        <a href="{{ route('checklists.editChecklist', $checklist->id) }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                              </svg>
-                                        </a>
-                                    </div>
+                                    @can('checklists_edit')
+                                        <div class="flex justify-end">
+                                            <a href="{{ route('checklists.editChecklist', $checklist->id) }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    @endcan
                                 </td>
                                 @endforeach
                         </tbody>
