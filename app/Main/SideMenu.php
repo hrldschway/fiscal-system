@@ -115,7 +115,7 @@ class SideMenu
             'report' => [
                 'icon' => 'inbox',
                 'params' => [],
-                'title' => 'Budget Report',
+                'title' => 'Reports',
                 'sub_menu' => [
                     'saaob' => [
                         'icon' => '',
@@ -141,6 +141,13 @@ class SideMenu
                         'params' => [],
                         'title' => 'Summary of Transactions'
                     ],
+                    
+                    'accounting' => [
+                        'icon' => '',
+                        'route_name' => 'reports.accounting',
+                        'params' => [],
+                        'title' => 'Accounting Report'
+                    ],
                 ],
             ],
 
@@ -154,12 +161,6 @@ class SideMenu
                         'route_name' => 'vouchers.index',
                         'params' => [],
                         'title' => 'Voucher'
-                    ],
-                    'accounting' => [
-                        'icon' => '',
-                        'route_name' => 'reports.accounting',
-                        'params' => [],
-                        'title' => 'Accounting Report'
                     ],
                 ],
             ],
@@ -220,6 +221,12 @@ class SideMenu
                         'route_name' => 'users.index',
                         'params' => [],
                         'title' => 'User'
+                    ],
+                    'signatory' => [
+                        'icon' => '',
+                        'route_name' => 'signatories.index',
+                        'params' => [],
+                        'title' => 'Signatory'
                     ],
                 ],
             ],

@@ -339,8 +339,21 @@ class CardController extends Controller
         $card->comments()->save($comment);
         
         $this->createHistories(['cancel-card'], $board, $task, $card, $comment->id);
+
+        $chartOfAccount = $card->chartOfAccount;
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+            ->where('state', AroState::APPROVED)->latest()->first();
+
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
+            'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
+            'user_id' => auth()->user()->id,
+            'amount' => $card->amount,
+            'state' => AllotmentReleaseOrderItemTransactionState::ADD,
+        ]);
+
+        $allotmentReleaseOrderItemTransaction->save();
         
-        return redirect()->route('boards.board', $board->id)->withStatus('Board was canceled!');
+        return redirect()->route('boards.board', $board->id)->withStatus('Card was canceled!');
     }
 
     public function getChartOfAccounts(Request $request)

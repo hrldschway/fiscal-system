@@ -90,33 +90,85 @@
             @endif
         </div>
     </div>
-    <div class="p-5">
-        @if ($card->voucher)
+    <div class="p-5 flex justify-start col-span-12">
+        <div class="w-1/2">
+            @if ($card->voucher)
+                <div class="flex items-center mt-4 text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                    </svg>
+                    <h1 class="px-2 text-sm">{{ $card->voucher->reference_number }}</h1>
+                </div>
+            @endif
             <div class="flex items-center mt-4 text-gray-700">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
-                <h1 class="px-2 text-sm">{{ $card->voucher->reference_number }}</h1>
+                <h1 class="px-2 text-sm">{{ $card->responsibilityCenter->title }}</h1>
+            </div>
+            <div class="flex items-center mt-4 text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <h1 class="px-2 text-sm">{{ $card->chartOfAccount->name }} - {{ $card->chartOfAccount->code }}</h1>
+            </div>
+            <div class="flex items-center mt-4 text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+                <h1 class="px-2 text-sm text-gray-900 hover:text-gray-500 transition-colors duration-150">@money($card->amount ?? 0, 'PHP')</h1>
+            </div>
+        </div>
+
+        @if ($card->state == 'Approved')
+            <div class="w-1/2">
+                <div class="flex items-center mt-4 text-gray-700 justify-start">
+                    <h1>Payment Type:</h1>
+                    <h1 class="px-2 text-sm">{{ $card->modeOfPayment->type }}</h1>
+                </div>
+
+                @switch($card->modeOfPayment->type)
+                    @case('Cheque')
+                            <div class="flex items-center mt-4 text-gray-700 justify-start">
+                                <h1>Bank:</h1>
+                                <h1 class="px-2 text-sm">
+                                    {{ $card->modeOfPayment->bank_name }}
+                                </h1>
+                            </div>
+
+                            <div class="flex items-center mt-4 text-gray-700 justify-start">
+                                <h1>Bank Number:</h1>
+                                <h1 class="px-2 text-sm">
+                                    {{ $card->modeOfPayment->bank_number }}
+                                </h1>
+                            </div>
+                        @break
+                    @case('Transfer')
+                            <div class="flex items-center mt-4 text-gray-700 justify-start">
+                                <h1>Batch Number:</h1>
+                                <h1 class="px-2 text-sm">
+                                    {{ $card->modeOfPayment->batch_number }}
+                                </h1>
+                            </div>
+                        @break
+                    @default
+                @endswitch
+
+                <div class="flex items-center mt-4 text-gray-700 justify-start">
+                    <h1>Payment Date:</h1>
+                    <h1 class="px-2 text-sm">
+                        {{ Carbon\Carbon::parse($card->modeOfPayment->payment_at)->format('F j, Y') }}
+                    </h1>
+                </div>
+
+                <div class="flex items-center mt-4 text-gray-700 justify-start">
+                    <h1>Amount:</h1>
+                    <h1 class="px-2 text-sm text-gray-900 hover:text-gray-500 transition-colors duration-150">
+                        @money($card->modeOfPayment->amount ?? 0, 'PHP')
+                    </h1>
+                </div>
             </div>
         @endif
-		<div class="flex items-center mt-4 text-gray-700">
-			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-			</svg>
-			<h1 class="px-2 text-sm">{{ $card->responsibilityCenter->title }}</h1>
-		</div>
-		<div class="flex items-center mt-4 text-gray-700">
-			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-			</svg>
-			<h1 class="px-2 text-sm">{{ $card->chartOfAccount->name }} - {{ $card->chartOfAccount->code }}</h1>
-		</div>
-		<div class="flex items-center mt-4 text-gray-700">
-			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-			  </svg>
-			  <h1 class="px-2 text-sm text-gray-900 hover:text-gray-500 transition-colors duration-150">@money($card->amount ?? 0, 'PHP')</h1>
-		</div>
     </div>
 
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">

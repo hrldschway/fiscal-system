@@ -27,7 +27,7 @@ class ReportController extends Controller
 
     public function responsiblityCenters(Request $request)
     {
-        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters = ResponsibilityCenter::whereHas('allotmentReleaseOrders');
         $responsibilityCenters->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
@@ -182,6 +182,24 @@ class ReportController extends Controller
             'augmentations', 'responsibilityCenter', 'allotmentClass', 'startDate', 'endDate'
         ));
         $fileName = 'augmentation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
+    }
+    public function printAllotmentRelease(Request $request, ResponsibilityCenter $responsibilityCenter)
+    {
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+        $dateRange = ['startDate' => $startDate, 'endDate' => $endDate];
+
+        $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
+                    $responsibilityCenter->id,
+                    $request->allotmentClassId,
+                    $dateRange
+                )->get()->groupBy('allotment_class_id');
+
+        $pdf = PDF::loadView('report.pdf.allotment-release', compact(
+            'allotmentClasses', 'responsibilityCenter', 'startDate', 'endDate'
+        ));
+        $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
 }

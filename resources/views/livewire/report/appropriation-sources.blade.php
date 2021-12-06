@@ -2,7 +2,7 @@
     <div class="grid grid-cols-16 gap-6">
         <div class="col-span-12 grid grid-cols-12 gap-6">
 
-            <div class="col-span-12 flex justify-between items-center mt-5">
+            <div class="col-span-12 flex justify-between items-center mt-5 overflow-x-auto">
                 <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                     <div class="w-56 relative text-gray-700 dark:text-gray-300">
                         <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
@@ -16,7 +16,7 @@
                     </div>
                 </div>
 
-                <div class="flex justify-between items-center w-2/3">
+                <div class="flex justify-between items-center">
                     <div wire:ignore class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center" style="width: 400px; max-width: 400px">
                         <select wire:model.lazy="appropriationSource" name="appropriationSource" id="title"
                             class="input rounded-l-md w-full box border h-10">

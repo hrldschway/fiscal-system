@@ -8,6 +8,7 @@ use App\Models\Card;
 use App\Models\Employee;
 use App\Models\ModeOfPayment as ModelsModeOfPayment;
 use BenSampo\Enum\Rules\EnumValue;
+use Illuminate\Support\Facades\Validator;
 use Livewire\Component;
 
 class ModeOfPayment extends Component
@@ -70,6 +71,12 @@ class ModeOfPayment extends Component
         || $this->type == ModeOfPaymentType::TRANSFER())
             && $this->validate();
 
+        $card = Card::find($this->cardId);
+
+        Validator::make($this->validate(), [
+            'amount' => ['required', 'numeric', 'min:' . $card->amount, 'max:' . $card->amount],
+        ])->validate();
+
         $modeOfPayment = new ModelsModeOfPayment([
             'mode_of_payments' => $this->modeOfPayment,
             'type' => $this->type,
@@ -83,20 +90,14 @@ class ModeOfPayment extends Component
         ]);
         $modeOfPayment->save();
 
-        return redirect()->route('boards.completed', [$this->boardId, $this->cardId, $this->employeeId]);
+        return redirect()->route('boards.completed', [$this->boardId, $this->cardId]);
     }
 
     public function mount($board, $card, $employee)
     {
         $this->boardId = $board;
-        $board = Board::find($this->boardId);
-
         $this->cardId = $card;
-        $card = Card::find($this->cardId);
-
         $this->employeeId = $employee;
-        $employee = Employee::find($this->employeeId);
-
         $this->paymentAt = date('Y-m-d');
     }
 

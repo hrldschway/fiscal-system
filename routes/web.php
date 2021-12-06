@@ -30,6 +30,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
+use App\Http\Controllers\SignatoryController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\YearController;
@@ -151,6 +152,7 @@ Route::middleware('auth')->group(function () {
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
             Route::get('augmentation', [ReportController::class, 'printAugmentationReport'])->name('augmentationReport');
+            Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->name('allotmentRelease');
         });
     });
    
@@ -484,5 +486,16 @@ Route::middleware('auth')->group(function () {
         Route::put('vouchers/{voucher}', [VoucherController::class, 'update'])->name('update');
 
         Route::delete('vouchers/{voucher}', [VoucherController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('signatories.')->group(function () {
+        Route::get('signatories', [SignatoryController::class, 'index'])->name('index');
+        Route::get('signatories/create', [SignatoryController::class, 'create'])->name('create');
+        Route::get('signatories/boards', [SignatoryController::class, 'boards'])->name('boards');
+        Route::get('signatories/positions', [SignatoryController::class, 'getPositions'])->name('positions');
+
+        Route::post('signatories', [SignatoryController::class, 'store'])->name('store');
+
+        Route::delete('signatories/{signatory}', [SignatoryController::class, 'destroy'])->name('destroy');
     });
 });
