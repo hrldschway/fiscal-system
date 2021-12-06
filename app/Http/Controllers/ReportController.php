@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AroState;
+use App\Enums\Department;
 use App\Models\AllotmentClass;
 use App\Models\AppropriationSource;
+use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Http\Request;
@@ -83,7 +86,7 @@ class ReportController extends Controller
             'responsibilityCenter', 'allotmentClasses', 'startDate', 'endDate'
         ));
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->download($fileName);
+        return $pdf->stream($fileName);
     }
 
     public function printAppropriationSource(Request $request)
@@ -102,6 +105,57 @@ class ReportController extends Controller
             'appropriationSources', 'appropriationSource', 'startDate', 'endDate'
         ));
         $fileName = 'appropriation-source-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->download($fileName);
+        return $pdf->stream($fileName);
+    }
+
+    public function printSummaryTransaction(Request $request)
+    {
+        $isPaid = $request->isPaid;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $cards = Card::whereBetween('created_at', [$startDate, $endDate])
+                ->when($isPaid == 'paid', function ($query) {
+                    $query->whereHas('modeOfPayments');
+                })
+                ->when($isPaid == 'unpaid', function ($query) {
+                    $query->whereDoesntHave('modeOfPayments');
+                })
+                ->get();
+
+        $pdf = PDF::loadView('report.pdf.summary-transaction', compact(
+            'cards', 'isPaid', 'startDate', 'endDate'
+        ));
+        $fileName = 'summary-transaction-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
+    }
+
+    public function printAccountingReport(Request $request)
+    {
+        $selectedFundAccount = $request->selectedFundAccount;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $cards = Card::whereHas('boards', function ($query) {
+                            $query->where('department', '!=', Department::BUDGET);
+                    })
+                    ->where('accounting_received_date', '!=', null)
+                    ->whereBetween('created_at', [$startDate, $endDate])
+                    ->when($selectedFundAccount != 'All', function ($query) use ($selectedFundAccount) {
+                    $query->whereHas('chartOfAccount', function ($query) use ($selectedFundAccount) {
+                        $query->whereHas('allotmentReleaseOrderItems', function ($query) use ($selectedFundAccount) {
+                            $query->where('state', AroState::APPROVED)
+                                ->whereHas('allotmentReleaseOrder', function ($query) use ($selectedFundAccount) {
+                                    $query->where('fund_account_id', $selectedFundAccount);
+                                });
+                        });
+                    });
+                })->get();
+
+        $pdf = PDF::loadView('report.pdf.accounting-report', compact(
+            'cards', 'selectedFundAccount', 'startDate', 'endDate'
+        ));
+        $fileName = 'accounting-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
     }
 }

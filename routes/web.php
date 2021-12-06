@@ -30,6 +30,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
+use App\Http\Controllers\SignatoryController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\YearController;
@@ -148,6 +149,8 @@ Route::middleware('auth')->group(function () {
         Route::name('print.')->prefix('print')->group(function() {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
+            Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
+            Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
         });
     });
    
@@ -202,6 +205,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/edit-amount', [CardController::class, 'editAmount'])->name('editAmount');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->name('approve');
+        Route::get('boards/{board}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->name('modeOfPayment');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->name('suspendForm');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->name('cancelForm');
 
@@ -397,6 +401,7 @@ Route::middleware('auth')->group(function () {
         Route::get('appropriation-adjustments/responsibility-centers', [AppropriationAdjustmentController::class, 'getResponsibilityCenters'])->name('responsibilityCenters');
         Route::get('appropriation-adjustments/{appropriationAdjustment}', [AppropriationAdjustmentController::class, 'show'])->name('show');
         Route::get('appropriation-adjustments/{appropriationAdjustment}/edit', [AppropriationAdjustmentController::class, 'edit'])->name('edit');
+        Route::get('appropriation-adjustments/{appropriationAdjustment}/add-fund', [AppropriationAdjustmentController::class, 'addFund'])->name('addFund');
 
         Route::post('appropriation-adjustments', [AppropriationAdjustmentController::class, 'store'])->name('store');
 
@@ -479,5 +484,16 @@ Route::middleware('auth')->group(function () {
         Route::put('vouchers/{voucher}', [VoucherController::class, 'update'])->name('update');
 
         Route::delete('vouchers/{voucher}', [VoucherController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::name('signatories.')->group(function () {
+        Route::get('signatories', [SignatoryController::class, 'index'])->name('index');
+        Route::get('signatories/create', [SignatoryController::class, 'create'])->name('create');
+        Route::get('signatories/boards', [SignatoryController::class, 'boards'])->name('boards');
+        Route::get('signatories/positions', [SignatoryController::class, 'getPositions'])->name('positions');
+
+        Route::post('signatories', [SignatoryController::class, 'store'])->name('store');
+
+        Route::delete('signatories/{signatory}', [SignatoryController::class, 'destroy'])->name('destroy');
     });
 });
