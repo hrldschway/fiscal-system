@@ -70,10 +70,10 @@
                         <tr>
                             <th class="text-left">OBR No.</th>
                             <th class="text-left">DATE OF ENTRY</th>
-                            <th class="text-left">VOUCHER No.</th>
-                            <th class="text-left">VOUCHER DATE</th>
+                            <th class="text-left">VOUCHER No. & Date</th>
                             <th class="text-left">PAYEE</th>
                             <th class="text-left">PARTICULARS</th>
+                            <th class="text-left">STATUS</th>
                             <th class="text-right">TOTAL AMOUNT</th>
                         </tr>
                     </thead>
@@ -84,12 +84,13 @@
                                     <td class="text-left">{{ $card->obligation_number }}</td>
                                     <td class="text-left">
                                         {{ date('F j, Y', strtotime($card->created_at)) }}</td>
-                                    <td class="text-left">
+                                    <td class="text-left text-theme-1">
                                         @if ($card->voucher)
-                                            {{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP')
+                                            <a href="{{ route('vouchers.show', $card->voucher->id) }}">
+                                                {{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP') <span class="text-red-400">|</span> {{ $card->accounting_received_date }}
+                                            </a>
                                         @endif
                                     </td>
-                                    <td class="text-left">{{ $card->accounting_received_date }}</td>
                                     <td class="text-left">
                                         <a class="text-theme-1 dark:text-theme-10 truncate" 
                                             @if ($card->payeeable_type == 'App\Models\Employee')
@@ -105,10 +106,13 @@
                                             {{ $card->chartOfAccount->name }}
                                         @endif
                                     </td>
-                                    <td class="text-right">@money($card->amount ?? 0, 'PHP')
+                                    <td class="text-left">
                                         @if ($card->modeOfPayment)
-                                            <span class="text-green-500">&check;</span>
+                                            <div class="py-1 px-2 rounded-full text-xs bg-theme-9 text-white cursor-pointer font-medium text-center">Paid</div>
                                         @endif
+                                    </td>
+                                    <td class="text-right">
+                                        @money($card->amount ?? 0, 'PHP')
                                     </td>
                                 </tr>
                             @endforeach

@@ -48,19 +48,18 @@ class ReportSummaryTransaction extends Component
         return Card::when($this->search, function ($query) {
             $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query, $type) {
                 if ($type == Creditor::class) {
-                    $query->where('name', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('remarks', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('amount', 'LIKE', '%' . $this->search . '%');
+                    $query->where('name', 'LIKE', '%' . $this->search . '%');
                 }
                 if ($type == Employee::class) {
                     $query->where('first_name', 'LIKE', '%' . $this->search . '%')
                         ->orWhere('middle_name', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('last_name', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('remarks', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('amount', 'LIKE', '%' . $this->search . '%');
+                        ->orWhere('last_name', 'LIKE', '%' . $this->search . '%');
                 }
+            })->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%')
+                ->orWhere('remarks', 'LIKE', '%' . $this->search . '%')
+                ->orWhere('amount', 'LIKE', '%' . $this->search . '%')
+                ->orWhereHas('voucher', function ($query) {
+                $query->where('reference_number', 'LIKE', '%' . $this->search . '%');
             });
         })->whereDate('created_at', '>=', $this->startDate)
         ->whereDate('created_at', '<=', $this->endDate)
