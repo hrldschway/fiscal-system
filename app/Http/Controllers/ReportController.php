@@ -26,7 +26,7 @@ class ReportController extends Controller
 
     public function responsiblityCenters(Request $request)
     {
-        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters = ResponsibilityCenter::whereHas('allotmentReleaseOrders');
         $responsibilityCenters->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
