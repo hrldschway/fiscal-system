@@ -137,6 +137,8 @@ Route::middleware('auth')->group(function () {
     
     Route::name('reports.')->prefix('reports')->group(function() {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
+        Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
+        Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
         Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
         Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->name('summaryOfAllotmentReleases');
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->name('appropriationSources');
@@ -152,6 +154,7 @@ Route::middleware('auth')->group(function () {
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
             Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->name('allotmentRelease');
+            Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->name('appropriationAdjustment');
         });
     });
    
