@@ -139,20 +139,6 @@ class PermissionSeeder extends Seeder
         // Gets all permissions via Gate::before rule; see AuthServiceProvider
         Role::firstOrCreate(['name' => 'Super Admin']);
 
-        // Get User Roles
-        $budgetAdmin = Role::firstOrCreate(['name' => UserRole::BUDGET_ADMIN]);
-        $accountingAdmin = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_ADMIN]);
-        $treasuryAdmin = Role::firstOrCreate(['name' => UserRole::TREASURY_ADMIN]);
-        $mayorsOfficeAdmin = Role::firstOrCreate(['name' => UserRole::MAYORSOFFICE_ADMIN]);
-        
-        $budgetOfficer = Role::firstOrCreate(['name' => UserRole::BUDGET_OFFICER]);
-        $accountingOfficer = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_OFFICER]);
-        $treasuryOfficer = Role::firstOrCreate(['name' => UserRole::TREASURY_OFFICER]);
-        $mayorsOfficeOfficer = Role::firstOrCreate(['name' => UserRole::MAYORS_OFFICE_OFFICER]);
-
-        $employee = Role::firstOrCreate(['name' => UserRole::EMPLOYEE]);
-        $contractor = Role::firstOrCreate(['name' => UserRole::CONTRACTOR]);
-
         // Give Permissions to Budget Officer
         $budgetPermissions = [
             'allotment_classes_access',
@@ -227,14 +213,15 @@ class PermissionSeeder extends Seeder
             'revisions_delete',
         ];
 
-        foreach ($budgetPermissions as $permission)   {
-            $budgetOfficer->givePermissionTo($permission);
-        }
-
-        $this->checkRolePermissions($budgetOfficer, $budgetPermissions);
+        $this->givePermissionsToBudgetOfficer($budgetPermissions);
 
         // Give Permissions to Accounting Officer
         $accountingPermissions = [
+            'cards_access',
+            'cards_show',
+            'cards_create',
+            'cards_edit',
+            'cards_delete',
             'vouchers_access',
             'vouchers_show',
             'vouchers_create',
@@ -242,33 +229,135 @@ class PermissionSeeder extends Seeder
             'vouchers_delete',
         ];
 
+        $this->givePermissionsToAdminOfficer($accountingPermissions);
+
+        // Give Permissions to Treasury Officer
+        $treasuryPermissions = [
+            'cards_access',
+            'cards_show',
+            'cards_create',
+            'cards_edit',
+            'cards_delete',
+        ];
+
+        $this->givePermissionsToTreasuryOfficer($treasuryPermissions);
+
+        // Give Permissions to Admin Roles
+        $adminPermissions = [
+            'checklists_access',
+            'checklists_show',
+            'checklists_create',
+            'checklists_edit',
+            'checklists_delete',
+            'signatories_access',
+            'signatories_show',
+            'signatories_create',
+            'signatories_edit',
+            'signatories_delete',
+            'users_access',
+            'users_show',
+            'users_create',
+            'users_edit',
+            'users_delete',
+        ];
+
+        $this->givePermissionsToAdmins($adminPermissions);
+    }
+
+    /**
+     * Give permissions to admin roles
+     *
+     * @param [type] $permissions
+     * @return void
+     */
+    private function givePermissionsToAdmins($permissions)
+    {
+        $budgetAdmin = Role::firstOrCreate(['name' => UserRole::BUDGET_ADMIN]);
+        $accountingAdmin = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_ADMIN]);
+        $treasuryAdmin = Role::firstOrCreate(['name' => UserRole::TREASURY_ADMIN]);
+        
+        // Budget Admin
+        foreach ($permissions as $permission)   {
+            $budgetAdmin->givePermissionTo($permission);
+        }
+        
+        $this->checkRolePermissions($budgetAdmin, $permissions);
+
+        // Accounting Admin
+        foreach ($permissions as $permission)   {
+            $accountingAdmin->givePermissionTo($permission);
+        }
+        
+        $this->checkRolePermissions($accountingAdmin, $permissions);
+
+        // Treasury Admin
+        foreach ($permissions as $permission)   {
+            $treasuryAdmin->givePermissionTo($permission);
+        }
+        
+        $this->checkRolePermissions($treasuryAdmin, $permissions);
+    }
+
+    /**
+     * Give Permissions to Budget Officer Role
+     *
+     * @param [type] $budgetPermissions
+     * @return void
+     */
+    private function givePermissionsToBudgetOfficer($budgetPermissions)
+    {
+        $budgetOfficer = Role::firstOrCreate(['name' => UserRole::BUDGET_OFFICER]);
+
+        foreach ($budgetPermissions as $permission)   {
+            $budgetOfficer->givePermissionTo($permission);
+        }
+
+        $this->checkRolePermissions($budgetOfficer, $budgetPermissions);
+    }
+
+    /**
+     * Give Permissions to Accounting Officer Role
+     *
+     * @param [type] $accountingPermissions
+     * @return void
+     */
+    private function givePermissionsToAdminOfficer($accountingPermissions)
+    {
+        $accountingOfficer = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_OFFICER]);
+
         foreach ($accountingPermissions as $permission)   {
             $accountingOfficer->givePermissionTo($permission);
         }
 
         $this->checkRolePermissions($accountingOfficer, $accountingPermissions);
+    }
 
-        // Give Permissions to Treasury Officer
-        $treasuryOfficerPermissions = [
-            'checklists_access',
-            'checklists_show',
-            'checklists_create',
-            'checklists_edit',
-            'creditors_access',
-            'creditors_show',
-            'creditors_create',
-            'creditors_edit',
-            'employees_access',
-            'employees_show',
-            'employees_create',
-            'employees_edit',
-        ];
+    /**
+     * Give Permissions to Treasury Officer Role
+     *
+     * @param [type] $treasuryPermissions
+     * @return void
+     */
+    private function givePermissionsToTreasuryOfficer($treasuryPermissions)
+    {
+        $treasuryOfficer = Role::firstOrCreate(['name' => UserRole::TREASURY_OFFICER]);
 
-        foreach ($treasuryOfficerPermissions as $permission)   {
+        foreach ($treasuryPermissions as $permission)   {
             $treasuryOfficer->givePermissionTo($permission);
         }
 
-        $this->checkRolePermissions($treasuryOfficer, $treasuryOfficerPermissions);
+        $this->checkRolePermissions($treasuryOfficer, $treasuryPermissions);
+    }
+
+    /**
+     * Check if permission exists
+     *
+     * @param [type] $permissions
+     * @return void
+     */
+    private function checkPermissions($permissions)
+    {
+        Permission::whereNotIn('name', $permissions)->delete();
     }
 
     /**
@@ -283,16 +372,5 @@ class PermissionSeeder extends Seeder
         foreach ($invalidPermissions as $invalidPermission) {
             $role->revokePermissionTo($invalidPermission);
         }
-    }
-
-    /**
-     * Check if permission exists
-     *
-     * @param [type] $permissions
-     * @return void
-     */
-    private function checkPermissions($permissions)
-    {
-        Permission::whereNotIn('name', $permissions)->delete();
     }
 }
