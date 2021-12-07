@@ -46,6 +46,7 @@ class PermissionSeeder extends Seeder
             'appropriation_sources_create',
             'appropriation_sources_edit',
             'appropriation_sources_delete',
+            'attach_user_roles',
             'augmentations_access',
             'augmentations_show',
             'augmentations_create',
@@ -137,11 +138,16 @@ class PermissionSeeder extends Seeder
             'vouchers_delete',
         ];
 
-        foreach ($permissions as $permission)   {
+        $this->command->info('Generating Permissions.');
+
+        $this->command->withProgressBar($permissions, function ($permission) {
             Permission::firstOrCreate([
                 'name' => $permission
             ]);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully Generated Permissions.');
         
         $this->checkPermissions($permissions);
 
@@ -195,6 +201,11 @@ class PermissionSeeder extends Seeder
             'chart_of_accounts_create',
             'chart_of_accounts_edit',
             'chart_of_accounts_delete',
+            'checklists_access',
+            'checklists_show',
+            'checklists_create',
+            'checklists_edit',
+            'checklists_delete',
             'creditors_access',
             'creditors_show',
             'creditors_create',
@@ -238,6 +249,19 @@ class PermissionSeeder extends Seeder
             'revisions_create',
             'revisions_edit',
             'revisions_delete',
+            'signatories_access',
+            'signatories_show',
+            'signatories_create',
+            'signatories_edit',
+            'signatories_delete',
+            'tasks_access',
+            'tasks_show',
+            'tasks_create',
+            'tasks_edit',
+            'tasks_show',
+            'users_access',
+            'users_show',
+            'users_edit',
         ];
 
         $this->givePermissionsToBudgetRoles($budgetPermissions);
@@ -254,6 +278,11 @@ class PermissionSeeder extends Seeder
             'cards_create',
             'cards_edit',
             'cards_delete',
+            'checklists_access',
+            'checklists_show',
+            'checklists_create',
+            'checklists_edit',
+            'checklists_delete',
             'creditors_access',
             'creditors_show',
             'creditors_create',
@@ -266,6 +295,19 @@ class PermissionSeeder extends Seeder
             'employees_delete',
             'print_accounting_report',
             'print_summary_transactions',
+            'signatories_access',
+            'signatories_show',
+            'signatories_create',
+            'signatories_edit',
+            'signatories_delete',
+            'tasks_access',
+            'tasks_show',
+            'tasks_create',
+            'tasks_edit',
+            'tasks_show',
+            'users_access',
+            'users_show',
+            'users_edit',
             'vouchers_access',
             'vouchers_show',
             'vouchers_create',
@@ -287,6 +329,11 @@ class PermissionSeeder extends Seeder
             'cards_create',
             'cards_edit',
             'cards_delete',
+            'checklists_access',
+            'checklists_show',
+            'checklists_create',
+            'checklists_edit',
+            'checklists_delete',
             'creditors_access',
             'creditors_show',
             'creditors_create',
@@ -298,22 +345,6 @@ class PermissionSeeder extends Seeder
             'employees_edit',
             'employees_delete',
             'print_summary_transactions',
-        ];
-
-        $this->givePermissionsToTreasuryRoles($treasuryPermissions);
-
-        // Give Permissions to Admin Roles
-        $adminPermissions = [
-            'boards_access',
-            'boards_show',
-            'boards_create',
-            'boards_edit',
-            'boards_delete',
-            'checklists_access',
-            'checklists_show',
-            'checklists_create',
-            'checklists_edit',
-            'checklists_delete',
             'signatories_access',
             'signatories_show',
             'signatories_create',
@@ -326,8 +357,20 @@ class PermissionSeeder extends Seeder
             'tasks_show',
             'users_access',
             'users_show',
-            'users_create',
             'users_edit',
+            'vouchers_access',
+            'vouchers_show',
+            'vouchers_create',
+            'vouchers_edit',
+            'vouchers_delete',
+        ];
+
+        $this->givePermissionsToTreasuryRoles($treasuryPermissions);
+
+        // Give Permissions to Admin Roles
+        $adminPermissions = [
+            'attach_user_roles',
+            'users_create',
             'users_delete',
         ];
 
@@ -342,24 +385,44 @@ class PermissionSeeder extends Seeder
      */
     private function givePermissionsToAdmins($permissions)
     {
-        $budgetAdmin = Role::firstOrCreate(['name' => UserRole::BUDGET_ADMIN]);
-        $accountingAdmin = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_ADMIN]);
-        $treasuryAdmin = Role::firstOrCreate(['name' => UserRole::TREASURY_ADMIN]);
-        
         // Budget Admin
-        foreach ($permissions as $permission)   {
+        $budgetAdmin = Role::firstOrCreate(['name' => UserRole::BUDGET_ADMIN]);
+
+        $this->command->newLine();
+        $this->command->info('Assigning admin permissions to Budget Admin Role.');
+
+        $this->command->withProgressBar($permissions, function ($permission) use ($budgetAdmin) {
             $budgetAdmin->givePermissionTo($permission);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully assigned admin permissions to Budget Admin Role.');
 
         // Accounting Admin
-        foreach ($permissions as $permission)   {
+        $accountingAdmin = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_ADMIN]);
+
+        $this->command->newLine();
+        $this->command->info('Assigning admin permissions to Accounting Admin Role.');
+
+        $this->command->withProgressBar($permissions, function ($permission) use ($accountingAdmin) {
             $accountingAdmin->givePermissionTo($permission);
-        }
+        });
+        
+        $this->command->newLine();
+        $this->command->info('Successfully assigned admin permissions to Accounting Admin Role.');
 
         // Treasury Admin
-        foreach ($permissions as $permission)   {
+        $treasuryAdmin = Role::firstOrCreate(['name' => UserRole::TREASURY_ADMIN]);
+
+        $this->command->newLine();
+        $this->command->info('Assigning admin permissions to Treasury Admin Role.');
+
+        $this->command->withProgressBar($permissions, function ($permission) use ($treasuryAdmin) {
             $treasuryAdmin->givePermissionTo($permission);
-        }
+        });
+        
+        $this->command->newLine();
+        $this->command->info('Successfully assigned admin permissions to Treasury Admin Role.');
     }
 
     /**
@@ -373,18 +436,30 @@ class PermissionSeeder extends Seeder
         // Budget Admin
         $budgetAdmin = Role::firstOrCreate(['name' => UserRole::BUDGET_ADMIN]);
 
-        foreach ($budgetPermissions as $permission)   {
+        $this->command->newLine();
+        $this->command->info('Assigning permissions to Budget Admin Role.');
+
+        $this->command->withProgressBar($budgetPermissions, function ($permission) use ($budgetAdmin) {
             $budgetAdmin->givePermissionTo($permission);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully assigned permissions to Budget Admin Role.');
         
         $this->checkRolePermissions($budgetAdmin, $budgetPermissions);
-
+        
         // Budget Officer
         $budgetOfficer = Role::firstOrCreate(['name' => UserRole::BUDGET_OFFICER]);
 
-        foreach ($budgetPermissions as $permission)   {
+        $this->command->newLine();
+        $this->command->info('Assigning permissions to Budget Officer Role.');
+
+        $this->command->withProgressBar($budgetPermissions, function ($permission) use ($budgetOfficer) {
             $budgetOfficer->givePermissionTo($permission);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully assigned permissions to Budget Officer Role.');
 
         $this->checkRolePermissions($budgetOfficer, $budgetPermissions);
     }
@@ -400,18 +475,30 @@ class PermissionSeeder extends Seeder
         // Accounting Admin
         $accountingAdmin = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_ADMIN]);
 
-        foreach ($accountingPermissions as $permission)   {
+        $this->command->newLine();
+        $this->command->info('Assigning permissions to Accounting Admin Role.');
+
+        $this->command->withProgressBar($accountingPermissions, function ($permission) use ($accountingAdmin) {
             $accountingAdmin->givePermissionTo($permission);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully assigned permissions to Accounting Admin Role.');
         
         $this->checkRolePermissions($accountingAdmin, $accountingPermissions);
 
         // Accounting Officer
         $accountingOfficer = Role::firstOrCreate(['name' => UserRole::ACCOUNTING_OFFICER]);
 
-        foreach ($accountingPermissions as $permission)   {
+        $this->command->newLine();
+        $this->command->info('Assigning permissions to Accounting Officer Role.');
+
+        $this->command->withProgressBar($accountingPermissions, function ($permission) use ($accountingOfficer) {
             $accountingOfficer->givePermissionTo($permission);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully assigned permissions to Accounting Officer Role.');
 
         $this->checkRolePermissions($accountingOfficer, $accountingPermissions);
     }
@@ -427,19 +514,32 @@ class PermissionSeeder extends Seeder
         // Treasury Admin
         $treasuryAdmin = Role::firstOrCreate(['name' => UserRole::TREASURY_ADMIN]);
 
-        foreach ($treasuryPermissions as $permission)   {
+        $this->command->newLine();
+        $this->command->info('Assigning permissions to Treasury Admin Role.');
+
+        $this->command->withProgressBar($treasuryPermissions, function ($permission) use ($treasuryAdmin) {
             $treasuryAdmin->givePermissionTo($permission);
-        }
+        });
+
+        $this->command->newLine();
+        $this->command->info('Successfully assigned permissions to Treasury Admin Role.');
         
         $this->checkRolePermissions($treasuryAdmin, $treasuryPermissions);
 
         // Treasury Officer
         $treasuryOfficer = Role::firstOrCreate(['name' => UserRole::TREASURY_OFFICER]);
 
-        foreach ($treasuryPermissions as $permission)   {
-            $treasuryOfficer->givePermissionTo($permission);
-        }
+        $this->command->newLine();
+        $this->command->info('Assigning permissions to Treasury Officer Role.');
 
+        $this->command->withProgressBar($treasuryPermissions, function ($permission) use ($treasuryOfficer) {
+            $treasuryOfficer->givePermissionTo($permission);
+        });
+        
+        $this->command->newLine();
+        $this->command->info('Successfully assigned permissions to Treasury Officer Role.');
+
+        $this->command->newLine();
         $this->checkRolePermissions($treasuryOfficer, $treasuryPermissions);
     }
 
