@@ -60,6 +60,12 @@ class Augmentations extends Component
         return $responsibilityCenter;
     }
 
+    public function getAllotmentClass()
+    {
+        $allotmentClass = AllotmentClass::find($this->allotmentClassId);
+        return $allotmentClass;
+    }
+
     public function mount()
     {
         $this->selectedYear = Cookie::has('selected-year')
@@ -92,10 +98,12 @@ class Augmentations extends Component
 
         $responsibilityCenter = $this->getResponsibilityCenter();
 
-        $augmentations = $this->getAugmentations($responsibilityCenter);
+        $allotmentClass = $this->getAllotmentClass();
+
+        $augmentations = $this->getAugmentations($responsibilityCenter, $allotmentClass);
 
         return view('livewire.report.augmentations', compact(
-            'responsibilityCenters', 'responsibilityCenter', 'allotmentClasses', 'augmentations'
+            'responsibilityCenters', 'responsibilityCenter', 'allotmentClasses', 'allotmentClass', 'augmentations'
         ));
     }
 }
