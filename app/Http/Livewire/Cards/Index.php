@@ -8,8 +8,6 @@ use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\Creditor;
 use App\Models\Employee;
-use App\Models\ResponsibilityCenter;
-use Illuminate\Support\Facades\Cookie;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -123,7 +121,9 @@ class Index extends Component
 
     public function mount()
     {
-        $this->selectedYear = Cookie::has('selected-year') ? (string) Cookie::get('selected-year') : date('Y');
+        $this->selectedYear = getSelectedYear();
+        $this->startDate = $this->selectedYear . '-01-01';
+        $this->endDate = $this->selectedYear . '-12-31';
     }
 
     public function render()
@@ -137,11 +137,10 @@ class Index extends Component
         
         $cardStates = CardState::getValues();
 
-        $responsibilityCenters = ResponsibilityCenter::whereHas('card')->get();
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
         $chartOfAccounts = ChartOfAccount::whereHas('cards')->get();
 
         return view('livewire.cards.index', compact('cards', 'totalAmount', 'inProgressTotalAmount', 
-        'suspendedTotalAmount', 'approvedTotalAmount', 'responsibilityCenters', 'chartOfAccounts', 'allotmentClasses'));
+        'suspendedTotalAmount', 'approvedTotalAmount', 'chartOfAccounts', 'allotmentClasses'));
     }
 }
