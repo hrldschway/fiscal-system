@@ -118,4 +118,11 @@ class UserPolicy
             UserRole::TREASURY_ADMIN,
         ]);
     }
+
+    public function attachBoard(User $user, User $model)
+    {
+        if ($user->can('attach_user_boards')) {
+            return true;
+        }
+    }
 }
