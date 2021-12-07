@@ -139,8 +139,10 @@ Route::middleware('auth')->group(function () {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
         Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
         Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
+        Route::get('responsibility-centers-with-augmentations', [ReportController::class, 'getResponsibilityCentersWithAugmentations'])->name('responsibilityCentersWithAugmentations');
         Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
         Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->name('summaryOfAllotmentReleases');
+        Route::get('augmentations', [ReportController::class, 'augmentationReport'])->name('augmentationReport');
         Route::get('appropriation-adjustments', [ReportController::class, 'appropriationAdjustmentReport'])->name('appropriationAdjustmentReport');
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->name('appropriationSources');
         Route::name('saaob.')->prefix('saaob')->group(function() {
