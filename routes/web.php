@@ -248,7 +248,7 @@ Route::middleware('auth')->group(function () {
         Route::get('tasks', [TaskController::class, 'index'])->middleware('can:viewAny,' . Task::class)->name('index');
         Route::get('tasks/create', [TaskController::class, 'create'])->middleware('can:create,' . Task::class)->name('create');
         Route::get('boards/{board}/tasks/{task}/reviewers', [TaskController::class, 'reviewers'])->middleware('can:update,task')->name('reviewers');
-        Route::get('boards/{board}/tasks/{task}/checklists', [TaskController::class, 'checklist'])->middleware('can:update,task')->name('checklist');
+        Route::get('boards/{board}/tasks/{task}/checklist', [TaskController::class, 'checklist'])->middleware('can:update,task')->name('checklist');
         Route::get('boards/{board}/tasks/{task}/edit', [TaskController::class, 'edit'])->middleware('can:update,task')->name('edit');
 
         Route::post('boards/{board}/tasks/{task}/attachUserStore', [TaskController::class, 'attachUserStore'])->middleware('can:update,task')->name('attachUserStore');
@@ -263,9 +263,9 @@ Route::middleware('auth')->group(function () {
         Route::get('checklists', [ChecklistController::class, 'index'])->middleware('can:viewAny,' . Checklist::class)->name('index');
         Route::get('checklists/create', [ChecklistController::class, 'createChecklist'])->middleware('can:create,' . Checklist::class)->name('createChecklist');
 
-        Route::get('boards/checklists', [ChecklistController::class, 'checklists'])->middleware('can:create,' . Checklist::class)->name('checklists');
         Route::get('boards/{board}/tasks/{task}/checklists/attach', [ChecklistController::class, 'create'])->middleware('can:create,' . Checklist::class)->name('create');
         Route::get('boards/{board}/tasks/{task}/chart-of-accounts', [ChecklistController::class, 'chartOfAccounts'])->middleware('can:create,' . Checklist::class)->name('chartOfAccounts');
+        Route::get('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'checklists'])->middleware('can:create,' . Checklist::class)->name('checklists');
         Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:update,checklist')->name('edit');
 
         Route::get('checklists/{checklist}/edit', [ChecklistController::class, 'editChecklist'])->middleware('can:update,checklist')->name('editChecklist');
