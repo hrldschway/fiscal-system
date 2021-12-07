@@ -1,5 +1,5 @@
 <div class="grid grid-cols-16">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
+    <div class="col-span-12 grid grid-cols-12">
         <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-5 mb-6">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                 <div class="w-56 relative text-gray-700 dark:text-gray-300">
@@ -64,6 +64,37 @@
                 </div>
             @endif
         @endcan
+
+        <div class="col-span-12 mb-6 mt-2">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount of All OBR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-2xl font-bold leading-8">@money($totalUnpaid ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount of Unpaid OBR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($totalPaid ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Paid Vouchers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="col-span-12 overflow-x-auto">
             <div class="intro-y sm:mt-0">

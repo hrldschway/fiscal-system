@@ -1,7 +1,7 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 grid grid-cols-12 gap-6">
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-end">
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                     <div wire:ignore class="flex justify-end items-center w-full">
                         <select id="responsibilityCenterId" class="input rounded-l-md box border h-10"
@@ -22,17 +22,17 @@
                         </span>
                     </div>
                 </div>
-            </div>
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                    <div class="flex justify-start items-center w-full">
-                        <input wire:ignore id="dateRange" type="text"
-                            class="input w-full h-10 form-control w-56 block mx-auto">
-                        <button wire:click="setDateRange"
-                            class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
-                            style=" padding: 9px">
-                            Apply Date Range
-                        </button>
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text"
+                                class="input w-full h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange"
+                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Date Range
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
@@ -61,6 +61,7 @@
                     </div>
                 @endcan
             </div>
+            
             <div class="col-span-12 overflow-x-auto">
                 <div class="intro-y mt-8 sm:mt-0">
                     @if ($responsibilityCenter)

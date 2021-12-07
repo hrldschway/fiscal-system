@@ -5,12 +5,15 @@
         </h2>
     </div>
 
-    <div class="grid grid-cols-16 gap-6 mt-3">
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="grid grid-cols-16 gap-6 overflow-x-auto">
+        <div class="col-span-12 grid grid-cols-12 gap-6">
             <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
+                            <th class="text-left whitespace">
+                                ID
+                            </th>
                             <th class="text-left whitespace">
                                 Object of Expenditures
                             </th>
@@ -46,6 +49,9 @@
                     <tbody>
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                             <tr class="intro-x">
+                                <td class="text-left">
+                                    {{ $allotmentReleaseOrderItem->id }}
+                                </td>
                                 <td class="text-left">
                                     <a href="{{ route('chartOfAccounts.show', $allotmentReleaseOrderItem->chartOfAccount->id) }}"
                                         class="text-theme-1 dark:text-theme-10 truncate">

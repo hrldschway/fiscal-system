@@ -16,18 +16,18 @@ class Index extends Component
 
     protected $queryString = [
         'search' => ['except' => ''],
-        'responsibilityCenter' => ['except' => 'All'],
-        'allotmentClass' => ['except' => 'All'],
-        'chartOfAccount' => ['except' => 'All'],
+        'responsibilityCenterId' => ['except' => 'All'],
+        'allotmentClassId' => ['except' => 'All'],
+        'chartOfAccountId' => ['except' => 'All'],
     ];
 
     public $search;
 
-    public $responsibilityCenter = 'All';
+    public $responsibilityCenterId = 'All';
 
-    public $allotmentClass = 'All';
+    public $allotmentClassId = 'All';
 
-    public $chartOfAccount = 'All';
+    public $chartOfAccountId = 'All';
 
     public $dateRange;
 
@@ -53,13 +53,13 @@ class Index extends Component
     public function getAppropriationAdjustments()
     {
         return AppropriationAdjustment::searchAppropriationAdjustments($this->search)
-            ->when($this->responsibilityCenter != 'All', function ($query) {
-                $query->where('responsibility_center_id', $this->responsibilityCenter);
-            })->when($this->chartOfAccount != 'All', function ($query) {
-                $query->where('chart_of_account_id', $this->chartOfAccount);
-            })->when($this->allotmentClass != 'All', function ($query) {
+            ->when($this->responsibilityCenterId != 'All', function ($query) {
+                $query->where('responsibility_center_id', $this->responsibilityCenterId);
+            })->when($this->chartOfAccountId != 'All', function ($query) {
+                $query->where('chart_of_account_id', $this->chartOfAccountId);
+            })->when($this->allotmentClassId != 'All', function ($query) {
                 $query->whereHas('chartOfAccount', function ($query) {
-                    $query->where('allotment_class_id', $this->allotmentClass);
+                    $query->where('allotment_class_id', $this->allotmentClassId);
                 });
             })->whereBetween('date_of_entry', [$this->startDate, $this->endDate])
             ->orderByDesc('date_of_entry')->paginate();
