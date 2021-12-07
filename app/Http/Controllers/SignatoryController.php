@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Enums\Department;
 use App\Http\Requests\SignatoryRequest;
 use App\Models\Board;
-use App\Models\Role;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 
 class SignatoryController extends Controller
 {
