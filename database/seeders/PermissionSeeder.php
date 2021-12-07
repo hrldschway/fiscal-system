@@ -47,6 +47,7 @@ class PermissionSeeder extends Seeder
             'appropriation_sources_edit',
             'appropriation_sources_delete',
             'attach_user_roles',
+            'attach_user_boards',
             'augmentations_access',
             'augmentations_show',
             'augmentations_create',
@@ -369,7 +370,6 @@ class PermissionSeeder extends Seeder
 
         // Give Permissions to Admin Roles
         $adminPermissions = [
-            'attach_user_roles',
             'users_create',
             'users_delete',
         ];
