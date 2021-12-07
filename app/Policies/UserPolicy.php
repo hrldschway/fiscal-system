@@ -33,9 +33,20 @@ class UserPolicy
      */
     public function view(User $user, User $model)
     {
-        if ($user->can('users_show')) {
-            return true;
+        if ($user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::TREASURY_ADMIN,
+            ])) {
+            if ($user->can('users_show')) {
+                return true;
+            };
         }
+
+        if ($user->can('users_show') && $user->id === $model->id) {
+            return true;
+        };
     }
 
     /**
@@ -53,9 +64,20 @@ class UserPolicy
 
     public function update(User $user, User $model)
     {
-        if ($user->can('users_edit')) {
-            return true;
+        if ($user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::TREASURY_ADMIN,
+            ])) {
+            if ($user->can('users_edit')) {
+                return true;
+            };
         }
+
+        if ($user->can('users_edit') && $user->id === $model->id) {
+            return true;
+        };
     }
 
     public function delete(User $user, User $model)
@@ -80,14 +102,11 @@ class UserPolicy
         return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
-    public function attachRole(User $user, User $model, Role $role)
+    public function attachRole(User $user, User $model)
     {
-        return $user->hasAnyRole([
-            UserRole::SUPER_ADMIN,
-            UserRole::BUDGET_ADMIN,
-            UserRole::ACCOUNTING_ADMIN,
-            UserRole::TREASURY_ADMIN,
-        ]);
+        if ($user->can('attach_user_roles')) {
+            return true;
+        }
     }
 
     public function attachAnyRole(User $user, User $model)
