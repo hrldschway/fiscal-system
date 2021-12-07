@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Department;
+use App\Enums\UserRole;
 use App\Http\Requests\SignatoryRequest;
 use App\Models\Board;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
 
 class SignatoryController extends Controller
@@ -64,6 +66,18 @@ class SignatoryController extends Controller
     public function boards(Request $request)
     {
         $boards = Board::where('department', '!=', Department::MAYORS_OFFICE);
+        
+        if (auth()->user()->hasAnyRole([UserRole::BUDGET_ADMIN, UserRole::BUDGET_OFFICER])) {
+            $boards->where('department', Department::BUDGET);
+        }
+
+        if (auth()->user()->hasAnyRole([UserRole::ACCOUNTING_ADMIN, UserRole::ACCOUNTING_OFFICER])) {
+            $boards->where('department', Department::ACCOUNTING);
+        }
+
+        if (auth()->user()->hasAnyRole([UserRole::TREASURY_ADMIN, UserRole::TREASURY_OFFICER])) {
+            $boards->where('department', Department::TREASURY);
+        }
 
         $boards->select('id')
             ->selectRaw("CONCAT(
