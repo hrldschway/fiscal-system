@@ -74,7 +74,9 @@ class SignatoryPolicy
      */
     public function delete(User $user, Signatory $signatory)
     {
-        return $user->hasRole(UserRole::SUPER_ADMIN);
+        if ($user->can('signatories_delete')) {
+            return true;
+        }
     }
 
     /**
