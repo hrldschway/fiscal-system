@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\Creditor;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -18,7 +19,9 @@ class CreditorPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('creditors_access')) {
+            return true;
+        }
     }
 
       /**
@@ -30,7 +33,9 @@ class CreditorPolicy
      */
     public function view(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('creditors_show')) {
+            return true;
+        }
     }
 
      /**
@@ -41,7 +46,9 @@ class CreditorPolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('creditors_create')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +60,9 @@ class CreditorPolicy
      */
     public function update(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('creditors_edit')) {
+            return true;
+        }
     }
 
      /**
@@ -65,7 +74,7 @@ class CreditorPolicy
      */
     public function delete(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     /**
@@ -77,7 +86,12 @@ class CreditorPolicy
      */
     public function restore(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::TREASURY_ADMIN,
+        ]);
     }
 
      /**
@@ -89,6 +103,6 @@ class CreditorPolicy
      */
     public function forceDelete(User $user, Creditor $creditor)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 }

@@ -68,8 +68,10 @@
         @livewire('fund-account.sub-fund-account',['fundAccountId' => $fundAccount->id])
     </div>
 
-    <div class="col-span-12 intro-y box mt-3">
-        @livewire('fund-account.show', ['fundAccountId' => $fundAccount->id])
-    </div>
+    @can('fund_account_items_access')
+        <div class="col-span-12 intro-y box mt-3">
+            @livewire('fund-account.show', ['fundAccountId' => $fundAccount->id])
+        </div>
+    @endcan
 </div>
 @endsection

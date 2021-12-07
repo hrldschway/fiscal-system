@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\Department;
+use App\Enums\UserRole;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -19,7 +20,9 @@ class TaskPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('tasks_access')) {
+            return true;
+        }
     }
 
     /**
@@ -31,7 +34,9 @@ class TaskPolicy
      */
     public function view(User $user, Task $task)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('tasks_show')) {
+            return true;
+        }
     }
 
     /**
@@ -42,7 +47,9 @@ class TaskPolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('tasks_create')) {
+            return true;
+        }
     }
 
     /**
@@ -54,7 +61,9 @@ class TaskPolicy
      */
     public function update(User $user, Task $task)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('tasks_edit')) {
+            return true;
+        }
     }
 
     /**
@@ -66,7 +75,7 @@ class TaskPolicy
      */
     public function delete(User $user, Task $task)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     /**
@@ -78,7 +87,7 @@ class TaskPolicy
      */
     public function restore(User $user, Task $task)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     /**
@@ -90,26 +99,46 @@ class TaskPolicy
      */
     public function forceDelete(User $user, Task $task)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     public function assignBudgetReviewers(User $user, Task $task)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $task->board->department == Department::BUDGET();
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+        ]) || $task->board->department == Department::BUDGET();
     }
 
     public function assignAccountingReviewers(User $user, Task $task)
     {
-        return $user->isSuperAdmin() || $user->isAccountingOfficer() || $task->board->department == Department::ACCOUNTING();
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::ACCOUNTING_ADMIN,
+            UserRole::ACCOUNTING_OFFICER,
+        ]) || $task->board->department == Department::ACCOUNTING();
     }
 
     public function assignTreasuryReviewers(User $user, Task $task)
     {
         return $user->isSuperAdmin() || $user->isTreasuryOfficer() || $task->board->department == Department::TREASURY();
+        
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::TREASURY_ADMIN,
+            UserRole::TREASURY_OFFICER,
+        ]) || $task->board->department == Department::TREASURY();
     }
 
     public function assignMayorsOfficeReviewers(User $user, Task $task)
     {
         return $user->isSuperAdmin() || $user->isMayorsOfficeOfficer() || $task->board->department == Department::MAYORS_OFFICE();
+        
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::MAYORS_OFFICE_OFFICER,
+            UserRole::MAYORSOFFICE_ADMIN,
+        ]) || $task->board->department == Department::MAYORS_OFFICE();
     }
 }

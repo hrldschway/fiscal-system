@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Department;
 use App\Enums\Gender;
+use App\Enums\UserRole;
 use App\Models\User;
-use App\Models\Role;
 use App\Models\Board;
 use App\Traits\Attachable;
 use App\Http\Requests\UserRequest;
@@ -12,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Optix\Media\MediaUploader;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -173,21 +175,36 @@ class UserController extends Controller
     }
 
     public function attachRoleStore(Request $request, User $user) {
-        $this->attach($request, $user, 'Role');
+        $role = Role::find($request->role);
+        $user->assignRole($role);
 
         return redirect()->route(($request->submit === 'Add' ? 'users.show' : 'users.attachRole'), compact('user'))->withStatus('Role was attached to the user.');
     }
 
     public function detachRole(User $user, Role $role)
     {
-        $this->detach($user, $role);
+        $user->removeRole($role);
 
         return redirect()->route('users.show', compact('user'))->withStatus('Role was detached to the user.');
     }
 
     public function attachBoard(User $user)
     {
-        $boards = Board::all('id', 'name');
+        $boards = Board::query();
+
+        if ($user->hasAnyRole([UserRole::BUDGET_ADMIN, UserRole::BUDGET_OFFICER])) {
+            $boards->where('department', Department::BUDGET);
+        }
+
+        if ($user->hasAnyRole([UserRole::ACCOUNTING_ADMIN, UserRole::ACCOUNTING_OFFICER])) {
+            $boards->where('department', Department::ACCOUNTING);
+        }
+
+        if ($user->hasAnyRole([UserRole::TREASURY_ADMIN, UserRole::TREASURY_OFFICER])) {
+            $boards->where('department', Department::TREASURY);
+        }
+
+        $boards = $boards->get(['id', 'name']);
 
         return view('user.attach.board', compact('user', 'boards'));
     }

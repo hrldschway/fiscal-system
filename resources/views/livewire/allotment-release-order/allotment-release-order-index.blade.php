@@ -3,13 +3,16 @@
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="col-span-12 mt-6">
                 <div class="col-span-12 flex justify-between items-center">
-                    <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center mt-8">
-                        <a href="{{ route('allotmentReleaseOrders.create') }}">
-                            <button class="button text-white bg-theme-1 shadow-md mr-2">
-                                Create Allotment Release Order
-                            </button>
-                        </a>
-                    </div>
+                    @can('allotment_release_orders_create')
+                        <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center mt-8">
+                            <a href="{{ route('allotmentReleaseOrders.create') }}">
+                                <button class="button text-white bg-theme-1 shadow-md mr-2">
+                                    Create Allotment Release Order
+                                </button>
+                            </a>
+                        </div>
+                    @endcan
+
                     <div class="flex justify-start items-center mt-8">
                         <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                             <div class="w-56 relative text-gray-700 dark:text-gray-300">
@@ -95,18 +98,21 @@
                                     </td>
                                     <td>
                                         <div class="flex justify-end">
-                                            <a href="{{ route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id) }}"
-                                                class="mr-2">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="1"
-                                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                                    </path>
-                                                </svg>
-                                            </a>
+                                            @can('allotment_release_orders_show')
+                                                <a href="{{ route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id) }}"
+                                                    class="mr-2">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1"
+                                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                                        </path>
+                                                    </svg>
+                                                </a>
+                                            @endcan
+
                                             {{-- <a
                                                 href="{{ route('allotmentReleaseOrders.edit', $allotmentReleaseOrder) }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"

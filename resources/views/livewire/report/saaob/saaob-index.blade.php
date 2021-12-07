@@ -34,6 +34,9 @@
                             </button>
                         </div>
                     </div>
+                </div>
+                
+                @can('print_saaob_report')
                     <div class="col-span-12 overflow-x-auto ml-6">
                         <div class="intro-y sm:mt-0">
                             @if ($responsibilityCenter)
@@ -56,7 +59,7 @@
                             @endif
                         </div>
                     </div>
-                </div>
+                @endcan
             </div>
             
             <div class="col-span-12 overflow-x-auto">

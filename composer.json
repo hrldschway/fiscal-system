@@ -23,6 +23,7 @@
         "livewire/livewire": "^2.3",
         "maatwebsite/excel": "^3.1",
         "optix/media": "^0.5.0",
+        "spatie/laravel-permission": "^5.3",
         "tucker-eric/eloquentfilter": "^3.0"
     },
     "require-dev": {

@@ -17,13 +17,15 @@
             <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">Appropriation Adjustments Details</h2>
         </div>
 
-        <div class="flex justify-end items-center">
-            <a href="{{ route('appropriationAdjustments.addFund', $appropriationAdjustment->id) }}">
-                <button class="button text-white bg-theme-1 shadow-md mr-2">
-                    Add Fund
-                </button>
-            </a>
-        </div>
+        @can('appropriation_adjustments_create')
+            <div class="flex justify-end items-center">
+                <a href="{{ route('appropriationAdjustments.addFund', $appropriationAdjustment->id) }}">
+                    <button class="button text-white bg-theme-1 shadow-md mr-2">
+                        Add Fund
+                    </button>
+                </a>
+            </div>
+        @endcan
     </div>
 </div>
 
