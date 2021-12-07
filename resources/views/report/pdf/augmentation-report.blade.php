@@ -128,6 +128,13 @@
                     </td>
                     <td colspan="4"></td>
                 </tr>
+                @if ($allotmentClass)
+                    <tr>
+                        <td colspan="5" class="text-left">
+                            <i>{{ $allotmentClass->class }}</i>
+                        </td>
+                    </tr>
+                @endif
                 @foreach ($augmentations as $augmentation)
                     <tr class="intro-x h-auto">
                         <td class="text-left">
@@ -164,19 +171,27 @@
                             {{ number_format($augmentation->amount ?? 0) }}
                         </td>
                     </tr>
-                    <tr>
-                        <td colspan="4" class="text-right flex flex-col items-end h-40">
-                            <span><i>TOTAL MAINTENANCE AND OTHER OPERATING EXPENSES</i></span><br>
-                            <span><i><b>TOTAL {{ $responsibilityCenter->code }}</b></i></span><br>
-                            <span><b>TOTAL</b></span>
-                        </td>
-                        <td colspan="1" class="text-right flex flex-col items-end h-40">
-                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span><br>
-                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span><br>
-                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span>
-                        </td>
-                    </tr>
                 @endforeach
+                <tr>
+                    <td colspan="4" class="text-right flex flex-col items-end h-40">
+                        @if ($allotmentClass)
+                            <span>
+                                <i>
+                                    {{ $allotmentClass->class }}
+                                </i>
+                            </span><br>
+                        @endif
+                        <span><i><b>TOTAL {{ $responsibilityCenter->code }}</b></i></span><br>
+                        <span><b>TOTAL</b></span>
+                    </td>
+                    <td colspan="1" class="text-right flex flex-col items-end h-40">
+                        @if ($allotmentClass)
+                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span><br>
+                        @endif
+                        <span>{{ number_format($totalAugmentationAmount, 0) }}</span><br>
+                        <span>{{ number_format($totalAugmentationAmount, 0) }}</span>
+                    </td>
+                </tr>
             </tbody>
         </table> 
     @endif
