@@ -111,11 +111,11 @@ Route::middleware('auth')->group(function () {
         Route::get('users/profile', [UserController::class, 'profile'])->middleware('can:create,' . User::class)->name('profile');
         Route::get('users/{user}', [UserController::class, 'show'])->middleware('can:view,user')->name('show');
         Route::get('users/{user}/edit', [UserController::class, 'edit'])->middleware('can:update,user')->name('edit');
-        Route::get('users/{user}/attach-role', [UserController::class, 'attachRole'])->middleware('can:attachAnyRole,user')->name('attachRole');
+        Route::get('users/{user}/attach-role', [UserController::class, 'attachRole'])->middleware('can:attachRole,user')->name('attachRole');
         Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->middleware('can:update,user')->name('attachBoard');
 
         Route::post('users', [UserController::class, 'store'])->middleware('can:create,' . User::class)->name('store');
-        Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->middleware('can:attachAnyRole,user')->name('attachRoleStore');
+        Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->middleware('can:attachRole,user')->name('attachRoleStore');
         Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->middleware('can:update,user')->name('attachBoardStore');
 
         Route::put('users/{user}', [UserController::class, 'update'])->middleware('can:update,user')->name('update');
