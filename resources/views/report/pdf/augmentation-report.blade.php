@@ -82,60 +82,104 @@
             {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }}
         </span>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th class="text-center">
-                    DATE ENTRY
-                </th>
-                <th class="text-center">
-                    APPROPRIATION SOURCE
-                </th>
-                <th class="text-center">
-                    SOURCE RESPONSIBILITY CENTER
-                </th>
-                <th class="text-center">
-                    SOURCE CHART OF ACCOUNT
-                </th>
-                <th class="text-center">
-                    DESTINATION RESPONSIBILITY CENTER
-                </th>
-                <th class="text-center">
-                    DESTINATION CHART OF ACCOUNT
-                </th>
-                <th class="text-center">
-                    AMOUNT
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($augmentations as $augmentation)
-                <tr class="intro-x">
-                    <td class="text-left">{{ date('F j, Y', strtotime($augmentation->date_entry)) }}</td>
-                    <td class="text-left">{{ $augmentation->appropriationSource->title }}</td>
-                    <td class="text-left">
-                        {{ $augmentation->sourceResponsibilityCenter->code }} -
-                        {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
-                    </td>
-                    <td class="text-left">
-                        {{ $augmentation->sourceChartOfAccount->code }} -
-                        {{ ucwords($augmentation->sourceChartOfAccount->name) }}
-                    </td>
-                    <td class="text-left">
-                        {{ $augmentation->destinationResponsibilityCenter->code }} -
-                        {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
-                    </td>
-                    <td class="text-left">
-                        {{ $augmentation->destinationChartOfAccount->code }} -
-                        {{ ucwords($augmentation->destinationChartOfAccount->name) }}
-                    </td>
-                    <td class="text-right">
-                        {{ $augmentation->amount }}
-                    </td>
+    @if ($responsibilityCenter)
+        <table class="table table-report sm:mt-2">
+            <thead>
+                <tr>
+                    <th colspan="2" class="text-left">
+                        SOURCE
+                    </th>
+                    <th colspan="3" class="text-left">
+                        DESTINATION
+                    </th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+                <tr>
+                    <th class="text-center">
+                        DATED
+                    </th>
+                    <th class="text-center">
+                        CHART OF ACCOUNT
+                    </th>
+                    <th class="text-center">
+                        RESPONSIBILITY CENTER
+                    </th>
+                    <th class="text-center">
+                        CHART OF ACCOUNT
+                    </th>
+                    <th class="text-center">
+                        AMOUNT
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                 <tr>
+                    <td class="text-left">
+                        <div class="grid grid-flow-row auto-rows-max">
+                            <div class="font-bold">
+                                {{ Str::upper(object_get($responsibilityCenter->responsibilityCenterType, 'name', null)) }}
+                            </div>
+                            <div class="font-bold">
+                                {{ $responsibilityCenter->code }}
+                            </div>
+                            <div>
+                                {{ $responsibilityCenter->title }}
+                            </div>
+                        </div>
+                    </td>
+                    <td colspan="4"></td>
+                </tr>
+                @foreach ($augmentations as $augmentation)
+                    <tr class="intro-x h-auto">
+                        <td class="text-left">
+                            {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                        </td>
+                        <td class="text-left">
+                            {{ $augmentation->sourceChartOfAccount->name . '-' . $augmentation->sourceChartOfAccount->code }}
+                        </td>
+                        {{-- <td class="text-left">
+                            <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                {{ $augmentation->sourceResponsibilityCenter->code }} -
+                                {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                            </a>
+                        </td> --}}
+                        {{-- <td class="text-left">
+                            <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
+                                {{ $augmentation->sourceChartOfAccount->code }} -
+                                {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                            </a>
+                        </td> --}}
+                        <td class="text-left">
+                            @if ($augmentation->destinationResponsibilityCenter)
+                                {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                            @endif
+                        </td>
+                        <td class="text-left">
+                            @if ($augmentation->destinationChartOfAccount)
+                                {{ $augmentation->destinationChartOfAccount->name }} -
+                                {{ ucwords($augmentation->destinationChartOfAccount->code) }}
+                            @endif
+                        </td>
+                        <td class="text-right">
+                            {{ number_format($augmentation->amount ?? 0) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" class="text-right flex flex-col items-end h-40">
+                            <span><i>TOTAL MAINTENANCE AND OTHER OPERATING EXPENSES</i></span><br>
+                            <span><i><b>TOTAL {{ $responsibilityCenter->code }}</b></i></span><br>
+                            <span><b>TOTAL</b></span>
+                        </td>
+                        <td colspan="1" class="text-right flex flex-col items-end h-40">
+                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span><br>
+                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span><br>
+                            <span>{{ number_format($totalAugmentationAmount, 0) }}</span>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table> 
+    @endif
 </body>
 
 </html>
