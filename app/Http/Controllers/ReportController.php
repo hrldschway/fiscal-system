@@ -250,6 +250,8 @@ class ReportController extends Controller
 
         $responsibilityCenter = ResponsibilityCenter::find($responsibilityCenterId);
 
+        $allotmentClass = AllotmentClass::find($allotmentClassId);
+
         $augmentations = Augmentation::when($responsibilityCenterId != 'All', function ($query) use ($responsibilityCenterId) {
                     $query->where('source_responsibility_center_id', $responsibilityCenterId);
                 })
@@ -262,7 +264,8 @@ class ReportController extends Controller
                 ->get();
 
         $pdf = PDF::loadView('report.pdf.augmentation-report', compact(
-            'responsibilityCenter', 'augmentations', 'responsibilityCenterId', 'totalAugmentationAmount', 'allotmentClassId', 'startDate', 'endDate'
+            'responsibilityCenter', 'augmentations', 'responsibilityCenterId', 'totalAugmentationAmount', 
+            'allotmentClassId', 'allotmentClass', 'startDate', 'endDate'
         ));
         $fileName = 'augmentation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
