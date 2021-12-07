@@ -180,4 +180,27 @@ class CardPolicy
             return true;
         }
     }
+
+    public function viewAppropriationAdjustmentReport(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+        ]);
+    }
+
+    public function printAllotmentReleasesReport(User $user)
+    {
+        if ($user->can('print_allotment_releases_report')) {
+            return true;
+        }
+    }
+
+    public function printAppropriationAdjustmentsReport(User $user)
+    {
+        if ($user->can('print_appropriation_adjustments_report')) {
+            return true;
+        }
+    }
 }
