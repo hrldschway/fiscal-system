@@ -127,15 +127,15 @@ Route::middleware('auth')->group(function () {
         Route::get('creditors/create', [CreditorController::class, 'create'])->name('create');
         Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->name('show');
         Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->name('edit');
-    
+
         Route::post('creditors', [CreditorController::class, 'store'])->name('store');
-    
+
         Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->name('update');
-        
+
         Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:forceDelete,creditor')->name('destroy');
     });
-    
-    Route::name('reports.')->prefix('reports')->group(function() {
+
+    Route::name('reports.')->prefix('reports')->group(function () {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
         Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
         Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
@@ -143,22 +143,23 @@ Route::middleware('auth')->group(function () {
         Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->name('summaryOfAllotmentReleases');
         Route::get('appropriation-adjustments', [ReportController::class, 'appropriationAdjustmentReport'])->name('appropriationAdjustmentReport');
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->name('appropriationSources');
-        Route::name('saaob.')->prefix('saaob')->group(function() {
+        Route::name('saaob.')->prefix('saaob')->group(function () {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->name('index');
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->name('accounting');
 
-        Route::name('print.')->prefix('print')->group(function() {
+        Route::name('print.')->prefix('print')->group(function () {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->name('saaob');
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->name('accountingReport');
             Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->name('allotmentRelease');
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->name('appropriationAdjustment');
+            Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->name('obligations');
         });
     });
-   
+
     Route::get('disbursement-voucher', [DisbursementVoucherController::class, 'index'])->name('disbursement_voucher.index');
     Route::get('disbursement-voucher/show', [DisbursementVoucherController::class, 'show'])->name('disbursement_voucher.show');
     Route::get('disbursement-voucher/create', [DisbursementVoucherController::class, 'create'])->name('disbursement_voucher.create');
@@ -218,9 +219,9 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approved', [CardController::class, 'approved'])->name('approved');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/in-progress', [CardController::class, 'inProgress'])->name('inProgress');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/next-board', [CardController::class, 'nextBoard'])->name('nextBoard');
-        
+
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->name('store');
-        
+
         Route::put('boards/{board}/tasks/{task}/cards/{card}/update-amount', [CardController::class, 'updateAmount'])->name('updateAmount');
         Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->name('suspend');
         Route::put('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancel'])->name('cancel');
@@ -308,9 +309,9 @@ Route::middleware('auth')->group(function () {
         Route::get('fund-accounts/{fundAccount}/edit', [FundAccountController::class, 'edit'])->name('edit');
 
         Route::post('fund-accounts', [FundAccountController::class, 'store'])->name('store');
-        
+
         Route::put('fund-accounts/{fundAccount}', [FundAccountController::class, 'update'])->name('update');
-        
+
         Route::delete('fund-accounts/{fundAccount}', [FundAccountController::class, 'destroy'])->name('destroy');
         Route::delete('fund-accounts/{fundAccount}/sub-fund-accounts/{subFundAccount}/detach', [FundAccountController::class, 'detachSubFundAccount'])->name('detachSubFundAccount');
     });
@@ -322,9 +323,9 @@ Route::middleware('auth')->group(function () {
         Route::get('fund-accounts/function-program-projects', [FundAccountItemController::class, 'getFunctionProgramProjects'])->name('functionProgramProjects');
 
         Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->name('store');
-        
+
         Route::put('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'update'])->name('update');
-        
+
         Route::delete('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'destroy'])->name('destroy');
     });
 
@@ -450,7 +451,7 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('augmentations/{augmentation}', [AugmentationController::class, 'destroy'])->name('destroy');
     });
-    
+
     Route::name('allotmentClasses.')->group(function () {
         Route::get('allotment-classes', [AllotmentClassController::class, 'index'])->name('index');
         Route::get('allotment-classes/create', [AllotmentClassController::class, 'create'])->name('create');
