@@ -144,7 +144,7 @@
                 width: "100%",
                 allowClear: true,
                 ajax: {
-                    url: "{{ route('checklists.checklists') }}",
+                    url: "{{ route('checklists.checklists', [$board->id, $task->id]) }}",
                     data: function(params) {
                         var query = {
                             search: params.term,
