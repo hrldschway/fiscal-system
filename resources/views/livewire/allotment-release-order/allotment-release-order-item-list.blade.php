@@ -12,6 +12,9 @@
                     <thead>
                         <tr>
                             <th class="text-left whitespace">
+                                ID
+                            </th>
+                            <th class="text-left whitespace">
                                 Object of Expenditures
                             </th>
                             <th class="text-left whitespace">
@@ -46,6 +49,9 @@
                     <tbody>
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                             <tr class="intro-x">
+                                <td class="text-left">
+                                    {{ $allotmentReleaseOrderItem->id }}
+                                </td>
                                 <td class="text-left">
                                     <a href="{{ route('chartOfAccounts.show', $allotmentReleaseOrderItem->chartOfAccount->id) }}"
                                         class="text-theme-1 dark:text-theme-10 truncate">
