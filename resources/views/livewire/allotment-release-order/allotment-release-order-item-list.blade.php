@@ -79,7 +79,9 @@
                                 </td>
                                 <td class="text-right">
                                     @can('allotment_release_order_items_edit')
-                                        @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL || $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED)
+                                        @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) &&
+                                            ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL 
+                                            || $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED))
                                             <div class="flex items-center">
                                                 <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})"
                                                     xmlns="http://www.w3.org/2000/svg"
