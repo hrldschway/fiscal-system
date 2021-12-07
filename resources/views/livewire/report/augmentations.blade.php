@@ -40,6 +40,7 @@
                     @if ($responsibilityCenter)
                         <a href="{{ route('reports.print.augmentationReport', [
                                 'responsibilityCenter' => $responsibilityCenter,
+                                'allotmentClass' => $allotmentClass,
                                 'responsibilityCenterId' => $responsibilityCenterId,
                                 'allotmentClassId' => $allotmentClassId,
                                 'startDate' => $startDate,
