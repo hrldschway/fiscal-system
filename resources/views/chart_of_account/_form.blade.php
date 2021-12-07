@@ -21,17 +21,26 @@
 <div class="mt-3">
     <label class="text-small text-gray-800">Revision</label>
     <div class="mt-1">
-        <select id="revision_id" name="revision_id" class="w-full"
-            value="{{ old('revision_id', $chartOfAccount->revision_id ?? null) }}">
-            @if ($chartOfAccount->revision_id)
-                @foreach ($revisions as $revision)
-                <option value="{{ $revision->id }}"
-                    {{ isset($chartOfAccount) && $chartOfAccount->revision_id == $revision->id ? 'selected' : null }}>
-                    {{ $revision->title }} - {{ $revision->year }}
-                </option>
-                @endforeach
-            @endif
-        </select>
+        @if (request()->revisionId)
+        @php
+            $revision = App\Models\Revision::find(request()->revisionId);
+        @endphp
+            
+            <input type="text" value="{{ $revision->title }}" class="input w-full border mt-1" readonly>
+            <input type="hidden" name="revision_id" value="{{ $revision->id }}">
+        @else
+            <select id="revision_id" name="revision_id" class="w-full"
+                value="{{ old('revision_id', $chartOfAccount->revision_id ?? null) }}">
+                @if ($chartOfAccount->revision_id)
+                    @foreach ($revisions as $revision)
+                    <option value="{{ $revision->id }}"
+                        {{ isset($chartOfAccount) && $chartOfAccount->revision_id == $revision->id ? 'selected' : null }}>
+                        {{ $revision->title }} - {{ $revision->year }}
+                    </option>
+                    @endforeach
+                @endif
+            </select>
+        @endif
     </div>
     @error('revision_id')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
