@@ -129,6 +129,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'Summary of Allotment Releases'
                     ],
+                    'augmentation-report' => [
+                        'icon' => '',
+                        'route_name' => 'reports.augmentationReport',
+                        'params' => [],
+                        'title' => 'Augmentation Report'
+                    ],
                     'appropriation-source-report' => [
                         'icon' => '',
                         'route_name' => 'reports.appropriationSources',
