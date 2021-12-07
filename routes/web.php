@@ -108,18 +108,18 @@ Route::middleware('auth')->group(function () {
     Route::name('users.')->group(function () {
         Route::get('users', [UserController::class, 'index'])->middleware('can:viewAny,' . User::class)->name('index');
         Route::get('users/create', [UserController::class, 'create'])->middleware('can:create,' . User::class)->name('create');
-        Route::get('users/profile', [UserController::class, 'profile'])->middleware('can:create,' . User::class)->name('profile');
+        Route::get('users/profile', [UserController::class, 'profile'])->middleware('can:viewAny,' . User::class)->name('profile');
         Route::get('users/{user}', [UserController::class, 'show'])->middleware('can:view,user')->name('show');
         Route::get('users/{user}/edit', [UserController::class, 'edit'])->middleware('can:update,user')->name('edit');
         Route::get('users/{user}/attach-role', [UserController::class, 'attachRole'])->middleware('can:attachRole,user')->name('attachRole');
-        Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->middleware('can:update,user')->name('attachBoard');
+        Route::get('users/{user}/attach-board', [UserController::class, 'attachBoard'])->middleware('can:attachBoard,user')->name('attachBoard');
 
         Route::post('users', [UserController::class, 'store'])->middleware('can:create,' . User::class)->name('store');
         Route::post('users/{user}/attach-role', [UserController::class, 'attachRoleStore'])->middleware('can:attachRole,user')->name('attachRoleStore');
-        Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->middleware('can:update,user')->name('attachBoardStore');
+        Route::post('users/{user}/attach-board', [UserController::class, 'attachBoardStore'])->middleware('can:attachBoard,user')->name('attachBoardStore');
 
         Route::put('users/{user}', [UserController::class, 'update'])->middleware('can:update,user')->name('update');
-        Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->middleware('can:create,' . User::class)->name('profileUpdate');
+        Route::put('users/profile/update', [UserController::class, 'profileUpdate'])->middleware('can:viewAny,' . User::class)->name('profileUpdate');
 
         Route::delete('users/{user}', [UserController::class, 'destroy'])->middleware('can:delete,user')->name('destroy');
         Route::delete('users/{user}/roles/{role}/detach', [UserController::class, 'detachRole'])->middleware('can:update,user')->name('detachRole');
