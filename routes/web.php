@@ -176,7 +176,7 @@ Route::middleware('auth')->group(function () {
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->middleware('can:printAppropriationSourcesReport,' . Card::class)->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->middleware('can:printSummaryTransactions,' . Card::class)->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->middleware('can:printAccountingReport,' . Card::class)->name('accountingReport');
-            Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->middleware('printAllotmentReleasesReport')->name('allotmentRelease');
+            Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->middleware('can:printAllotmentReleasesReport,' . Card::class)->name('allotmentRelease');
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->middleware('can:printAppropriationAdjustmentsReport,' . Card::class)->name('appropriationAdjustment');
         });
     });
