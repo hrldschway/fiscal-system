@@ -110,6 +110,7 @@
             font-style: italic;
             font-size: 10px;
         }
+
     </style>
 </head>
 
@@ -193,70 +194,72 @@
                     @php
                         $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey);
                     @endphp
-                    <tr>
-                        <td colspan="5" class="text-left font-bold allotment-class">
-                            <span class="small">
-                                {{ $allotmentClass->class }}
-                            </span>
-                        </td>
-                    </tr>
-                    @php
-                        $augmentations = App\Models\Augmentation::where('source_responsibility_center_id', $responsibilityCenter->id)
-                            ->whereHas('sourceChartOfAccount', function ($query) use ($allotmentClass) {
-                                $query->where('allotment_class_id', $allotmentClass->id);
-                            })
-                            ->get();
-                    @endphp
-                    @foreach ($augmentations as $augmentation)
+                    @if ($allotmentClass)
                         <tr>
-                            <td class="augmentation-start text-center no-border">
-                                {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
-                            </td>
-                            <td class="text-center no-border">
-                                {{ $augmentation->sourceChartOfAccount->name }}<br />
-                                ({{ $augmentation->sourceChartOfAccount->code }})
-                            </td>
-                            <td class="text-center no-border">
-                                {{ $augmentation->destinationResponsibilityCenter->title }}<br />
-                                ({{ $augmentation->destinationResponsibilityCenter->code }})
-                            </td>
-                            <td class="text-center no-border">
-                                {{ $augmentation->destinationChartOfAccount->name }}<br />
-                                ({{ $augmentation->destinationChartOfAccount->code }})
-                            </td>
-                            <td class="text-right augmentation-end no-border">
-                                {{ $augmentation->amount }}
+                            <td colspan="5" class="text-left font-bold allotment-class">
+                                <span class="small">
+                                    {{ $allotmentClass->class }}
+                                </span>
                             </td>
                         </tr>
-                    @endforeach
-                    <tr>
-                        <td colspan="4" class="text-right">
-                            <span class="small allotment-class-text">
-                                {{ $allotmentClass->class }}
-                            </span>
-                            <br />
-                            <span class="small font-bold allotment-class-text">
-                                TOTAL {{ $responsibilityCenter->code }}
-                            </span>
-                            <br/>
-                            <span class="small font-bold">
-                                TOTAL
-                            </span>
-                        </td>
-                        <td colspan="1" class="text-right">
-                            <span class="small">
-                                {{ number_format($augmentations->sum('amount'), 2) }}
-                            </span>
-                            <br>
-                            <span class="small">
-                                {{ number_format($augmentations->sum('amount'), 2) }}
-                            </span>
-                            <br>
-                            <span class="small">
-                                {{ number_format($augmentations->sum('amount'), 2) }}
-                            </span>
-                        </td>
-                    </tr>
+                        @php
+                            $augmentations = App\Models\Augmentation::where('source_responsibility_center_id', $responsibilityCenter->id)
+                                ->whereHas('sourceChartOfAccount', function ($query) use ($allotmentClass) {
+                                    $query->where('allotment_class_id', $allotmentClass->id);
+                                })
+                                ->get();
+                        @endphp
+                        @foreach ($augmentations as $augmentation)
+                            <tr>
+                                <td class="augmentation-start text-center no-border">
+                                    {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                </td>
+                                <td class="text-center no-border">
+                                    {{ $augmentation->sourceChartOfAccount->name }}<br />
+                                    ({{ $augmentation->sourceChartOfAccount->code }})
+                                </td>
+                                <td class="text-center no-border">
+                                    {{ $augmentation->destinationResponsibilityCenter->title }}<br />
+                                    ({{ $augmentation->destinationResponsibilityCenter->code }})
+                                </td>
+                                <td class="text-center no-border">
+                                    {{ $augmentation->destinationChartOfAccount->name }}<br />
+                                    ({{ $augmentation->destinationChartOfAccount->code }})
+                                </td>
+                                <td class="text-right augmentation-end no-border">
+                                    {{ $augmentation->amount }}
+                                </td>
+                            </tr>
+                        @endforeach
+                        <tr>
+                            <td colspan="4" class="text-right">
+                                <span class="small allotment-class-text">
+                                    {{ $allotmentClass->class }}
+                                </span>
+                                <br />
+                                <span class="small font-bold allotment-class-text">
+                                    TOTAL {{ $responsibilityCenter->code }}
+                                </span>
+                                <br />
+                                <span class="small font-bold">
+                                    TOTAL
+                                </span>
+                            </td>
+                            <td colspan="1" class="text-right">
+                                <span class="small">
+                                    {{ number_format($augmentations->sum('amount'), 2) }}
+                                </span>
+                                <br>
+                                <span class="small">
+                                    {{ number_format($augmentations->sum('amount'), 2) }}
+                                </span>
+                                <br>
+                                <span class="small">
+                                    {{ number_format($augmentations->sum('amount'), 2) }}
+                                </span>
+                            </td>
+                        </tr>
+                    @endif
                 @endforeach
             </tbody>
         </table>
