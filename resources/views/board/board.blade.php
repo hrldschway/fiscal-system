@@ -20,7 +20,7 @@
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
         @can('cards_create')
-            @if ($board->department == 'Budget')
+            @if ($board->department == 'Budget' && $board->tasks->isNotEmpty())
                 <a href=" {{ route('cards.create', $board) }}">
                     <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
                 </a>
