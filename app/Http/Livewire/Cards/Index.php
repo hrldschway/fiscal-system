@@ -8,6 +8,7 @@ use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\Creditor;
 use App\Models\Employee;
+use App\Models\ResponsibilityCenter;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -24,6 +25,8 @@ class Index extends Component
         'sort'
     ];
 
+    public $hasPrintableResponsibilityCenter = false;
+
     public $search;
 
     public $selectedCardState = 'All';
@@ -35,8 +38,61 @@ class Index extends Component
     public $allotmentClass = 'All';
 
     public $chartOfAccount = 'All';
-    
+
     public $dateRange, $startDate, $endDate, $selectedYear;
+
+    protected function checkIfPrintable()
+    {
+        $dateRange = $this->startDate && $this->endDate
+            ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
+
+        $cards = Card::query();
+
+        if ($this->search) {
+            $cards = $cards->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query, $type) {
+                if ($type == Creditor::class) {
+                    $query->where('name', 'LIKE', '%' . $this->search . '%')
+                        ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%');
+                }
+
+                if ($type == Employee::class) {
+                    $query->where('first_name', 'LIKE', '%' . $this->search . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $this->search . '%')
+                        ->orWhere('middle_name', 'LIKE', '%' . $this->search . '%')
+                        ->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%');
+                }
+            });
+        }
+
+        if ($this->allotmentClass != 'All') {
+            $cards = $cards->whereHas('chartOfAccount', function ($query) {
+                $query->where('allotment_class_id', $this->allotmentClass);
+            });
+        }
+
+        if ($this->selectedCardState != 'All') {
+            $cards = $cards->where('state', $this->selectedCardState);
+        }
+
+        if ($this->sort != null) {
+            $cards = $cards->orderBy('created_at', $this->sort);
+        }
+
+        if ($this->responsibilityCenter != 'All') {
+            $cards = $cards->where('responsibility_center_id', $this->responsibilityCenter);
+        }
+
+        if ($this->chartOfAccount != 'All') {
+            $cards = $cards->where('chart_of_account_id', $this->chartOfAccount);
+        }
+
+        if (!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate']) {
+            $cards = $cards->whereDate('created_at', '>=', $dateRange['startDate'])
+                ->whereDate('created_at', '<=', $dateRange['endDate']);
+        }
+
+        $this->hasPrintableResponsibilityCenter = $cards->exists();
+    }
 
     public function setDateRange()
     {
@@ -65,7 +121,7 @@ class Index extends Component
     {
         $this->sort = $sort;
     }
-    
+
     public function getCards()
     {
         $dateRange = $this->startDate && $this->endDate
@@ -90,7 +146,7 @@ class Index extends Component
         }
 
         if ($this->allotmentClass != 'All') {
-            $cards = $cards->whereHas('chartOfAccount', function($query){
+            $cards = $cards->whereHas('chartOfAccount', function ($query) {
                 $query->where('allotment_class_id', $this->allotmentClass);
             });
         }
@@ -129,18 +185,26 @@ class Index extends Component
     public function render()
     {
         $cards = $this->getCards();
-        
+
         $totalAmount = $cards->sum('amount');
         $inProgressTotalAmount = $cards->where('state', CardState::INPROGRESS)->sum('amount');
         $suspendedTotalAmount = $cards->where('state', CardState::SUSPENDED)->sum('amount');
         $approvedTotalAmount = $cards->where('state', CardState::APPROVED)->sum('amount');
-        
+
         $cardStates = CardState::getValues();
 
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
         $chartOfAccounts = ChartOfAccount::whereHas('cards')->get();
+        $this->checkIfPrintable();
 
-        return view('livewire.cards.index', compact('cards', 'totalAmount', 'inProgressTotalAmount', 
-        'suspendedTotalAmount', 'approvedTotalAmount', 'chartOfAccounts', 'allotmentClasses'));
+        return view('livewire.cards.index', compact(
+            'cards',
+            'totalAmount',
+            'inProgressTotalAmount',
+            'suspendedTotalAmount',
+            'approvedTotalAmount',
+            'chartOfAccounts',
+            'allotmentClasses'
+        ));
     }
 }
