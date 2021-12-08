@@ -156,8 +156,8 @@ Route::middleware('auth')->group(function () {
         
         Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:delete,creditor')->name('destroy');
     });
-    
-    Route::name('reports.')->prefix('reports')->group(function() {
+
+    Route::name('reports.')->prefix('reports')->group(function () {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
         Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
         Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
@@ -178,6 +178,7 @@ Route::middleware('auth')->group(function () {
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->middleware('can:printAccountingReport,' . Card::class)->name('accountingReport');
             Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->middleware('can:printAllotmentReleasesReport,' . Card::class)->name('allotmentRelease');
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->middleware('can:printAppropriationAdjustmentsReport,' . Card::class)->name('appropriationAdjustment');
+            Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->middleware('can:printObligations,' . Card::class)->name('obligations');
         });
     });
 
@@ -474,7 +475,7 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('augmentations/{augmentation}', [AugmentationController::class, 'destroy'])->middleware('can:delete,augmentation')->name('destroy');
     });
-    
+
     Route::name('allotmentClasses.')->group(function () {
         Route::get('allotment-classes', [AllotmentClassController::class, 'index'])->middleware('can:viewAny,' . AllotmentClass::class)->name('index');
         Route::get('allotment-classes/create', [AllotmentClassController::class, 'create'])->middleware('can:create,' . AllotmentClass::class)->name('create');

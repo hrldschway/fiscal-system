@@ -39,7 +39,7 @@ class ReportController extends Controller
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
-        if($request->search) {
+        if ($request->search) {
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
@@ -60,7 +60,7 @@ class ReportController extends Controller
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
-        if($request->search) {
+        if ($request->search) {
             $responsibilityCentersWithAro->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
@@ -81,7 +81,7 @@ class ReportController extends Controller
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
-        if($request->search) {
+        if ($request->search) {
             $responsiblityCentersWithAppropriationAdjustments->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
@@ -97,7 +97,7 @@ class ReportController extends Controller
     {
         $allotmentClasses = AllotmentClass::query();
         $allotmentClasses->select('id', 'class as text');
-        if($request->search) {
+        if ($request->search) {
             $allotmentClasses->where('class', 'LIKE', '%' . $request->search . '%');
         }
         $allotmentClasses = $allotmentClasses->paginate(5);
@@ -112,7 +112,7 @@ class ReportController extends Controller
     {
         return view('report.appropriation-source');
     }
-    
+
     public function accounting()
     {
         return view('report.accounting.index');
@@ -131,7 +131,10 @@ class ReportController extends Controller
         )->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.saaob', compact(
-            'responsibilityCenter', 'allotmentClasses', 'startDate', 'endDate'
+            'responsibilityCenter',
+            'allotmentClasses',
+            'startDate',
+            'endDate'
         ));
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
@@ -144,13 +147,16 @@ class ReportController extends Controller
         $endDate = $request->endDate;
 
         $appropriationSources = AppropriationSource::when($appropriationSource != 'All', function ($query) use ($appropriationSource) {
-                $query->where('title', $appropriationSource);
-            })->whereHas('appropriationAdjustments', function($query) use ($startDate, $endDate) {
-                $query->whereBetween('date_of_entry', [$startDate, $endDate]);
-            })->get();
+            $query->where('title', $appropriationSource);
+        })->whereHas('appropriationAdjustments', function ($query) use ($startDate, $endDate) {
+            $query->whereBetween('date_of_entry', [$startDate, $endDate]);
+        })->get();
 
         $pdf = PDF::loadView('report.pdf.appropriation-source', compact(
-            'appropriationSources', 'appropriationSource', 'startDate', 'endDate'
+            'appropriationSources',
+            'appropriationSource',
+            'startDate',
+            'endDate'
         ));
         $fileName = 'appropriation-source-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
@@ -163,16 +169,19 @@ class ReportController extends Controller
         $endDate = $request->endDate;
 
         $cards = Card::whereBetween('created_at', [$startDate, $endDate])
-                ->when($isPaid == 'paid', function ($query) {
-                    $query->whereHas('modeOfPayments');
-                })
-                ->when($isPaid == 'unpaid', function ($query) {
-                    $query->whereDoesntHave('modeOfPayments');
-                })
-                ->get();
+            ->when($isPaid == 'paid', function ($query) {
+                $query->whereHas('modeOfPayments');
+            })
+            ->when($isPaid == 'unpaid', function ($query) {
+                $query->whereDoesntHave('modeOfPayments');
+            })
+            ->get();
 
         $pdf = PDF::loadView('report.pdf.summary-transaction', compact(
-            'cards', 'isPaid', 'startDate', 'endDate'
+            'cards',
+            'isPaid',
+            'startDate',
+            'endDate'
         ));
         $fileName = 'summary-transaction-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
@@ -185,23 +194,26 @@ class ReportController extends Controller
         $endDate = $request->endDate;
 
         $cards = Card::whereHas('boards', function ($query) {
-                            $query->where('department', '!=', Department::BUDGET);
-                    })
-                    ->where('accounting_received_date', '!=', null)
-                    ->whereBetween('created_at', [$startDate, $endDate])
-                    ->when($selectedFundAccount != 'All', function ($query) use ($selectedFundAccount) {
-                    $query->whereHas('chartOfAccount', function ($query) use ($selectedFundAccount) {
-                        $query->whereHas('allotmentReleaseOrderItems', function ($query) use ($selectedFundAccount) {
-                            $query->where('state', AroState::APPROVED)
-                                ->whereHas('allotmentReleaseOrder', function ($query) use ($selectedFundAccount) {
-                                    $query->where('fund_account_id', $selectedFundAccount);
-                                });
-                        });
+            $query->where('department', '!=', Department::BUDGET);
+        })
+            ->where('accounting_received_date', '!=', null)
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->when($selectedFundAccount != 'All', function ($query) use ($selectedFundAccount) {
+                $query->whereHas('chartOfAccount', function ($query) use ($selectedFundAccount) {
+                    $query->whereHas('allotmentReleaseOrderItems', function ($query) use ($selectedFundAccount) {
+                        $query->where('state', AroState::APPROVED)
+                            ->whereHas('allotmentReleaseOrder', function ($query) use ($selectedFundAccount) {
+                                $query->where('fund_account_id', $selectedFundAccount);
+                            });
                     });
-                })->get();
+                });
+            })->get();
 
         $pdf = PDF::loadView('report.pdf.accounting-report', compact(
-            'cards', 'selectedFundAccount', 'startDate', 'endDate'
+            'cards',
+            'selectedFundAccount',
+            'startDate',
+            'endDate'
         ));
         $fileName = 'accounting-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
@@ -214,13 +226,16 @@ class ReportController extends Controller
         $dateRange = ['startDate' => $startDate, 'endDate' => $endDate];
 
         $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
-                    $responsibilityCenter->id,
-                    $request->allotmentClassId,
-                    $dateRange
-                )->get()->groupBy('allotment_class_id');
+            $responsibilityCenter->id,
+            $request->allotmentClassId,
+            $dateRange
+        )->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.allotment-release', compact(
-            'allotmentClasses', 'responsibilityCenter', 'startDate', 'endDate'
+            'allotmentClasses',
+            'responsibilityCenter',
+            'startDate',
+            'endDate'
         ));
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
@@ -237,20 +252,44 @@ class ReportController extends Controller
         $responsibilityCenter = ResponsibilityCenter::find($responsibilityCenterId);
 
         $appropriationAdjustments = AppropriationAdjustment::when($responsibilityCenterId != 'All', function ($query) use ($responsibilityCenterId) {
-                    $query->where('responsibility_center_id', $responsibilityCenterId);
-                })->when($chartOfAccountId != 'All', function ($query) use ($chartOfAccountId) {
-                    $query->where('chart_of_account_id', $chartOfAccountId);
-                })->when($allotmentClassId != 'All', function ($query) use ($allotmentClassId) {
-                    $query->whereHas('chartOfAccount', function ($query) use ($allotmentClassId) {
-                        $query->where('allotment_class_id', $allotmentClassId);
+            $query->where('responsibility_center_id', $responsibilityCenterId);
+        })->when($chartOfAccountId != 'All', function ($query) use ($chartOfAccountId) {
+            $query->where('chart_of_account_id', $chartOfAccountId);
+        })->when($allotmentClassId != 'All', function ($query) use ($allotmentClassId) {
+            $query->whereHas('chartOfAccount', function ($query) use ($allotmentClassId) {
+                $query->where('allotment_class_id', $allotmentClassId);
             });
         })->whereBetween('date_of_entry', [$startDate, $endDate])->get();
 
         $pdf = PDF::loadView('report.pdf.appropriation-adjustment', compact(
-            'appropriationAdjustments', 'responsibilityCenter', 'responsibilityCenterId',
-            'allotmentClassId', 'startDate', 'endDate'
+            'appropriationAdjustments',
+            'responsibilityCenter',
+            'responsibilityCenterId',
+            'allotmentClassId',
+            'startDate',
+            'endDate'
         ));
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
+    }
+
+    public function printObligations(Request $request, ResponsibilityCenter $responsibilityCenter)
+    {
+        $chartOfAccountIds = Card::where('responsibility_center_id', $responsibilityCenter->id)
+            ->distinct('chart_of_account_id')->pluck('chart_of_account_id');
+        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $pdf = PDF::loadView('report.pdf.obligations', compact(
+            'startDate',
+            'endDate',
+            'responsibilityCenter',
+            'allotmentClasses'
+        ));
+
+        $fileName = 'obligation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+
         return $pdf->stream($fileName);
     }
 }
