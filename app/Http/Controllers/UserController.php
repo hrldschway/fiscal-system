@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CardState;
+use App\Enums\Department;
 use App\Enums\Gender;
 use App\Enums\UserRole;
 use App\Models\User;
