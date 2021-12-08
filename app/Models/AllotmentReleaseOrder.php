@@ -19,7 +19,6 @@ class AllotmentReleaseOrder extends Model
         'purpose',
         'notes',
         'type',
-        'aro_number'
     ];
 
     public function getApprovedAllotmentReleaseOrderItemAmountAttribute()
@@ -50,8 +49,7 @@ class AllotmentReleaseOrder extends Model
     public function scopeSearchAllotmentReleaseOrders($query, $search = '')
     {
         $query->where(function ($query) use ($search) {
-            $query->where('aro_number', 'LIKE', '%' . $search . '%')
-                ->orWhere('type', 'LIKE', '%' . $search . '%')
+            $query->Where('type', 'LIKE', '%' . $search . '%')
                 ->orWhere('appropriation_source_type', 'LIKE', '%' . $search . '%')
                 ->orWhereHas('functionProgramProject', function ($query) use ($search) {
                     $query->where('name', 'LIKE', '%' . $search . '%');
