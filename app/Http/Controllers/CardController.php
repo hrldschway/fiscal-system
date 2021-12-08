@@ -97,8 +97,8 @@ class CardController extends Controller
 
     public function show(Board $board, Task $task, Card $card)
     {
-        $checklists = $task->checklists;
-        $totalChecklist = ChecklistTask::count();
+        $checklists = $task->checklistTasks->where('chart_of_account_id', $card->chart_of_account_id);
+        $totalChecklist = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->count();
 
         return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist'));
     }

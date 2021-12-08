@@ -7,7 +7,7 @@
                 @else
                     <input type="checkbox" wire:model="completedChecklists.{{ $checklist->id }}" id="checklists.{{ $checklist->id }}" class="input flex-none border border-gray-500" disabled/>
                 @endif
-                <label for="checklists.{{ $checklist->id }}" class="ml-3"> {{ $checklist->code . ' | ' . $checklist->description }} </label>
+                <label for="checklists.{{ $checklist->id }}" class="ml-3"> {{ $checklist->checklist->code . ' | ' . $checklist->checklist->description }} </label>
             </div>
         </div>
     @endforeach

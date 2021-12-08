@@ -1,4 +1,7 @@
 @foreach ($cards as $card)
+	@php
+		$totalChecklistOfChartOfAccount = $card->totalChecklistOfCard();
+	@endphp
     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mb-5 card" id="card-{{ $card->id }}"
         data-board-id="{{ $board->id }}" data-card-id="{{ $card->id }}" data-state="{{ $card->state }}"
         data-checklist="{{ $card->isChecklistCompleted($task) ? 'YES' : 'NO' }}">
@@ -18,15 +21,9 @@
                 </div>
             </div>
             @can('cards_show')
-                <a href="javascript:;"
-                    class="intro-x w-5 h-5 flex items-center justify-center rounded-full bg-theme-14 dark:bg-dark-5 dark:text-gray-300 text-theme-10 ml-auto tooltip card-details"
+                <a href="javascript:;" class="intro-x w-5 h-5 flex items-center justify-center rounded-full bg-theme-14 dark:bg-dark-5 dark:text-gray-300 text-theme-10 ml-auto tooltip card-details"
                     title="Click to open the details">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-eye block mx-auto">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye block mx-auto"> <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path> <circle cx="12" cy="12" r="3"></circle> </svg>
                 </a>
             @endcan
         </div>
@@ -73,14 +70,14 @@
                     <div class="text-gray-600 text-xs mr-auto">Progress</div>
                     <div class="text-xs font-medium">
                         @if ($card->cardCompletedChecklists->count())
-                            {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklist) * 100, 2) }}%
+                            {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklistOfChartOfAccount) * 100, 2) }}%
                         @endif
                     </div>
                 </div>
                 <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
                     <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full"
                         style="width: @if($card->cardCompletedChecklists->count()) 
-							{{ number_format(($card->cardCompletedChecklists->count() / $totalChecklist) * 100, 2) }}%
+							{{ number_format(($card->cardCompletedChecklists->count() / $totalChecklistOfChartOfAccount) * 100, 2) }}%
 							@else 0% @endif">
                     </div>
                 </div>
