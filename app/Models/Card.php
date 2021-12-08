@@ -114,8 +114,14 @@ class Card extends Model
     public function isChecklistCompleted(Task $task)
     {
 		$totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
+		$totalChartOfAccountChecklist = $task->checklistTasks->where('chart_of_account_id', $this->chart_of_account_id)->count();
+		
+        return $totalChecklist == $totalChartOfAccountChecklist && $totalChartOfAccountChecklist > 0;
+    }
 
-        return $totalChecklist == $task->checklists->count() && $task->checklists->count() > 0;
+	public function totalChecklistOfCard()
+    {
+		return ChecklistTask::where('chart_of_account_id', $this->chart_of_account_id)->count();
     }
 
     public function cardBoardRunningDay(Board $board)

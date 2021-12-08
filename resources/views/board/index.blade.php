@@ -43,15 +43,19 @@
                 </div>
             </div>
         </div>
-        <div class="w-full">
-            <div class="w-full flex justify-between text-md">
-                <div class="mr-auto font-semibold text-white" style="text-shadow: 1px 1px 2px #292929">Progress</div>
-                <div class="font-bold text-white" style="text-shadow: 1px 1px 2px #292929">{{ number_format($progress[$board->id], 2) }}%</div>
-            </div>
-            <div class="w-full h-2 mt-1 bg-gray-400 dark:bg-dark-1 rounded-full" style="width: 100%">
-                <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full " style="width: {{number_format($progress[$board->id], 2)}}%"></div>
-            </div>
-        </div>
+		{{-- 
+			Todo: to pick up later
+			@if (isset($assignedCards[$board->name]) &&$assignedCards[$board->name] > 0)
+			<div class="w-full">
+				<div class="w-full flex justify-between text-md">
+					<div class="mr-auto font-semibold text-white" style="text-shadow: 1px 1px 2px #292929">Progress</div>
+					<div class="font-bold text-white" style="text-shadow: 1px 1px 2px #292929">{{ number_format($progress[$board->id], 2) }}%</div>
+				</div>
+				<div class="w-full h-2 mt-1 bg-gray-400 dark:bg-dark-1 rounded-full" style="width: 100%">
+					<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full " style="width: {{number_format($progress[$board->id], 2)}}%"></div>
+				</div>
+			</div>
+		@endif --}}
     </div>
     @endforeach
 @endsection

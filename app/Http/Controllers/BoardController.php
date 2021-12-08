@@ -35,11 +35,12 @@ class BoardController extends Controller
 
             $assignedCards[$board->name] = $cardsCount;
             $totalCardsChecklists = $cardsCount * $totalChecklists;
-            if ($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
-                $progress[$board->id] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
-            } else {
-                $progress[$board->id] = 0;
-            }
+			// Todo: temporary remove progress in boards
+            // if ($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
+            //     $progress[$board->id] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
+            // } else {
+            //     $progress[$board->id] = 0;
+            // }
         }
         return view('board.index', compact('assignedCards', 'boards', 'progress'));
     }
