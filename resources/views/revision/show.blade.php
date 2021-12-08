@@ -46,12 +46,15 @@
                                     {{ $revision->year }}
                                 </td>
                             </tr>
-
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="col-span-12 intro-y box mt-3">
+        @livewire('revision.show', ['revisionId' => $revision->id])
     </div>
 </div>
 @endsection

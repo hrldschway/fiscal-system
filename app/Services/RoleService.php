@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Enums\UserRole;
-use App\Models\Role;
+use Spatie\Permission\Models\Role;
 
 class RoleService
 {

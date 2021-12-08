@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 class Role extends Model
 {
     use CastsEnums, HasFactory;
+    
+    protected $table = 'user_roles';
 
     /**
      * The attributes that are mass assignable.
@@ -27,8 +29,8 @@ class Role extends Model
     /**
      * The users that belong to the role.
      */
-    public function users()
-    {
-        return $this->belongsToMany(User::class)->withTimestamps();
-    }
+    // public function users()
+    // {
+    //     return $this->belongsToMany(User::class)->withTimestamps();
+    // }
 }

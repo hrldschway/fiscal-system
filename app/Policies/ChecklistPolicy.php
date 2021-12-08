@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Models\Checklist;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -18,7 +19,9 @@ class ChecklistPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('checklists_access')) {
+            return true;
+        }
     }
 
     /**
@@ -30,7 +33,9 @@ class ChecklistPolicy
      */
     public function view(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('checklists_show')) {
+            return true;
+        }
     }
 
     /**
@@ -41,19 +46,9 @@ class ChecklistPolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
-    }
-
-    /**
-     * Determine whether the user can view edit form.
-     *
-     * @param  \App\Models\User  $user
-     * @param  \App\Models\Checklist  $checklist
-     * @return mixed
-     */
-    public function edit(User $user, Checklist $checklist)
-    {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('checklists_create')) {
+            return true;
+        }
     }
 
     /**
@@ -65,7 +60,9 @@ class ChecklistPolicy
      */
     public function update(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('checklists_edit')) {
+            return true;
+        }
     }
 
     /**
@@ -77,7 +74,7 @@ class ChecklistPolicy
      */
     public function delete(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     /**
@@ -89,7 +86,10 @@ class ChecklistPolicy
      */
     public function restore(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+        ]);
     }
 
     /**
@@ -101,6 +101,6 @@ class ChecklistPolicy
      */
     public function forceDelete(User $user, Checklist $checklist)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 }

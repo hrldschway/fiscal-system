@@ -5,9 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-<a href="{{ route('boards.index') }}" class="breadcrumb_label breadcrumb--active">Boards</a>
-<i data-feather="chevron-right" class="breadcrumb__icon"></i>
-<span class="breadcrumb text-gray-600">{{ $board->name }} Board</span>
+    <a href="{{ route('boards.index') }}" class="breadcrumb_label breadcrumb--active">Boards</a>
+    <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+    <span class="breadcrumb text-gray-600">{{ $board->name }} Board</span>
 @endsection
 
 @section('subcontent')
@@ -19,11 +19,13 @@
 
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center my-5">
         <h2 class="intro-y text-xl font-medium mr-auto mt-2">{{ $board->name }} Board</h2>
-        @if ($board->department == 'Budget')
-            <a href=" {{ route('cards.create', $board) }}">
-                <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
-            </a>
-        @endif
+        @can('cards_create')
+            @if ($board->department == 'Budget')
+                <a href=" {{ route('cards.create', $board) }}">
+                    <button class="button text-white bg-theme-1 shadow-md">Create Obligation Request</button>
+                </a>
+            @endif
+        @endcan
     </div>
 
     @if ($tasks->isNotEmpty())
@@ -48,29 +50,33 @@
 
                                     ({{ $cards->count() }})
                                 </span>
-                                <div class="intro-x dropdown w-8 h-8">
-                                    <div class="dropdown-toggle">
-                                        <i data-feather="menu" class="w-6 h-6 mr-2"></i>
-                                    </div>
-                                    <div class="dropdown-box w-56">
-                                        <div class="dropdown-box__content box bg-white dark:bg-dark-4 text-black mr-2">
-                                            <div class="p-2">
-                                                <a href="{{ route('tasks.edit', [$board->id, $task->id]) }}"
-                                                    class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
-                                                    <i data-feather="list" class="w-4 h-4 mr-2"></i> Edit Task
-                                                </a>
-                                                <a href="{{ route('tasks.reviewers', [$board->id, $task->id]) }}"
-                                                    class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
-                                                    <i data-feather="user" class="w-4 h-4 mr-2"></i> Reviewers
-                                                </a>
-                                                <a href="{{ route('tasks.checklist', [$board, $task]) }}"
-                                                    class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
-                                                    <i data-feather="check-square" class="w-4 h-4 mr-2"></i> Checklist
-                                                </a>
+                                @can('tasks_edit')
+                                    <div class="intro-x dropdown w-8 h-8">
+                                        <div class="dropdown-toggle">
+                                            <i data-feather="menu" class="w-6 h-6 mr-2"></i>
+                                        </div>
+                                        <div class="dropdown-box w-56">
+                                            <div class="dropdown-box__content box bg-white dark:bg-dark-4 text-black mr-2">
+                                                <div class="p-2">
+                                                    <a href="{{ route('tasks.edit', [$board->id, $task->id]) }}"
+                                                        class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                                        <i data-feather="list" class="w-4 h-4 mr-2"></i> Edit Task
+                                                    </a>
+                                                    
+                                                    <a href="{{ route('tasks.reviewers', [$board->id, $task->id]) }}"
+                                                        class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                                        <i data-feather="user" class="w-4 h-4 mr-2"></i> Reviewers
+                                                    </a>  
+                                                    
+                                                    <a href="{{ route('tasks.checklist', [$board, $task]) }}"
+                                                        class="flex items-center p-2 transition duration-300 ease-in-out hover:bg-gray-200 dark:hover:bg-dark-3 rounded-md">
+                                                        <i data-feather="check-square" class="w-4 h-4 mr-2"></i> Checklist
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                @endcan
                             </div>
                             <div class="flex items-left px-3 py-1">
                                 <div class="intro-x flex items-left">

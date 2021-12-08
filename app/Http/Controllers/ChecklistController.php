@@ -96,18 +96,18 @@ class ChecklistController extends Controller
 
     public function checklists(Request $request)
     {
-        $chartOfAccounts = Checklist::filter($request->all());
-        $chartOfAccounts->select('id')
+        $checklists = Checklist::filter($request->all());
+        $checklists->select('id')
             ->selectRaw("CONCAT(
             IFNULL(code, ''),
             IF(description IS NULL, '',
             CONCAT(' (', description , ')')))
             as text");
-        $chartOfAccounts = $chartOfAccounts->paginate(5);
+        $checklists = $checklists->paginate(5);
 
         return response()->json([
-            'results' => $chartOfAccounts->items(),
-            'hasMorePages' => $chartOfAccounts->hasMorePages()
+            'results' => $checklists->items(),
+            'hasMorePages' => $checklists->hasMorePages()
         ]);
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Models\ResponsibilityCenter;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -18,7 +19,9 @@ class ResponsibilityCenterPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('responsibility_centers_access')) {
+            return true;
+        }
     }
 
       /**
@@ -30,7 +33,9 @@ class ResponsibilityCenterPolicy
      */
     public function view(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('responsibility_centers_show')) {
+            return true;
+        }
     }
 
      /**
@@ -41,7 +46,9 @@ class ResponsibilityCenterPolicy
      */
     public function create(User $user)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('responsibility_centers_create')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +60,9 @@ class ResponsibilityCenterPolicy
      */
     public function update(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        if ($user->can('responsibility_centers_edit')) {
+            return true;
+        }
     }
 
      /**
@@ -65,7 +74,7 @@ class ResponsibilityCenterPolicy
      */
     public function delete(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 
     /**
@@ -77,7 +86,10 @@ class ResponsibilityCenterPolicy
      */
     public function restore(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin() || $user->isBudgetOfficer() || $user->isAccountingOfficer() || $user->isTreasuryOfficer();
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+        ]);
     }
 
      /**
@@ -89,6 +101,6 @@ class ResponsibilityCenterPolicy
      */
     public function forceDelete(User $user, ResponsibilityCenter $responsibilityCenter)
     {
-        return $user->isSuperAdmin();
+        return $user->hasRole(UserRole::SUPER_ADMIN);
     }
 }

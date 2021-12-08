@@ -3,9 +3,12 @@
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center">
-                    <a href="{{ route('signatories.create') }}">
-                        <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Signatory</button>
-                    </a>
+                    @can('signatories_create')
+                        <a href="{{ route('signatories.create') }}">
+                            <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Signatory</button>
+                        </a>
+                    @endcan
+
                     <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
                             <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
@@ -52,17 +55,19 @@
                                     <td class="text-left">{{ $signatory->name }}</td>
                                     <td class="text-left">{{ $signatory->position }}</td>
                                     <td class="text-right">
-                                        <div class="flex justify-end">
-                                            <form action="{{ route('signatories.destroy', $signatory->id) }}" method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="ml-2">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                    </svg>
-                                                </button>
-                                            </form>
-                                        </div>
+                                        @can('signatories_delete')
+                                            <div class="flex justify-end">
+                                                <form action="{{ route('signatories.destroy', $signatory->id) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="ml-2">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                        </svg>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        @endcan
                                     </td>
                                 </tr>
                             @endforeach

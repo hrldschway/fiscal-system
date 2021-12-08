@@ -10,8 +10,7 @@
                 </svg>
                 Export
             </a>
-
-            @if ($responsibilityCenter)
+            @if ($hasPrintableResponsibilityCenter)
                 <a href="{{ route('reports.print.obligations', ['responsibilityCenter' => $responsibilityCenter, 'startDate' => $startDate, 'endDate' => $endDate]) }}"
                     class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
             transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
@@ -330,6 +329,15 @@
                     }
                 },
             });
+            console.log('responsibility center', "{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}");
+
+            if("{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}") {
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $responsibilityCenter }}")
+                    .text("{{ object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'code', null) }} - ({!! object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'title', null) !!})"
+                    );
+                $("#responsibility_center_id").append($newOption).trigger('change');
+            }
         }
 
         function renderAllotmentClassesSelect() {
@@ -364,6 +372,14 @@
                     }
                 },
             });
+
+            if("{{ App\Models\ChartOfAccount::find($chartOfAccount) }}") {
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $chartOfAccount }}")
+                    .text("{{ object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'code', null) }} - ({!! object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'name', null) !!})"
+                    );
+                $("#chart_of_account_id").append($newOption).trigger('change');
+            }
         }
 
         function renderDateRangeInput() {
