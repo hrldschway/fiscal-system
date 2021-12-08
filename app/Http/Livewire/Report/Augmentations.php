@@ -35,6 +35,8 @@ class Augmentations extends Component
 
     public $selectedYear;
 
+    public $isPrintable = false;
+
     public function setDateRange()
     {
         $this->dispatchBrowserEvent('set-date-range');
@@ -66,6 +68,23 @@ class Augmentations extends Component
         return $allotmentClass;
     }
 
+    public function checkIfPrintable()
+    {
+        $hasAugmentation = Augmentation::searchAugmentations($this->search)
+            ->when($this->responsibilityCenterId != 'All', function ($query) {
+                $query->where('source_responsibility_center_id', $this->responsibilityCenterId);
+            })->when($this->allotmentClassId != 'All', function ($query) {
+                $query->whereHas('sourceChartOfAccount', function ($query) {
+                    $query->where('allotment_class_id', $this->allotmentClassId);
+                });
+            })->whereBetween('date_entry', [$this->startDate, $this->endDate])
+            ->latest()->exists();
+
+        $responsibilityCenter = $this->getResponsibilityCenter();
+
+        $this->isPrintable = $responsibilityCenter && $hasAugmentation;
+    }
+
     public function mount()
     {
         $this->selectedYear = Cookie::has('selected-year')
@@ -77,16 +96,16 @@ class Augmentations extends Component
     public function getAugmentations()
     {
         return Augmentation::searchAugmentations($this->search)
-        ->when($this->responsibilityCenterId != 'All', function ($query) {
-            $query->where('source_responsibility_center_id', $this->responsibilityCenterId);
-        })
-        ->when($this->allotmentClassId != 'All', function ($query) {
-            $query->whereHas('sourceChartOfAccount', function ($query) {
-                $query->where('allotment_class_id', $this->allotmentClassId);
-            });
-        })
-        ->whereBetween('date_entry', [$this->startDate, $this->endDate])
-        ->latest()->paginate();
+            ->when($this->responsibilityCenterId != 'All', function ($query) {
+                $query->where('source_responsibility_center_id', $this->responsibilityCenterId);
+            })
+            ->when($this->allotmentClassId != 'All', function ($query) {
+                $query->whereHas('sourceChartOfAccount', function ($query) {
+                    $query->where('allotment_class_id', $this->allotmentClassId);
+                });
+            })
+            ->whereBetween('date_entry', [$this->startDate, $this->endDate])
+            ->latest()->paginate();
     }
 
     public function render()
@@ -102,8 +121,14 @@ class Augmentations extends Component
 
         $augmentations = $this->getAugmentations($responsibilityCenter, $allotmentClass);
 
+        $this->checkIfPrintable();
+
         return view('livewire.report.augmentations', compact(
-            'responsibilityCenters', 'responsibilityCenter', 'allotmentClasses', 'allotmentClass', 'augmentations'
+            'responsibilityCenters',
+            'responsibilityCenter',
+            'allotmentClasses',
+            'allotmentClass',
+            'augmentations'
         ));
     }
 }
