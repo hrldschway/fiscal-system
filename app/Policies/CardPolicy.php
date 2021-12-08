@@ -190,6 +190,22 @@ class CardPolicy
         ]);
     }
 
+    public function viewAugmentationReport(User $user)
+    {
+        return $user->hasAnyRole([
+            UserRole::SUPER_ADMIN,
+            UserRole::BUDGET_ADMIN,
+            UserRole::BUDGET_OFFICER,
+        ]);
+    }
+
+    public function printAugmentationReport(User $user)
+    {
+        if ($user->can('print_augmentation_report')) {
+            return true;
+        }
+    }
+
     public function printAllotmentReleasesReport(User $user)
     {
         if ($user->can('print_allotment_releases_report')) {

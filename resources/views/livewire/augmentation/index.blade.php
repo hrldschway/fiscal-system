@@ -28,9 +28,9 @@
                 </div>
             </div>
 
-            <div class="col-span-6 flex justify-start items-center mt-5">
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter"
+            <div class="col-span-12 flex justify-start items-center">
+                <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
                         id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
                         <option value="All">All</option>
                         @foreach ($responsibilityCenters as $responsibilityCenter)
@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            <div class="col-span-6 flex justify-end items-center mt-5">
+            <div class="col-span-12 flex justify-end items-center">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                         <div class="flex justify-start items-center w-full">
@@ -204,7 +204,7 @@
         });
 
         $('#source_responsibility_center_id').on('change', function(e) {
-            @this.set('responsibilityCenter', e.target.value);
+            @this.set('responsibilityCenterId', e.target.value);
         });
         
         $('#allotment_class_id').on('change', function(e) {
@@ -214,7 +214,7 @@
         function renderResponsibilityCentersSelect() {
             $('#source_responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
-                width: "400px"
+                width: "330px"
             });
         }
 

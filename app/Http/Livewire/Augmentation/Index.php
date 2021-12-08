@@ -15,15 +15,17 @@ class Index extends Component
 
     protected $queryString = [
         'search' => ['except' => ''],
-        'responsibilityCenter' => ['except' => 'All'],
-        'allotmentClass' => ['except' => 'All'],
+        'responsibilityCenterId' => ['except' => 'All'],
+        'allotmentClassId' => ['except' => 'All'],
+        'startDate' => ['except' => ''],
+        'endDate' => ['except' => '']
     ];
 
     public $search;
 
-    public $responsibilityCenter = 'All';
+    public $responsibilityCenterId = 'All';
 
-    public $allotmentClass = 'All';
+    public $allotmentClassId = 'All';
 
     public $dateRange;
 
@@ -62,16 +64,16 @@ class Index extends Component
     public function render()
     {
         $sourceIds = Augmentation::whereHas('sourceResponsibilityCenter')->pluck('id');
-        $responsibilityCenters = ResponsibilityCenter::whereIn('id', $sourceIds)->get();
+        $responsibilityCenters = ResponsibilityCenter::whereNotIn('id', $sourceIds)->get();
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
 
         $augmentations = Augmentation::searchAugmentations($this->search)
-            ->when($this->responsibilityCenter != 'All', function ($query) {
-                $query->where('source_responsibility_center_id', $this->responsibilityCenter);
+            ->when($this->responsibilityCenterId != 'All', function ($query) {
+                $query->where('source_responsibility_center_id', $this->responsibilityCenterId);
             })
-            ->when($this->allotmentClass != 'All', function ($query) {
+            ->when($this->allotmentClassId != 'All', function ($query) {
                 $query->whereHas('sourceChartOfAccount', function ($query) {
-                    $query->where('allotment_class_id', $this->allotmentClass);
+                    $query->where('allotment_class_id', $this->allotmentClassId);
                 });
             })
             ->whereBetween('date_entry', [$this->startDate, $this->endDate])

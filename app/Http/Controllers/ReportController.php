@@ -7,6 +7,7 @@ use App\Enums\Department;
 use App\Models\AllotmentClass;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
+use App\Models\Augmentation;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
@@ -30,6 +31,11 @@ class ReportController extends Controller
         return view('report.appropriation-adjustment');
     }
 
+    public function augmentationReport()
+    {
+        return view('report.augmentation');
+    }
+
     public function responsiblityCenters(Request $request)
     {
         $responsibilityCenters = ResponsibilityCenter::query();
@@ -48,6 +54,28 @@ class ReportController extends Controller
         return response()->json([
             'results' => $responsibilityCenters->items(),
             'hasMorePages' => $responsibilityCenters->hasMorePages()
+        ]);
+    }
+
+    public function getResponsibilityCentersWithAugmentations(Request $request)
+    {
+        $sourceIds = Augmentation::distinct('source_responsibility_center_id')->pluck('source_responsibility_center_id');
+        $responsibilityCentersWithAugmentations = ResponsibilityCenter::whereIn('id', $sourceIds)->get();
+        $responsibilityCentersWithAugmentations->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(title IS NULL, '',
+                CONCAT(' (', title , ')')))
+                as text");
+        if ($request->search) {
+            $responsibilityCentersWithAugmentations->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $responsibilityCentersWithAugmentations = $responsibilityCentersWithAugmentations->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCentersWithAugmentations->items(),
+            'hasMorePages' => $responsibilityCentersWithAugmentations->hasMorePages()
         ]);
     }
 
@@ -216,6 +244,29 @@ class ReportController extends Controller
             'endDate'
         ));
         $fileName = 'accounting-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        return $pdf->stream($fileName);
+    }
+
+    public function printAugmentationReport(Request $request)
+    {
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $responsibilityCenter = ResponsibilityCenter::find($request->responsibilityCenterId);
+
+        $chartOfAccountIds = Augmentation::distinct('source_chart_of_account_id')
+            ->pluck('source_chart_of_account_id')->toArray();
+        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)
+            ->get()->groupBy('allotment_class_id');
+
+        $pdf = PDF::loadView('report.pdf.augmentation-report', compact(
+            'responsibilityCenter',
+            'allotmentClasses',
+            'startDate',
+            'endDate',
+        ));
+
+        $fileName = 'augmentation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
 

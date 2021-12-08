@@ -1,0 +1,233 @@
+<div class="grid grid-cols-16 gap-6">
+    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
+            <div class="col-span-12 flex justify-start items-center">
+                <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
+                        id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                        style=" padding: 9px">Responsibility Center</button>
+                </div>
+                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                    <select wire:model.lazy="allotmentClassId" name="allotmentClass" id="allotment_class_id"
+                        class="input rounded-l-md w-full box border h-10">
+                        <option value="All">All</option>
+                        @foreach ($allotmentClasses as $allotmentClass)
+                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
+                                {{ $allotmentClass->class }}</option>
+                        @endforeach
+                    </select>
+                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                        style=" padding: 9px">Allotment Class</button>
+                </div>
+            </div>
+            <div class="col-span-12 flex justify-end items-center">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                        <div class="flex justify-start items-center w-full">
+                            <input wire:ignore id="dateRange" type="text"
+                                class="input h-10 form-control w-56 block mx-auto">
+                            <button wire:click="setDateRange"
+                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                style=" padding: 9px">
+                                Apply Date Range
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                @if ($isPrintable)
+                    <a href="{{ route('reports.print.augmentationReport', [
+                        'responsibilityCenter' => $responsibilityCenter,
+                        'allotmentClass' => $allotmentClass,
+                        'responsibilityCenterId' => $responsibilityCenterId,
+                        'allotmentClassId' => $allotmentClassId,
+                        'startDate' => $startDate,
+                        'endDate' => $endDate,
+                    ]) }}"
+                        target="_blank"
+                        class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
+                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                        dark:hover:bg-gray-700 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                            </path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        <!-- BEGIN: Weekly Top Products -->
+        <div class="col-span-12 overflow-x-auto">
+            <div class="intro-y mt-8 sm:mt-0">
+                @if ($responsibilityCenter)
+                    <table class="table table-report sm:mt-2">
+                        <thead>
+                            <tr>
+                                <th class="text-left whitespace">DATE ENTRY</th>
+                                <th class="text-left whitespace">APPROPRIATION SOURCE</th>
+                                <th class="text-left whitespace">SOURCE RESPONSIBILITY CENTER</th>
+                                <th class="text-left whitespace">SOURCE CHART OF ACCOUNT</th>
+                                <th class="text-left whitespace">DESTINATION RESPONSIBILITY CENTER</th>
+                                <th class="text-left whitespace">DESTINATION CHART OF ACCOUNT</th>
+                                <th class="text-left whitespace">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($augmentations as $augmentation)
+                                <tr class="intro-x h-auto">
+                                    <td class="text-left">
+                                        {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                    </td>
+                                    <td class="text-left">
+                                        <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}"
+                                            class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->AppropriationSource->title }}
+                                        </a>
+                                    </td>
+                                    <td class="text-left">
+                                        <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}"
+                                            class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->sourceResponsibilityCenter->code }} -
+                                            {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                        </a>
+                                    </td>
+                                    <td class="text-left">
+                                        <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}"
+                                            class="text-theme-1 dark:text-theme-10 truncate">
+                                            {{ $augmentation->sourceChartOfAccount->code }} -
+                                            {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                                        </a>
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($augmentation->destinationResponsibilityCenter)
+                                            <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}"
+                                                class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                                {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                            </a>
+                                        @endif
+                                    </td>
+                                    <td class="text-left">
+                                        @if ($augmentation->destinationChartOfAccount)
+                                            <a href="{{ route('chartOfAccounts.show', $augmentation->destinationChartOfAccount->id) }}"
+                                                class="text-theme-1 dark:text-theme-10 truncate">
+                                                {{ $augmentation->destinationChartOfAccount->code }} -
+                                                {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                            </a>
+                                        @endif
+                                    </td>
+                                    <td class="text-left">
+                                        @money($augmentation->amount ?? 0, 'PHP')
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @endif
+                @if (method_exists($augmentations, 'links'))
+                    <div class="flex  flex-start">
+                        {{ $augmentations->links() }}
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            renderAllotmentClassesSelect();
+            renderResponsibilityCenterSelect();
+            renderDateRangeInput();
+
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
+            })
+        });
+
+        $('#source_responsibility_center_id').on('change', function(e) {
+            @this.set('responsibilityCenterId', e.target.value);
+        });
+
+        $('#allotment_class_id').on('change', function(e) {
+            @this.set('allotmentClassId', e.target.value);
+        });
+
+        function renderAllotmentClassesSelect() {
+            $('#allotment_class_id').select2({
+                placeholder: 'Select a allotment class.',
+                width: "400px"
+            });
+        }
+
+        function renderDateRangeInput() {
+            console.log(@this.selectedYear);
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
+            });
+        }
+
+        function renderResponsibilityCenterSelect() {
+            $('#source_responsibility_center_id').select2({
+                placeholder: 'Select a responsibility center.',
+                width: "330px",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('reports.responsibilityCenters') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+
+            if ("{{ $responsibilityCenter }}") {
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $responsibilityCenterId }}")
+                    .text("{{ object_get($responsibilityCenter, 'code', null) }} - ({!! object_get($responsibilityCenter, 'title', null) !!})");
+                $("#source_responsibility_center_id").append($newOption).trigger('change');
+            }
+        }
+    </script>
+@endpush

@@ -161,8 +161,10 @@ Route::middleware('auth')->group(function () {
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
         Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
         Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
+        Route::get('responsibility-centers-with-augmentations', [ReportController::class, 'getResponsibilityCentersWithAugmentations'])->name('responsibilityCentersWithAugmentations');
         Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
         Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->middleware('can:viewAllotmentReleasesSummary,' . Card::class)->name('summaryOfAllotmentReleases');
+        Route::get('augmentations', [ReportController::class, 'augmentationReport'])->middleware('can:viewAugmentationReport,' . Card::class)->name('augmentationReport');
         Route::get('appropriation-adjustments', [ReportController::class, 'appropriationAdjustmentReport'])->middleware('can:viewAppropriationAdjustmentReport,' . Card::class)->name('appropriationAdjustmentReport');
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->middleware('can:viewAppropriationSources,' . Card::class)->name('appropriationSources');
         Route::name('saaob.')->prefix('saaob')->group(function() {
@@ -176,6 +178,7 @@ Route::middleware('auth')->group(function () {
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->middleware('can:printAppropriationSourcesReport,' . Card::class)->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->middleware('can:printSummaryTransactions,' . Card::class)->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->middleware('can:printAccountingReport,' . Card::class)->name('accountingReport');
+            Route::get('augmentation', [ReportController::class, 'printAugmentationReport'])->middleware('can:printAugmentationReport,' . Card::class)->name('augmentationReport');
             Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->middleware('can:printAllotmentReleasesReport,' . Card::class)->name('allotmentRelease');
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->middleware('can:printAppropriationAdjustmentsReport,' . Card::class)->name('appropriationAdjustment');
             Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->middleware('can:printObligations,' . Card::class)->name('obligations');
