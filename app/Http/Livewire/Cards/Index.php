@@ -43,6 +43,7 @@ class Index extends Component
 
     protected function checkIfPrintable()
     {
+        $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenter);
         $dateRange = $this->startDate && $this->endDate
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
@@ -91,7 +92,7 @@ class Index extends Component
                 ->whereDate('created_at', '<=', $dateRange['endDate']);
         }
 
-        $this->hasPrintableResponsibilityCenter = $cards->exists();
+        $this->hasPrintableResponsibilityCenter = $responsibilityCenter && $cards->exists();
     }
 
     public function setDateRange()
