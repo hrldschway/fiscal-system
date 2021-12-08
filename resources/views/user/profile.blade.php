@@ -40,14 +40,6 @@
                         <i data-feather="list" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Assigned Cards
                     </a>
-                    <a class="flex items-center mt-5" href="#Work_Progress">
-                        <i data-feather="bar-chart" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
-                        Work In Progress
-                    </a>
-                    <a class="flex items-center mt-5" href="#Completed_Cards">
-                        <i data-feather="rewind" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
-                        Completed Cards
-                    </a>
                     <a class="flex items-center mt-5" href="#Account_Settings">
                         <i data-feather="settings" class="report-box__icon text-theme-10 w-4 h-4 mr-2"></i>
                         Account Settings
@@ -113,73 +105,6 @@
                 </div>
             </div>
             <!-- END: Assigned Task -->
-            <!-- BEGIN: Work In Progress -->
-            <div class="intro-y box mt-5" id="Work_Progress">
-                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto py-5">Work In Progress</h2>
-                </div>
-                <div class="p-5">
-                    <div class="tab-content">
-                        <div class="tab-content__pane active" id="work-in-progress-new">
-                            <div>
-                                <div class="flex">
-                                    <div class="mr-auto">Pending Cards</div>
-                                    <div>20%</div>
-                                </div>
-                                <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-                                    <div class="w-1/2 h-full bg-theme-1 rounded-full"></div>
-                                </div>
-                            </div>
-                            <div class="mt-5">
-                                <div class="flex">
-                                    <div class="mr-auto">Completed Cards</div>
-                                    <div>20</div>
-                                </div>
-                                <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-                                    <div class="w-1/4 h-full bg-theme-1 rounded-full"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- END: Work In Progress -->
-
-            <!-- BEGIN: Completed Cards -->
-            <div class="intro-y box mt-5" id="Completed_Cards">
-                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto py-5">Completed Cards</h2>
-                </div>
-                <div class="p-5">
-                    <div class="tab-content">
-                        <div class="tab-content__pane active" id="latest-tasks-new">
-                            <div class="flex items-center">
-                                <div class="border-l-2 border-theme-1 pl-4">
-                                    <a href="" class="font-medium">Create New Campaign</a>
-                                    <div class="text-gray-600">10:00 AM</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center mt-5">
-                                <div class="border-l-2 border-theme-1 pl-4">
-                                    <a href="" class="font-medium">Meeting With Client</a>
-                                    <div class="text-gray-600">02:00 PM</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center mt-5">
-                                <div class="border-l-2 border-theme-1 pl-4">
-                                    <a href="" class="font-medium">Create New Repository</a>
-                                    <div class="text-gray-600">04:00 PM</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href=""
-                            class="button w-40 mx-auto justify-center block bg-gray-200 dark:bg-dark-5 dark:text-gray-300 text-gray-600 mt-5">View
-                            More Details</a>
-                    </div>
-                </div>
-            </div>
-            <!-- END: Completed Cards -->
 
             <!-- BEGIN: Account Settings -->
             <div class="intro-y box lg:mt-5" id="Account_Settings">

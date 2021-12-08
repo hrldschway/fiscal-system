@@ -219,4 +219,11 @@ class CardPolicy
             return true;
         }
     }
+
+    public function printObligations(User $user)
+    {
+        if ($user->can('print_obligations')) {
+            return true;
+        }
+    }
 }

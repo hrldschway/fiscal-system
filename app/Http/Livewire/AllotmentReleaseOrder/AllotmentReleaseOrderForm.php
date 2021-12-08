@@ -47,7 +47,7 @@ class AllotmentReleaseOrderForm extends Component
             'allotmentReleaseOrder.appropriation_source_type' => ['required', new EnumValue(AppropriationSourceType::class)],
             'allotmentReleaseOrder.date_of_issue' => ['required', 'date'],
             'allotmentReleaseOrder.purpose' => ['required'],
-            'allotmentReleaseOrder.notes' => ['required'],
+            'allotmentReleaseOrder.notes' => ['nullable'],
             'allotmentReleaseOrder.type' => ['required', new EnumValue(AllotmentReleaseOrderType::class)],
             'allotmentReleaseOrder.fund_account_id' => ['required', 'exists:fund_accounts,id'],
 

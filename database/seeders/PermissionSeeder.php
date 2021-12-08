@@ -102,7 +102,11 @@ class PermissionSeeder extends Seeder
             'print_allotment_releases_report',
             'print_appropriation_adjustments_report',
             'print_appropriation_sources_report',
+<<<<<<< HEAD
             'print_augmentation_report',
+=======
+            'print_obligations',
+>>>>>>> origin/develop
             'print_saaob_report',
             'print_summary_transactions',
             'responsibility_centers_access',
@@ -238,7 +242,11 @@ class PermissionSeeder extends Seeder
             'print_allotment_releases_report',
             'print_appropriation_adjustments_report',
             'print_appropriation_sources_report',
+<<<<<<< HEAD
             'print_augmentation_report',
+=======
+            'print_obligations',
+>>>>>>> origin/develop
             'print_saaob_report',
             'print_summary_transactions',
             'responsibility_centers_access',

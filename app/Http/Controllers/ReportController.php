@@ -323,4 +323,24 @@ class ReportController extends Controller
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
+
+    public function printObligations(Request $request, ResponsibilityCenter $responsibilityCenter)
+    {
+        $chartOfAccountIds = Card::where('responsibility_center_id', $responsibilityCenter->id)
+            ->distinct('chart_of_account_id')->pluck('chart_of_account_id');
+        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+
+        $pdf = PDF::loadView('report.pdf.obligations', compact(
+            'startDate',
+            'endDate',
+            'responsibilityCenter',
+            'allotmentClasses'
+        ));
+
+        $fileName = 'obligation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+
+        return $pdf->stream($fileName);
+    }
 }

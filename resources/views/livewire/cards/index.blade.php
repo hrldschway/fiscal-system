@@ -1,232 +1,274 @@
-<div>
-    <div class="grid grid-cols-16">
-        @can('cards_access')
-            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-5">
-                <div class="flex items-center sm:ml-auto sm:mt-0">
-                    <a href="{{ route('cards.export', ['sort' => $sort, 'state' => $selectedCardState]) }}" class="button box flex items-center text-gray-700 dark:text-gray-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+<div class="grid grid-cols-16">
+    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-5">
+        <div class="flex items-center sm:ml-auto sm:mt-0">
+            <a href="{{ route('cards.export', ['sort' => $sort, 'state' => $selectedCardState]) }}"
+                class="button box flex items-center text-gray-700 dark:text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Export
+            </a>
+            @if ($hasPrintableResponsibilityCenter)
+                <a href="{{ route('reports.print.obligations', ['responsibilityCenter' => $responsibilityCenter, 'startDate' => $startDate, 'endDate' => $endDate]) }}"
+                    class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
+            transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+            dark:hover:bg-gray-700 focus:outline-none"
+                    target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-printer w-4 h-4 mr-2">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                        </path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Print
+                </a>
+            @endif
+        </div>
+    </div>
+    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
+        <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-5 mb-6">
+            <div class="flex justify-start">
+                <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
+                    <div class="w-56 relative text-gray-700 dark:text-gray-300">
+                        <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
+                            placeholder="Search...">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        Export
-                    </a>
-                </div>
-            </div>
-        @endcan
-
-        <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
-            <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-5 mb-6">
-                <div class="flex justify-start">
-                    <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
-                        <div class="w-56 relative text-gray-700 dark:text-gray-300">
-                            <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                                class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                        </div>
                     </div>
-        
-                    <div class="intro-y box col-span-12 lg:col-span-6 ml-5">
-                        <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                            <h2 class="font-medium text-base mr-2">Filter</h2>
-                            <div class="dropdown ml-auto sm:hidden">
-                                <a class="dropdown-toggle w-5 h-5 block">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-                                </a>
-                            </div>
-                            @foreach($cardStates as $cardState)
-                                <div class="pos__tabs nav-tabs ml-auto sm:flex">
-                                    <a data-toggle="tab" data-target="{{ $cardState }}"
+                </div>
+
+                <div class="intro-y box col-span-12 lg:col-span-6 ml-5">
+                    <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
+                        <h2 class="font-medium text-base mr-2">Filter</h2>
+                        <div class="dropdown ml-auto sm:hidden">
+                            <a class="dropdown-toggle w-5 h-5 block">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300">
+                                    <circle cx="12" cy="12" r="1"></circle>
+                                    <circle cx="19" cy="12" r="1"></circle>
+                                    <circle cx="5" cy="12" r="1"></circle>
+                                </svg>
+                            </a>
+                        </div>
+                        @foreach ($cardStates as $cardState)
+                            <div class="pos__tabs nav-tabs ml-auto sm:flex">
+                                <a data-toggle="tab" data-target="{{ $cardState }}"
                                     wire:click="updateCardState('{{ $cardState }}')"
                                     class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 cursor-pointer 
-                                    @if($selectedCardState == $cardState) active @endif">
-                                        {{ $cardState }}
+                                @if ($selectedCardState == $cardState) active @endif">
+                                    {{ $cardState }}
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                    <div class="flex justify-start items-center w-full">
+                        <input wire:ignore id="dateRange" type="text"
+                            class="input w-full h-10 form-control w-56 block mx-auto">
+                        <button wire:click="setDateRange"
+                            class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                            style=" padding: 9px">
+                            Apply Date Range
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-12 mb-6">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 sm:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-2xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 sm:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($inProgressTotalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">In-Progress Total Amount</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 sm:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($suspendedTotalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Suspended Total Amount</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 sm:col-span-3 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($approvedTotalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Approved Total Amount</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-12 flex overflow-x-auto justify-between items-center mt-5">
+            <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                <select name="responsibilityCenter" id="responsibility_center_id"
+                    class="input rounded-l-md w-full box border h-10">
+                    <option value=""></option>
+                </select>
+                <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                    style=" padding: 9px">Responsibility Center</button>
+            </div>
+            <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
+                    class="input rounded-l-md w-full box border h-10">
+                    <option value="All">All</option>
+                    @foreach ($allotmentClasses as $allotmentClass)
+                        <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
+                            {{ $allotmentClass->class }}</option>
+                    @endforeach
+                </select>
+                <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                    style=" padding: 9px">Allotment Class</button>
+            </div>
+            <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                <select name="chartOfAccount" id="chart_of_account_id"
+                    class="truncate rounded-l-md w-full box border h-10">
+                    <option value="All">All</option>
+                </select>
+                <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                    style=" padding: 9px">Chart of Account</button>
+            </div>
+        </div>
+
+        <div class="col-span-12 flex justify-end mt-5">
+            <div class="flex items-center sm:ml-auto sm:mt-0">
+                <Label>Sort by Date Created: </Label>
+                <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7l4-4m0 0l4 4m-4-4v18" />
+                    </svg>
+                </a>
+                <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 17l-4 4m0 0l-4-4m4 4V3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-span-12 overflow-x-auto">
+            <div class="intro-y sm:mt-0">
+                <table class="table table-report sm:mt-2">
+                    <thead>
+                        <tr>
+                            <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
+                            <th class="text-left whitespace-no-wrap">OBR #</th>
+                            <th class="text-left whitespace-no-wrap">PAYEE</th>
+                            <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
+                            <th class="text-left whitespace-no-wrap">AMOUNT</th>
+                            <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
+                            <th class="text-left whitespace-no-wrap">STATE</th>
+                            <th class="text-right whitespace-no-wrap">ACTION</th>
+                        </tr>
+                    </thead>
+                    @if ($cards->isNotEmpty())
+                        <tbody>
+                            @foreach ($cards as $card)
+                                <tr class="intro-x">
+                                    <td class="text-left">
+                                        {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
+                                    </td>
+
+                                    <td class="text-left">
+                                        {{ $card->obligation_number }}
+                                    </td>
+
+                                    <td class="text-left">
+                                        <a class="text-theme-1 dark:text-theme-10 truncate" @if ($card->payeeable_type == 'App\Models\Employee')
+                                            href="{{ route('employees.show', $card->payeeable_id) }}"
+                                        @elseif ($card->payeeable_type == 'App\Models\Creditor')
+                                            href="{{ route('creditors.show', $card->payeeable_id) }}"
+                            @endif>
+                            {{ $card->payeeable->name }}
+                            </a>
+                            </td>
+
+                            <td class="text-left">
+                                @if ($card->chartOfAccount)
+                                    <a href="{{ route('chartOfAccounts.show', $card->chartOfAccount->id) }}"
+                                        class="text-theme-1 dark:text-theme-10 truncate">
+                                        {{ $card->chartOfAccount->name }}
                                     </a>
+                                @endif
+                            </td>
+
+                            <td class="text-left">
+                                @money($card->amount ?? 0, 'PHP')
+                            </td>
+
+                            <td class="text-left">
+                                @if ($card->boards->first())
+                                    <a class="text-theme-1 dark:text-theme-10 truncate"
+                                        href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+                                @endif
+                            </td>
+
+                            <td class="text-left">
+                                <span
+                                    class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "
+                                    Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
+                                    $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
+                                    @endphp text-white text-xs">{{ $card->state }}</span>
+                            </td>
+
+                            <td class="text-right">
+                                <div class="flex justify-end">
+                                    @if ($card->tasks->first())
+                                        <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}"
+                                            class="mr-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </a>
+                                    @endif
                                 </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                        <div class="flex justify-start items-center w-full">
-                            <input wire:ignore id="dateRange" type="text" class="input w-full h-10 form-control w-56 block mx-auto">
-                            <button wire:click="setDateRange" class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
-                                style=" padding: 9px">
-                                Apply Date Range
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-span-12 mb-6">
-                <div class="grid grid-cols-12 gap-6">
-                    <div class="col-span-12 sm:col-span-3 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="text-2xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
-                                <div class="text-base text-gray-600 mt-1">Total Amount</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-12 sm:col-span-3 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="text-xl font-bold leading-8">@money($inProgressTotalAmount ?? 0, 'PHP')</div>
-                                <div class="text-base text-gray-600 mt-1">In-Progress Total Amount</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-12 sm:col-span-3 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="text-xl font-bold leading-8">@money($suspendedTotalAmount ?? 0, 'PHP')</div>
-                                <div class="text-base text-gray-600 mt-1">Suspended Total Amount</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-span-12 sm:col-span-3 intro-y">
-                        <div class="report-box zoom-in">
-                            <div class="box p-5">
-                                <div class="text-xl font-bold leading-8">@money($approvedTotalAmount ?? 0, 'PHP')</div>
-                                <div class="text-base text-gray-600 mt-1">Approved Total Amount</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-span-12 flex overflow-x-auto justify-between items-center mt-5">
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenter" name="responsibilityCenter" id="responsibility_center_id" class="input rounded-l-md w-full box border h-10">
-                        <option value="All">All</option>
-                        @foreach ($responsibilityCenters as $responsibilityCenter)
-                            <option value="{{ $responsibilityCenter->id }}">{{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}</option>
-                        @endforeach
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Responsibility Center</button>
-                </div>
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
-                        <option value="All">All</option>
-                        @foreach ($allotmentClasses as $allotmentClass)
-                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} - {{ $allotmentClass->class }}</option>
-                        @endforeach
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Allotment Class</button>
-                </div>
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select name="chartOfAccount" id="chart_of_account_id" class="truncate rounded-l-md w-full box border h-10">
-                        <option value="All">All</option>
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</button>
-                </div>
-            </div>
-
-            <div class="col-span-12 flex justify-end mt-5">
-                <div class="flex items-center sm:ml-auto sm:mt-0">
-                    <Label>Sort by Date Created: </Label>
-                    <a wire:click="updateSort('{{ 'desc' }}')" class="cursor-pointer" style="color:black">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l4-4m0 0l4 4m-4-4v18" />
-                        </svg>
-                    </a>
-                    <a wire:click="updateSort('{{ 'asc' }}')" class="cursor-pointer" style="color:black">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 17l-4 4m0 0l-4-4m4 4V3" />
-                        </svg>
-                    </a> 
-                </div>
-            </div>
-    
-            <div class="col-span-12 overflow-x-auto">
-                <div class="intro-y sm:mt-0">
-                    <table class="table table-report sm:mt-2">
-                        <thead>
-                            <tr>
-                                <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
-                                <th class="text-left whitespace-no-wrap">OBR #</th>
-                                <th class="text-left whitespace-no-wrap">PAYEE</th>
-                                <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
-                                <th class="text-left whitespace-no-wrap">AMOUNT</th>
-                                <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
-                                <th class="text-left whitespace-no-wrap">STATE</th>
-                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                            </td>
                             </tr>
-                        </thead>
-                        @if ($cards->isNotEmpty())
-                            <tbody>
-                                @foreach ($cards as $card)
-                                    <tr class="intro-x">
-                                        <td class="text-left">
-                                            {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
-                                        </td>
-
-                                        <td class="text-left">
-                                            {{ $card->obligation_number }}
-                                        </td>
-
-                                        <td class="text-left">
-                                            <a class="text-theme-1 dark:text-theme-10 truncate"
-                                                @if ($card->payeeable_type == 'App\Models\Employee')
-                                                    href="{{ route('employees.show', $card->payeeable_id) }}"
-                                                @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                                    href="{{ route('creditors.show', $card->payeeable_id) }}"
-                                                @endif>
-                                                {{ $card->payeeable->name }}
-                                            </a>
-                                        </td>
-
-                                        <td class="text-left">
-                                            @if ($card->chartOfAccount)
-                                                <a href="{{ route('chartOfAccounts.show', $card->chartOfAccount->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
-                                                    {{ $card->chartOfAccount->name }}
-                                                </a>
-                                            @endif
-                                        </td>
-
-                                        <td class="text-left">
-                                            @money($card->amount ?? 0, 'PHP')
-                                        </td>
-
-                                        <td class="text-left">
-											@if ($card->boards->first())
-											<a class="text-theme-1 dark:text-theme-10 truncate" href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
-											@endif
-                                        </td>
-                                        
-                                        <td class="text-left">
-                                            <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : ""; echo $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";  @endphp text-white text-xs">{{ $card->state }}</span>
-                                        </td>
-
-                                        <td class="text-right">
-                                            <div class="flex justify-end">
-                                                @if ($card->tasks->first())
-                                                    <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}" class="mr-2">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                        </svg>
-                                                    </a> 
-                                                @endif
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        @endif
-                    </table>
-                        
-                    @if(method_exists($cards, 'links'))
-                        <div class="flex  flex-start">
-                            {{ $cards->links() }}
-                        </div>
+                    @endforeach
+                    </tbody>
                     @endif
-                </div>
+                </table>
+
+                @if (method_exists($cards, 'links'))
+                    <div class="flex  flex-start">
+                        {{ $cards->links() }}
+                    </div>
+                @endif
             </div>
         </div>
     </div>
@@ -240,32 +282,62 @@
             renderChartOfAccountsSelect();
             renderDateRangeInput();
 
-            $('#responsibility_center_id').on('change', function (e) {
+            $('#responsibility_center_id').on('change', function(e) {
                 @this.set('responsibilityCenter', e.target.value);
             });
 
-            $('#chart_of_account_id').on('change', function (e) {
+            $('#chart_of_account_id').on('change', function(e) {
                 @this.set('chartOfAccount', e.target.value);
             });
-            
-            $('#allotment_class_id').on('change', function (e) {
+
+            $('#allotment_class_id').on('change', function(e) {
                 @this.set('allotmentClass', e.target.value);
-                $('#chart_of_account_id').empty();
+                @this.set('chartOfAccount', 'All');
+                $('#chart_of_account_id').val('All');
                 renderChartOfAccountsSelect(e.target.value);
             });
-            
+
             window.addEventListener('set-date-range', event => {
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
                 console.log($('#dateRange').val());
             })
         });
-        
+
         function renderResponsibilityCentersSelect() {
             $('#responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
-                width: "200px"
+                width: "200px",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('reports.responsibilityCenters') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
             });
+            console.log('responsibility center', "{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}");
+
+            if("{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}") {
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $responsibilityCenter }}")
+                    .text("{{ object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'code', null) }} - ({!! object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'title', null) !!})"
+                    );
+                $("#responsibility_center_id").append($newOption).trigger('change');
+            }
         }
 
         function renderAllotmentClassesSelect() {
@@ -300,6 +372,14 @@
                     }
                 },
             });
+
+            if("{{ App\Models\ChartOfAccount::find($chartOfAccount) }}") {
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $chartOfAccount }}")
+                    .text("{{ object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'code', null) }} - ({!! object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'name', null) !!})"
+                    );
+                $("#chart_of_account_id").append($newOption).trigger('change');
+            }
         }
 
         function renderDateRangeInput() {

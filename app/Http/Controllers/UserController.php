@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CardState;
 use App\Enums\Department;
 use App\Enums\Gender;
 use App\Enums\UserRole;
@@ -9,6 +10,7 @@ use App\Models\User;
 use App\Models\Board;
 use App\Traits\Attachable;
 use App\Http\Requests\UserRequest;
+use App\Models\Card;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -68,7 +70,28 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        return view('user.show', compact('user'));
+        $cards = Card::select(
+                'cards.id',
+                'cards.payeeable_type',
+                'cards.payeeable_id',
+                'cards.chart_of_account_id',
+                'cards.responsibility_center_id',
+                'cards.voucher_id',
+                'cards.reference_number',
+                'cards.obligation_number',
+                'cards.amount',
+                'cards.state',
+                'task_user.task_id',
+                'board_card.board_id')
+            ->join('card_task', 'card_task.card_id', '=', 'cards.id')
+            ->join('task_user', 'task_user.task_id', '=', 'card_task.task_id')
+            ->join('users', 'users.id', '=', 'task_user.user_id')
+            ->join('board_card', 'board_card.card_id', '=', 'cards.id')
+            ->where('users.id', $user->id)
+            ->where('cards.state', CardState::INPROGRESS)
+            ->get();
+
+        return view('user.show', compact('user', 'cards'));
     }
 
     /**
