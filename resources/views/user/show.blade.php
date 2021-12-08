@@ -67,7 +67,7 @@
             </div>
         </div>
         <!-- END: Profile Menu -->
-        <div class="col-span-12 lg:col-span-8 xxl:col-span-9">
+        <div class="col-span-12 lg:col-span-8 xxl:col-span-8">
             <!-- BEGIN: Personal Information -->
             <div class="intro-y box mt-5" id="Personal_Information">
                 <div class="flex items-center px-5 py-3 border-b border-gray-200 dark:border-dark-5">
@@ -121,112 +121,80 @@
                             class="current">3</span> of 3</div>
                     <div id="projects-mw" class="tns-ovh">
                         <div class="tns-inner" id="projects-iw">
-                            <div class="tiny-slider py-5  tns-slider tns-carousel tns-subpixel tns-calc tns-horizontal"
+                            <div class="tiny-slider py-3 tns-slider tns-carousel tns-subpixel tns-calc tns-horizontal"
                                 id="projects" style="transform: translate3d(-40%, 0px, 0px);">
-                                @if($user->cards)
-                                    @foreach($user->cards as $card)
-                                        <div class="px-5 tns-item tns-slide-active" aria-hidden="true" tabindex="-1">
-                                            <a href="#">
-                                                <div class="font-medium text-lg">{{ $card->payee->name }} - {{ $card->accountCode->name }}</div>
-                                                <div class="text-gray-700 dark:text-gray-800 mt-2">{{ $card->remarks }}</div>
+                                @if ($cards)
+                                    @foreach ($cards as $card)
+                                        <div class="px-5 tns-item tns-slide-cloned" aria-hidden="true" tabindex="-1">
+                                            @php
+                                                $board = App\Models\Board::find($card->board_id);
+                                                $task = App\Models\Task::find($card->task_id);
+                                            @endphp
+                                            <a href="{{ route('cards.show', [$board->id, $task->id, $card->id]) }}" target="_blank">
+                                                <div class="flex justify-between items-start mb-2">
+                                                    <div class="font-medium">
+                                                        {{ $card->payeeable->name }}
+                                                        <div class="flex text-gray-600 truncate text-xs">
+                                                            <span class="text-theme-1 dark:text-theme-10 inline-block truncate">{{ $card->state }}</span>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div>
+                                                        {{ $task->name }}
+                                                    </div>
+                                                </div>
+                                                <hr>
+
+                                                <div class="text-gray-700 dark:text-gray-800 mt-2">
+                                                    @if ($card->voucher)
+                                                        <div class="flex items-center text-black font-bold">
+                                                            VOUCHER #: &nbsp; <span class="font-medium"> {{ $card->voucher->reference_number }}</span>
+                                                        </div>
+                                                    @endif
+                                                        
+                                                    <div class="flex items-center text-black font-bold">
+                                                        OBR #: &nbsp; <span class="font-medium"> {{ $card->obligation_number }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="flex items-center mt-4 text-gray-700">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                                        stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                                    </svg>
+                                                    <h1 class="px-2 text-sm">{{ $card->responsibilityCenter->title }}</h1>
+                                                </div>
+
+                                                <div class="flex items-center mt-4 text-gray-700">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                                        stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                                    </svg>
+                                                    <h1 class="px-2 text-sm">{{ $card->chartOfAccount->name }} - {{ $card->chartOfAccount->code }}
+                                                    </h1>
+                                                </div>
+
+                                                <div class="flex items-center mt-4 text-gray-700">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                                        stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                                    </svg>
+                                                    <h1 class="px-2 text-sm text-gray-900 hover:text-gray-500 transition-colors duration-150">
+                                                        @money($card->amount ?? 0, 'PHP')</h1>
+                                                </div>
                                             </a>
                                         </div>
                                     @endforeach
                                 @endif
-                                <div class="px-5 tns-item tns-slide-cloned" aria-hidden="true" tabindex="-1">
-                                    <a href="#">
-                                        <div class="font-medium text-lg">Midone Admin Template</div>
-                                        <div class="text-gray-700 dark:text-gray-800 mt-2">Lorem Ipsum is simply dummy
-                                            text
-                                            of the printing and typesetting industry. Lorem Ipsum has been the
-                                            industry's
-                                            standard dummy text ever since the 1500s.</div>
-                                    </a>
-                                </div>
-                                <div class="px-5 tns-item tns-slide-active" id="projects-item1">
-                                    <a href="#">
-                                        <div class="font-medium text-lg">sadsadasd</div>
-                                        <div class="text-gray-700 dark:text-gray-800 mt-2">Lorem Ipsum is simply dummy
-                                            text
-                                            of the printing and typesetting industry. Lorem Ipsum has been the
-                                            industry's
-                                            standard dummy text ever since the 1500s.</div>
-                                    </a>
-                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <!-- END: Assigned Task -->
-
-            <!-- BEGIN: Work In Progress -->
-            <div class="intro-y box mt-5" id="Work_Progress">
-                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto py-5">Work In Progress</h2>
-                </div>
-                <div class="p-5">
-                    <div class="tab-content">
-                        <div class="tab-content__pane active" id="work-in-progress-new">
-                            <div>
-                                <div class="flex">
-                                    <div class="mr-auto">Pending Cards</div>
-                                    <div>20%</div>
-                                </div>
-                                <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-                                    <div class="w-1/2 h-full bg-theme-1 rounded-full"></div>
-                                </div>
-                            </div>
-                            <div class="mt-5">
-                                <div class="flex">
-                                    <div class="mr-auto">Completed Cards</div>
-                                    <div>20</div>
-                                </div>
-                                <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-                                    <div class="w-1/4 h-full bg-theme-1 rounded-full"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- END: Work In Progress -->
-
-            <!-- BEGIN: Previous Tasks -->
-            <div class="intro-y box mt-5" id="Completed_Cards">
-                <div class="flex items-center px-5 py-5 sm:py-0 border-b border-gray-200 dark:border-dark-5">
-                    <h2 class="font-medium text-base mr-auto py-5">Completed Cards</h2>
-                </div>
-                <div class="p-5">
-                    <div class="tab-content">
-                        <div class="tab-content__pane active" id="latest-tasks-new">
-                            <div class="flex items-center">
-                                <div class="border-l-2 border-theme-1 pl-4">
-                                    <a href="" class="font-medium">Create New Campaign</a>
-                                    <div class="text-gray-800">10:00 AM</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center mt-5">
-                                <div class="border-l-2 border-theme-1 pl-4">
-                                    <a href="" class="font-medium">Meeting With Client</a>
-                                    <div class="text-gray-800">02:00 PM</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center mt-5">
-                                <div class="border-l-2 border-theme-1 pl-4">
-                                    <a href="" class="font-medium">Create New Repository</a>
-                                    <div class="text-gray-800">04:00 PM</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href=""
-                            class="button w-40 mx-auto justify-center block bg-gray-200 dark:bg-dark-5 dark:text-gray-300 text-gray-800 mt-5">View
-                            More Details</a>
-                    </div>
-                </div>
-            </div>
-            <!-- END: Previous Tasks -->
             
             @if(auth()->user()->isSuperAdmin())
                 <!-- BEGIN: Roles -->
