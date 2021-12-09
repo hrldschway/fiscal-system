@@ -1,20 +1,22 @@
 <!-- BEGIN: Comments -->
 <div class="col-span-12 md:col-span-6 xl:col-span-6 xxl:col-span-12">
-    <div class="intro-y box p-3 mt-6">
-        <form action="{{ route('cards.addComment', [$task->board, $task, $card]) }}" method="POST">
-            @csrf
-                <div class="news__input relative">
-                    <i data-feather="message-circle" class="w-5 h-5 absolute my-auto inset-y-0 ml-6 left-0 text-gray-600"></i> 
-                    <textarea name="message" value="{{ old('message') }}" class="input w-full bg-gray-200 pl-16 py-6 placeholder-theme-13 resize-none" rows="1" placeholder="Post a comment..."></textarea>
-                </div>
+    @if (!$isPublic)
+        <div class="intro-y box p-3 mt-6">
+            <form action="{{ route('cards.addComment', [$task->board, $task, $card]) }}" method="POST">
+                @csrf
+                    <div class="news__input relative">
+                        <i data-feather="message-circle" class="w-5 h-5 absolute my-auto inset-y-0 ml-6 left-0 text-gray-600"></i> 
+                        <textarea name="message" value="{{ old('message') }}" class="input w-full bg-gray-200 pl-16 py-6 placeholder-theme-13 resize-none" rows="1" placeholder="Post a comment..."></textarea>
+                    </div>
 
-                @error('message')
-                    <div class="text-theme-6 mt-2">{{ $message }}</div>
-                @enderror
-                <input type="submit" class="button w-24 bg-theme-1 text-white mt-3 float-right" value="Comment">
-        </form>
-        <div class="clearfix"></div>
-    </div>
+                    @error('message')
+                        <div class="text-theme-6 mt-2">{{ $message }}</div>
+                    @enderror
+                    <input type="submit" class="button w-24 bg-theme-1 text-white mt-3 float-right" value="Comment">
+            </form>
+            <div class="clearfix"></div>
+        </div>
+    @endif
     
     <div class="report-timeline mt-5 relative">
         @foreach($card->comments as $comment)

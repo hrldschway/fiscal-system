@@ -25,11 +25,23 @@ class CompleteChecklists extends Component
 
     public $isReviewer = false;
 
+	public $isPublic = false;
+
     public function mount()
     {
 		$tempChecklists = [];
 		foreach($this->checklists as $checklist) {
 			array_push($tempChecklists, $checklist->id);
+		}
+
+		if ($this->isPublic) {
+			$previousChecklistIds = CompletedChecklist::where('task_id', '!=', $this->task->id)
+				->where('card_id', $this->card->id)
+				->pluck('checklist_id');
+
+			foreach($previousChecklistIds as $previousChecklistId) {
+				array_push($tempChecklists, $previousChecklistId);
+			}
 		}
 
 		$this->completedChecklists = $this->card->completedChecklist($tempChecklists, $this->task)->pluck('id', 'id')->toArray();
