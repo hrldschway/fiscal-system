@@ -12,7 +12,7 @@
                                 <div
                                     class="flex flex-col sm:flex-row items-center p-5 border-b border-gray-200 dark:border-dark-5">
                                     <h2 class="font-medium text-base mr-auto">
-                                        @if ($checklist->id) Update Checklist @else Attach Checklist @endif
+                                        Attach Checklist
                                     </h2>
                                 </div>
 
@@ -22,10 +22,8 @@
                                         Chart of Account
                                     </label>
                                     <div class="mt-2 flex items-center">
-                                        <div class="w-full" wire:ignore>
-                                            <select id="chart_of_account_id" name="chart_of_account_id"
-                                                class="w-full"
-                                                value="{{ old('chart_of_account_id', $chartOfAccountId ?? null) }}">
+                                        <div wire:ignore class="w-full">
+                                            <select id="chart_of_account_id" name="chart_of_account_id" class="w-full">
                                             </select>
                                         </div>
 
@@ -74,9 +72,13 @@
                                 </div>
                                 {{-- Checklist --}}
 
-                                <div class="grid justify-items-stretch p-5 mt-2">
+                                <div class="flex justify-end justify-items-stretch p-5 mt-2">
+                                    <button wire:click="addMore" type="button" class="button w-24 bg-theme-1 text-white justify-self-end mr-3">
+                                        Add More
+                                    </button>
+
                                     <button type="submit" class="button w-24 bg-theme-1 text-white justify-self-end">
-                                        @if ($checklist->id) Update @else Create @endif
+                                        Create
                                     </button>
                                 </div>
                             </div>
@@ -120,6 +122,7 @@
                         return query;
                     },
                     processResults: function(data) {
+                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -130,12 +133,14 @@
                 },
             });
 
-            var $newOption = $("<option selected='selected'></option>")
-                .val("{{ $chartOfAccountId }}")
-                .text(
-                    "{{ object_get($chartOfAccount, 'code', null) }} - ({{ object_get($chartOfAccount, 'name', null) }})"
-                );
-            $("#chart_of_account_id").append($newOption).trigger('change');
+            if ("{{ request()->chartOfAccountId }}") {
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ request()->chartOfAccountId }}")
+                    .text(
+                        "{{ object_get($chartOfAccount, 'code', null) }} - ({{ object_get($chartOfAccount, 'name', null) }})"
+                    );
+                $("#chart_of_account_id").append($newOption).trigger('change');
+            }
         }
 
         function renderChecklistSelect() {
