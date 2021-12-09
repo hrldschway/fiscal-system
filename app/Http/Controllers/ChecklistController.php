@@ -145,4 +145,25 @@ class ChecklistController extends Controller
 
         return redirect()->route('checklists.index')->withStatus('Checklist was updated!');
     }
+
+    public function getChartOfAccounts(Request $request)
+    {
+        $chartOfAccounts = ChartOfAccount::whereHas('checklistTasks');
+        $chartOfAccounts->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text");
+        if ($request->search) {
+            $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $chartOfAccounts = $chartOfAccounts->paginate(5);
+
+        return response()->json([
+            'results' => collect($chartOfAccounts->items())->prepend(['id' => 'All', 'text' => 'All'])->toArray(),
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
+        ]);
+    }
 }
