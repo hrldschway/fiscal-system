@@ -13,7 +13,13 @@
                     </a>
                 </div>
                 <div class="flex justify-start items-center mt-8">
-                    <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
+                    <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                        <select name="chartOfAccount" id="chart_of_account_id"
+                            class="truncate rounded-l-md w-full box border h-10">
+                        </select>
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</span>
+                    </div>
+                    <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 ml-5">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
                             <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
                                 placeholder="Search...">
@@ -102,3 +108,41 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            renderChartOfAccountsSelect();
+
+            $('#chart_of_account_id').on('change', function(e) {
+                @this.set('chartOfAccountId', e.target.value);
+            });
+        });
+
+        function renderChartOfAccountsSelect() {
+            $('#chart_of_account_id').select2({
+                width: "200px",
+                ajax: {
+                    url: "{{ route('checklists.chartOfAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        console.log(data.results);
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+        }
+    </script>
+@endpush

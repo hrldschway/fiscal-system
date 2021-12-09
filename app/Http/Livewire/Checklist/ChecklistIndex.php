@@ -12,9 +12,16 @@ class ChecklistIndex extends Component
 {
     use WithPagination;
 
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'chartOfAccountId' => ['except' => 'All'],
+    ];
+
     public $boardId;
 
     public $taskId;
+
+    public $chartOfAccountId = 'All';
 
     public $search;
 
@@ -32,7 +39,9 @@ class ChecklistIndex extends Component
     {
         $task = $this->getTask();
         
-        $checklistTasks = $task->checklistTasks();
+        $checklistTasks = $task->checklistTasks()->when($this->chartOfAccountId != 'All', function ($query) {
+            $query->where('chart_of_account_id', $this->chartOfAccountId);
+        });
 
         if ($this->search) {
             $checklistTasks->where(function ($query) {

@@ -69,14 +69,16 @@
                 <div class="flex">
                     <div class="text-gray-600 text-xs mr-auto">Progress</div>
                     <div class="text-xs font-medium">
-                        @if ($card->cardCompletedChecklists->count())
+                        @if ($card->cardCompletedChecklists->count() && $totalChecklistOfChartOfAccount)
                             {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklistOfChartOfAccount) * 100, 2) }}%
+                        @else
+                            0%
                         @endif
                     </div>
                 </div>
                 <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
                     <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full"
-                        style="width: @if($card->cardCompletedChecklists->count()) 
+                        style="width: @if($card->cardCompletedChecklists->count() && $totalChecklistOfChartOfAccount) 
 							{{ number_format(($card->cardCompletedChecklists->count() / $totalChecklistOfChartOfAccount) * 100, 2) }}%
 							@else 0% @endif">
                     </div>
