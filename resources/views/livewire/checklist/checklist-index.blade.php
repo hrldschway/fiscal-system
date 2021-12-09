@@ -123,7 +123,7 @@
             $('#chart_of_account_id').select2({
                 width: "200px",
                 ajax: {
-                    url: "{{ route('checklists.chartOfAccounts') }}",
+                    url: "{{ route('checklists.getChartOfAccounts') }}",
                     data: function(params) {
                         var query = {
                             search: params.term,
