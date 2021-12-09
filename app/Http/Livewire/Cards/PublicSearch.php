@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Cards;
 
+use App\Enums\CardState;
 use App\Models\Card;
 use App\Models\ChecklistTask;
 use App\Models\Creditor;
@@ -18,39 +19,38 @@ class PublicSearch extends Component
         'search' => ['except' => '']
     ];
 
+    public function getCards()
+    {
+        $cards = Card::where('state', '!=', CardState::CANCELED);
+
+        if ($this->searchQuery) {
+            $cards = $cards->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query, $type) {
+                if ($type == Creditor::class) {
+                    $query->where('name', 'LIKE', '%' . $this->searchQuery . '%')
+                        ->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
+                }
+
+                if ($type == Employee::class) {
+                    $query->where('first_name', 'LIKE', '%' . $this->searchQuery . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $this->searchQuery . '%')
+                        ->orWhere('middle_name', 'LIKE', '%' . $this->searchQuery . '%')
+                        ->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
+                }
+            });
+        }
+
+        return $cards->paginate();
+    }
+
     public function mount()
     {
         $this->totalChecklist = ChecklistTask::count();
-        
-        $this->searchQuery = request()->query('searchQuery', $this->searchQuery);
     }
 
     public function render()
     {
-        $cards = [];
+        $cards = $this->searchQuery ? $this->getCards() : collect();
 
-        if (!empty($this->searchQuery)) {
-            $cards = Card::where(function ($query) {
-                $query->where('amount', $this->searchQuery)
-                    ->orWhereHasMorph(
-                        'payeeable',
-                        [Creditor::class, Employee::class],
-                        function ($query, $type) {
-                            if ($type == Creditor::class) {
-                                $query->where('name', 'LIKE', '%' . $this->searchQuery . '%');
-                            }
-    
-                            if ($type == Employee::class) {
-                                $query->where('first_name', 'LIKE', '%' . $this->searchQuery . '%')
-                                ->orWhere('last_name', 'LIKE', '%' . $this->searchQuery . '%')
-                                ->orWhere('middle_name', 'LIKE', '%' . $this->searchQuery . '%');
-                            }
-                        }
-                    )->orWhere('obligation_number', 'LIKE', '%' . $this->searchQuery . '%');
-            })
-            ->get();
-        }
-
-        return view('livewire.cards.public-search', ['cards' => $cards]);
+        return view('livewire.cards.public-search', compact('cards'));
     }
 }
