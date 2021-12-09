@@ -46,6 +46,8 @@ class CardController extends Controller
 
     public function create(Board $board)
     {
+        abort_if($board->tasks->isEmpty(), 403);
+
         if(getSelectedYear() !== date('Y')) {
             abort(403, 'You cannot create an obligation request for year ' . getSelectedYear() . '.');
         }
