@@ -88,7 +88,14 @@ class Card extends Model
 
 	public function completedChecklist($checklist_ids, Task $task)
     {
-        return CompletedChecklist::select('checklist_id as id')->where('card_id', $this->id)->whereIn('checklist_id', $checklist_ids)->where('task_id', $task->id)->get();
+        return CompletedChecklist::select('checklist_id as id')
+            ->whereIn('checklist_id', $checklist_ids)
+            ->where('card_id', $this->id)
+            ->where(function ($query) use ($task) {
+                $query
+                ->where('task_id', $task->id)
+                ->orWhere('task_id', '!=', $task->id);
+            })->get();
     }
 
     public function images()
