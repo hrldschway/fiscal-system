@@ -52,7 +52,7 @@
                                 </span>
                                 @can('tasks_edit')
                                     <div class="intro-x dropdown w-8 h-8">
-                                        <div class="dropdown-toggle">
+                                        <div class="dropdown-toggle cursor-pointer">
                                             <i data-feather="menu" class="w-6 h-6 mr-2"></i>
                                         </div>
                                         <div class="dropdown-box w-56">
