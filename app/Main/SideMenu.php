@@ -113,7 +113,7 @@ class SideMenu
             ],
 
             'report' => [
-                'icon' => 'inbox',
+                'icon' => 'file-text',
                 'params' => [],
                 'title' => 'Reports',
                 'sub_menu' => [
@@ -178,14 +178,14 @@ class SideMenu
             ],
 
             'obligation-request' => [
-                'icon' => 'inbox',
+                'icon' => 'credit-card',
                 'route_name' => 'cards.index',
                 'params' => [],
                 'title' => 'Obligation Request'
             ],
             
             'payee' => [
-                'icon' => 'inbox',
+                'icon' => 'users',
                 'params' => [],
                 'title' => 'Payee',
                 'sub_menu' => [
@@ -205,14 +205,14 @@ class SideMenu
             ],
 
             'obligation-request search' => [
-                'icon' => 'inbox',
+                'icon' => 'search',
                 'route_name' => 'cards.public',
                 'params' => [],
                 'title' => 'Obligation Request Search'
             ],
             
             'administrator' => [
-                'icon' => 'inbox',
+                'icon' => 'user-check',
                 'params' => [],
                 'title' => 'Administrator',
                 'sub_menu' => [
