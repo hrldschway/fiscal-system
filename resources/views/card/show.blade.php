@@ -187,11 +187,22 @@
 			<div class="flex">
 				<div class="text-gray-600 text-xs mr-auto">Progress</div>
 				<div class="text-xs font-medium">
-					{{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+                    @if ($card->cardCompletedChecklists->count() && $totalChecklist)
+					    {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+                    @else
+                        0%
+                    @endif
 				</div>
 			</div>
 			<div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-				<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%"></div>
+				<div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full"
+                    style="width: 
+                    @if ($card->cardCompletedChecklists->count() && $totalChecklist)
+                        {{ number_format(($card->cardCompletedChecklists->count()/$totalChecklist) * 100, 2) }}%
+                    @else
+                        0%
+                    @endif">
+                </div>
 			</div>
 		</div>
 	</div>
