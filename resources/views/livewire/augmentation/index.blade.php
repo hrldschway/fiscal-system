@@ -28,45 +28,46 @@
                 </div>
             </div>
 
-            <div class="col-span-12 flex justify-start items-center">
-                <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
-                        id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
-                        <option value="All">All</option>
-                        @foreach ($responsibilityCenters as $responsibilityCenter)
-                            <option value="{{ $responsibilityCenter->id }}">
-                                {{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}
-                            </option>
-                        @endforeach
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
-                        style=" padding: 9px">Responsibility Center</button>
+            <div class="col-span-12 flex justify-between items-center mt-5">
+                <div class="flex justify-start items-center">
+                    <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
+                        <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
+                            id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach ($responsibilityCenters as $responsibilityCenter)
+                                <option value="{{ $responsibilityCenter->id }}">
+                                    {{ $responsibilityCenter->code }} - {{ $responsibilityCenter->title }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                            style=" padding: 9px">Responsibility Center</button>
+                    </div>
+                    <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                        <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
+                            class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach ($allotmentClasses as $allotmentClass)
+                                <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
+                                    {{ $allotmentClass->class }}</option>
+                            @endforeach
+                        </select>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                            style=" padding: 9px">Allotment Class</button>
+                    </div>
                 </div>
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
-                        class="input rounded-l-md w-full box border h-10">
-                        <option value="All">All</option>
-                        @foreach ($allotmentClasses as $allotmentClass)
-                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
-                                {{ $allotmentClass->class }}</option>
-                        @endforeach
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
-                        style=" padding: 9px">Allotment Class</button>
-                </div>
-            </div>
-
-            <div class="col-span-12 flex justify-end items-center">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                        <div class="flex justify-start items-center w-full">
-                            <input wire:ignore id="dateRange" type="text"
-                                class="input w-full h-10 form-control w-56 block mx-auto">
-                            <button wire:click="setDateRange"
-                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
-                                style=" padding: 9px">
-                                Apply Date Range
-                            </button>
+                <div class="col-span-12 flex justify-end items-center">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                            <div class="flex justify-start items-center w-full">
+                                <input wire:ignore id="dateRange" type="text"
+                                    class="input w-full h-10 form-control w-56 block mx-auto">
+                                <button wire:click="setDateRange"
+                                    class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                    style=" padding: 9px">
+                                    Apply Date Range
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -74,7 +75,7 @@
 
             <!-- BEGIN: Weekly Top Products -->
             <div class="col-span-12 overflow-x-auto">
-                <div class="intro-y mt-8 sm:mt-0">
+                <div class="intro-y sm:mt-0">
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
