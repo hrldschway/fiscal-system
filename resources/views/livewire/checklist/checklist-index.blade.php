@@ -6,20 +6,14 @@
             </h2>
 
             <div class="col-span-12 flex justify-between items-center">
-                <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center mt-8">
-                    <a href="{{ route('checklists.create', [$board->id, $task->id]) }}"
-                        class="button text-white bg-theme-1 shadow-md mr-2">
-                        Create checklist
-                    </a>
-                </div>
                 <div class="flex justify-start items-center mt-8">
-                    <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                        <select name="chartOfAccount" id="chart_of_account_id"
-                            class="truncate rounded-l-md w-full box border h-10">
-                        </select>
-                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</span>
+                    <div class="intro-y flex flex-wrap sm:flex-no-wrap items-center">
+                        <a href="{{ route('checklists.create', [$board->id, $task->id]) }}"
+                            class="button text-white bg-theme-1 shadow-md mr-2">
+                            Create checklist
+                        </a>
                     </div>
-                    <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 ml-5">
+                    <div class="w-full sm:w-auto sm:mt-0 sm:ml-auto md:ml-0 ml-5">
                         <div class="w-56 relative text-gray-700 dark:text-gray-300">
                             <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
                                 placeholder="Search...">
@@ -31,6 +25,14 @@
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
                         </div>
+                    </div>
+                </div>
+                <div class="flex justify-start items-center mt-8">
+                    <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                        <select name="chartOfAccount" id="chart_of_account_id"
+                            class="truncate rounded-l-md w-full box border h-10">
+                        </select>
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Chart of Account</span>
                     </div>
                 </div>
             </div>
