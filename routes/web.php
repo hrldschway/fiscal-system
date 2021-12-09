@@ -276,6 +276,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/chart-of-accounts', [ChecklistController::class, 'chartOfAccounts'])->middleware('can:create,' . Checklist::class)->name('chartOfAccounts');
         Route::get('boards/{board}/tasks/{task}/checklists', [ChecklistController::class, 'checklists'])->middleware('can:create,' . Checklist::class)->name('checklists');
         Route::get('boards/{board}/tasks/{task}/checklists/{checklist}/edit', [ChecklistController::class, 'edit'])->middleware('can:update,checklist')->name('edit');
+        Route::get('checklists/chart-of-accounts', [ChecklistController::class, 'getChartOfAccounts'])->name('chartOfAccounts');
 
         Route::get('checklists/{checklist}/edit', [ChecklistController::class, 'editChecklist'])->middleware('can:update,checklist')->name('editChecklist');
 
