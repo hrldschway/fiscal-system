@@ -70,10 +70,10 @@
         <div class="mt-3">
             <div class="form-group row">
                 <div class="col-md-6 offset-md-4">
-                    <div class="form-check">
+                    <div class="form-check flex items-center">
                         <input type="hidden" name="active" value="0">
-                        <input class="form-check-input" id="active" type="checkbox" name="active" value="1" @if(old('active', $user->active ?? 0)) checked @endif>
-                        <label class="form-check-label" for="active">
+                        <input class="form-check-input h-4 w-4 mr-2" id="active" type="checkbox" name="active" value="1" @if(old('active', $user->active ?? 0)) checked @endif>
+                        <label class="form-check-label text-md" for="active">
                             Active
                         </label>
                     </div>
