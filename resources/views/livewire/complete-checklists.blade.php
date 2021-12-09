@@ -2,7 +2,7 @@
     @foreach ($checklists as $checklist)
         <div class="flex px-5 py-2">
             <div class="flex-none flex items-center">
-                @if ($isReviewer)
+                @if ($isReviewer && !$isPublic)
                     <input type="checkbox" wire:model="completedChecklists.{{ $checklist->id }}" id="checklists.{{ $checklist->id }}" class="input flex-none border border-gray-500" value="{{ $checklist->id }}"/>
                 @else
                     <input type="checkbox" wire:model="completedChecklists.{{ $checklist->id }}" id="checklists.{{ $checklist->id }}" class="input flex-none border border-gray-500" disabled/>
