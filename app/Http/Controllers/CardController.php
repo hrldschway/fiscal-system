@@ -99,8 +99,9 @@ class CardController extends Controller
     {
         $checklists = $task->checklistTasks->where('chart_of_account_id', $card->chart_of_account_id);
         $totalChecklist = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->count();
+        $isPublic = false;
 
-        return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist'));
+        return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist', 'isPublic'));
     }
 
     public function trails(Board $board, Task $task, Card $card)
@@ -142,7 +143,13 @@ class CardController extends Controller
     public function showPublic(Card $card)
     {
         $totalChecklist = ChecklistTask::count();
-        return view('card.showPublic', compact('card', 'totalChecklist'));
+        
+        $task = $card->tasks()->latest()->first();
+        $board = $card->boards()->latest()->first();   
+        $checklists = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->get();
+        $isPublic = true;
+
+        return view('card.showPublic', compact('card', 'totalChecklist', 'task', 'board', 'checklists', 'isPublic'));
     }
     
     public function suspendForm(Board $board, Task $task, Card $card)
@@ -248,16 +255,18 @@ class CardController extends Controller
         // $smsNotification->card_id = $card->id;
         // $smsNotification->send_at = now();
         
-        switch ($board->name) {
+        switch ($board->department) {
             case Department::BUDGET:
-                $nextBoard = Board::where('name', Department::ACCOUNTING)->first();
+                $nextBoard = Board::where('department', Department::ACCOUNTING)->first();
+                abort_if($nextBoard->tasks->isEmpty(), 403);
                 break;
             case Department::ACCOUNTING:
-                $nextBoard = Board::where('name', Department::TREASURY)->first();
+                $nextBoard = Board::where('department', Department::TREASURY)->first();
+                abort_if($nextBoard->tasks->isEmpty(), 403);
                 break;
         }
 
-        if ($board->name !== Department::TREASURY) {
+        if ($board->department !== Department::TREASURY) {
             $card->boards()->detach();
             $card->tasks()->detach();
 
