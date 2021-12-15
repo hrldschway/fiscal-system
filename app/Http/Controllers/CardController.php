@@ -29,6 +29,8 @@ use App\Traits\RunningDay;
 use App\Models\ChecklistTask;
 use App\Services\AppropriationAdjustmentService;
 use Illuminate\Support\Facades\Auth;
+use App\Models\MyNotification;
+use App\Models\CompletedChecklist;
 
 class CardController extends Controller
 {
@@ -48,7 +50,7 @@ class CardController extends Controller
     {
         abort_if($board->tasks->isEmpty(), 403);
 
-        if(getSelectedYear() !== date('Y')) {
+        if (getSelectedYear() !== date('Y')) {
             abort(403, 'You cannot create an obligation request for year ' . getSelectedYear() . '.');
         }
         return view('card.create', compact('board'));
@@ -147,7 +149,7 @@ class CardController extends Controller
         $totalChecklist = ChecklistTask::count();
         
         $task = $card->tasks()->latest()->first();
-        $board = $card->boards()->latest()->first();   
+        $board = $card->boards()->latest()->first();
         $checklists = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->get();
         $isPublic = true;
 
@@ -363,6 +365,18 @@ class CardController extends Controller
         ]);
 
         $allotmentReleaseOrderItemTransaction->save();
+
+        $checklistCompletedUsers = CompletedChecklist::select('user_id')->where('card_id', $card->id)->whereNotNull('user_id')->distinct()->get();
+        
+        foreach ($checklistCompletedUsers as $checklistCompletedUser) {
+            $myNotification = new MyNotification();
+            $myNotification->user_id  = $checklistCompletedUser->user->id;
+            $myNotification->card_id  = $card->id;
+			$myNotification->cancelled_by = auth()->user()->id;
+            $myNotification->message = $request->message;
+            $myNotification->type = "Cancelled";
+            $myNotification->save();
+        }
         
         return redirect()->route('boards.board', $board->id)->withStatus('Card was canceled!');
     }
@@ -494,7 +508,7 @@ class CardController extends Controller
         return view('card.mode-of-payment', compact('board', 'card', 'employee'));
     }
 
-    public function editAMount( Board $board, Task $task, Card $card)
+    public function editAMount(Board $board, Task $task, Card $card)
     {
         return view('card.edit-amount', compact('board', 'task', 'card'));
     }

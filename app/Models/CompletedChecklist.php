@@ -12,11 +12,17 @@ class CompletedChecklist extends Model
     protected $fillable = [
         'card_id',
         'checklist_id',
-        'task_id'
+        'task_id',
+		'user_id'
     ];
 
     public function card()
     {
         return $this->belongsTo(Card::class);
+    }
+
+	public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
