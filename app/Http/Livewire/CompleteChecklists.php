@@ -64,7 +64,9 @@ class CompleteChecklists extends Component
 			$completedChecklist->card_id = $this->card->id;
 			$completedChecklist->checklist_id = $id;
 			$completedChecklist->task_id = $this->task->id;
+			$completedChecklist->user_id = Auth::user()->id;
 			$completedChecklist->save();
+			
 			$this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $id);
 		}
     }

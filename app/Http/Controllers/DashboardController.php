@@ -9,6 +9,7 @@ use App\Enums\Department;
 use App\Enums\CardState;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Enums\AroState;
+use App\Models\MyNotification;
 
 class DashboardController extends Controller
 {
@@ -29,6 +30,8 @@ class DashboardController extends Controller
 
         $totalAllotmentReleaseOrderItemUnapproved = AllotmentReleaseOrderItem::where('state', AroState::FOR_APPROVAL())->count();
 
+		$myNotifications = MyNotification::where('user_id', auth()->user()->id)->where('type', 'cancelled')->orderByDesc('id')->get();
+
         return view('dashboard/index', compact(
             'budget',
             'accounting',
@@ -39,7 +42,8 @@ class DashboardController extends Controller
             'inProgressTotalAmount',
             'suspendedTotalAmount',
             'approvedTotalAmount',
-            'totalAllotmentReleaseOrderItemUnapproved'
+            'totalAllotmentReleaseOrderItemUnapproved',
+			'myNotifications'
         ));
     }
 }
