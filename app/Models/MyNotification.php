@@ -11,9 +11,9 @@ class MyNotification extends Model
 
     protected $fillable = [
         'user_id',
-		'card_id',
-		'message',
-		'type'
+        'card_id',
+        'message',
+        'type'
     ];
 
     public function user()
@@ -21,12 +21,12 @@ class MyNotification extends Model
         return $this->belongsTo(User::class);
     }
 
-	public function cancelledBy()
+    public function cancelledBy()
     {
         return $this->belongsTo(User::class, 'cancelled_by');
     }
 
-	public function card()
+    public function card()
     {
         return $this->belongsTo(Card::class);
     }

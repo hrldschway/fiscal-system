@@ -372,7 +372,7 @@ class CardController extends Controller
             $myNotification = new MyNotification();
             $myNotification->user_id  = $checklistCompletedUser->user->id;
             $myNotification->card_id  = $card->id;
-			$myNotification->cancelled_by = auth()->user()->id;
+            $myNotification->cancelled_by = auth()->user()->id;
             $myNotification->message = $request->message;
             $myNotification->type = "Cancelled";
             $myNotification->save();

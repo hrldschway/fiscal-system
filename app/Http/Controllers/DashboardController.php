@@ -30,7 +30,7 @@ class DashboardController extends Controller
 
         $totalAllotmentReleaseOrderItemUnapproved = AllotmentReleaseOrderItem::where('state', AroState::FOR_APPROVAL())->count();
 
-		$myNotifications = MyNotification::where('user_id', auth()->user()->id)->where('type', 'cancelled')->orderByDesc('id')->get();
+        $myNotifications = MyNotification::where('user_id', auth()->user()->id)->where('type', 'cancelled')->orderByDesc('id')->get();
 
         return view('dashboard/index', compact(
             'budget',
@@ -43,7 +43,7 @@ class DashboardController extends Controller
             'suspendedTotalAmount',
             'approvedTotalAmount',
             'totalAllotmentReleaseOrderItemUnapproved',
-			'myNotifications'
+            'myNotifications'
         ));
     }
 }
