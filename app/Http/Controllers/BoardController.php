@@ -25,7 +25,7 @@ class BoardController extends Controller
             $totalChecklists = 0;
             $totalCheckedChecklist = 0;
             foreach ($board->tasks as $task) {
-                $cardsCount += $task->cards->count();
+                $cardsCount += $task->cards()->where('state', '<>', 'Canceled')->count();
                 $totalChecklists += $task->checklists->count();
                 
                 foreach ($task->cards as $card) {
