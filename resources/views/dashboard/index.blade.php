@@ -37,35 +37,41 @@
             <div class="grid grid-cols-12 gap-6 mt-5">
                 <div class="col-span-12 sm:col-span-4 intro-y">
                     <div class="report-box zoom-in">
-                        <div class="box p-5">
-                            <div class="flex justify-end">
-                                <i data-feather="play" class="report-box__icon text-theme-10"></i>
+                        <a href="{{ route('cards.index', ['selectedCardState' => 'In Progress']) }}">
+                            <div class="box p-5">
+                                <div class="flex justify-end">
+                                    <i data-feather="play" class="report-box__icon text-theme-10"></i>
+                                </div>
+                                <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsInProgressCount }}</div>
+                                <div class="text-base text-gray-800 mt-1">In-Progress Cards</div>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsInProgressCount }}</div>
-                            <div class="text-base text-gray-800 mt-1">In-Progress Cards</div>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div class="col-span-12 sm:col-span-4 intro-y">
                     <div class="report-box zoom-in">
-                        <div class="box p-5">
-                            <div class="flex justify-end">
-                                <i data-feather="alert-triangle" class="report-box__icon text-theme-11"></i>
+                        <a href="{{ route('cards.index', ['selectedCardState' => 'Suspended']) }}">
+                            <div class="box p-5">
+                                <div class="flex justify-end">
+                                    <i data-feather="alert-triangle" class="report-box__icon text-theme-11"></i>
+                                </div>
+                                <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
+                                <div class="text-base text-gray-800 mt-1">Suspended Cards</div>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsSuspendedCount }}</div>
-                            <div class="text-base text-gray-800 mt-1">Suspended Cards</div>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div class="col-span-12 sm:col-span-4 intro-y">
                     <div class="report-box zoom-in">
-                        <div class="box p-5">
-                            <div class="flex justify-end">
-                                <i data-feather="award" class="report-box__icon text-green-500"></i>
+                        <a href="{{ route('cards.index', ['selectedCardState' => 'Approved']) }}">
+                            <div class="box p-5">
+                                <div class="flex justify-end">
+                                    <i data-feather="award" class="report-box__icon text-green-500"></i>
+                                </div>
+                                <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsApprovedCount }}</div>
+                                <div class="text-base text-gray-800 mt-1">Approved Cards</div>
                             </div>
-                            <div class="text-3xl font-bold leading-8 mt-6">{{ $cardsApprovedCount }}</div>
-                            <div class="text-base text-gray-800 mt-1">Approved Cards</div>
-                        </div>
+                        </a>
                     </div>
                 </div>
             </div>
