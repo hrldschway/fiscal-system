@@ -183,6 +183,12 @@
     <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
         <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
     </div>
+    <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
+        <a href="{{ route('checklists.create', [$board->id, $task->id]) }}"
+            class="button text-white bg-theme-1 shadow-md mr-2">
+            Create checklist
+        </a>
+    </div>
     <div class="clearfix"></div>
     <div class="flex items-center px-5 py-3 border-gray-200 dark:border-dark-5">
         <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
