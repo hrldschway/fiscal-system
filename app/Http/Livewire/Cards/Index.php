@@ -11,6 +11,7 @@ use App\Models\Employee;
 use App\Models\ResponsibilityCenter;
 use Livewire\Component;
 use Livewire\WithPagination;
+use NunoMaduro\Collision\Adapters\Phpunit\State;
 
 class Index extends Component
 {
@@ -176,11 +177,15 @@ class Index extends Component
         return $cards->paginate();
     }
 
-    public function mount()
+    public function mount($selectedCardState = null)
     {
         $this->selectedYear = getSelectedYear();
         $this->startDate = $this->selectedYear . '-01-01';
         $this->endDate = $this->selectedYear . '-12-31';
+
+        if ($selectedCardState) {
+            $this->selectedCardState = $selectedCardState;
+        }
     }
 
     public function render()
