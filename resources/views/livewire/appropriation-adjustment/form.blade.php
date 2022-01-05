@@ -70,7 +70,7 @@
                                             placeholder="Enter amount" required>
                                             <small class="text-theme-7">
                                                 Total Appropriation: @money($totalAppropriation ?? 0, 'PHP')
-                                            </small>
+                                            </small><br>
 
                                         @error('appropriationAdjustment.amount')
                                             <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
@@ -100,14 +100,14 @@
                                 <div class="intro-y col-span-12 md:col-span-6">
                                     <div class="intro-y box p-5">
                                         <h3 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-2">
-                                            Appropriation
+                                            Status of Appropriation
                                         </h2>
                                 
                                         <div class="mt-3">
                                             <label class="text-small text-gray-700">
                                                 Total Appropriation
                                             </label>
-                                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_appropriation'] }}" readonly>
+                                            <input class="input w-full border mt-1" name="amount" value="{{ $totalAppropriation }}" readonly>
                                         </div>
 
                                         <div class="mt-3">
