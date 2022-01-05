@@ -205,6 +205,12 @@
                 </tr>
             </thead>
             <tbody>
+                @php
+                    $totalAppropriation = [];
+                    $totalForRelease = [];
+                    $totalPreviousRelease = [];
+                    $totalThisRelease = [];
+                @endphp
                 <tr>
                     <td class="text-center">(1)</td>
                     <td class="text-center">(2)</td>
@@ -214,7 +220,14 @@
                     <td class="text-center">(6)</td>
                     <td class="text-center">(7)</td>
                 </tr>
-                @foreach ($allotmentClasses as $allotmentClass)
+                @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
+                    @php 
+                        $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey);
+                        $allotmentClassAppropriation = [];
+                        $allotmentClassForRelease = [];
+                        $allotmentClassPreviousRelease = [];
+                        $allotmentClassThisRelease = [];
+                    @endphp
                     <tr>
                         <td class="text-left">{{ $allotmentClass->code }}</td>
                         <td class="text-left uppercase">{{ $allotmentClass->class }}</td>
@@ -224,35 +237,48 @@
                         <td class="text-left"></td>
                         <td class="text-left"></td>
                     </tr>
-                    @foreach ($allotmentClass->chartOfAccounts as $chartOfAccount)
+                    @foreach ($chartOfAccounts as $chartOfAccount)
+                        @php
+                            $allotmentReleaseOrderItem = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)->first();
+                            array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
+                            array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
+                            array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
+                            array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
+                        @endphp
                         <tr>
                             <td class="text-left"></td>
                             <td class="text-left">{{ $chartOfAccount->name }}</td>
                             <td class="text-center">{{ $chartOfAccount->code }}</td>
-                            <td class="text-right">{{ number_format(0, 2) }}</td>
-                            <td class="text-right">{{ number_format(0, 2) }}</td>
-                            <td class="text-right">{{ number_format(0, 2) }}</td>
-                            <td class="text-right">{{ number_format(0, 2) }}</td>
+                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->total_appropriation, 2) }}</td>
+                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->reserved, 2) }}</td>
+                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->prior_release, 2) }}</td>
+                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->present_release, 2) }}</td>
                         </tr>
                     @endforeach
+                    @php 
+                        array_push($totalAppropriation, array_sum($allotmentClassAppropriation));
+                        array_push($totalForRelease, array_sum($allotmentClassForRelease));
+                        array_push($totalPreviousRelease, array_sum($allotmentClassPreviousRelease));
+                        array_push($totalThisRelease, array_sum($allotmentClassThisRelease));
+                    @endphp
                     @if ($allotmentClass->chartOfAccounts->isNotEmpty())
                         <tr class="bg-yellow">
                             <td colspan="2" class="font-bold text-md text-right">Sub-total</td>
                             <td class="text-right font-bold text-md"></td>
-                            <td class="text-right font-bold text-md">{{ number_format(0, 2) }}</td>
-                            <td class="text-right font-bold text-md">{{ number_format(0, 2) }}</td>
-                            <td class="text-right font-bold text-md">{{ number_format(0, 2) }}</td>
-                            <td class="text-right font-bold text-md">{{ number_format(0, 2) }}</td>
+                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassAppropriation), 2) }}</td>
+                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassForRelease), 2) }}</td>
+                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassPreviousRelease), 2) }}</td>
+                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassThisRelease), 2) }}</td>
                         </tr>
                     @endif
                 @endforeach
                 <tr class="bg-yellow">
                     <td colspan="2" class="text-md font-bold text-right">TOTAL APPROPRIATION</td>
                     <td class="text-md font-bold text-right"></td>
-                    <td class="text-md font-bold text-right">{{ number_format(0, 2) }}</td>
-                    <td class="text-md font-bold text-right">{{ number_format(0, 2) }}</td>
-                    <td class="text-md font-bold text-right">{{ number_format(0, 2) }}</td>
-                    <td class="text-md font-bold text-right">{{ number_format(0, 2) }}</td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalAppropriation), 2) }}</td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalForRelease), 2) }}</td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalPreviousRelease), 2) }}</td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalThisRelease), 2) }}</td>
                 </tr>
                 <tr>
                     <td colspan="7">Amount in words: Six Hundred Thirty One Thousand Nine Hundred Forty Ones Pesos Only</td>

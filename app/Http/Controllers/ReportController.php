@@ -345,9 +345,11 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-    public function printAllotmentReleaseOrders()
+    public function printAllotmentReleaseOrders(ChartOfAccount $chartOfAccount)
     {
-        $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->latest()->get();
+        $chartOfAccountIds = AllotmentReleaseOrderItem::distinct('chart_of_account_id')->pluck('chart_of_account_id');
+        
+        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses'));
 
