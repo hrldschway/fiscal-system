@@ -6,7 +6,7 @@
                     <form method="POST" wire:submit.prevent="save">
                         <div class="intro-y flex items-center mt-8">
                             <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
-                                Appropriation Adjustment {{ $this->appropriationAdjustmentId ? 'Edit' : 'Create' }} Form
+                                Appropriation Adjustment {{ $appropriationAdjustmentId ? 'Edit' : 'Create' }} Form
                             </h2>
                         </div>
                         <div class="grid grid-cols-12 gap-6 mt-5">
@@ -90,13 +90,13 @@
 
                                     <div class="text-right mt-5">
                                         <button type="submit" class="button w-24 bg-theme-1 text-white">
-                                            {{ $this->appropriationAdjustmentId ? 'Update' : 'Create' }}
+                                            {{ $appropriationAdjustmentId ? 'Update' : 'Create' }}
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
-                            @if ($appropriationDetails)
+                            @if (!is_null($appropriationAdjustmentId) || $appropriationDetails)
                                 <div class="intro-y col-span-12 md:col-span-6">
                                     <div class="intro-y box p-5">
                                         <h3 class="text-lg font-medium text-gray-700 whitespace-no-wrap mt-2">
