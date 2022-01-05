@@ -185,7 +185,7 @@
     </div>
     <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
         <a href="{{ route('checklists.create', [$board->id, $task->id]) }}"
-            class="button text-white bg-theme-1 shadow-md mr-2">
+            class="button text-white bg-theme-1 shadow-md mr-4">
             Create checklist
         </a>
     </div>
