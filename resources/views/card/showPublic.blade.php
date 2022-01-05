@@ -5,7 +5,12 @@
 @endsection
 
 @section('subcontent')
-
+<a href="{{ route('cards.public') }}" class="flex mt-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 self-center text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+    </svg>
+    <div class="self-center ml-2 text-xl font-bold text-blue-700">Back to Public Search</div>
+</a>
 <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mt-5">
     <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
         <div class="w-10 h-10 flex-none image-fit">
