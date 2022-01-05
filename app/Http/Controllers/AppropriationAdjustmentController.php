@@ -34,13 +34,8 @@ class AppropriationAdjustmentController extends Controller
         if(getSelectedYear() !== date('Y')) {
             abort(403, 'You cannot create an appropriation adjustment for year ' . getSelectedYear() . '.');
         }
-        $appropriationSources = AppropriationSource::all('id', 'title');
 
-        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
-
-        $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
-
-        return view('appropriationAdjustment.create', compact('appropriationSources', 'chartOfAccounts', 'responsibilityCenters', 'appropriationAdjustment'));
+        return view('appropriationAdjustment.create');
     }
 
     /**
@@ -97,13 +92,7 @@ class AppropriationAdjustmentController extends Controller
      */
     public function edit(AppropriationAdjustment $appropriationAdjustment)
     {
-        $appropriationSources = AppropriationSource::all('id', 'title');
-
-        $chartOfAccounts = ChartOfAccount::all('id', 'code', 'name');
-
-        $responsibilityCenters = ResponsibilityCenter::all('id', 'code', 'title');
-
-        return view('appropriationAdjustment.edit', compact('appropriationAdjustment', 'appropriationSources', 'chartOfAccounts', 'responsibilityCenters'));
+        return view('appropriationAdjustment.edit', compact('appropriationAdjustment'));
     }
 
     /**
