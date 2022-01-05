@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\AroState;
 use App\Enums\Department;
 use App\Models\AllotmentClass;
+use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
@@ -340,6 +341,17 @@ class ReportController extends Controller
         ));
 
         $fileName = 'obligation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
+
+        return $pdf->stream($fileName);
+    }
+
+    public function printAllotmentReleaseOrders()
+    {
+        $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->latest()->get();
+
+        $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses'));
+
+        $fileName = 'allotment-release-order-report' . '.pdf';
 
         return $pdf->stream($fileName);
     }
