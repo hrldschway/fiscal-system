@@ -59,10 +59,18 @@ class AllotmentReleaseOrderController extends Controller
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
                 as text");
+
+        if ($request->selectedFundAccount) {
+            $functionProgramProjects->whereHas('fundAccountItems', function ($query) use ($request) {
+                $query->where('fund_account_id', $request->selectedFundAccount);
+            });
+        }
+
         if ($request->search) {
             $functionProgramProjects->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+
         $functionProgramProjects = $functionProgramProjects->paginate(5);
 
         return response()->json([
@@ -74,16 +82,25 @@ class AllotmentReleaseOrderController extends Controller
     public function getResponsibilityCenters(Request $request)
     {
         $responsibilityCenters = ResponsibilityCenter::query();
+
         $responsibilityCenters->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
+
+        if ($request->selectedFunctionProgramProject) {
+            $responsibilityCenters->whereHas('fundAccountItems', function ($query) use ($request) {
+                $query->where('function_program_project_id', $request->selectedFunctionProgramProject);
+            });
+        };
+
         if ($request->search) {
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
         return response()->json([
