@@ -51,23 +51,9 @@ class Form extends Component
         
         return $appropriation->amount ?? 0;
     }
-    
-    public function updatedAppropriationAdjustmentAppropriationSourceId()
-    {
-        $this->cleanForm();
-        $this->totalAppropriation = $this->getTotalAppropriation();
-    }
 
-    public function updatedAppropriationAdjustmentResponsibilityCenterId()
+    public function getAppropriationDetails()
     {
-        $this->cleanForm();
-        $this->totalAppropriation = $this->getTotalAppropriation();
-    }
-    
-    public function updatedAppropriationAdjustmentChartOfAccountId()
-    {
-        $this->cleanForm();
-
         $chartOfAccount = ChartOfAccount::find($this->appropriationAdjustment->chartOfAccount->id);
 
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
@@ -85,7 +71,24 @@ class Form extends Component
                 'balance_appropriation' => 0,
             ];
         }
-        
+    }
+    
+    public function updatedAppropriationAdjustmentAppropriationSourceId()
+    {
+        $this->cleanForm();
+        $this->totalAppropriation = $this->getTotalAppropriation();
+    }
+
+    public function updatedAppropriationAdjustmentResponsibilityCenterId()
+    {
+        $this->cleanForm();
+        $this->totalAppropriation = $this->getTotalAppropriation();
+    }
+    
+    public function updatedAppropriationAdjustmentChartOfAccountId()
+    {
+        $this->cleanForm();
+        $this->getAppropriationDetails();
         $this->totalAppropriation = $this->getTotalAppropriation();
     }
 
@@ -132,6 +135,11 @@ class Form extends Component
     {
         $this->appropriationAdjustment = $this->initializeAppropriationAdjustment($appropriationAdjustmentId);
         $this->appropriationAdjustmentId = $appropriationAdjustmentId;
+
+        if ($appropriationAdjustmentId) {
+            $this->getAppropriationDetails();
+            $this->totalAppropriation = $this->getTotalAppropriation();
+        }
     }
 
     public function render()
