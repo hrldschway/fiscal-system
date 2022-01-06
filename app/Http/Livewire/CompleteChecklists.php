@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire;
 
+use App\Models\ChecklistTask;
 use App\Traits\Historable;
 use App\Models\History;
 use Illuminate\Support\Facades\Auth;
@@ -27,6 +28,10 @@ class CompleteChecklists extends Component
 
 	public $isPublic = false;
 
+	public $hasPreviousChecklists = false;
+
+	public $previousChecklists;
+
     public function mount()
     {
 		$tempChecklists = [];
@@ -47,6 +52,15 @@ class CompleteChecklists extends Component
 		$this->completedChecklists = $this->card->completedChecklist($tempChecklists, $this->task)->pluck('id', 'id')->toArray();
 		
         $this->isReviewer = $this->task->users()->wherePivot('user_id', Auth::user()->id)->exists();
+
+		$this->hasPreviousChecklists = CompletedChecklist::where('task_id', '!=', $this->task->id)
+			->where('card_id', $this->card->id)->exists();
+		
+		if ($this->hasPreviousChecklists) {
+			$this->previousChecklists = CompletedChecklist::where('task_id', '!=', $this->task->id)
+				->where('card_id', $this->card->id)
+				->get();
+		}
     }
 
     public function updatedCompletedChecklists($value, $id)

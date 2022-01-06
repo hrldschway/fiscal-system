@@ -29,6 +29,10 @@
             font-size: 10px;
         }
 
+        td {
+            font-size: 9px;
+        }
+
         .d-block {
             display: block;
         }
@@ -107,24 +111,24 @@
             @foreach ($cards as $card)
                 <tr class="intro-x">
                     <td class="text-left">{{ $card->obligation_number }}</td>
-                    <td class="text-left">
+                    <td class="text-center">
                         {{ date('Y-m-d', strtotime($card->created_at)) }}
                     </td>
-                    <td class="text-left">
+                    <td class="text-center">
                         @if ($card->voucher)
                             {{ $card->voucher->reference_number }} - {{ $card->voucher->amount ?? 0 }}
                         @endif
                     </td>
-                    <td class="text-left">{{ $card->accounting_received_date }}</td>
-                    <td class="text-left">
+                    <td class="text-center">{{ $card->accounting_received_date }}</td>
+                    <td class="text-center">
                         {{ $card->payeeable->name }}
                     </td>
-                    <td class="text-left">
+                    <td class="text-center">
                         @if ($card->chartOfAccount)
                             {{ $card->chartOfAccount->name }}
                         @endif
                     </td>
-                    <td class="text-right">{{ $card->amount ?? 0 }}</td>
+                    <td class="text-center">{{ $card->amount ?? 0 }}</td>
                 </tr>
             @endforeach
         </tbody>

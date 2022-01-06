@@ -25,7 +25,6 @@
             border-top: 1px solid black;
             border-bottom: 1px solid black;
         }
-
         .d-block {
             display: block;
         }
@@ -65,6 +64,10 @@
         .chart-of-account {
             font-weight: bold;
             font-style: italic;
+        }
+
+        .font-small {
+            font-size: 10px;
         }
 
     </style>
@@ -121,7 +124,7 @@
                 @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
                 <tr>
                     <td colspan="2">
-                        <div class="font-bold">
+                        <div class="font-bold font-small">
                             {{ Str::upper($allotmentClass->class) }}
                         </div>
                     </td>
@@ -130,7 +133,7 @@
                 @foreach ($chartOfAccounts as $chartOfAccount)
                     <tr>
                         <td class="text-left pl" colspan="3">
-                            <div class="chart-of-account">
+                            <div class="chart-of-account font-small">
                                 {{ $chartOfAccount->code }} -
                                 {{ $chartOfAccount->name }}
                             </div>
@@ -144,19 +147,19 @@
                     @endphp
                     @foreach ($cards as $card)
                         <tr>
-                            <td class="text-left pl">
+                            <td class="text-left pl font-small">
                                 {{ $card->created_at->format('m-d-Y') }}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left font-small">
                                 {{ $card->obligation_number }}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left font-small">
                                 {{ $card->payeeable->name }}
                             </td>
-                            <td class="text-left">
+                            <td class="text-left font-small">
                                 {{ Str::upper($chartOfAccount->name) }}<br />
                             </td>
-                            <td class="text-right">
+                            <td class="text-right font-small">
                                 {{ number_format($card->amount, 2) }}
                             </td>
                         </tr>

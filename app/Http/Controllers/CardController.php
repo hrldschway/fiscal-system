@@ -386,7 +386,7 @@ class CardController extends Controller
         $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
         $allotmentClass = AllotmentClass::find($request->selectedAllotmentClass);
         $selected = $request->selected && is_array($request->selected) ? array_filter($request->selected) : [];
-        
+
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
             ->selectRaw("CONCAT(
@@ -441,10 +441,12 @@ class CardController extends Controller
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
+
         if ($request->search) {
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+        
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
         return response()->json([
@@ -455,6 +457,8 @@ class CardController extends Controller
 
     public function getFunctionProgramProjects(Request $request)
     {
+        $responsibilityCenter = ResponsibilityCenter::find($request->selectedResponsibilityCenter);
+
         $functionProgramProjects = FunctionProgramProject::query();
         $functionProgramProjects->select('id')
             ->selectRaw("CONCAT(
@@ -462,10 +466,18 @@ class CardController extends Controller
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
                 as text");
+
         if ($request->search) {
             $functionProgramProjects->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('name', 'LIKE', '%' . $request->search . '%');
         }
+
+        if ($responsibilityCenter) {
+            $functionProgramProjects->whereHas('fundAccountItems', function ($query) use ($responsibilityCenter) {
+                $query->where('responsibility_center_id', $responsibilityCenter->id);
+            });
+        }
+        
         $functionProgramProjects = $functionProgramProjects->paginate(5);
 
         return response()->json([

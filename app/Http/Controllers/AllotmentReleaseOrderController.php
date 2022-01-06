@@ -52,6 +52,8 @@ class AllotmentReleaseOrderController extends Controller
 
     public function getFunctionProgramProjects(Request $request)
     {
+        $fundAccount = FundAccount::find($request->selectedFundAccount);
+
         $functionProgramProjects = FunctionProgramProject::query();
         $functionProgramProjects->select('id')
             ->selectRaw("CONCAT(
@@ -59,10 +61,18 @@ class AllotmentReleaseOrderController extends Controller
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
                 as text");
+
+        if ($fundAccount) {
+            $functionProgramProjects->whereHas('fundAccountItems', function ($query) use ($fundAccount) {
+                $query->where('fund_account_id', $fundAccount->id);
+            });
+        }
+
         if ($request->search) {
             $functionProgramProjects->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+
         $functionProgramProjects = $functionProgramProjects->paginate(5);
 
         return response()->json([
@@ -73,17 +83,35 @@ class AllotmentReleaseOrderController extends Controller
 
     public function getResponsibilityCenters(Request $request)
     {
+        $fundAccount = FundAccount::find($request->selectedFundAccount);
+        $functionProgramProject = FunctionProgramProject::find($request->selectedFunctionProgramProject);
+
         $responsibilityCenters = ResponsibilityCenter::query();
+
         $responsibilityCenters->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
+
+        if ($fundAccount) {
+            $responsibilityCenters->whereHas('fundAccountItems', function ($query) use ($fundAccount) {
+                $query->where('fund_account_id', $fundAccount->id);
+            });
+        }
+
+        if ($functionProgramProject) {
+            $responsibilityCenters->whereHas('fundAccountItems', function ($query) use ($functionProgramProject) {
+                $query->where('function_program_project_id', $functionProgramProject->id);
+            });
+        };
+
         if ($request->search) {
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
         return response()->json([

@@ -32,64 +32,48 @@
         </div>
 
         @can('cards_edit')
-            <div class="dropdown ml-3">
-                @if ($card->state !== "Approved")
-                    <a href="javascript:;" class="dropdown-toggle w-5 h-5 text-gray-500 dark:text-gray-300">
-                        <i data-feather="settings" class="w-4 h-4"></i>
+            @if ($card->state !== "Approved")
+                @if ($board->department == App\Enums\Department::BUDGET)
+                    <a href="{{ route('cards.editAmount', [$board->id, $task->id, $card->id]) }}" class="flex items-center p-2 transition duration-300 ease-in-out bg-green-600 dark:bg-dark-1 hover:bg-green-300 dark:hover:bg-dark-2 rounded-md mr-2 text-white">
+                        <i data-feather="edit" class="w-4 h-4 mr-2"></i> Edit Amount
                     </a>
-                    {{-- Todo: move to scss --}}
-                    <div class="dropdown-box" style="width: 250px">
-                        <div class="dropdown-box__content box dark:bg-dark-2 p-2">
-                            @if ($board->department == App\Enums\Department::BUDGET)
-                                <a href="{{ route('cards.editAmount', [$board->id, $task->id, $card->id]) }}" class="flex items-center p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                    <i data-feather="edit" class="w-4 h-4 mr-2"></i> Edit Amount
-                                </a>
-                            @endif
-                            @if ($card->state !== "Suspended")
-                                <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                    <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspend
-                                </a>
-                            @endif
-                            
-                            @if ($card->state !== "Canceled")
-                                <a href="{{ route('cards.cancelForm', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                    <i data-feather="alert-triangle" class="w-4 h-4 mr-2"></i> Cancel
-                                </a>
-                            @endif
-
-                            @if ($card->state !== "In Progress")
-                                <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                    <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
-                                </a>
-                            @endif
-                            
-                            @if ($board->tasks->last()->id == $task->id && $card->isChecklistCompleted($task))
-                                @if ($board->name == "Budget")
-                                    <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                        <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
-                                        Send to Accounting Board
-                                    </a>
-                                @elseif ($board->name == "Accounting")
-                                    <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                        <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
-                                        Send to Treasury Board
-                                    </a>
-                                @elseif ($board->name == "Treasury")
-                                    <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                        <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
-                                    </a>
-                                @endif
-                            @endif
-
-                            {{-- @if ($card->state !== "Approved" && $board->name == "Mayors Office" && $card->isChecklistCompleted($task))
-                                <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                    <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
-                                </a>
-                            @endif --}}
-                        </div>
-                    </div>
                 @endif
-            </div>
+                @if ($card->state !== "Suspended")
+                    <a href="{{ route('cards.suspend', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-red-600 dark:bg-dark-1 hover:bg-red-300 dark:hover:bg-dark-2 rounded-md mr-2 text-white">
+                        <i data-feather="alert-octagon" class="w-4 h-4 mr-2"></i> Suspend
+                    </a>
+                @endif
+                
+                @if ($card->state !== "Canceled")
+                    <a href="{{ route('cards.cancelForm', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-orange-500 dark:bg-dark-1 hover:bg-orange-300 dark:hover:bg-dark-2 rounded-md mr-2 text-white">
+                        <i data-feather="alert-triangle" class="w-4 h-4 mr-2"></i> Cancel
+                    </a>
+                @endif
+
+                @if ($card->state !== "In Progress")
+                    <a href="{{ route('cards.inProgress', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-theme-9 dark:bg-dark-1 hover:bg-green-300 dark:hover:bg-dark-2 rounded-md text-white">
+                        <i data-feather="activity" class="w-4 h-4 mr-2"></i> In-Progress
+                    </a>
+                @endif
+                
+                @if ($board->tasks->last()->id == $task->id && $card->isChecklistCompleted($task))
+                    @if ($board->name == "Budget")
+                        <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-blue-500 dark:bg-dark-1 hover:bg-blue-200 dark:hover:bg-dark-2 rounded-md text-white">
+                            <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
+                            Send to Accounting Board
+                        </a>
+                    @elseif ($board->name == "Accounting")
+                        <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-blue-500 dark:bg-dark-1 hover:bg-blue-200 dark:hover:bg-dark-2 rounded-md text-white">
+                            <i data-feather="mail" class="w-4 h-4 mr-2"></i> 
+                            Send to Treasury Board
+                        </a>
+                    @elseif ($board->name == "Treasury")
+                        <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-blue-500 dark:bg-dark-1 hover:bg-blue-200 dark:hover:bg-dark-2 rounded-md text-white">
+                            <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
+                        </a>
+                    @endif
+                @endif
+            @endif
         @endcan
     </div>
     <div class="p-5 flex justify-start col-span-12">

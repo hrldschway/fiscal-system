@@ -94,13 +94,13 @@
         <tbody>
             @foreach ($appropriationSources as $appropriationSource)
                 <tr>
-                    <td class="text-left">
+                    <td class="text-center">
                         {{ $appropriationSource->title }}
                     </td>
-                    <td class="text-left">
+                    <td class="text-center">
                         {{ $appropriationSource->description }}
                     </td>
-                    <td class="text-left">
+                    <td class="text-center">
                         {{ $appropriationSource->getAppropriationAdjustmentAmount(
                             ['startDate' => $startDate, 'endDate' => $endDate]) }}
                     </td>

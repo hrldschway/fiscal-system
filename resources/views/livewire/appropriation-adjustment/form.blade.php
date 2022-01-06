@@ -89,6 +89,12 @@
                                     </div>
 
                                     <div class="text-right mt-5">
+                                        @if (!$appropriationAdjustmentId)
+                                            <button wire:click="addMore" type="button" class="button w-24 bg-theme-1 text-white justify-self-end mr-3">
+                                                Add More
+                                            </button>
+                                        @endif
+
                                         <button type="submit" class="button w-24 bg-theme-1 text-white">
                                             {{ $appropriationAdjustmentId ? 'Update' : 'Create' }}
                                         </button>
@@ -171,10 +177,13 @@
 
             $('#appropriation_source_id').on('change', function(e) {
                 @this.set('appropriationAdjustment.appropriation_source_id', e.target.value);
+                $('#responsibility_center_id').empty();
+                $('#chart_of_account_id').empty();
             });
 
             $('#responsibility_center_id').on('change', function(e) {
                 @this.set('appropriationAdjustment.responsibility_center_id', e.target.value);
+                $('#chart_of_account_id').empty();
             });
 
             $('#chart_of_account_id').on('change', function(e) {

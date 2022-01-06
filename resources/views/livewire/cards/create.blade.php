@@ -381,11 +381,14 @@
             $('#responsibility_center_id').on('change', function(e) {
                 @this.set('responsibilityCenterId', e.target.value);
                 $('#chart_of_account_id').empty();
+                $('#function_program_project_id').empty();
                 renderChartOfAccountsSelect(e.target.value);
+                renderFunctionProgramProjectsSelect(e.target.value);
             });
 
             $('#chart_of_account_id').on('change', function(e) {
                 @this.set('chartOfAccountId', e.target.value);
+                $('#function_program_project_id').empty();
             });
 
             $('#function_program_project_id').on('change', function(e) {
@@ -519,8 +522,8 @@
                 },
             });
         }
-
-        function renderFunctionProgramProjectsSelect() {
+        
+        function renderFunctionProgramProjectsSelect(responsibilityCenterId = null) {
             $('#function_program_project_id').select2({
                 placeholder: 'Select a function program project.',
                 width: "100%",
@@ -528,6 +531,7 @@
                     url: "{{ route('cards.functionProgramProjects') }}",
                     data: function(params) {
                         var query = {
+                            selectedResponsibilityCenter: responsibilityCenterId,
                             search: params.term,
                             page: params.page || 1
                         }
