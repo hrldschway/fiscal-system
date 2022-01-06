@@ -182,7 +182,7 @@
     </div>
     <div class="text-left">
         <span class="d-block text-md">LGU: Municipality of Rizal, Palawan</span>
-        <span class="d-block text-md">Dept/<span class="bg-yellow-dark font-bold text-lg">OFFICE OF THE MUNICIPAL BUDGET OFFICER- 1071</span></span>
+        <span class="d-block text-md">Dept/<span class="bg-yellow-dark font-bold text-lg">{{ $allotmentReleaseOrder->responsibilityCenter->title . ' - ' . $allotmentReleaseOrder->responsibilityCenter->code }}</span></span>
         <span class="text-md">Purpose: {{ $allotmentReleaseOrder->purpose }}</span>
     </div>
     {{-- @if ($responsibilityCenter) --}}
