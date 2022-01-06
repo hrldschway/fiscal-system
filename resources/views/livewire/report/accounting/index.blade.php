@@ -17,16 +17,14 @@
                 </div>
 
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                    <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                        <select wire:model="selectedFundAccount" name="fund_account_id" id="fund_account_id" class="input rounded-l-md w-full box border h-10">
+                    <div wire:ignore class="flex justify-start items-center" style="width: 250px; max-width: 250px">
+                        <select wire:model="selectedState" name="state" id="state" class="input rounded-l-md w-full box border h-10">
                             <option value="All">All</option>
-                            @foreach ($fundAccounts as $fundAccount)
-                                <option value="{{ $fundAccount->id }}">
-                                    {{ $fundAccount->code }} - {{ $fundAccount->name }}
-                                </option>
-                            @endforeach
+                            @foreach($cardStates as $cardState)
+                                  <option value="{{ $cardState }}">{{ $cardState }}</option>
+                              @endforeach
                         </select>
-                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Fund Account</button>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">State</button>
                     </div>
 
                     <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
@@ -176,6 +174,10 @@
 
             $('#fund_account_id').on('change', function (e) {
                 @this.set('selectedFundAccount', e.target.value);
+            });
+
+            $('#state').on('change', function (e) {
+                @this.set('selectedState', e.target.value);
             });
         });
 
