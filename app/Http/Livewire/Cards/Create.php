@@ -9,10 +9,12 @@ use App\Models\AllotmentReleaseOrderItemTransaction;
 use App\Models\AppropriationAdjustment;
 use App\Models\Board;
 use App\Models\Card;
+use App\Models\CardItem;
 use App\Models\ChartOfAccount;
 use App\Services\AppropriationAdjustmentService;
 use App\Traits\Historable;
 use App\Traits\RunningDay;
+use Illuminate\Support\Arr;
 use Livewire\Component;
 
 class Create extends Component
@@ -23,21 +25,84 @@ class Create extends Component
     public $payee, $payeeableId, $payeeableType;
     public $responsibilityCenterId, $chartOfAccountId, $functionProgramProjectId;
     public $amount, $remarks;
-    
+
     public $inputs = [];
     public $inputNo = 0;
-    public $cardItemChartOfAccountId, $cardItemAmount, $cardItemRemarks;
+    public $cardItemChartOfAccountId, $cardItemAmount, $cardItemRemarks, $cardItemPresentRelease;
 
     protected function rules()
     {
-        return [
+        $validations = [];
+        foreach ($this->inputs as $input) {
+            $validations = array_merge([
+                'cardItemChartOfAccountId.' . $input => ['required'],
+                'cardItemAmount.' . $input => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, $input, 0)],
+                'cardItemRemarks.' . $input => ['nullable'],
+            ], $validations);
+        }
+
+        return array_merge([
             'payee' => ['required'],
             'responsibilityCenterId' => ['required', 'exists:responsibility_centers,id'],
             'chartOfAccountId' => ['required', 'exists:chart_of_accounts,id'],
             'functionProgramProjectId' => ['required', 'exists:function_program_projects,id'],
             'amount' => ['required', 'numeric', 'min:0.1', 'lte:' . $this->presentRelease],
             'remarks' => ['nullable'],
-        ];
+
+            'cardItemChartOfAccountId.0' => ['required'],
+            'cardItemAmount.0' => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, 0, 0)],
+            'cardItemRemarks.0' => ['nullable'],
+        ], $validations);
+    }
+
+    protected function messages()
+    {
+        $messages = [];
+        foreach ($this->inputs as $input) {
+            $messages = array_merge(['The card item amount must be less than or equal to '
+                . number_format(Arr::get($this->cardItemPresentRelease, $input, 0), 2) . '.'], $messages);
+        }
+
+        return array_merge([
+            'cardItemChartOfAccountId.*.required' => 'Please select a chart of account.',
+            'cardItemAmount.*.required' => 'Please enter an amount.',
+            'cardItemAmount.*.numeric' => 'Please enter a valid amount.',
+            'cardItemAmount.0.lte' => 'The card item amount must be less than or equal to '
+                . number_format(Arr::get($this->cardItemPresentRelease, 0, 0), 2) . '.'
+        ], $messages);
+    }
+
+    protected function saveCardItems(Card $card)
+    {
+        $cardItem = new CardItem([
+            'card_id' => $card->id,
+            'chart_of_account_id' => $this->cardItemChartOfAccountId[0],
+            'amount' => $this->cardItemAmount[0],
+            'remarks' => $this->cardItemRemarks[0],
+        ]);
+        $cardItem->save();
+
+        foreach ($this->inputs as $input) {
+            $cardItem = new CardItem([
+                'card_id' => $card->id,
+                'chart_of_account_id' => $this->cardItemChartOfAccountId[$input],
+                'amount' => $this->cardItemAmount[$input],
+                'remarks' => $this->cardItemRemarks[$input],
+            ]);
+            $cardItem->save();
+        }
+    }
+
+    protected function calculateAvailablePresentRelease()
+    {
+        foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
+            $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
+            if ($chartOfAccount) {
+                $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+                $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+                $this->cardItemPresentRelease[$key] = $appropriationDetails['present_release'] - Arr::get($this->cardItemAmount, $key, 0);
+            }
+        }
     }
 
     public function updated($propertyName)
@@ -54,7 +119,7 @@ class Create extends Component
     {
         $this->cleanForm();
     }
-    
+
     public function initializeFirstCardItem()
     {
         unset($this->cardItemChartOfAccountId[0]);
@@ -62,7 +127,7 @@ class Create extends Component
         $this->cardItemRemarks[0] = null;
         $this->dispatchBrowserEvent('reset-select', ['inputIndex' => 0]);
     }
-    
+
     public function addInput($input)
     {
         $input += 1;
@@ -75,7 +140,7 @@ class Create extends Component
 
         $this->dispatchBrowserEvent('render-select', ['inputIndex' => $input]);
     }
-    
+
     public function removeInput($input, $selectedChartOfAccount = null)
     {
         $inputKey = array_search($input, $this->inputs);
@@ -106,6 +171,16 @@ class Create extends Component
             ->sum('amount');
 
         $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
+    }
+
+    public function updatedCardItemChartOfAccountId()
+    {
+        $this->calculateAvailablePresentRelease();
+    }
+
+    public function updatedCardItemAmount()
+    {
+        $this->calculateAvailablePresentRelease();
     }
 
     public function saveAllotmentReleaseOrderItemTransaction()
@@ -165,6 +240,7 @@ class Create extends Component
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
+        $this->saveCardItems($card);
         $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
@@ -172,6 +248,8 @@ class Create extends Component
 
         return redirect()->route('boards.board', $board->id);
     }
+
+
 
     public function mount($boardId)
     {
