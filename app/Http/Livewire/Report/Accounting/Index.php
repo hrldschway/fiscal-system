@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Report\Accounting;
 
 use App\Enums\AroState;
+use App\Enums\CardState;
 use App\Enums\Department;
 use App\Models\Card;
 use App\Models\FundAccount;
@@ -17,6 +18,7 @@ class Index extends Component
     protected $queryString = [
         'search' => ['except' => ''],
         'selectedFundAccount' => ['except' => 'All'],
+        'selectedState' => ['All'],
         'startDate' => ['except' => ''],
         'endDate' => ['except' => '']
     ];
@@ -28,6 +30,8 @@ class Index extends Component
     public $selectedFundAccount = 'All';
 
     public $selectedState = 'All';
+
+    public $cardStates;
 
     public function setDateRange()
     {
@@ -47,8 +51,15 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function updatedSelectedState()
+    {
+        $this->resetPage();
+    }
+
     public function mount()
     {
+        $this->cardStates = CardState::getValues();
+
         $this->selectedYear = Cookie::has('selected-year') ? (string) Cookie::get('selected-year') : date('Y');
         $this->startDate = $this->selectedYear . '-01-01';
         $this->endDate = $this->selectedYear . '-12-31';
@@ -82,11 +93,11 @@ class Index extends Component
                                     ->whereHas('allotmentReleaseOrder', function ($query) {
                                         $query->where('fund_account_id', $this->selectedFundAccount);
                         });
-                    })->when($this->selectedState = 'All', function ($query) {
-                            $query->where('state', $this->selectedState);
                     });
                 });
-            })->get();
+            })->when($this->selectedState != 'All', function ($query) {
+                $query->where('state', $this->selectedState);
+        })->get()->paginate();
 
         $fundAccounts = FundAccount::all();
 
