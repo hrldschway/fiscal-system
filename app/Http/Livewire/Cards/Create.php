@@ -23,6 +23,10 @@ class Create extends Component
     public $payee, $payeeableId, $payeeableType;
     public $responsibilityCenterId, $chartOfAccountId, $functionProgramProjectId;
     public $amount, $remarks;
+    
+    public $inputs = [];
+    public $inputNo = 0;
+    public $cardItemChartOfAccountId, $cardItemAmount, $cardItemRemarks;
 
     protected function rules()
     {
@@ -49,6 +53,41 @@ class Create extends Component
     public function updatedResponsibilityCenterId()
     {
         $this->cleanForm();
+    }
+    
+    public function initializeFirstCardItem()
+    {
+        unset($this->cardItemChartOfAccountId[0]);
+        $this->cardItemAmount[0] = null;
+        $this->cardItemRemarks[0] = null;
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => 0]);
+    }
+    
+    public function addInput($input)
+    {
+        $input += 1;
+        $this->inputNo = $input;
+        array_push($this->inputs, $input);
+
+        $this->cardItemChartOfAccountId[$input] = null;
+        $this->cardItemAmount[$input] = null;
+        $this->cardItemRemarks[$input] = null;
+
+        $this->dispatchBrowserEvent('render-select', ['inputIndex' => $input]);
+    }
+    
+    public function removeInput($input, $selectedChartOfAccount = null)
+    {
+        $inputKey = array_search($input, $this->inputs);
+        if ($inputKey !== false) {
+            unset(
+                $this->cardItemChartOfAccountId[$input],
+                $this->cardItemAmount[$input],
+                $this->cardItemRemarks[$input],
+                $this->inputs[$inputKey],
+            );
+        }
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $selectedChartOfAccount]);
     }
 
     public function updatedChartOfAccountId()
