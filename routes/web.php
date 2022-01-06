@@ -182,7 +182,7 @@ Route::middleware('auth')->group(function () {
             Route::get('allotment-release/{responsibilityCenter}', [ReportController::class, 'printAllotmentRelease'])->middleware('can:printAllotmentReleasesReport,' . Card::class)->name('allotmentRelease');
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->middleware('can:printAppropriationAdjustmentsReport,' . Card::class)->name('appropriationAdjustment');
             Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->middleware('can:printObligations,' . Card::class)->name('obligations');
-            Route::get('allotment-release-order-report', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
+            Route::get('allotment-release-order/{allotmentReleaseOrder}', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
         });
     });
 
