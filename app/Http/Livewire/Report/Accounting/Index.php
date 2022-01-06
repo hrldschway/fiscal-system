@@ -27,6 +27,8 @@ class Index extends Component
 
     public $selectedFundAccount = 'All';
 
+    public $selectedState = 'All';
+
     public function setDateRange()
     {
         $this->dispatchBrowserEvent('set-date-range');
@@ -80,6 +82,8 @@ class Index extends Component
                                     ->whereHas('allotmentReleaseOrder', function ($query) {
                                         $query->where('fund_account_id', $this->selectedFundAccount);
                         });
+                    })->when($this->selectedState = 'All', function ($query) {
+                            $query->where('state', $this->selectedState);
                     });
                 });
             })->get();
