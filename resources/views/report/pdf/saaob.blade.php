@@ -26,9 +26,8 @@
 
         th {
             font-weight: normal;
-            font-size: 10px;
+            font-size: 9px;
         }
-
         .d-block {
             display: block;
         }
@@ -59,6 +58,10 @@
 
         .font-bold {
             font-weight: bold;
+        }
+
+        .font-small {
+            font-size: 9px;
         }
 
     </style>
@@ -140,16 +143,16 @@
                     <td class="text-left w-1/2">
                         <div>
                             @foreach ($chartOfAccounts as $chartOfAccount)
-                                <div>{{ $chartOfAccount->name }}</div>
+                                <div class="font-small">{{ $chartOfAccount->name }}</div>
                             @endforeach
-                            <div class="italic uppercase">Total {{ $allotmentClass->class }}
+                            <div class="italic uppercase font-small">Total {{ $allotmentClass->class }}
                             </div>
                         </div>
                     </td>
                     <td class="text-center">
                         <div>
                             @foreach ($chartOfAccounts as $chartOfAccount)
-                                <div>{{ $chartOfAccount->code }}</div>
+                                <div class="font-small">{{ $chartOfAccount->code }}</div>
                             @endforeach
                         </div>
                         <div>&nbsp;</div>
@@ -162,11 +165,11 @@
                                     $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                     array_push($responsibilityCenterTotalAppropriationAmount, $appropriationAmount);
                                 @endphp
-                                <div>
+                                <div class="font-small">
                                     {{ number_format($appropriationAmount, 2) }}
                                 </div>
                             @endforeach
-                            <div>
+                            <div class="font-small">
                                 {{ number_format(array_sum($responsibilityCenterTotalAppropriationAmount), 2) }}
                             </div>
                         </div>
@@ -179,11 +182,11 @@
                                     $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                     array_push($responsibilityCenterTotalAllotmentAmount, $allotmentAmount);
                                 @endphp
-                                <div>
+                                <div class="font-small">
                                     {{ number_format($allotmentAmount, 2) }}
                                 </div>
                             @endforeach
-                            <div>
+                            <div class="font-small">
                                 {{ number_format(array_sum($responsibilityCenterTotalAllotmentAmount), 2) }}
                             </div>
                         </div>
@@ -196,11 +199,11 @@
                                     $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                     array_push($responsibilityCenterTotalObligationAmount, $obligationAmount);
                                 @endphp
-                                <div>
+                                <div class="font-small">
                                     {{ number_format($obligationAmount, 2) }}
                                 </div>
                             @endforeach
-                            <div>
+                            <div class="font-small">
                                 {{ number_format(array_sum($responsibilityCenterTotalObligationAmount), 2) }}
                             </div>
                         </div>
@@ -213,11 +216,11 @@
                                     $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                     array_push($responsibilityCenterBalanceAppropriationAmount, $balanceAppropriationAmount);
                                 @endphp
-                                <div>
+                                <div class="font-small">
                                     {{ number_format($balanceAppropriationAmount, 2) }}
                                 </div>
                             @endforeach
-                            <div>
+                            <div class="font-small">
                                 {{ number_format(array_sum($responsibilityCenterBalanceAppropriationAmount), 2) }}
                             </div>
                         </div>
@@ -230,11 +233,11 @@
                                     $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
                                     array_push($responsibilityCenterBalanceAllotmentAmount, $balanceAllotmentAmount);
                                 @endphp
-                                <div>
+                                <div class="font-small">
                                     {{ number_format($balanceAllotmentAmount, 2) }}
                                 </div>
                             @endforeach
-                            <div>
+                            <div class="font-small">
                                 {{ number_format(array_sum($responsibilityCenterBalanceAllotmentAmount), 2) }}
                             </div>
                         </div>

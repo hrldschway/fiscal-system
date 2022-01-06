@@ -31,7 +31,7 @@
 
         td {
             font-weight: normal;
-            font-size: 10px;
+            font-size: 9px;
         }
 
         .d-block {
