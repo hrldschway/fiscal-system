@@ -93,6 +93,10 @@
         }
 
         .small {
+            font-size: 9px;
+        }
+
+        .medium {
             font-size: 10px;
         }
 
@@ -233,28 +237,28 @@
                         @endforeach
                         <tr>
                             <td colspan="4" class="text-right">
-                                <span class="small allotment-class-text">
+                                <span class="medium allotment-class-text">
                                     {{ $allotmentClass->class }}
                                 </span>
                                 <br />
-                                <span class="small font-bold allotment-class-text">
+                                <span class="medium font-bold allotment-class-text">
                                     TOTAL {{ $responsibilityCenter->code }}
                                 </span>
                                 <br />
-                                <span class="small font-bold">
+                                <span class="medium font-bold">
                                     TOTAL
                                 </span>
                             </td>
                             <td colspan="1" class="text-right">
-                                <span class="small">
+                                <span class="medium">
                                     {{ number_format($augmentations->sum('amount'), 2) }}
                                 </span>
                                 <br>
-                                <span class="small">
+                                <span class="medium">
                                     {{ number_format($augmentations->sum('amount'), 2) }}
                                 </span>
                                 <br>
-                                <span class="small">
+                                <span class="medium">
                                     {{ number_format($augmentations->sum('amount'), 2) }}
                                 </span>
                             </td>

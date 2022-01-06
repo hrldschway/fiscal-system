@@ -61,6 +61,10 @@
             font-weight: bold;
         }
 
+        .font-small {
+            font-size: 9px;
+        }
+
     </style>
 </head>
 
@@ -117,18 +121,18 @@
                 </tr>
                 @foreach ($appropriationAdjustments as $appropriationAdjustment)
                     <tr>
-                        <td class="text-left">
+                        <td class="text-left font-small">
                             {{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry)) }}
                         </td>
-                        <td class="text-left">
+                        <td class="text-center font-small">
                             {{ $appropriationAdjustment->reference }}
                         </td>
-                        <td class="text-left">
+                        <td class="text-center font-small">
                             {{ $appropriationAdjustment->chartOfAccount->name }} -
                             {{ $appropriationAdjustment->chartOfAccount->code }}
                         </td>
-                        <td class="text-left">{{ number_format($appropriationAdjustment->amount, 2) }}</td>
-                        <td class="text-left">{{ $appropriationAdjustment->reference_number }}</td>
+                        <td class="text-center font-small">{{ number_format($appropriationAdjustment->amount, 2) }}</td>
+                        <td class="text-center font-small">{{ $appropriationAdjustment->reference_number }}</td>
                     </tr>
                 @endforeach
             </tbody>

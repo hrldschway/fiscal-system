@@ -60,6 +60,9 @@
         .font-bold {
             font-weight: bold;
         }
+        .font-small {
+            font-size: 10px;
+        }
 
     </style>
 </head>
@@ -121,7 +124,7 @@
                                     {{ Str::upper($allotmentClass->class) }}
                                 </div>
                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                    <div class="ml-4">{{ $chartOfAccount->name }}
+                                    <div class="ml-4 font-small">{{ $chartOfAccount->name }}
                                     </div>
                                     @php
                                         $allotmentReleaseOrderItems = $chartOfAccount
@@ -132,7 +135,7 @@
                                             ->get();
                                     @endphp
                                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                                        <div class="ml-8">
+                                        <div class="ml-8 font-small">
                                             {{ $allotmentReleaseOrderItem->allotmentReleaseOrder->date_of_issue }}
                                         </div>
                                     @endforeach
@@ -154,7 +157,7 @@
                                             ->get();
                                     @endphp
                                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                                        <div>
+                                        <div class="font-small">
                                             {{ object_get($allotmentReleaseOrderItem, 'reference_no', 'Reference No.') }}
                                         </div>
                                     @endforeach
@@ -176,7 +179,7 @@
                                             ->get();
                                     @endphp
                                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                                        <div>
+                                        <div class="font-small">
                                             {{ Str::title(Str::snake(class_basename($allotmentReleaseOrderItem->allotmentReleaseOrder), ' ')) }}
                                         </div>
                                     @endforeach
@@ -198,11 +201,11 @@
                                             ->get();
                                     @endphp
                                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                                        <div>
+                                        <div class="font-small">
                                             {{ number_format($allotmentReleaseOrderItem->total_release, 2) }}
                                         </div>
                                     @endforeach
-                                    <div>
+                                    <div class="font-bold">
                                         Total {{ $chartOfAccount->code }}:
                                         {{ number_format($allotmentReleaseOrderItems->sum('total_release'), 2) }}
                                     </div>
