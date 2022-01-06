@@ -4,10 +4,16 @@
             <div class="card">
                 <div class="card-body">
                     <form method="POST" wire:submit.prevent="save">
-                        <div class="intro-y flex items-center mt-8">
+                        <div class="intro-y flex items-center justify-between mt-8">
                             <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
                                 Appropriation Adjustment {{ $appropriationAdjustmentId ? 'Edit' : 'Create' }} Form
                             </h2>
+                            @if ($appropriationAdjustment->responsibility_center_id)
+                                <span class="font-semibold text-lg text-blue-600">
+                                    <span class="font-medium text-gray-700">Department/Office Total Amount:</span> 
+                                    @money($totalAppropriationAdjustment, 'PHP')
+                                </span>
+                            @endif
                         </div>
                         <div class="grid grid-cols-12 gap-6 mt-5">
                             <div class="intro-y col-span-12 lg:col-span-6">
@@ -38,7 +44,7 @@
                                     </div>
                                     
                                     <div class="mt-3">
-                                        <label class="text-small text-gray-800">Responsibility Center</label>
+                                        <label class="text-small text-gray-800">Responsibility Center - (Department/Office)</label>
                                         <div wire:ignore class="mt-1">
                                             <select id="responsibility_center_id"
                                                 name="responsibility_center_id" class="w-full" required>
