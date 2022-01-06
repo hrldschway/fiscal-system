@@ -49,6 +49,16 @@ class AllotmentReleaseOrderItemList extends Component
         $allotmentReleaseOrderItems = $this->allotmentReleaseOrder
             ->allotmentReleaseOrderItems()->paginate();
 
-        return view('livewire.allotment-release-order.allotment-release-order-item-list', compact('allotmentReleaseOrderItems'));
+        $aroItem = $this->allotmentReleaseOrder->allotmentReleaseOrderItems();
+        
+        $totalAppropriation = $aroItem->sum('total_appropriation');
+        $reserved = $aroItem->sum('reserved');
+        $netProgram = $aroItem->sum('net_program');
+        $priorRelease = $aroItem->sum('prior_release');
+        $presentRelease = $aroItem->sum('present_release');
+        $totalRelease = $aroItem->sum('total_release');
+        $balanceAppropriation = $aroItem->sum('balance_appropriation');
+
+        return view('livewire.allotment-release-order.allotment-release-order-item-list', compact('allotmentReleaseOrderItems', 'totalAppropriation', 'reserved', 'netProgram', 'priorRelease', 'presentRelease',  'totalRelease', 'balanceAppropriation'));
     }
 }
