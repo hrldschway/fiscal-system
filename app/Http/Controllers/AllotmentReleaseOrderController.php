@@ -52,6 +52,8 @@ class AllotmentReleaseOrderController extends Controller
 
     public function getFunctionProgramProjects(Request $request)
     {
+        $fundAccount = FundAccount::find($request->selectedFundAccount);
+
         $functionProgramProjects = FunctionProgramProject::query();
         $functionProgramProjects->select('id')
             ->selectRaw("CONCAT(
@@ -60,9 +62,9 @@ class AllotmentReleaseOrderController extends Controller
                 CONCAT(' (', name , ')')))
                 as text");
 
-        if ($request->selectedFundAccount) {
-            $functionProgramProjects->whereHas('fundAccountItems', function ($query) use ($request) {
-                $query->where('fund_account_id', $request->selectedFundAccount);
+        if ($fundAccount) {
+            $functionProgramProjects->whereHas('fundAccountItems', function ($query) use ($fundAccount) {
+                $query->where('fund_account_id', $fundAccount->id);
             });
         }
 
@@ -81,6 +83,9 @@ class AllotmentReleaseOrderController extends Controller
 
     public function getResponsibilityCenters(Request $request)
     {
+        $fundAccount = FundAccount::find($request->selectedFundAccount);
+        $functionProgramProject = FunctionProgramProject::find($request->selectedFunctionProgramProject);
+
         $responsibilityCenters = ResponsibilityCenter::query();
 
         $responsibilityCenters->select('id')
@@ -90,9 +95,15 @@ class AllotmentReleaseOrderController extends Controller
                 CONCAT(' (', title , ')')))
                 as text");
 
-        if ($request->selectedFunctionProgramProject) {
-            $responsibilityCenters->whereHas('fundAccountItems', function ($query) use ($request) {
-                $query->where('function_program_project_id', $request->selectedFunctionProgramProject);
+        if ($fundAccount) {
+            $responsibilityCenters->whereHas('fundAccountItems', function ($query) use ($fundAccount) {
+                $query->where('fund_account_id', $fundAccount->id);
+            });
+        }
+
+        if ($functionProgramProject) {
+            $responsibilityCenters->whereHas('fundAccountItems', function ($query) use ($functionProgramProject) {
+                $query->where('function_program_project_id', $functionProgramProject->id);
             });
         };
 
