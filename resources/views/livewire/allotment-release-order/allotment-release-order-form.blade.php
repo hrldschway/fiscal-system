@@ -467,8 +467,6 @@ s
                         return query;
                     },
                     processResults: function(data) {
-                        console.log('wtf');
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -505,7 +503,6 @@ s
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
