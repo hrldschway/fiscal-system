@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\AroState;
 use App\Enums\Department;
 use App\Models\AllotmentClass;
+use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
@@ -345,13 +346,15 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-    public function printAllotmentReleaseOrders(ChartOfAccount $chartOfAccount)
+    public function printAllotmentReleaseOrders(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
         $chartOfAccountIds = AllotmentReleaseOrderItem::distinct('chart_of_account_id')->pluck('chart_of_account_id');
         
-        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
+        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->whereHas('allotmentReleaseOrderItems', function ($query) use ($allotmentReleaseOrder) {
+            $query->where('allotment_release_order_id', $allotmentReleaseOrder->id);
+        })->get()->groupBy('allotment_class_id');
 
-        $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses'));
+        $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses', 'allotmentReleaseOrder'));
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 
