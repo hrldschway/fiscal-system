@@ -10,7 +10,7 @@
             <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
                 <table class="table table-report sm:mt-2">
                     <thead>
-                        <tr>
+                        <tr style="font-size: 13px">
                             <th class="text-left whitespace">
                                 ID
                             </th>
@@ -48,7 +48,7 @@
                     </thead>
                     <tbody>
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                            <tr class="intro-x">
+                            <tr class="intro-x" style="font-size: 13px">
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->id }}
                                 </td>
@@ -66,7 +66,7 @@
                                     @money($allotmentReleaseOrderItem->reserved, 'PHP')
                                 </td>
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->net_program }}
+                                    @money($allotmentReleaseOrderItem->net_program, 'PHP')
                                 </td>
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->prior_release ?? 0, 'PHP')
@@ -137,6 +137,21 @@
                             </tr>
                         @endforeach
                     </tbody>
+                    <tfoot>
+                        <tr class="text-blue-700" style="font-size: 13px">
+                            <th></th>
+                            <th class="text-center text-lg">Total</th>
+                            <th>@money($totalAppropriation, 'PHP')</th>
+                            <th>@money($reserved, 'PHP')</th>
+                            <th>@money($netProgram, 'PHP')</th>
+                            <th>@money($priorRelease, 'PHP')</th>
+                            <th>@money($presentRelease, 'PHP')</th>
+                            <th>@money($totalRelease, 'PHP')</th>
+                            <th>@money($balanceAppropriation, 'PHP')</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
                 </table>
                 @if (method_exists($allotmentReleaseOrderItems, 'links'))
                     <div class="flex justify-center">
