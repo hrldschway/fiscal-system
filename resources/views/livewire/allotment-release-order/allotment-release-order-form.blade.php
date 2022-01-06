@@ -350,18 +350,27 @@
             });
         })
         $(document).ready(function() {
+            renderFundAccountSelect()
             renderFunctionProgramProjectSelect();
             renderResponsibilityCenterSelect();
             renderAppropriationSourceTypeSelect();
             renderChartOfAccountSelect();
             renderTypeSelect();
-            renderFundAccountSelect()
 
             @this.set('allotmentReleaseOrder.appropriation_source_type', $('#appropriation_source_type').val());
             @this.set('allotmentReleaseOrder.type', $('#type').val());
+            
+            $('#fund_account_id').on('change', function(e) {
+                @this.set('allotmentReleaseOrder.fund_account_id', e.target.value);
+                $('#function_program_project_id').empty();
+                $('#responsibility_center_id').empty();
+                renderFunctionProgramProjectSelect(e.target.value);
+            });
 
             $('#function_program_project_id').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.function_program_project_id', e.target.value);
+                $('#responsibility_center_id').empty();
+                renderResponsibilityCenterSelect(e.target.value);
             });
 
             $('#responsibility_center_id').on('change', function(e) {
@@ -376,13 +385,9 @@
                 @this.set('chartOfAccountId.0', e.target.value);
                 @this.setChartOfAccount(0, e.target.value);
             });
-
+s
             $('#type').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.type', e.target.value);
-            });
-
-            $('#fund_account_id').on('change', function(e) {
-                @this.set('allotmentReleaseOrder.fund_account_id', e.target.value);
             });
 
             window.addEventListener('render-select', event => {
@@ -445,7 +450,7 @@
             });
         }
 
-        function renderFunctionProgramProjectSelect() {
+        function renderFunctionProgramProjectSelect(fundAccountId = null) {
             $('#function_program_project_id').select2({
                 placeholder: 'Select a function program project.',
                 width: "100%",
@@ -454,6 +459,7 @@
                     url: "{{ route('allotmentReleaseOrders.functionProgramProjects') }}",
                     data: function(params) {
                         var query = {
+                            selectedFundAccount: fundAccountId,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -461,7 +467,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
@@ -480,7 +485,7 @@
             $("#function_program_project_id").append($newOption).trigger('change');
         }
 
-        function renderResponsibilityCenterSelect() {
+        function renderResponsibilityCenterSelect(functionProgramProjectId = null) {
             $('#responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
                 width: "100%",
@@ -489,6 +494,8 @@
                     url: "{{ route('allotmentReleaseOrders.responsibilityCenters') }}",
                     data: function(params) {
                         var query = {
+                            selectedFundAccount: @this.allotmentReleaseOrder.fund_account_id,
+                            selectedFunctionProgramProject: functionProgramProjectId,
                             search: params.term,
                             page: params.page || 1
                         }
@@ -496,7 +503,6 @@
                         return query;
                     },
                     processResults: function(data) {
-                        console.log(data.results);
                         return {
                             results: data.results,
                             pagination: {
