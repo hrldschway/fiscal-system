@@ -247,7 +247,7 @@
                     </tr>
                     @foreach ($chartOfAccounts as $chartOfAccount)
                         @php
-                            $allotmentReleaseOrderItem = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)->first();
+                            $allotmentReleaseOrderItem = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)->where('allotment_release_order_id', $allotmentReleaseOrder->id)->first();
                             array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
                             array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
                             array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
