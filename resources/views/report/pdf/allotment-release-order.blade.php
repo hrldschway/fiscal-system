@@ -9,7 +9,7 @@
     <style>
         * {
             font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: 8px;
+            font-size: 9px;
         }
 
         table,
@@ -37,7 +37,11 @@
         }
 
         .text-md {
-            font-size: 10px
+            font-size: 10px;
+        }
+
+        .text-sm {
+            font-size: 8px;
         }
 
         .d-block {
@@ -113,6 +117,10 @@
             margin-top: 10px;
         }
 
+        .mt-15 {
+            margin-top: 20px;
+        }
+
         .ml-100 {
             margin-left: 100px;
         }
@@ -175,7 +183,7 @@
     <div class="text-left">
         <span class="d-block text-md">LGU: Municipality of Rizal, Palawan</span>
         <span class="d-block text-md">Dept/<span class="bg-yellow-dark font-bold text-lg">OFFICE OF THE MUNICIPAL BUDGET OFFICER- 1071</span></span>
-        <span>Purpose: 1) For salaries and other compensation 2) For MOOE regular operation of the office.</span>
+        <span class="text-md">Purpose: {{ $allotmentReleaseOrder->purpose }}</span>
     </div>
     {{-- @if ($responsibilityCenter) --}}
         <table class="table table-report sm:mt-2">
@@ -280,8 +288,61 @@
                     <td class="text-md font-bold text-right">{{ number_format(array_sum($totalPreviousRelease), 2) }}</td>
                     <td class="text-md font-bold text-right">{{ number_format(array_sum($totalThisRelease), 2) }}</td>
                 </tr>
+                @php
+                    function convertNumber($num = false)
+                    {
+                        // $num = str_replace(array(',', ''), '' , trim($num));
+                        if(! $num) {
+                            return false;
+                        }
+                        $num = (int) $num;
+                        $words = array();
+                        $list1 = array('', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+                            'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'
+                        );
+                        $list2 = array('', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred');
+                        $list3 = array('', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion', 'septillion',
+                            'octillion', 'nonillion', 'decillion', 'undecillion', 'duodecillion', 'tredecillion', 'quattuordecillion',
+                            'quindecillion', 'sexdecillion', 'septendecillion', 'octodecillion', 'novemdecillion', 'vigintillion'
+                        );
+                        $num_length = strlen($num);
+                        $levels = (int) (($num_length + 2) / 3);
+                        $max_length = $levels * 3;
+                        $num = substr('00' . $num, -$max_length);
+                        $num_levels = str_split($num, 3);
+                        for ($i = 0; $i < count($num_levels); $i++) {
+                            $levels--;
+                            $hundreds = (int) ($num_levels[$i] / 100);
+                            $hundreds = ($hundreds ? ' ' . $list1[$hundreds] . ' hundred' . ( $hundreds == 1 ? '' : '' ) . ' ' : '');
+                            $tens = (int) ($num_levels[$i] % 100);
+                            $singles = '';
+                            if ( $tens < 20 ) {
+                                $tens = ($tens ? ' and ' . $list1[$tens] . ' ' : '' );
+                            } elseif ($tens >= 20) {
+                                $tens = (int)($tens / 10);
+                                $tens = ' and ' . $list2[$tens] . ' ';
+                                $singles = (int) ($num_levels[$i] % 10);
+                                $singles = ' ' . $list1[$singles] . ' ';
+                            }
+                            $words[] = $hundreds . $tens . $singles . ( ( $levels && ( int ) ( $num_levels[$i] ) ) ? ' ' . $list3[$levels] . ' ' : '' );
+                        } //end for loop
+                        $commas = count($words);
+                        if ($commas > 1) {
+                            $commas = $commas - 1;
+                        }
+                        $words = implode(' ',  $words);
+                        $words = preg_replace('/^\s\b(and)/', '', $words );
+                        $words = trim($words);
+                        $words = ucfirst($words);
+                        $words = $words . "s" . " " . "Pesos Only";
+                        return $words;
+                    }
+
+                    $words = array_sum($totalThisRelease);
+                    $amnt = convertNumber($words);
+                @endphp
                 <tr>
-                    <td colspan="7">Amount in words: Six Hundred Thirty One Thousand Nine Hundred Forty Ones Pesos Only</td>
+                    <td colspan="7">Amount in words: {{ $amnt }}</td>
                 </tr>
                 <tr>
                     <td colspan="7">For the month of {{ date('F Y') }}</td>
@@ -289,14 +350,14 @@
             </tbody>
         </table>
         <div class="mt-10 text-center">
-            <span>
+            <span class="text-sm">
                 The allotment herein released shall be used solely for the purpose indicated and disbursements thereto shall 
                 be made in accordance with existing budgeting, accounting and auditing rules and regulations. It is the primary
                 responsibility of the head of the Department/Office or Unit concerned to keep the expenditures within the limits
                 of the amount alloted.
             </span>
         </div>
-        <div class="items-center mt-10">
+        <div class="items-center mt-15">
             <div class="text-left">
                 <span class="d-block font-bold">RECOMMENDED BY:</span>
                 <div class="mt-10 ml-75">
