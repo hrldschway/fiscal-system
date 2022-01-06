@@ -1,10 +1,18 @@
 <div>
     <form method="POST" wire:submit.prevent="saveCard">
-        <div class="intro-y flex items-center mt-8">
-            <h2 class="text-lg font-medium text-gray-700 whitespace-no-wrap">
-                Card Create Form
-            </h2>
+        <div class="flex justify-between mt-8">
+            <div>
+                <h2 class="text-lg font-medium truncate mr-5 mt-1">
+                    Card Create Form
+                </h2>
+            </div>
+            <div class="text-right">
+                <button type="submit" class="button w-24 bg-theme-1 text-white">
+                    Create
+                </button>
+            </div>
         </div>
+
         <div class="grid grid-cols-12 gap-6 mt-5">
             <div class="intro-y col-span-12 lg:col-span-6">
                 @csrf
@@ -138,10 +146,6 @@
                     </div>
                     <!-- Remarks -->
                     <!-- END: Form Layout -->
-
-                    <div class="text-right mt-5">
-                        <button type="submit" class="button w-24 bg-theme-1 text-white">Create</button>
-                    </div>
                 </div>
             </div>
 
@@ -246,9 +250,17 @@
                                         <div class="text-red-800">{{ $message }}</div>
                                     @enderror
                                 </td>
-                                <td class="text-center">
+                                <td>
                                     <input wire:model.lazy="cardItemAmount.0" type="number" min="0"
-                                        class="input w-full border" name="cardItemAmount.0">
+                                        class="input w-full border text-right" name="cardItemAmount.0">
+                                    <div class="text-right">
+                                        <span class="mr-2 mt-2">
+                                            Available: {{ number_format(Arr::get($cardItemPresentRelease, 0, 0)) }}
+                                        </span>
+                                    </div>
+                                    @error('cardItemAmount.0')
+                                        <div class="text-red-800">{{ $message }}</div>
+                                    @enderror
                                 </td>
                                 <td class="text-center">
                                     <textarea wire:model.lazy="cardItemRemarks.0" id="cardItemRemarks.0"
@@ -280,10 +292,18 @@
                                             <div class="text-red-800">{{ $message }}</div>
                                         @enderror
                                     </td>
-                                    <td class="text-center">
+                                    <td>
                                         <input wire:model.lazy="cardItemAmount.{{ $value }}" type="number"
-                                            min="0" class="input w-full border"
+                                            min="0" class="input w-full border text-right"
                                             name="cardItemAmount.{{ $value }}">
+                                        <div class="text-right">
+                                            <span class="mr-2 mt-2">
+                                                Available: {{ number_format(Arr::get($cardItemPresentRelease, $value, 0)) }}
+                                            </span>
+                                        </div>
+                                        @error('cardItemAmount.' . $value)
+                                            <div class="text-red-800">{{ $message }}</div>
+                                        @enderror
                                     </td>
                                     <td class="text-center">
                                         <textarea wire:model.lazy="cardItemRemarks.{{ $value }}"
@@ -305,7 +325,21 @@
                                     </td>
                                 </tr>
                             @endforeach
-
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td class="text-right">
+                                    <div>
+                                        Total Amount:
+                                        @if ($cardItemAmount)
+                                            {{ number_format(array_sum($cardItemAmount), 2) }}
+                                        @else
+                                            {{ number_format(0, 2) }}
+                                        @endif
+                                    </div>
+                                </td>
+                                <td class="text-center">&nbsp;</td>
+                                <td>&nbsp;</td>
+                            </tr>
                             <tr>
                                 <td colspan="9">
                                     <button wire:click.prevent="addInput({{ $inputNo }})"
@@ -540,7 +574,7 @@
                 },
             });
         }
-        
+
         function resetCardItemChartOfAccountSelect(inputIndex, selectedChartOfAccount = null) {
             $('#chart_of_account_' + inputIndex).html('').select2({
                 placeholder: 'Select a chart of account.',
@@ -574,6 +608,5 @@
                 .text(selectedChartOfAccount);
             $('#chart_of_account_' + inputIndex).append($newOption).trigger('change');
         }
-
     </script>
 @endpush
