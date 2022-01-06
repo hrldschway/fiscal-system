@@ -283,8 +283,7 @@ class AllotmentReleaseOrderForm extends Component
         $appropriationSourceTypes = $this->getAppropriationSourceTypes();
         $allotmentReleaseOrderTypes = $this->getAllotmentReleaseOrderTypes();
 
-        return view(
-            'livewire.allotment-release-order.allotment-release-order-form',
+        return view('livewire.allotment-release-order.allotment-release-order-form',
             compact('appropriationSourceTypes', 'allotmentReleaseOrderTypes')
         );
     }
