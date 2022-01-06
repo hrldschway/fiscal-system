@@ -65,7 +65,7 @@
                             <tr class="intro-x">
                                 @if ($isSelectable)
                                     <td>
-                                        @if ($allotmentReleaseOrderItem->state != App\Enums\AroState::APPROVED)
+                                        @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL)
                                             <input type="checkbox" wire:model="selectedAllotmentReleaseOrderItems"
                                                 wire:key="aro-item-{{ $allotmentReleaseOrderItem->id }}"
                                                 value="{{ $allotmentReleaseOrderItem->id }}"
