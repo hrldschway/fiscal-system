@@ -1,8 +1,25 @@
 <div>
-    <div class="intro-y flex mt-8">
+    <div class="intro-y flex justify-between w-full mt-8">
         <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
             Allotment Release Order Items
         </h2>
+        
+        @if ($toApproveAroItemsCount && auth()->user()->hasAnyRole(['Super Admin', 'Budget Admin']))
+            <div>
+                @if (!$isSelectable)
+                    <button wire:click="approveAll" class="button text-white bg-theme-1 shadow-md mr-2">Approve All</button>
+                    <button wire:click="selectItems" class="button text-black bg-theme-8 shadow-md mr-2">Select Items</button>
+                @else
+                    <button wire:click="approveMarked"
+                        class="button text-white bg-theme-1 shadow-md mr-2 
+                            @if (empty($selectedAllotmentReleaseOrderItems))
+                                cursor-not-allowed
+                            @endif"
+                            @if (empty($selectedAllotmentReleaseOrderItems)) disabled @endif>Approve Marked</button>
+                    <button wire:click="cancelSelect" class="button text-white bg-theme-6 shadow-md mr-2">Cancel</button>
+                @endif
+            </div>
+        @endif
     </div>
 
     <div class="grid grid-cols-16 gap-6 overflow-x-auto">
@@ -10,7 +27,16 @@
             <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
                 <table class="table table-report sm:mt-2">
                     <thead>
+<<<<<<< HEAD
                         <tr style="font-size: 13px">
+=======
+                        <tr>
+                            @if ($isSelectable)
+                                <th>
+                                    <input type="checkbox" wire:model="selectAll" class="input flex-none border border-gray-500"/>
+                                </th>
+                            @endif
+>>>>>>> develop
                             <th class="text-left whitespace">
                                 ID
                             </th>
@@ -49,9 +75,21 @@
                     <tbody>
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                             <tr class="intro-x" style="font-size: 13px">
+                                @if ($isSelectable)
+                                    <td>
+                                        @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL)
+                                            <input type="checkbox" wire:model="selectedAllotmentReleaseOrderItems"
+                                                wire:key="aro-item-{{ $allotmentReleaseOrderItem->id }}"
+                                                value="{{ $allotmentReleaseOrderItem->id }}"
+                                                class="input flex-none border border-gray-500"/>
+                                        @endif
+                                    </td>
+                                @endif
+
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->id }}
                                 </td>
+
                                 <td class="text-left">
                                     <a href="{{ route('chartOfAccounts.show', $allotmentReleaseOrderItem->chartOfAccount->id) }}"
                                         class="text-theme-1 dark:text-theme-10 truncate">
@@ -59,30 +97,39 @@
                                         ({{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'name', null) }})
                                     </a>
                                 </td>
+                                
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->total_appropriation, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->reserved, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->net_program, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->prior_release ?? 0, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->present_release ?? 0, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->total_release ?? 0, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->balance_appropriation ?? 0, 'PHP')
                                 </td>
+
                                 <td class="text-left">
                                     {{ $allotmentReleaseOrderItem->state }}
                                 </td>
+
                                 <td class="text-right">
                                     @can('allotment_release_order_items_edit')
                                         @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) &&

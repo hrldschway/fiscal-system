@@ -3,7 +3,6 @@
 namespace App\Http\Livewire\AllotmentReleaseOrder;
 
 use App\Enums\AppropriateAdjustmentTransactionState;
-use App\Enums\AppropriationSourceType;
 use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -18,9 +17,56 @@ class AllotmentReleaseOrderItemList extends Component
 
     public AllotmentReleaseOrder $allotmentReleaseOrder;
 
-    public function mount($allotmentReleaseOrderId)
+    public $selectedAllotmentReleaseOrderItems = [];
+
+    public $isSelectable = false;
+    public $selectAll = false;
+
+    public function updatedSelectAll($value)
     {
-        $this->allotmentReleaseOrder = AllotmentReleaseOrder::find($allotmentReleaseOrderId);
+        if ($value) {
+            $allotmentReleaseOrderItemIds = $this->allotmentReleaseOrder->allotmentReleaseOrderItems()
+                ->where('state', AroState::FOR_APPROVAL)
+                ->pluck('id')->toArray();
+
+            foreach ($allotmentReleaseOrderItemIds as $allotmentReleaseOrderItemId) {
+                $this->selectedAllotmentReleaseOrderItems[] = (string)$allotmentReleaseOrderItemId;
+            }
+        } else {
+            $this->reset('selectedAllotmentReleaseOrderItems');
+        }
+    }
+
+    public function updatedSelectedAllotmentReleaseOrderItems()
+    {
+        if (empty($this->selectedAllotmentReleaseOrderItems) && $this->selectAll) {
+            $this->reset('selectAll');
+        }
+    }
+
+    public function clearSelect()
+    {
+        $this->reset(['selectedAllotmentReleaseOrderItems', 'isSelectable', 'selectAll']);
+    }
+
+    public function selectItems()
+    {
+        $this->isSelectable = true;
+    }
+
+    public function cancelSelect()
+    {
+        $this->clearSelect();
+    }
+
+    public function generateAroItemTransaction($allotmentReleaseOrderItem)
+    {
+        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
+        $allotmentReleaseOrderItemTransaction->allotment_release_order_item_id = $allotmentReleaseOrderItem->id;
+        $allotmentReleaseOrderItemTransaction->user_id = Auth::user()->id;
+        $allotmentReleaseOrderItemTransaction->amount = $allotmentReleaseOrderItem->present_release;
+        $allotmentReleaseOrderItemTransaction->state = AppropriateAdjustmentTransactionState::ADD;
+        $allotmentReleaseOrderItemTransaction->save();
     }
 
     public function approved($allotmentReleaseOrderItemId) 
@@ -29,12 +75,35 @@ class AllotmentReleaseOrderItemList extends Component
         $allotmentReleaseOrderItem->state = AroState::APPROVED;
         $allotmentReleaseOrderItem->save();
 
-        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
-        $allotmentReleaseOrderItemTransaction->allotment_release_order_item_id = $allotmentReleaseOrderItem->id;
-        $allotmentReleaseOrderItemTransaction->user_id = Auth::user()->id;
-        $allotmentReleaseOrderItemTransaction->amount = $allotmentReleaseOrderItem->present_release;
-        $allotmentReleaseOrderItemTransaction->state = AppropriateAdjustmentTransactionState::ADD;
-        $allotmentReleaseOrderItemTransaction->save();
+        $this->generateAroItemTransaction($allotmentReleaseOrderItem);
+    }
+
+    public function approveMarked()
+    {
+        $allotmentReleaseOrderItems = AllotmentReleaseOrderItem::whereIn('id', $this->selectedAllotmentReleaseOrderItems)->get();
+
+        foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem) {
+            $allotmentReleaseOrderItem->state = AroState::APPROVED;
+            $allotmentReleaseOrderItem->save();
+            
+            $this->generateAroItemTransaction($allotmentReleaseOrderItem);
+        }
+
+        $this->clearSelect();
+    }
+
+    public function approveAll()
+    {
+        $allotmentReleaseOrderItems = $this->allotmentReleaseOrder->allotmentReleaseOrderItems()
+            ->where('state', AroState::FOR_APPROVAL)
+            ->get();
+
+        foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem) {
+            $allotmentReleaseOrderItem->state = AroState::APPROVED;
+            $allotmentReleaseOrderItem->save();
+            
+            $this->generateAroItemTransaction($allotmentReleaseOrderItem);
+        }
     }
 
     public function rejected($allotmentReleaseOrderItemId) 
@@ -44,10 +113,17 @@ class AllotmentReleaseOrderItemList extends Component
         $allotmentReleaseOrderItem->save();
     }
 
+    public function mount($allotmentReleaseOrderId)
+    {
+        $this->allotmentReleaseOrder = AllotmentReleaseOrder::find($allotmentReleaseOrderId);
+    }
+
     public function render()
     {
         $allotmentReleaseOrderItems = $this->allotmentReleaseOrder
-            ->allotmentReleaseOrderItems()->paginate();
+            ->allotmentReleaseOrderItems()->paginate(100);
+
+        $toApproveAroItemsCount = $allotmentReleaseOrderItems->where('state', AroState::FOR_APPROVAL)->count();
 
         $aroItem = $this->allotmentReleaseOrder->allotmentReleaseOrderItems();
         
@@ -59,6 +135,6 @@ class AllotmentReleaseOrderItemList extends Component
         $totalRelease = $aroItem->sum('total_release');
         $balanceAppropriation = $aroItem->sum('balance_appropriation');
 
-        return view('livewire.allotment-release-order.allotment-release-order-item-list', compact('allotmentReleaseOrderItems', 'totalAppropriation', 'reserved', 'netProgram', 'priorRelease', 'presentRelease',  'totalRelease', 'balanceAppropriation'));
+        return view('livewire.allotment-release-order.allotment-release-order-item-list', compact('allotmentReleaseOrderItems', 'totalAppropriation', 'reserved', 'netProgram', 'priorRelease', 'presentRelease',  'totalRelease', 'balanceAppropriation', 'toApproveAroItemsCount'));
     }
 }
