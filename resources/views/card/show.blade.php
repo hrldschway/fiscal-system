@@ -121,6 +121,7 @@
                          </svg>
                          <h1 class="px-2 text-sm">
                              {{ $cardItem->chartOfAccount->name }} - {{ $cardItem->chartOfAccount->code }}
+                             (₱{{ number_format($cardItem->amount, 2) }})
                          </h1>
                      </div>
                  @endforeach
