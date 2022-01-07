@@ -12,7 +12,7 @@ class Form extends Component
 {
     public AppropriationAdjustment $appropriationAdjustment;
     public $appropriationAdjustmentId;
-    public $appropriationDetails, $totalAppropriation;
+    public $appropriationDetails, $totalAppropriation, $totalAppropriationAdjustment;
 
     public function rules()
     {
@@ -77,6 +77,11 @@ class Form extends Component
             $this->getEmptyAppropriationDetails();
         }
     }
+
+    public function getTotalAppropriationAjustment()
+    {
+        $this->totalAppropriationAdjustment = AppropriationAdjustment::where('responsibility_center_id', $this->appropriationAdjustment->responsibility_center_id)->sum('amount');
+    }
     
     public function updatedAppropriationAdjustmentAppropriationSourceId()
     {
@@ -88,6 +93,7 @@ class Form extends Component
     {
         $this->cleanForm();
         $this->totalAppropriation = $this->getTotalAppropriation();
+        $this->getTotalAppropriationAjustment();
     }
     
     public function updatedAppropriationAdjustmentChartOfAccountId()
@@ -169,6 +175,7 @@ class Form extends Component
 
             $this->getAppropriationDetails();
             $this->totalAppropriation = $this->getTotalAppropriation();
+            $this->getTotalAppropriationAjustment();
         }
     }
 

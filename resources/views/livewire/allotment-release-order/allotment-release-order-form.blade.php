@@ -385,7 +385,7 @@
                 @this.set('chartOfAccountId.0', e.target.value);
                 @this.setChartOfAccount(0, e.target.value);
             });
-s
+            
             $('#type').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.type', e.target.value);
             });
