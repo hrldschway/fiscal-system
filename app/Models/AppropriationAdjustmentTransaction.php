@@ -13,6 +13,7 @@ class AppropriationAdjustmentTransaction extends Model
         'user_id',
         'appropriation_adjustment_id',
         'augmentation_id',
+        'date_of_entry',
         'amount',
         'state',
         'reference',
