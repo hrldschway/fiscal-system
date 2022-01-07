@@ -20,6 +20,7 @@ class AppropriationAdjustmentObserver
         $appropriationAdjustmentTransaction = new AppropriationAdjustmentTransaction();
         $appropriationAdjustmentTransaction->user_id = Auth::user()->id;
         $appropriationAdjustmentTransaction->appropriation_adjustment_id = $appropriationAdjustment->id;
+        $appropriationAdjustmentTransaction->date_of_entry = $appropriationAdjustment->date_of_entry;
         $appropriationAdjustmentTransaction->amount = $appropriationAdjustment->amount;
         $appropriationAdjustmentTransaction->state = AppropriateAdjustmentTransactionState::ADD();
         $appropriationAdjustmentTransaction->reference = $appropriationAdjustment->reference;
@@ -37,6 +38,7 @@ class AppropriationAdjustmentObserver
         $appropriationAdjustmentTransaction = new AppropriationAdjustmentTransaction();
         $appropriationAdjustmentTransaction->user_id = Auth::user()->id;
         $appropriationAdjustmentTransaction->appropriation_adjustment_id = $appropriationAdjustment->id;
+        $appropriationAdjustmentTransaction->date_of_entry = $appropriationAdjustment->date_of_entry;
 
         $amount = $appropriationAdjustment->appropriationAdjustmentTransactions()
             ->where('state', AppropriateAdjustmentTransactionState::ADD)
