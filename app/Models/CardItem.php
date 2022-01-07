@@ -15,4 +15,14 @@ class CardItem extends Model
         'amount',
         'remarks'
     ];
+
+    public function card()
+    {
+        return $this->belongsTo(Card::class);
+    }
+
+    public function chartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class);
+    }
 }
