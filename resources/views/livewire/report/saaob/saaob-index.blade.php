@@ -4,13 +4,23 @@
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                     <div wire:ignore class="flex justify-end items-center w-full">
-                        <select id="responsibilityCenterId" class="input rounded-l-md box border h-10"
+                        <select id="responsibility_center_type_id" class="input rounded-l-md w-full box border h-10"
+                            name="responsibility_center_type_id"></select>
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-6 whitespace-no-wrap"
+                            style="padding: 9px">
+                            Responsibility Center Type
+                        </span>
+                    </div>
+                    
+                    <div wire:ignore class="flex justify-end items-center w-full">
+                        <select id="responsibilityCenterId" class="input rounded-l-md w-full box border h-10"
                             name="responsibility_center_id"></select>
-                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-1 whitespace-no-wrap"
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md whitespace-no-wrap"
                             style="padding: 9px">
                             Responsibility Center
                         </span>
                     </div>
+
                     <div wire:ignore class="flex justify-end items-center w-full">
                         <select class="input rounded-l-md w-full box border h-10" id="allotmentClassId"
                             name="allotment_class_id">
@@ -22,45 +32,46 @@
                         </span>
                     </div>
                 </div>
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
-                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
-                        <div class="flex justify-start items-center w-full">
-                            <input wire:ignore id="dateRange" type="text"
-                                class="input w-full h-10 form-control w-56 block mx-auto">
-                            <button wire:click="setDateRange"
-                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
-                                style=" padding: 9px">
-                                Apply Date Range
-                            </button>
+            </div>
+
+            @can('print_saaob_report')
+                <div class="col-span-12 overflow-x-auto ml-6">
+                    <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end mr-3">
+                            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                                <div class="flex justify-start items-center w-full">
+                                    <input wire:ignore id="dateRange" type="text"
+                                        class="input w-full h-10 form-control w-56 block mx-auto">
+                                    <button wire:click="setDateRange"
+                                        class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                        style=" padding: 9px">
+                                        Apply Date Range
+                                    </button>
+                                </div>
+                            </div>
                         </div>
+                        
+                        @if ($responsibilityCenter)
+                            <a href="{{ route('reports.print.saaob', ['responsibilityCenter' => $responsibilityCenter, 
+                                'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
+                                class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
+                            transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+                            dark:hover:bg-gray-700 focus:outline-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path
+                                        d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                    </path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                Print
+                            </a>
+                        @endif
                     </div>
                 </div>
-                
-                @can('print_saaob_report')
-                    <div class="col-span-12 overflow-x-auto ml-6">
-                        <div class="intro-y sm:mt-0">
-                            @if ($responsibilityCenter)
-                                <a href="{{ route('reports.print.saaob', ['responsibilityCenter' => $responsibilityCenter, 
-                                    'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
-                                    class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
-                                transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
-                                dark:hover:bg-gray-700 focus:outline-none">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
-                                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                                        <path
-                                            d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
-                                        </path>
-                                        <rect x="6" y="14" width="12" height="8"></rect>
-                                    </svg>
-                                    Print
-                                </a>
-                            @endif
-                        </div>
-                    </div>
-                @endcan
-            </div>
+            @endcan
             
             <div class="col-span-12 overflow-x-auto">
                 <div class="intro-y mt-8 sm:mt-0">
@@ -236,9 +247,17 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
+            renderResponsibilityCenterTypeSelect();
             renderResponsibilityCenterSelect();
             renderAllotmentClassSelect();
             renderDateRangeInput();
+
+            $('#responsibility_center_type_id').on('change', function(e) {
+                @this.set('responsibilityCenterTypeId', e.target.value);
+                $('#responsibilityCenterId').empty();
+                $('#allotmentClassId').empty();
+                renderResponsibilityCenterSelect(e.target.value);
+            });
 
             $('#responsibilityCenterId').on('change', function(e) {
                 @this.set('responsibilityCenterId', e.target.value);
@@ -254,7 +273,40 @@
             })
         });
 
-        function renderResponsibilityCenterSelect() {
+        function renderResponsibilityCenterTypeSelect() {
+            $('#responsibility_center_type_id').select2({
+                placeholder: 'Select a responsibility center type.',
+                width: "100%",
+                allowClear: true,
+                ajax: {
+                    url: "{{ route('reports.responsibilityCenterTypes') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val("{{ $responsibilityCenterTypeId }}")
+                .text("{{ object_get($responsibilityCenterType, 'name', null) }}"
+                );
+            $("#responsibility_center_type_id").append($newOption).trigger('change');
+        }
+
+        function renderResponsibilityCenterSelect(responsibilityCenterTypeId = null) {
             $('#responsibilityCenterId').select2({
                 placeholder: 'Select a responsibility center.',
                 width: "100%",
@@ -263,6 +315,7 @@
                     url: "{{ route('reports.responsibilityCenters') }}",
                     data: function(params) {
                         var query = {
+                            selectedResponsibilityCenterType: responsibilityCenterTypeId,
                             search: params.term,
                             page: params.page || 1
                         }
