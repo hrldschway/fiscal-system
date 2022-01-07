@@ -101,7 +101,7 @@ class CardController extends Controller
 
     public function show(Board $board, Task $task, Card $card)
     {
-        $checklists = $task->checklistTasks->where('chart_of_account_id', $card->chart_of_account_id);
+        $checklists = $task->checklistTasks->whereIn('chart_of_account_id', $card->cardItems()->pluck('chart_of_account_id'));
         $totalChecklist = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->count();
         $isPublic = false;
 
