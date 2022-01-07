@@ -20,10 +20,33 @@ class AllotmentReleaseOrderItemList extends Component
     public $selectedAllotmentReleaseOrderItems = [];
 
     public $isSelectable = false;
+    public $selectAll = false;
+
+    public function updatedSelectAll($value)
+    {
+        if ($value) {
+            $allotmentReleaseOrderItemIds = $this->allotmentReleaseOrder->allotmentReleaseOrderItems()
+                ->where('state', AroState::FOR_APPROVAL)
+                ->pluck('id')->toArray();
+
+            foreach ($allotmentReleaseOrderItemIds as $allotmentReleaseOrderItemId) {
+                $this->selectedAllotmentReleaseOrderItems[] = (string)$allotmentReleaseOrderItemId;
+            }
+        } else {
+            $this->reset('selectedAllotmentReleaseOrderItems');
+        }
+    }
+
+    public function updatedSelectedAllotmentReleaseOrderItems()
+    {
+        if (empty($this->selectedAllotmentReleaseOrderItems) && $this->selectAll) {
+            $this->reset('selectAll');
+        }
+    }
 
     public function clearSelect()
     {
-        $this->reset(['selectedAllotmentReleaseOrderItems', 'isSelectable']);
+        $this->reset(['selectedAllotmentReleaseOrderItems', 'isSelectable', 'selectAll']);
     }
 
     public function selectItems()
@@ -83,15 +106,6 @@ class AllotmentReleaseOrderItemList extends Component
         }
     }
 
-    public function markAll()
-    {
-        $allotmentReleaseOrderItemIds = $this->allotmentReleaseOrder->allotmentReleaseOrderItems()
-            ->where('state', AroState::FOR_APPROVAL)
-            ->pluck('id')->toArray();
-
-        $this->selectedAllotmentReleaseOrderItems = $allotmentReleaseOrderItemIds;
-    }
-
     public function rejected($allotmentReleaseOrderItemId) 
     {
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
@@ -107,7 +121,7 @@ class AllotmentReleaseOrderItemList extends Component
     public function render()
     {
         $allotmentReleaseOrderItems = $this->allotmentReleaseOrder
-            ->allotmentReleaseOrderItems()->paginate();
+            ->allotmentReleaseOrderItems()->paginate(100);
 
         $toApproveAroItemsCount = $allotmentReleaseOrderItems->where('state', AroState::FOR_APPROVAL)->count();
 
