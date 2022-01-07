@@ -104,15 +104,7 @@
                         <div class="input w-full border mt-1">
                             <span>{{ number_format($amount, 2) }}</span>
                         </div>
-                        {{-- <input wire:model.lazy="amount" id="amount" type="text"
-                            class="input w-full border mt-1 @error('amount') is-invalid @enderror" name="amount"
-                            required autofocus required>
-
-                        @error('amount')
-                            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
-                        @enderror --}}
                     </div>
-
                     <!-- Amount -->
 
                     <!-- Remarks -->
@@ -178,7 +170,7 @@
                                         <div class="text-right">
                                             <span class="mr-2 mt-2">
                                                 Available:
-                                                {{ number_format(Arr::get($cardItemPresentRelease, 0, 0)) }}
+                                                {{ number_format(Arr::get($cardItemPresentRelease, 0, 0), 2) }}
                                             </span>
                                         </div>
                                         @error('cardItemAmount.0')
@@ -222,7 +214,7 @@
                                             <div class="text-right">
                                                 <span class="mr-2 mt-2">
                                                     Available:
-                                                    {{ number_format(Arr::get($cardItemPresentRelease, $value, 0)) }}
+                                                    {{ number_format(Arr::get($cardItemPresentRelease, $value, 0), 2) }}
                                                 </span>
                                             </div>
                                             @error('cardItemAmount.' . $value)
