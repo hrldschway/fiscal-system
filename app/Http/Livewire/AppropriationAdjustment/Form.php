@@ -72,7 +72,7 @@ class Form extends Component
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
-            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $appropriationAdjustment->responsibilityCenter);
         } else {
             $this->getEmptyAppropriationDetails();
         }
