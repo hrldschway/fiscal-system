@@ -12,6 +12,7 @@ use App\Models\Card;
 use App\Models\CardItem;
 use App\Models\ChartOfAccount;
 use App\Models\FundAccountItem;
+use App\Models\ResponsibilityCenter;
 use App\Services\AppropriationAdjustmentService;
 use App\Traits\Historable;
 use App\Traits\RunningDay;
@@ -108,7 +109,8 @@ class Create extends Component
                 })->where('chart_of_account_id', $chartOfAccount->id)->sum('amount');
 
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-                $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+                $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
+                $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
                 $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
                 $this->cardItemPresentRelease[$key] = $currentPresentRelease;
             }
@@ -123,8 +125,8 @@ class Create extends Component
 
         if ($chartOfAccount) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-
-            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+            $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
 
             $cardTotalAmount = CardItem::whereHas('card', function ($query) {
                 $query->where('state', '!=', CardState::CANCELED);
