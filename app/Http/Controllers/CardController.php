@@ -540,7 +540,7 @@ class CardController extends Controller
 
         $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
-        $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+        $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $card->responsibilityCenter);
 
         $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
             ->where('responsibility_center_id', $card->responsibilityCenter->id)
