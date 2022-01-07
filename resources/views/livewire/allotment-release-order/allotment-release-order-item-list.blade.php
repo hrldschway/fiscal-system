@@ -4,7 +4,7 @@
             Allotment Release Order Items
         </h2>
         
-        @if ($toApproveAroItemsCount)
+        @if ($toApproveAroItemsCount && auth()->user()->hasAnyRole(['Super Admin', 'Budget Admin']))
             <div>
                 @if (!$isSelectable)
                     <button wire:click="approveAll" class="button text-white bg-theme-1 shadow-md mr-2">Approve All</button>
