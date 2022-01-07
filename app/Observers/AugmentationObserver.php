@@ -45,6 +45,7 @@ class AugmentationObserver
                 'user_id' => auth()->user()->id,
                 'appropriation_adjustment_id' => $sourceAppropriationAdjustment->id,
                 'augmentation_id' => $augmentation->id,
+                'date_of_entry' => $augmentation->date_entry,
                 'amount' => $augmentation->amount,
                 'state' => AppropriateAdjustmentTransactionState::SUBTRACT
             ]);
@@ -65,6 +66,7 @@ class AugmentationObserver
             'user_id' => auth()->user()->id,
             'appropriation_adjustment_id' => $destinationAppropriationAdjustment->id,
             'augmentation_id' => $augmentation->id,
+            'date_of_entry' => $destinationAppropriationAdjustment->date_of_entry,
             'amount' => $augmentation->amount,
             'state' => AppropriateAdjustmentTransactionState::ADD
         ]);
