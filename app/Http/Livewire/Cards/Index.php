@@ -148,8 +148,10 @@ class Index extends Component
         }
 
         if ($this->allotmentClass != 'All') {
-            $cards = $cards->whereHas('chartOfAccount', function ($query) {
-                $query->where('allotment_class_id', $this->allotmentClass);
+            $cards = $cards->whereHas('cardItems', function($query) {
+                $query->whereHas('chartOfAccount', function ($query) {
+                    $query->where('allotment_class_id', $this->allotmentClass);
+                });
             });
         }
 
@@ -166,7 +168,11 @@ class Index extends Component
         }
 
         if ($this->chartOfAccount != 'All') {
-            $cards = $cards->where('chart_of_account_id', $this->chartOfAccount);
+            $cards = $cards->whereHas('cardItems', function($query) {
+                $query->whereHas('chartOfAccount', function ($query) {
+                    $query->where('chart_of_account_id', $this->chartOfAccount);
+                });
+            });
         }
 
         if (!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate']) {
@@ -200,7 +206,6 @@ class Index extends Component
         $cardStates = CardState::getValues();
 
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
-        $chartOfAccounts = ChartOfAccount::whereHas('cards')->get();
         $this->checkIfPrintable();
 
         return view('livewire.cards.index', compact(
@@ -209,7 +214,6 @@ class Index extends Component
             'inProgressTotalAmount',
             'suspendedTotalAmount',
             'approvedTotalAmount',
-            'chartOfAccounts',
             'allotmentClasses'
         ));
     }

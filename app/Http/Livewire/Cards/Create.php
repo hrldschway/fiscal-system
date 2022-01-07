@@ -9,10 +9,14 @@ use App\Models\AllotmentReleaseOrderItemTransaction;
 use App\Models\AppropriationAdjustment;
 use App\Models\Board;
 use App\Models\Card;
+use App\Models\CardItem;
 use App\Models\ChartOfAccount;
+use App\Models\FundAccountItem;
+use App\Models\ResponsibilityCenter;
 use App\Services\AppropriationAdjustmentService;
 use App\Traits\Historable;
 use App\Traits\RunningDay;
+use Illuminate\Support\Arr;
 use Livewire\Component;
 
 class Create extends Component
@@ -21,19 +25,116 @@ class Create extends Component
 
     public $boardId, $presentRelease, $appropriationDetails;
     public $payee, $payeeableId, $payeeableType;
-    public $responsibilityCenterId, $chartOfAccountId, $functionProgramProjectId;
+    public $responsibilityCenterId, $functionProgramProjectId;
     public $amount, $remarks;
+
+    public $inputNo = 0;
+    public $inputs = [];
+    public $cardItemChartOfAccountId = [];
+    public $cardItemAmount = [];
+    public $cardItemRemarks = [];
+    public $cardItemPresentRelease = [];
 
     protected function rules()
     {
-        return [
+        $validations = [];
+        foreach ($this->inputs as $input) {
+            $validations = array_merge([
+                'cardItemChartOfAccountId.' . $input => ['required'],
+                'cardItemAmount.' . $input => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, $input, 0)],
+                'cardItemRemarks.' . $input => ['nullable'],
+            ], $validations);
+        }
+
+        return array_merge([
             'payee' => ['required'],
             'responsibilityCenterId' => ['required', 'exists:responsibility_centers,id'],
-            'chartOfAccountId' => ['required', 'exists:chart_of_accounts,id'],
             'functionProgramProjectId' => ['required', 'exists:function_program_projects,id'],
-            'amount' => ['required', 'numeric', 'min:0.1', 'lte:' . $this->presentRelease],
+            'amount' => ['required', 'numeric', 'gt:0'],
             'remarks' => ['nullable'],
-        ];
+
+            'cardItemChartOfAccountId.0' => ['required'],
+            'cardItemAmount.0' => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, 0, 0)],
+            'cardItemRemarks.0' => ['nullable'],
+        ], $validations);
+    }
+
+    protected function messages()
+    {
+        $messages = [];
+        foreach ($this->inputs as $input) {
+            $messages = array_merge(['The card item amount must be less than or equal to '
+                . number_format(Arr::get($this->cardItemPresentRelease, $input, 0), 2) . '.'], $messages);
+        }
+
+        return array_merge([
+            'cardItemChartOfAccountId.*.required' => 'Please select a chart of account.',
+            'cardItemAmount.*.required' => 'Please enter an amount.',
+            'cardItemAmount.*.numeric' => 'Please enter a valid amount.',
+            'cardItemAmount.0.lte' => 'The card item amount must be less than or equal to '
+                . number_format(Arr::get($this->cardItemPresentRelease, 0, 0), 2) . '.'
+        ], $messages);
+    }
+
+    protected function saveCardItems(Card $card)
+    {
+        $cardItem = new CardItem([
+            'card_id' => $card->id,
+            'chart_of_account_id' => $this->cardItemChartOfAccountId[0],
+            'amount' => $this->cardItemAmount[0],
+            'remarks' => Arr::get($this->cardItemRemarks, 0, null),
+        ]);
+        $cardItem->save();
+        $this->saveAllotmentReleaseOrderItemTransaction($this->cardItemChartOfAccountId[0], $this->cardItemAmount[0]);
+
+        foreach ($this->inputs as $input) {
+            $cardItem = new CardItem([
+                'card_id' => $card->id,
+                'chart_of_account_id' => $this->cardItemChartOfAccountId[$input],
+                'amount' => $this->cardItemAmount[$input],
+                'remarks' => Arr::get($this->cardItemRemarks, $input, null),
+            ]);
+            $cardItem->save();
+            $this->saveAllotmentReleaseOrderItemTransaction($this->cardItemChartOfAccountId[$input], $this->cardItemAmount[$input]);
+        }
+    }
+
+    protected function calculateAvailablePresentRelease()
+    {
+        foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
+            $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
+            if ($chartOfAccount) {
+                $cardTotalAmount = CardItem::whereHas('card', function ($query) {
+                    $query->where('responsibility_center_id', $this->responsibilityCenterId)
+                        ->where('state', '!=', CardState::CANCELED);
+                })->where('chart_of_account_id', $chartOfAccount->id)->sum('amount');
+
+                $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+                $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
+                $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
+                $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
+                $this->cardItemPresentRelease[$key] = $currentPresentRelease;
+            }
+        }
+    }
+
+    public function cardItemAroDetails($chartOfAccountId)
+    {
+        $this->cleanForm();
+
+        $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
+
+        if ($chartOfAccount) {
+            $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+            $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
+
+            $cardTotalAmount = CardItem::whereHas('card', function ($query) {
+                $query->where('state', '!=', CardState::CANCELED);
+            })->where('chart_of_account_id', $chartOfAccountId)->sum('amount');
+
+            $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
+        }
     }
 
     public function updated($propertyName)
@@ -46,32 +147,77 @@ class Create extends Component
         $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
     }
 
+    public function resetInputs()
+    {
+        foreach ($this->inputs as $input) {
+            $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $this->cardItemChartOfAccountId[$input]]);
+        }
+        $this->inputs = [];
+        $this->inputNo = 0;
+        $this->cardItemChartOfAccountId = [];
+        $this->cardItemAmount = [];
+        $this->cardItemRemarks = [];
+        $this->cardItemPresentRelease = [];
+    }
+
     public function updatedResponsibilityCenterId()
     {
         $this->cleanForm();
+        $this->resetInputs();
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => 0]);
+        $this->dispatchBrowserEvent('render-select', ['inputIndex' => 0]);
     }
 
-    public function updatedChartOfAccountId()
+    public function initializeFirstCardItem()
     {
-        $this->cleanForm();
-
-        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
-
-        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-
-        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
-
-        $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
-            ->where('responsibility_center_id', $this->responsibilityCenterId)
-            ->where('state', '!=', CardState::CANCELED)
-            ->sum('amount');
-
-        $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
+        unset($this->cardItemChartOfAccountId[0]);
+        $this->cardItemAmount[0] = null;
+        $this->cardItemRemarks[0] = null;
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => 0]);
     }
 
-    public function saveAllotmentReleaseOrderItemTransaction()
+    public function addInput($input)
     {
-        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
+        $input += 1;
+        $this->inputNo = $input;
+        array_push($this->inputs, $input);
+
+        $this->cardItemChartOfAccountId[$input] = null;
+        $this->cardItemAmount[$input] = null;
+        $this->cardItemRemarks[$input] = null;
+
+        $this->dispatchBrowserEvent('render-select', ['inputIndex' => $input]);
+    }
+
+    public function removeInput($input, $selectedChartOfAccount = null)
+    {
+        $inputKey = array_search($input, $this->inputs);
+        if ($inputKey !== false) {
+            unset(
+                $this->cardItemChartOfAccountId[$input],
+                $this->cardItemAmount[$input],
+                $this->cardItemRemarks[$input],
+                $this->inputs[$inputKey],
+            );
+        }
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $selectedChartOfAccount]);
+    }
+
+    public function updatedCardItemChartOfAccountId()
+    {
+        $this->calculateAvailablePresentRelease();
+    }
+
+    public function updatedCardItemAmount()
+    {
+        $this->calculateAvailablePresentRelease();
+        $this->amount = array_sum($this->cardItemAmount);
+    }
+
+    public function saveAllotmentReleaseOrderItemTransaction($chartOfAccountId, $amount)
+    {
+        $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
+
         if ($chartOfAccount) {
             $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
                 ->where('state', AroState::APPROVED)->latest()->first();
@@ -81,7 +227,7 @@ class Create extends Component
             $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
                 'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
                 'user_id' => auth()->user()->id,
-                'amount' => $this->amount,
+                'amount' => $amount,
                 'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
             ]);
 
@@ -104,7 +250,6 @@ class Create extends Component
         $card->payeeable_id = $payeeableId;
         $card->payeeable_type = $payeeableType;
         $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
-        $card->chart_of_account_id = $validatedData['chartOfAccountId'];
         $card->function_program_project_id = $validatedData['functionProgramProjectId'];
         $card->amount = $validatedData['amount'];
         $card->remarks = $validatedData['remarks'];
@@ -118,21 +263,22 @@ class Create extends Component
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-        $chartOfAccount = $card->chartOfAccount;
-        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->latest()->first();
-        $fundAccount = $allotmentReleaseOrderItem->allotmentReleaseOrder->fundAccount;
+        $fundAccountItem = $fundAccountItem = FundAccountItem::where('responsibility_center_id', $card->responsibility_center_id)->first();
+        $fundAccount = $fundAccountItem->fundAccount;
 
         $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $card->id;
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
+        $this->saveCardItems($card);
         $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
-        $this->saveAllotmentReleaseOrderItemTransaction();
 
         return redirect()->route('boards.board', $board->id);
     }
+
+
 
     public function mount($boardId)
     {

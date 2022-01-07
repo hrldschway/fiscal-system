@@ -5,10 +5,11 @@ namespace App\Services;
 use App\Enums\AroState;
 use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
+use App\Models\ResponsibilityCenter;
 
 class AppropriationAdjustmentService
 {
-    public function status($appropriation_adjustment_id, $chart_of_account_id)
+    public function status($appropriation_adjustment_id, $chart_of_account_id, ResponsibilityCenter $responsibilityCenter)
     {
         $appropriationAdjustment = AppropriationAdjustment::find($appropriation_adjustment_id);
 
@@ -17,7 +18,10 @@ class AppropriationAdjustmentService
                 $query->where('id', $appropriationAdjustment->id);
             })->first();
 
-        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->latest()->first();
+        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+            ->whereHas('allotmentReleaseOrder', function($query) use($responsibilityCenter) {
+                $query->where('responsibility_center_id', $responsibilityCenter->id);
+            })->where('state', AroState::APPROVED)->latest()->first();
 
         if ($allotmentReleaseOrderItem) {
             $total_appropriation = $allotmentReleaseOrderItem->total_appropriation;

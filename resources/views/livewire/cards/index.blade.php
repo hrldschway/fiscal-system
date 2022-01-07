@@ -185,7 +185,6 @@
                             <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
                             <th class="text-left whitespace-no-wrap">OBR #</th>
                             <th class="text-left whitespace-no-wrap">PAYEE</th>
-                            <th class="text-left whitespace-no-wrap">CHART OF ACCOUNT</th>
                             <th class="text-left whitespace-no-wrap">AMOUNT</th>
                             <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
                             <th class="text-left whitespace-no-wrap">STATE</th>
@@ -212,15 +211,6 @@
                             @endif>
                             {{ $card->payeeable->name }}
                             </a>
-                            </td>
-
-                            <td class="text-left">
-                                @if ($card->chartOfAccount)
-                                    <a href="{{ route('chartOfAccounts.show', $card->chartOfAccount->id) }}"
-                                        class="text-theme-1 dark:text-theme-10 truncate">
-                                        {{ $card->chartOfAccount->name }}
-                                    </a>
-                                @endif
                             </td>
 
                             <td class="text-left">
