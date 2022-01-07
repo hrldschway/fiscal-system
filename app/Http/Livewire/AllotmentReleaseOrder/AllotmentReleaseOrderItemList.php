@@ -124,16 +124,14 @@ class AllotmentReleaseOrderItemList extends Component
             ->allotmentReleaseOrderItems()->paginate(100);
 
         $toApproveAroItemsCount = $allotmentReleaseOrderItems->where('state', AroState::FOR_APPROVAL)->count();
-
-        $aroItem = $this->allotmentReleaseOrder->allotmentReleaseOrderItems();
         
-        $totalAppropriation = $aroItem->sum('total_appropriation');
-        $reserved = $aroItem->sum('reserved');
-        $netProgram = $aroItem->sum('net_program');
-        $priorRelease = $aroItem->sum('prior_release');
-        $presentRelease = $aroItem->sum('present_release');
-        $totalRelease = $aroItem->sum('total_release');
-        $balanceAppropriation = $aroItem->sum('balance_appropriation');
+        $totalAppropriation = $allotmentReleaseOrderItems->sum('total_appropriation');
+        $reserved = $allotmentReleaseOrderItems->sum('reserved');
+        $netProgram = $allotmentReleaseOrderItems->sum('net_program');
+        $priorRelease = $allotmentReleaseOrderItems->sum('prior_release');
+        $presentRelease = $allotmentReleaseOrderItems->sum('present_release');
+        $totalRelease = $allotmentReleaseOrderItems->sum('total_release');
+        $balanceAppropriation = $allotmentReleaseOrderItems->sum('balance_appropriation');
 
         return view('livewire.allotment-release-order.allotment-release-order-item-list', compact('allotmentReleaseOrderItems', 'totalAppropriation', 'reserved', 'netProgram', 'priorRelease', 'presentRelease',  'totalRelease', 'balanceAppropriation', 'toApproveAroItemsCount'));
     }
