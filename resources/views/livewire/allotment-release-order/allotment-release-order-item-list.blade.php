@@ -27,10 +27,10 @@
             <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
                 <table class="table table-report sm:mt-2">
                     <thead>
-                        <tr>
+                        <tr style="font-size: 12px">
                             @if ($isSelectable)
                                 <th>
-                                    <input type="checkbox" wire:model="selectAll" class="input flex-none border border-gray-500"/>
+                                    <input type="checkbox" wire:model="selectAll" class="input flex-none border border-gray-500" style="height: 13px; width:13px"/>
                                 </th>
                             @endif
                             <th class="text-left whitespace">
@@ -70,14 +70,14 @@
                     </thead>
                     <tbody>
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                            <tr class="intro-x">
+                            <tr class="intro-x" style="font-size: 12px">
                                 @if ($isSelectable)
                                     <td>
                                         @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL)
                                             <input type="checkbox" wire:model="selectedAllotmentReleaseOrderItems"
                                                 wire:key="aro-item-{{ $allotmentReleaseOrderItem->id }}"
                                                 value="{{ $allotmentReleaseOrderItem->id }}"
-                                                class="input flex-none border border-gray-500"/>
+                                                class="input flex-none border border-gray-500" style="height: 13px; width:13px"/>
                                         @endif
                                     </td>
                                 @endif
@@ -103,7 +103,7 @@
                                 </td>
 
                                 <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->net_program }}
+                                    @money($allotmentReleaseOrderItem->net_program, 'PHP')
                                 </td>
 
                                 <td class="text-left">
@@ -122,11 +122,11 @@
                                     @money($allotmentReleaseOrderItem->balance_appropriation ?? 0, 'PHP')
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left" style="font-size: 12px">
                                     {{ $allotmentReleaseOrderItem->state }}
                                 </td>
 
-                                <td class="text-right">
+                                <td class="text-center">
                                     @can('allotment_release_order_items_edit')
                                         @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) &&
                                             ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL 
@@ -134,14 +134,14 @@
                                             <div class="flex items-center">
                                                 <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})"
                                                     xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-6 w-6 text-blue-600 cursor-pointer mr-1" title="Approved"
+                                                    class="h-5 w-5 text-blue-600 cursor-pointer mr-1" title="Approved"
                                                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M5 13l4 4L19 7" />
                                                 </svg>
                                                 <svg wire:click="rejected({{ $allotmentReleaseOrderItem->id }})"
                                                     xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-6 w-6 text-red-600 cursor-pointer" title="Rejected" fill="none"
+                                                    class="h-5 w-5 text-red-600 cursor-pointer" title="Rejected" fill="none"
                                                     viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M6 18L18 6M6 6l12 12" />
@@ -152,7 +152,7 @@
                                         @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::REJECTED)
                                             <a
                                                 href="{{ route('allotmentReleaseOrders.editItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600"
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600"
                                                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -165,7 +165,7 @@
                                         @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::APPROVED)
                                             <a
                                                 href="{{ route('allotmentReleaseOrders.itemTransactions', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-theme-11"
                                                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                                         d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -180,6 +180,21 @@
                             </tr>
                         @endforeach
                     </tbody>
+                    <tfoot>
+                        <tr class="text-blue-700" style="font-size: 13px">
+                            <th></th>
+                            <th class="text-center text-lg">Total</th>
+                            <th>@money($totalAppropriation, 'PHP')</th>
+                            <th>@money($reserved, 'PHP')</th>
+                            <th>@money($netProgram, 'PHP')</th>
+                            <th>@money($priorRelease, 'PHP')</th>
+                            <th>@money($presentRelease, 'PHP')</th>
+                            <th>@money($totalRelease, 'PHP')</th>
+                            <th>@money($balanceAppropriation, 'PHP')</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
                 </table>
                 @if (method_exists($allotmentReleaseOrderItems, 'links'))
                     <div class="flex justify-center">
