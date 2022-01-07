@@ -27,9 +27,12 @@ class Create extends Component
     public $responsibilityCenterId, $functionProgramProjectId;
     public $amount, $remarks;
 
-    public $inputs = [];
     public $inputNo = 0;
-    public $cardItemChartOfAccountId, $cardItemAmount, $cardItemRemarks, $cardItemPresentRelease;
+    public $inputs = [];
+    public $cardItemChartOfAccountId = [];
+    public $cardItemAmount = [];
+    public $cardItemRemarks = [];
+    public $cardItemPresentRelease = [];
 
     protected function rules()
     {
@@ -107,7 +110,7 @@ class Create extends Component
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
                 $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
-                $this->cardItemPresentRelease[$key] = $currentPresentRelease - Arr::get($this->cardItemAmount, $key, 0);
+                $this->cardItemPresentRelease[$key] = $currentPresentRelease;
             }
         }
     }
@@ -141,12 +144,25 @@ class Create extends Component
         $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
     }
 
+    public function resetInputs()
+    {
+        foreach ($this->inputs as $input) {
+            $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $this->cardItemChartOfAccountId[$input]]);
+        }
+        $this->inputs = [];
+        $this->inputNo = 0;
+        $this->cardItemChartOfAccountId = [];
+        $this->cardItemAmount = [];
+        $this->cardItemRemarks = [];
+        $this->cardItemPresentRelease = [];
+    }
+
     public function updatedResponsibilityCenterId()
     {
         $this->cleanForm();
-        if ($this->responsibilityCenterId) {
-            $this->dispatchBrowserEvent('render-select', ['inputIndex' => 0]);
-        }
+        $this->resetInputs();
+        $this->dispatchBrowserEvent('reset-select', ['inputIndex' => 0]);
+        $this->dispatchBrowserEvent('render-select', ['inputIndex' => 0]);
     }
 
     public function initializeFirstCardItem()
