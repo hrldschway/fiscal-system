@@ -13,6 +13,7 @@ use App\Models\Augmentation;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
+use App\Models\ResponsibilityCenterType;
 use Illuminate\Http\Request;
 use PDF;
 
@@ -38,19 +39,50 @@ class ReportController extends Controller
         return view('report.augmentation');
     }
 
+    public function responsibilityCenterTypes(Request $request)
+    {
+        $responsibilityCenterTypes = ResponsibilityCenterType::query();
+
+        $responsibilityCenterTypes->select('id')
+            ->selectRaw("name as text")
+            ->whereHas('responsibilityCenters');
+
+        if ($request->search) {
+            $responsibilityCenterTypes->where('name','LIKE', '%' . $request->search . '%');
+        }
+
+        $responsibilityCenterTypes = $responsibilityCenterTypes->paginate(5);
+
+        return response()->json([
+            'results' => $responsibilityCenterTypes->items(),
+            'hasMorePages' => $responsibilityCenterTypes->hasMorePages()
+        ]);
+    }
+
     public function responsiblityCenters(Request $request)
     {
+        $responsibilityCenterType = ResponsibilityCenterType::find($request->selectedResponsibilityCenterType);
+
         $responsibilityCenters = ResponsibilityCenter::query();
+
         $responsibilityCenters->select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
+        
+        if ($responsibilityCenterType) {
+            $responsibilityCenters->whereHas('responsibilityCenterType', function ($query) use ($responsibilityCenterType) {
+                $query->where('id', $responsibilityCenterType->id);
+            });
+        }
+
         if ($request->search) {
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
         return response()->json([
