@@ -23,7 +23,7 @@
                             @foreach ($appropriationAdjustmentTransactions as $appropriationAdjustmentTransaction)
                                 <tr>
                                     <td class="border-b dark:border-dark-5">
-                                        {{ $appropriationAdjustmentTransaction->appropriationAdjustment->date_of_entry }}
+                                        {{ $appropriationAdjustmentTransaction->date_of_entry }}
                                     </td>
                                     
                                     <td class="border-b dark:border-dark-5">
