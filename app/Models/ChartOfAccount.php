@@ -87,9 +87,9 @@ class ChartOfAccount extends Model
             - $this->getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange);
     }
 
-    public function cards()
+    public function cardItems()
     {
-        return $this->hasMany(Card::class);
+        return $this->hasMany(CardItem::class);
     }
 
     public function allotmentReleaseOrderItems()
