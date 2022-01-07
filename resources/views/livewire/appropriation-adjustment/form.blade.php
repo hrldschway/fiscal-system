@@ -87,7 +87,7 @@
                                         <label class="text-small text-gray-800">Reference</label>
                                         <input wire:model="appropriationAdjustment.reference" id="reference" type="text" name="reference"
                                             class="input w-full border mt-1 @error('reference') is-invalid @enderror"
-                                            placeholder="Enter reference" required>
+                                            placeholder="Enter reference">
 
                                         @error('appropriationAdjustment.reference')
                                             <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
