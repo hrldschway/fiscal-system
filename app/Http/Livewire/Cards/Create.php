@@ -11,6 +11,7 @@ use App\Models\Board;
 use App\Models\Card;
 use App\Models\CardItem;
 use App\Models\ChartOfAccount;
+use App\Models\FundAccountItem;
 use App\Services\AppropriationAdjustmentService;
 use App\Traits\Historable;
 use App\Traits\RunningDay;
@@ -23,7 +24,7 @@ class Create extends Component
 
     public $boardId, $presentRelease, $appropriationDetails;
     public $payee, $payeeableId, $payeeableType;
-    public $responsibilityCenterId, $chartOfAccountId, $functionProgramProjectId;
+    public $responsibilityCenterId, $functionProgramProjectId;
     public $amount, $remarks;
 
     public $inputs = [];
@@ -44,9 +45,8 @@ class Create extends Component
         return array_merge([
             'payee' => ['required'],
             'responsibilityCenterId' => ['required', 'exists:responsibility_centers,id'],
-            'chartOfAccountId' => ['required', 'exists:chart_of_accounts,id'],
             'functionProgramProjectId' => ['required', 'exists:function_program_projects,id'],
-            'amount' => ['required', 'numeric', 'min:0.1', 'lte:' . $this->presentRelease],
+            'amount' => ['required', 'numeric', 'gt:0'],
             'remarks' => ['nullable'],
 
             'cardItemChartOfAccountId.0' => ['required'],
@@ -78,18 +78,20 @@ class Create extends Component
             'card_id' => $card->id,
             'chart_of_account_id' => $this->cardItemChartOfAccountId[0],
             'amount' => $this->cardItemAmount[0],
-            'remarks' => $this->cardItemRemarks[0],
+            'remarks' => Arr::get($this->cardItemRemarks, 0, null),
         ]);
         $cardItem->save();
+        $this->saveAllotmentReleaseOrderItemTransaction($this->cardItemChartOfAccountId[0], $this->cardItemAmount[0]);
 
         foreach ($this->inputs as $input) {
             $cardItem = new CardItem([
                 'card_id' => $card->id,
                 'chart_of_account_id' => $this->cardItemChartOfAccountId[$input],
                 'amount' => $this->cardItemAmount[$input],
-                'remarks' => $this->cardItemRemarks[$input],
+                'remarks' => Arr::get($this->cardItemRemarks, $input, null),
             ]);
             $cardItem->save();
+            $this->saveAllotmentReleaseOrderItemTransaction($this->cardItemChartOfAccountId[$input], $this->cardItemAmount[$input]);
         }
     }
 
@@ -98,10 +100,34 @@ class Create extends Component
         foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
             if ($chartOfAccount) {
+                $cardTotalAmount = CardItem::whereHas('card', function ($query) {
+                    $query->where('state', '!=', CardState::CANCELED);
+                })->where('chart_of_account_id', $chartOfAccount->id)->sum('amount');
+
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
-                $this->cardItemPresentRelease[$key] = $appropriationDetails['present_release'] - Arr::get($this->cardItemAmount, $key, 0);
+                $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
+                $this->cardItemPresentRelease[$key] = $currentPresentRelease - Arr::get($this->cardItemAmount, $key, 0);
             }
+        }
+    }
+
+    public function cardItemAroDetails($chartOfAccountId)
+    {
+        $this->cleanForm();
+
+        $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
+
+        if ($chartOfAccount) {
+            $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
+
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+
+            $cardTotalAmount = CardItem::whereHas('card', function ($query) {
+                $query->where('state', '!=', CardState::CANCELED);
+            })->where('chart_of_account_id', $chartOfAccountId)->sum('amount');
+
+            $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
         }
     }
 
@@ -118,6 +144,9 @@ class Create extends Component
     public function updatedResponsibilityCenterId()
     {
         $this->cleanForm();
+        if ($this->responsibilityCenterId) {
+            $this->dispatchBrowserEvent('render-select', ['inputIndex' => 0]);
+        }
     }
 
     public function initializeFirstCardItem()
@@ -155,24 +184,6 @@ class Create extends Component
         $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $selectedChartOfAccount]);
     }
 
-    public function updatedChartOfAccountId()
-    {
-        $this->cleanForm();
-
-        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
-
-        $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-
-        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
-
-        $cardTotalAmount = Card::where('chart_of_account_id', $chartOfAccount->id)
-            ->where('responsibility_center_id', $this->responsibilityCenterId)
-            ->where('state', '!=', CardState::CANCELED)
-            ->sum('amount');
-
-        $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
-    }
-
     public function updatedCardItemChartOfAccountId()
     {
         $this->calculateAvailablePresentRelease();
@@ -181,11 +192,13 @@ class Create extends Component
     public function updatedCardItemAmount()
     {
         $this->calculateAvailablePresentRelease();
+        $this->amount = array_sum($this->cardItemAmount);
     }
 
-    public function saveAllotmentReleaseOrderItemTransaction()
+    public function saveAllotmentReleaseOrderItemTransaction($chartOfAccountId, $amount)
     {
-        $chartOfAccount = ChartOfAccount::find($this->chartOfAccountId);
+        $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
+
         if ($chartOfAccount) {
             $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
                 ->where('state', AroState::APPROVED)->latest()->first();
@@ -195,7 +208,7 @@ class Create extends Component
             $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
                 'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
                 'user_id' => auth()->user()->id,
-                'amount' => $this->amount,
+                'amount' => $amount,
                 'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
             ]);
 
@@ -218,7 +231,6 @@ class Create extends Component
         $card->payeeable_id = $payeeableId;
         $card->payeeable_type = $payeeableType;
         $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
-        $card->chart_of_account_id = $validatedData['chartOfAccountId'];
         $card->function_program_project_id = $validatedData['functionProgramProjectId'];
         $card->amount = $validatedData['amount'];
         $card->remarks = $validatedData['remarks'];
@@ -232,9 +244,8 @@ class Create extends Component
         $task->cards()->attach($card->id);
         $board->cards()->attach($card->id);
 
-        $chartOfAccount = $card->chartOfAccount;
-        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->latest()->first();
-        $fundAccount = $allotmentReleaseOrderItem->allotmentReleaseOrder->fundAccount;
+        $fundAccountItem = $fundAccountItem = FundAccountItem::where('responsibility_center_id', $card->responsibility_center_id)->first();
+        $fundAccount = $fundAccountItem->fundAccount;
 
         $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $card->id;
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
@@ -244,7 +255,6 @@ class Create extends Component
         $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
-        $this->saveAllotmentReleaseOrderItemTransaction();
 
         return redirect()->route('boards.board', $board->id);
     }
