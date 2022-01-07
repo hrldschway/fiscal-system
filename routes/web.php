@@ -158,6 +158,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::name('reports.')->prefix('reports')->group(function () {
+        Route::get('responsibility-center-types', [ReportController::class, 'responsibilityCenterTypes'])->name('responsibilityCenterTypes');
         Route::get('responsibility-centers', [ReportController::class, 'responsiblityCenters'])->name('responsibilityCenters');
         Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
         Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
