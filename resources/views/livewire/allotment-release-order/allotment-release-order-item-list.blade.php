@@ -10,8 +10,12 @@
                     <button wire:click="approveAll" class="button text-white bg-theme-1 shadow-md mr-2">Approve All</button>
                     <button wire:click="selectItems" class="button text-black bg-theme-8 shadow-md mr-2">Select Items</button>
                 @else
-                    <button wire:click="markAll" class="button text-white bg-theme-7 shadow-md mr-2">Mark All</button>
-                    <button wire:click="approveMarked" class="button text-white bg-theme-1 shadow-md mr-2">Approve Marked</button>
+                    <button wire:click="approveMarked"
+                        class="button text-white bg-theme-1 shadow-md mr-2 
+                            @if (empty($selectedAllotmentReleaseOrderItems))
+                                cursor-not-allowed
+                            @endif"
+                            @if (empty($selectedAllotmentReleaseOrderItems)) disabled @endif>Approve Marked</button>
                     <button wire:click="cancelSelect" class="button text-white bg-theme-6 shadow-md mr-2">Cancel</button>
                 @endif
             </div>
@@ -24,7 +28,11 @@
                 <table class="table table-report sm:mt-2">
                     <thead>
                         <tr>
-                            @if ($isSelectable) <th></th> @endif
+                            @if ($isSelectable)
+                                <th>
+                                    <input type="checkbox" wire:model="selectAll" class="input flex-none border border-gray-500"/>
+                                </th>
+                            @endif
                             <th class="text-left whitespace">
                                 ID
                             </th>
