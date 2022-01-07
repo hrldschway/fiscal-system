@@ -105,7 +105,8 @@ class Create extends Component
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
             if ($chartOfAccount) {
                 $cardTotalAmount = CardItem::whereHas('card', function ($query) {
-                    $query->where('state', '!=', CardState::CANCELED);
+                    $query->where('responsibility_center_id', $this->responsibilityCenterId)
+                        ->where('state', '!=', CardState::CANCELED);
                 })->where('chart_of_account_id', $chartOfAccount->id)->sum('amount');
 
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
