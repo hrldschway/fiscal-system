@@ -3,7 +3,7 @@
         <div class="flex justify-between mt-8">
             <div>
                 <h2 class="text-lg font-medium truncate mr-5 mt-1">
-                    Card Create Form
+                    Obligation Request Create Form
                 </h2>
             </div>
             <div class="text-right">
@@ -116,7 +116,7 @@
                                 class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none 
                                         @error('remarks') is-invalid @enderror"
                                 rows="4" name="remarks" autofocus>
-                                </textarea>
+                            </textarea>
 
                             @error('remarks')
                                 <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
@@ -178,10 +178,9 @@
                                         @enderror
                                     </td>
                                     <td class="text-center" style="width: 40%">
-                                        <textarea wire:model.lazy="cardItemRemarks.0" id="cardItemRemarks.0"
-                                            placeholder="Enter remarks"
-                                            class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
-                                            rows="3" name="cardItemRemarks.0" autofocus=""></textarea>
+                                        <input wire:model.lazy="cardItemRemarks.0" type="text"
+                                            class="input w-full border text-right" name="cardItemRemarks.0"
+                                            placeholder="Enter remarks">
                                     </td>
                                     <td style="width: 5%">
                                         <button class="ml-2" wire:click.prevent="initializeFirstCardItem()">
@@ -222,11 +221,9 @@
                                             @enderror
                                         </td>
                                         <td class="text-center">
-                                            <textarea wire:model.lazy="cardItemRemarks.{{ $value }}"
-                                                id="cardItemRemarks.{{ $value }}" placeholder="Enter remarks"
-                                                class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
-                                                rows="3" name="cardItemRemarks.{{ $value }}"
-                                                autofocus=""></textarea>
+                                            <input wire:model.lazy="cardItemRemarks.{{ $value }}" type="text"
+                                                class="input w-full border text-right" name="cardItemRemarks.{{ $value }}"
+                                                placeholder="Enter remarks">
                                         </td>
                                         <td>
                                             <button wire:click.prevent="removeInput({{ $value }})"
