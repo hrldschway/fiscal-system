@@ -55,12 +55,17 @@
                                         </div>
                                     </div>
 
-                                    <div class="flex items-center mb-3">
-                                        <div class="border-l-2 pl-4">
-                                            <span class="font-medium">Chart of Account</span>
-                                            <div class="text-gray-600">{{ $card->chartOfAccount->name }} - {{ $card->chartOfAccount->code }}</div>
+                                    <span class="font-medium border-l-2 pl-4">Chart Of Account</span>
+                                    @foreach ($card->cardItems as $cardItem)
+                                        <div class="flex items-center mb-3">
+                                            <div class="border-l-2 pl-4">
+                                                <div class="text-gray-600">
+                                                    {{ $cardItem->chartOfAccount->name }} - {{ $cardItem->chartOfAccount->code }}
+                                                    (₱{{ number_format($cardItem->amount, 2) }})
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
+                                    @endforeach
 
                                     <div class="flex items-center mb-3">
                                         <div class="border-l-2 pl-4">
@@ -74,7 +79,7 @@
                                             <span class="font-medium">Responsibility Center</span>
                                             <div class="text-gray-600">
                                                 @if($card->responsibilityCenter)
-                                                    {{ $card->responsibilityCenter->code }}
+                                                    {{ $card->responsibilityCenter->code }} - {{ $card->responsibilityCenter->title }}
                                                 @endif
                                             </div>
                                         </div>
