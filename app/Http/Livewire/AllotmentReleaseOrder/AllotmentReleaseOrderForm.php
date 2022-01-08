@@ -164,12 +164,22 @@ class AllotmentReleaseOrderForm extends Component
         $this->dispatchBrowserEvent('reset-select', ['inputIndex' => $input, 'selectedChartOfAccount' => $selectedChartOfAccount]);
     }
 
+    public function getPriorRelease(ChartOfAccount $chartOfAccount)
+    {
+        $allotmentReleaseOrderItems = $chartOfAccount->allotmentReleaseOrderItems()
+            ->whereHas('allotmentReleaseOrder', function ($query) {
+                $query->where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id);
+            })->get();
+        
+        return $allotmentReleaseOrderItems->sum('present_release');
+    }
+
     public function setChartOfAccount($inputIndex, $chartOfAccountId)
     {
         $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
         $this->totalAppropriation[$inputIndex] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($this->allotmentReleaseOrder->responsibility_center_id);
         $this->netProgram[$inputIndex] = $this->totalAppropriation[$inputIndex] - $this->reserved[$inputIndex];
-        $this->priorRelease[$inputIndex] = $chartOfAccount->priorRelease;
+        $this->priorRelease[$inputIndex] = $this->getPriorRelease($chartOfAccount);
         $this->totalRelease[$inputIndex] = $this->priorRelease[$inputIndex] + $this->presentRelease[$inputIndex];
         $this->balanceAppropriation[$inputIndex] = $this->totalAppropriation[$inputIndex] - $this->totalRelease[$inputIndex];
     }
