@@ -134,7 +134,7 @@
                                             {{ $card->payeeable->name }}
                                         </a>
                                     </td>
-                                    <td class="text-left flex">
+                                    <td class="text-left">
                                         @php
                                             $itemCount = 1;
                                         @endphp
