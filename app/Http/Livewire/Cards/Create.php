@@ -130,7 +130,8 @@ class Create extends Component
             $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
 
             $cardTotalAmount = CardItem::whereHas('card', function ($query) {
-                $query->where('state', '!=', CardState::CANCELED);
+                $query->where('state', '!=', CardState::CANCELED)
+                    ->where('responsibility_center_id', $this->responsibilityCenterId);
             })->where('chart_of_account_id', $chartOfAccountId)->sum('amount');
 
             $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
