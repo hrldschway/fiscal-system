@@ -124,9 +124,18 @@
                         {{ $card->payeeable->name }}
                     </td>
                     <td class="text-center">
-                        @if ($card->chartOfAccount)
-                            {{ $card->chartOfAccount->name }}
-                        @endif
+                        @php
+                            $itemCount = 1;
+                        @endphp
+                        
+                        @foreach ($card->cardItems as $cardItem)
+                            {{ $cardItem->chartOfAccount->name }}
+
+                            @if ($card->cardItems->count() > 1 && $itemCount < $card->cardItems->count())
+                                {{ $itemCount += 1 }}
+                                |
+                            @endif
+                        @endforeach
                     </td>
                     <td class="text-center">{{ $card->amount ?? 0 }}</td>
                 </tr>
