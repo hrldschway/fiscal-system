@@ -27,7 +27,8 @@
                             <div class="intro-y box p-5">
                                 @include('responsibility_center_type._form')
                                 <div class="text-right mt-5">
-                                    <button type="submit" class="button w-24 bg-theme-1 text-white">
+                                    <button type="submit" class="button w-24 bg-theme-1 text-white"
+                                    onclick="this.disabled=true;this.value='Sending, please wait...';this.form.submit();">
                                         Create
                                     </button>
                                 </div>
