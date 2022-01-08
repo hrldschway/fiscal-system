@@ -14,7 +14,13 @@
 @endsection
 
 @section('subcontent')
-    @livewire('checklist.form',
-    ['boardId' => $board->id, 'taskId' => $task->id],
-    key('create-checklist-' . auth()->user()->id))
+    @if (request()->cardId)
+        @livewire('cards.attach.checklist',
+            ['boardId' => $board->id, 'taskId' => $task->id, 'cardId' => request()->cardId],
+            key('attach-checklist-' . auth()->user()->id))
+    @else
+        @livewire('checklist.form',
+        ['boardId' => $board->id, 'taskId' => $task->id],
+        key('create-checklist-' . auth()->user()->id))
+    @endif
 @endsection
