@@ -151,6 +151,8 @@
                                     <td class="text-left">
                                         @if ($card->modeOfPayment)
                                             <div class="py-1 px-2 rounded-full text-xs bg-theme-9 text-white cursor-pointer font-medium text-center">Paid</div>
+                                        @else
+                                            <div class="py-1 px-2 rounded-full text-xs bg-theme-11 text-white cursor-pointer font-medium text-center">Unpaid</div>
                                         @endif
                                     </td>
                                     <td class="text-right">

@@ -1,6 +1,6 @@
 @foreach ($cards as $card)
 	@php
-		$totalChecklistOfChartOfAccount = $card->totalChecklistOfCard();
+		$totalChecklistOfChartOfAccount = $card->totalChecklistOfCard($task);
 	@endphp
     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mb-5 card" id="card-{{ $card->id }}"
         data-board-id="{{ $board->id }}" data-card-id="{{ $card->id }}" data-state="{{ $card->state }}"
@@ -55,7 +55,7 @@
                     @money($card->amount ?? 0, 'PHP')</h1>
             </div>
         </div>
-        <div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
+        {{-- <div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
             <div class="w-full mb-4 lg:mb-0 mr-auto">
                 <div class="flex">
                     <div class="text-gray-600 text-xs mr-auto">Progress</div>
@@ -75,6 +75,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 @endforeach

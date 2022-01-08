@@ -35,7 +35,7 @@ class Card extends Model
         'accounting_forwarded_date',
     ];
     
-	protected static function booted()
+    protected static function booted()
     {
         static::addGlobalScope(new YearRecordScope);
     }
@@ -80,7 +80,7 @@ class Card extends Model
         return $this->belongsToMany(Checklist::class)->withTimestamps();
     }
 
-	public function completedChecklist($checklist_ids, Task $task)
+    public function completedChecklist($checklist_ids, Task $task)
     {
         return CompletedChecklist::select('checklist_id as id')
             ->whereIn('checklist_id', $checklist_ids)
@@ -114,15 +114,14 @@ class Card extends Model
 
     public function isChecklistCompleted(Task $task)
     {
-		$totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
-		$totalChartOfAccountChecklist = $task->checklistTasks->where('chart_of_account_id', $this->chart_of_account_id)->count();
-		
+        $totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
+        $totalChartOfAccountChecklist = $this->totalChecklistOfCard($task);
         return $totalChecklist == $totalChartOfAccountChecklist && $totalChartOfAccountChecklist > 0;
     }
 
-	public function totalChecklistOfCard()
+    public function totalChecklistOfCard(Task $task)
     {
-		return ChecklistTask::where('chart_of_account_id', $this->chart_of_account_id)->count();
+        return ChecklistTask::whereIn('chart_of_account_id', $this->cardItems->pluck('chart_of_account_id'))->where('task_id', $task->id)->count();
     }
 
     public function cardBoardRunningDay(Board $board)
@@ -158,7 +157,7 @@ class Card extends Model
     /**
      * Get user that reviews the cards
      * ? What about multiple reviewers per task?
-     * 
+     *
      * @return void
      */
     public function getReviewerAttribute()
@@ -210,7 +209,7 @@ class Card extends Model
 
             $task = $accountingBoard->tasks()->latest()->first();
 
-            if($task->users->isNotEmpty()) {
+            if ($task->users->isNotEmpty()) {
                 $user = $task->users()->first();
                 
                 $approver = $user->name;
@@ -223,7 +222,7 @@ class Card extends Model
     /**
      * Get fund account used
      * * Check Fund Account relationship to Card
-     * 
+     *
      * @return void
      */
     public function getFundAccountAttribute()
@@ -263,7 +262,7 @@ class Card extends Model
         return $this->belongsTo(User::class, 'treasury_user_id');
     }
 
-	public function cardCompletedChecklists()
+    public function cardCompletedChecklists()
     {
         return $this->hasMany(CompletedChecklist::class, 'card_id');
     }

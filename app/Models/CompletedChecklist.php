@@ -13,7 +13,7 @@ class CompletedChecklist extends Model
         'card_id',
         'checklist_id',
         'task_id',
-		'user_id'
+        'user_id'
     ];
 
     public function card()
@@ -21,7 +21,7 @@ class CompletedChecklist extends Model
         return $this->belongsTo(Card::class);
     }
 
-	public function user()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }

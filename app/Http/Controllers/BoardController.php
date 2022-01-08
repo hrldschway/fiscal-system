@@ -35,7 +35,7 @@ class BoardController extends Controller
 
             $assignedCards[$board->name] = $cardsCount;
             $totalCardsChecklists = $cardsCount * $totalChecklists;
-			// Todo: temporary remove progress in boards
+            // Todo: temporary remove progress in boards
             // if ($totalCheckedChecklist > 0 && $totalCardsChecklists > 0) {
             //     $progress[$board->id] = ($totalCheckedChecklist / $totalCardsChecklists) * 100;
             // } else {

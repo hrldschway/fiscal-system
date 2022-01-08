@@ -10,6 +10,7 @@ use App\Models\AppropriationAdjustment;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\CardItem;
+use App\Models\Task;
 use App\Models\ChartOfAccount;
 use App\Models\FundAccountItem;
 use App\Models\ResponsibilityCenter;
@@ -23,10 +24,16 @@ class Create extends Component
 {
     use Historable, RunningDay;
 
-    public $boardId, $presentRelease, $appropriationDetails;
-    public $payee, $payeeableId, $payeeableType;
-    public $responsibilityCenterId, $functionProgramProjectId;
-    public $amount, $remarks;
+    public $boardId;
+    public $presentRelease;
+    public $appropriationDetails;
+    public $payee;
+    public $payeeableId;
+    public $payeeableType;
+    public $responsibilityCenterId;
+    public $functionProgramProjectId;
+    public $amount;
+    public $remarks;
 
     public $inputNo = 0;
     public $inputs = [];
@@ -76,10 +83,11 @@ class Create extends Component
         ], $messages);
     }
 
-    protected function saveCardItems(Card $card)
+    protected function saveCardItems(Card $card, Task $task)
     {
         $cardItem = new CardItem([
             'card_id' => $card->id,
+            'task_id' => $task->id,
             'chart_of_account_id' => $this->cardItemChartOfAccountId[0],
             'amount' => $this->cardItemAmount[0],
             'remarks' => Arr::get($this->cardItemRemarks, 0, null),
@@ -271,7 +279,7 @@ class Create extends Component
         $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
         $card->save();
 
-        $this->saveCardItems($card);
+        $this->saveCardItems($card, $task);
         $this->createHistories(['card', 'task'], $board, $task, $card);
         $this->boardRunningDay($board, $card, "start");
         $this->taskRunningDay($task, $card, "start");
