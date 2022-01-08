@@ -24,10 +24,16 @@ class Create extends Component
 {
     use Historable, RunningDay;
 
-    public $boardId, $presentRelease, $appropriationDetails;
-    public $payee, $payeeableId, $payeeableType;
-    public $responsibilityCenterId, $functionProgramProjectId;
-    public $amount, $remarks;
+    public $boardId;
+    public $presentRelease;
+    public $appropriationDetails;
+    public $payee;
+    public $payeeableId;
+    public $payeeableType;
+    public $responsibilityCenterId;
+    public $functionProgramProjectId;
+    public $amount;
+    public $remarks;
 
     public $inputNo = 0;
     public $inputs = [];
@@ -81,7 +87,7 @@ class Create extends Component
     {
         $cardItem = new CardItem([
             'card_id' => $card->id,
-			'task_id' => $task->id,
+            'task_id' => $task->id,
             'chart_of_account_id' => $this->cardItemChartOfAccountId[0],
             'amount' => $this->cardItemAmount[0],
             'remarks' => Arr::get($this->cardItemRemarks, 0, null),
