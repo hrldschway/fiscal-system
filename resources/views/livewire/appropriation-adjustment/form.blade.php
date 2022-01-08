@@ -11,7 +11,7 @@
                             @if ($appropriationAdjustment->responsibility_center_id)
                                 <span class="font-semibold text-lg text-blue-600">
                                     <span class="font-medium text-gray-700">Department/Office Total Amount:</span> 
-                                    @money($totalAppropriationAdjustment ?? 0, 'PHP')
+                                    @money($totalAppropriation ?? 0, 'PHP')
                                 </span>
                             @endif
                         </div>
