@@ -74,7 +74,6 @@ class UserController extends Controller
                 'cards.id',
                 'cards.payeeable_type',
                 'cards.payeeable_id',
-                'cards.chart_of_account_id',
                 'cards.responsibility_center_id',
                 'cards.voucher_id',
                 'cards.reference_number',

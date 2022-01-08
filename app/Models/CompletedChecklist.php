@@ -25,4 +25,9 @@ class CompletedChecklist extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function checklist()
+    {
+        return $this->belongsTo(Checklist::class);
+    }
 }

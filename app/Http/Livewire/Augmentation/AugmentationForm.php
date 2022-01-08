@@ -73,7 +73,7 @@ class AugmentationForm extends Component
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
-            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $appropriationAdjustment->responsibilityCenter);
         } else {
             $this->appropriationDetails = [
                 'total_appropriation' => 0,
@@ -100,7 +100,7 @@ class AugmentationForm extends Component
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
             
-            $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+            $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $appropriationAdjustment->responsibilityCenter);
         } else {
             $this->destinationAppropriationDetails = [
                 'total_appropriation' => 0,

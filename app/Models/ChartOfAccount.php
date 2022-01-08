@@ -68,11 +68,16 @@ class ChartOfAccount extends Model
 
     public function getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange = [])
     {
-        return $this->cards()->where('responsibility_center_id', $responsibilityCenterId)
-            ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
-                $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                    ->whereDate('created_at', '<=', $dateRange['endDate']);
-            })->sum('amount');
+        $cardItems = CardItem::where('chart_of_account_id', $this->id)
+            ->whereHas('card', function ($query) use ($responsibilityCenterId, $dateRange) {
+                $query->where('responsibility_center_id', $responsibilityCenterId)
+                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                            ->whereDate('created_at', '<=', $dateRange['endDate']);
+                    });
+            })->get();
+
+        return $cardItems->sum('amount');
     }
 
     public function getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenterId, $dateRange = [])
@@ -87,9 +92,9 @@ class ChartOfAccount extends Model
             - $this->getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange);
     }
 
-    public function cards()
+    public function cardItems()
     {
-        return $this->hasMany(Card::class);
+        return $this->hasMany(CardItem::class);
     }
 
     public function allotmentReleaseOrderItems()
@@ -131,12 +136,14 @@ class ChartOfAccount extends Model
         return $query->when($allotmentClassId, function ($query) use ($allotmentClassId) {
             $query->where('allotment_class_id', $allotmentClassId);
         })->where(function ($query) use ($responsibilityCenterId, $dateRange) {
-            return $query->whereHas('cards', function ($query) use ($responsibilityCenterId, $dateRange) {
-                $query->where('responsibility_center_id', $responsibilityCenterId)
-                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
-                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                            ->whereDate('created_at', '<=', $dateRange['endDate']);
-                    });
+            return $query->whereHas('cardItems', function ($query) use ($responsibilityCenterId, $dateRange) {
+                $query->whereHas('card', function ($query) use ($responsibilityCenterId, $dateRange) {
+                    $query->where('responsibility_center_id', $responsibilityCenterId)
+                        ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                            $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                                ->whereDate('created_at', '<=', $dateRange['endDate']);
+                        });
+                });
             })->orWhereHas('allotmentReleaseOrderItems', function ($query) use ($responsibilityCenterId, $dateRange) {
                 $query->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId, $dateRange) {
                     $query->where('responsibility_center_id', $responsibilityCenterId)

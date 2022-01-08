@@ -17,6 +17,16 @@
                 </div>
 
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div wire:ignore class="flex justify-start items-center" style="width: 250px; max-width: 250px">
+                        <select wire:model="selectedState" name="state" id="state" class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach($cardStates as $cardState)
+                                  <option value="{{ $cardState }}">{{ $cardState }}</option>
+                              @endforeach
+                        </select>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">State</button>
+                    </div>
+
                     <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                         <select wire:model="selectedFundAccount" name="fund_account_id" id="fund_account_id" class="input rounded-l-md w-full box border h-10">
                             <option value="All">All</option>
@@ -82,47 +92,56 @@
                                 <th class="text-left whitespace-no-wrap">Fund</th>
                                 <th class="text-left whitespace-no-wrap">Date Received</th>
                                 <th class="text-left whitespace-no-wrap">Date Forwarded</th>
+                                <th class="text-left whitespace-no-wrap">Status</th>
                                 <th class="text-right whitespace-no-wrap">Amount</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($cards as $card)
                             <tr class="intro-x h-auto">
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ $card->obligation_number }}
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     @if ($card->voucher)
                                         {{ $card->voucher->reference_number }}
                                     @endif
                                 </td>
                                 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ $card->reviewer }}
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ $card->approver }}
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ $card->fund_account }}
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
                                 </td>
 
-                                <td class="text-left">
+                                <td class="text-left text-xs">
                                     {{ $card->accounting_forwarded_date }}
                                 </td>
 
-                                <td class="text-right">
+                                <td class="text-left">
+                                    <span
+                                        class="px-2 py-1 text-xs rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "
+                                        Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
+                                        $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
+                                        @endphp text-white text-xs">{{ $card->state }}</span>
+                                </td>
+
+                                <td class="text-right text-xs">
                                     @money($card->amount ?? 0, 'PHP')
                                 </td>
                                 @endforeach
@@ -155,6 +174,10 @@
 
             $('#fund_account_id').on('change', function (e) {
                 @this.set('selectedFundAccount', e.target.value);
+            });
+
+            $('#state').on('change', function (e) {
+                @this.set('selectedState', e.target.value);
             });
         });
 

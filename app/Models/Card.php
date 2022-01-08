@@ -19,7 +19,6 @@ class Card extends Model
         'payeeable_type',
         'payeeable_id',
         'function_program_project_id',
-        'chart_of_account_id',
         'responsibility_center_id',
         'remarks',
         'amount',
@@ -49,11 +48,6 @@ class Card extends Model
     public function accountCode()
     {
         return $this->belongsTo(AccountCode::class);
-    }
-
-    public function chartOfAccount()
-    {
-        return $this->belongsTo(ChartOfAccount::class);
     }
 
     public function responsibilityCenter()
@@ -234,27 +228,9 @@ class Card extends Model
      */
     public function getFundAccountAttribute()
     {
-        $fundUsed = '';
-
-        $chartOfAccount = $this->chartOfAccount;
-
-        $allotmentReleasOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
-            ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->where('responsibility_center_id', $this->responsibilityCenter->id);
-            })
-            ->where('state', AroState::APPROVED)
-            ->latest()
-            ->first();
-
-        $allotmentReleaseOrder = $allotmentReleasOrderItem->allotmentReleaseOrder;
-
-        if ($allotmentReleaseOrder->fundAccount) {
-            $fundAccount = $allotmentReleaseOrder->fundAccount;
-
-            $fundUsed = $fundAccount->code . ' (' . $fundAccount->name . ')';
-        }
-
-        return $fundUsed;
+        $fundAccountItem = FundAccountItem::where('responsibility_center_id', $this->responsibility_center_id)->first();
+        $fundAccount = $fundAccountItem->fundAccount;
+        return $fundAccount ? $fundAccount->code . ' (' . $fundAccount->name . ')' : null;
     }
 
     /**
@@ -290,5 +266,10 @@ class Card extends Model
 	public function cardCompletedChecklists()
     {
         return $this->hasMany(CompletedChecklist::class, 'card_id');
+    }
+
+    public function cardItems()
+    {
+        return $this->hasMany(CardItem::class);
     }
 }

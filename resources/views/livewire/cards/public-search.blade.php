@@ -27,7 +27,7 @@
                             <div class="box">
                                 <div class="flex flex-col lg:flex-row items-center p-5 border-b border-gray-200 dark:border-dark-5">
                                     <div class="w-24 h-24 lg:w-12 lg:h-12 image-fit lg:mr-1">
-                                        <img class="rounded-full" src="{{ env('APP_URL') }}/dist/images/profile-12.jpg">
+                                        <img class="rounded-full" src="/dist/images/blank.png">
                                     </div>
                                     <div class="lg:ml-2 lg:mr-auto text-center lg:text-left mt-3 lg:mt-0">
                                         <span class="font-medium">
@@ -55,6 +55,18 @@
                                         </div>
                                     </div>
 
+                                    <span class="font-medium border-l-2 pl-4">Chart Of Account</span>
+                                    @foreach ($card->cardItems as $cardItem)
+                                        <div class="flex items-center mb-3">
+                                            <div class="border-l-2 pl-4">
+                                                <div class="text-gray-600">
+                                                    {{ $cardItem->chartOfAccount->name }} - {{ $cardItem->chartOfAccount->code }}
+                                                    (₱{{ number_format($cardItem->amount, 2) }})
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+
                                     <div class="flex items-center mb-3">
                                         <div class="border-l-2 pl-4">
                                             <span class="font-medium">Department</span>
@@ -67,7 +79,7 @@
                                             <span class="font-medium">Responsibility Center</span>
                                             <div class="text-gray-600">
                                                 @if($card->responsibilityCenter)
-                                                    {{ $card->responsibilityCenter->code }}
+                                                    {{ $card->responsibilityCenter->code }} - {{ $card->responsibilityCenter->title }}
                                                 @endif
                                             </div>
                                         </div>
