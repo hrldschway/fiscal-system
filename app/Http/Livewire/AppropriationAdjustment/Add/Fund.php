@@ -5,6 +5,7 @@ namespace App\Http\Livewire\AppropriationAdjustment\Add;
 use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
+use App\Models\ResponsibilityCenter;
 use App\Services\AppropriationAdjustmentService;
 use Livewire\Component;
 
@@ -32,7 +33,9 @@ class Fund extends Component
         
         $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
-        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id);
+        $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
+
+        $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
     }
 
     public function getTotalAppropriation()
