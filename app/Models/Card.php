@@ -112,17 +112,16 @@ class Card extends Model
         return $this->hasMany(History::class);
     }
 
-    public function isChecklistCompleted(Task $task)
+	public function isChecklistCompleted(Task $task)
     {
 		$totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
-		$totalChartOfAccountChecklist = $task->checklistTasks->where('chart_of_account_id', $this->chart_of_account_id)->count();
-		
+		$totalChartOfAccountChecklist = $this->totalChecklistOfCard($task);
         return $totalChecklist == $totalChartOfAccountChecklist && $totalChartOfAccountChecklist > 0;
     }
 
-	public function totalChecklistOfCard()
+	public function totalChecklistOfCard(Task $task)
     {
-		return ChecklistTask::where('chart_of_account_id', $this->chart_of_account_id)->count();
+		return ChecklistTask::whereIn('chart_of_account_id', $this->cardItems->pluck('chart_of_account_id'))->where('task_id', $task->id)->count();
     }
 
     public function cardBoardRunningDay(Board $board)
