@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ChecklistRequest;
 use App\Models\Board;
+use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\Checklist;
 use App\Models\Task;
@@ -79,13 +80,23 @@ class ChecklistController extends Controller
 
     public function chartOfAccounts(Request $request)
     {
+        $card = Card::find($request->cardId);
+
         $chartOfAccounts = ChartOfAccount::filter($request->all());
+
         $chartOfAccounts->select('id')
             ->selectRaw("CONCAT(
             IFNULL(code, ''),
             IF(name IS NULL, '',
             CONCAT(' (', name , ')')))
             as text");
+
+        if ($card) {
+            $chartOfAccounts->whereHas('cardItems', function ($query) use ($card) {
+                $query->where('card_id', $card->id);
+            });
+        }
+        
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
         return response()->json([
