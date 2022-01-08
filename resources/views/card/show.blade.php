@@ -192,7 +192,7 @@
              <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
          </div>
          <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
-            <a href="{{ route('checklists.create', [$board->id, $task->id]) }}"
+            <a href="{{ route('checklists.create', ['cardId' => $card->id, $board->id, $task->id]) }}"
                 class="button text-white bg-theme-1 shadow-md mr-4">
                 Create checklist
             </a>
