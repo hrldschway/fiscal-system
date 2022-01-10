@@ -123,6 +123,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'SAAOB'
                     ],
+                    'scbaa' => [
+                        'icon' => '',
+                        'route_name' => 'reports.scbaa.index',
+                        'params' => [],
+                        'title' => 'SCBAA'
+                    ],
                     'soar' => [
                         'icon' => '',
                         'route_name' => 'reports.summaryOfAllotmentReleases',
