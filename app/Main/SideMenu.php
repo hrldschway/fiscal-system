@@ -123,6 +123,12 @@ class SideMenu
                         'params' => [],
                         'title' => 'SAAOB'
                     ],
+                    'saaob-lump-sum' => [
+                        'icon' => '',
+                        'route_name' => 'reports.saaob.lumpSumIndex',
+                        'params' => [],
+                        'title' => 'SAAOB Lump Sum'
+                    ],
                     'soar' => [
                         'icon' => '',
                         'route_name' => 'reports.summaryOfAllotmentReleases',
