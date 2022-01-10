@@ -171,6 +171,9 @@ Route::middleware('auth')->group(function () {
         Route::name('saaob.')->prefix('saaob')->group(function() {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('index');
         });
+        Route::name('scbaa.')->prefix('scbaa')->group(function() {
+            Route::get('scbaa-overview', [ReportController::class, 'scbaaIndex'])->middleware('can:viewScbaaReport,' . Card::class)->name('index');
+        });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->middleware('can:viewAccountingReport,' . Card::class)->name('accounting');
 
@@ -184,6 +187,7 @@ Route::middleware('auth')->group(function () {
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->middleware('can:printAppropriationAdjustmentsReport,' . Card::class)->name('appropriationAdjustment');
             Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->middleware('can:printObligations,' . Card::class)->name('obligations');
             Route::get('allotment-release-order/{allotmentReleaseOrder}', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
+            Route::get('scbaa', [ReportController::class, 'printScbaa'])->middleware('can:printScbaa,' . Card::class)->name('scbaa');
         });
     });
 
