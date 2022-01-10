@@ -24,6 +24,11 @@ class ReportController extends Controller
         return view('report.saaob.index');
     }
 
+    public function scbaaIndex()
+    {
+        return view('report.scbaa');
+    }
+
     public function summaryOfAllotmentReleases()
     {
         return view('report.statement-of-allotment-releases');
@@ -387,6 +392,15 @@ class ReportController extends Controller
         })->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses', 'allotmentReleaseOrder'));
+
+        $fileName = 'allotment-release-order-report' . '.pdf';
+
+        return $pdf->stream($fileName);
+    }
+
+    public function printScbaa()
+    {
+        $pdf = PDF::loadView('report.pdf.scbaa')->setPaper('a4', 'landscape');
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 
