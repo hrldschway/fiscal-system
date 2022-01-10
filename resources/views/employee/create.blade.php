@@ -26,7 +26,7 @@
                             @include('employee._form')
                         </div>
                         <div class="text-right mt-5 mr-10">
-                            <div><button type="submit" class="button w-24 bg-theme-1 text-white">Create</button>
+                            <div><button type="submit" class="button w-24 bg-theme-1 text-white" onclick="this.disabled=true;this.value='Sending, please wait...';this.form.submit();">Create</button>
                             </div>
                         </div>
                     </div>

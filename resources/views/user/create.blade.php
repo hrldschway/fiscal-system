@@ -28,7 +28,7 @@
                                 @include('user._form')
                                 <div class="text-right mt-5">
                                     <div>
-                                        <button type="submit" class="button w-24 bg-theme-1 text-white">Create</button>
+                                        <button type="submit" class="button w-24 bg-theme-1 text-white" onclick="this.disabled=true;this.value='Sending, please wait...';this.form.submit();">Create</button>
                                     </div>
                                 </div>
                             </div>

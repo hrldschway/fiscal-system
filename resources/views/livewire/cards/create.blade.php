@@ -6,8 +6,10 @@
                     Obligation Request Create Form
                 </h2>
             </div>
+            
             <div class="text-right">
-                <button type="submit" class="button w-24 bg-theme-1 text-white">
+                <button wire:loading.attr="disabled" type="submit"
+                    class="button w-24 bg-theme-1 text-white">
                     Create
                 </button>
             </div>
@@ -166,7 +168,7 @@
                                     </td>
                                     <td style="width: 25%">
                                         <input wire:model.lazy="cardItemAmount.0" type="number" min="0"
-                                            class="input w-full border text-right" name="cardItemAmount.0">
+                                            class="input w-full border text-right mt-5" name="cardItemAmount.0">
                                         <div class="text-right">
                                             <span class="mr-2 mt-2">
                                                 Available:

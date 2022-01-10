@@ -4,6 +4,7 @@ namespace App\Http\Livewire\AllotmentReleaseOrder;
 
 use App\Enums\AllotmentReleaseOrderType;
 use App\Enums\AppropriationSourceType;
+use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
@@ -169,7 +170,8 @@ class AllotmentReleaseOrderForm extends Component
         $allotmentReleaseOrderItems = $chartOfAccount->allotmentReleaseOrderItems()
             ->whereHas('allotmentReleaseOrder', function ($query) {
                 $query->where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id);
-            })->get();
+            })->where('state', AroState::APPROVED)
+            ->get();
         
         return $allotmentReleaseOrderItems->sum('present_release');
     }
@@ -243,7 +245,7 @@ class AllotmentReleaseOrderForm extends Component
         $this->allotmentReleaseOrder->year = getSelectedYear();
         $this->allotmentReleaseOrder->save();
 
-        $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
+        $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
             'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
             'chart_of_account_id' => $this->chartOfAccountId[0],
             'total_appropriation' => $this->totalAppropriation[0],
@@ -254,10 +256,11 @@ class AllotmentReleaseOrderForm extends Component
             'total_release' => $this->totalRelease[0],
             'balance_appropriation' => $this->balanceAppropriation[0],
         ]);
+
         $allotmentReleaseOrderItem->save();
 
         foreach ($this->inputs as $input) {
-            $allotmentReleaseOrderItem = new AllotmentReleaseOrderItem([
+            $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
                 'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
                 'chart_of_account_id' => $this->chartOfAccountId[$input],
                 'total_appropriation' => $this->totalAppropriation[$input],

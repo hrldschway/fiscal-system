@@ -8,7 +8,8 @@
                     </h2>
                 </div>
                 <div class="text-right">
-                    <button wire:click="save" type="submit" class="button w-24 bg-theme-1 text-white">
+                    <button wire:click="save" wire:loading.attr="disabled" 
+                        type="submit" class="button w-24 bg-theme-1 text-white">
                         Save
                     </button>
                 </div>

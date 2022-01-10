@@ -96,12 +96,14 @@
 
                                     <div class="text-right mt-5">
                                         @if (!$appropriationAdjustmentId)
-                                            <button wire:click="addMore" type="button" class="button w-24 bg-theme-1 text-white justify-self-end mr-3">
+                                            <button wire:click="addMore" wire:loading.attr="disabled"
+                                                type="button" class="button w-24 bg-theme-1 text-white justify-self-end mr-3">
                                                 Add More
                                             </button>
                                         @endif
 
-                                        <button type="submit" class="button w-24 bg-theme-1 text-white">
+                                        <button wire:loading.attr="disabled" type="submit"
+                                            class="button w-24 bg-theme-1 text-white btn-save">
                                             {{ $appropriationAdjustmentId ? 'Update' : 'Create' }}
                                         </button>
                                     </div>
