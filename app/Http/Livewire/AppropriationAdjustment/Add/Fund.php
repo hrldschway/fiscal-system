@@ -15,6 +15,7 @@ class Fund extends Component
     public $appropriationSourceId, $responsibilityCenterId, $chartOfAccountId;
     public $appropriationDetails, $totalAppropriation;
     public $dateOfEntry, $amount, $reference;
+    public $isButtonEnabled = true;
 
     protected $rules = [
         'dateOfEntry' => ['required', 'date'],
@@ -64,24 +65,28 @@ class Fund extends Component
     {
         $validatedData = $this->validate();
         
-        $appropriationAdjustment = AppropriationAdjustment::firstOrNew(
-            [
-                'appropriation_source_id' => $this->appropriationSourceId,
-                'responsibility_center_id' => $this->responsibilityCenterId,
-                'chart_of_account_id' => $this->chartOfAccountId,
-            ],
-        );
-
-        $appropriationAdjustment->date_of_entry = $validatedData['dateOfEntry'];
-        $appropriationAdjustment->year = now()->year;
-        $appropriationAdjustment->reference = $validatedData['reference'];
-
-        $amount = $appropriationAdjustment->appropriationAdjustmentTransactions()
-            ->where('state', AppropriateAdjustmentTransactionState::ADD)
-        ->sum('amount') + $validatedData['amount'];
+        if ($this->isButtonEnabled) {
+            $appropriationAdjustment = AppropriationAdjustment::firstOrNew(
+                [
+                    'appropriation_source_id' => $this->appropriationSourceId,
+                    'responsibility_center_id' => $this->responsibilityCenterId,
+                    'chart_of_account_id' => $this->chartOfAccountId,
+                ],
+            );
+    
+            $appropriationAdjustment->date_of_entry = $validatedData['dateOfEntry'];
+            $appropriationAdjustment->year = now()->year;
+            $appropriationAdjustment->reference = $validatedData['reference'];
+    
+            $amount = $appropriationAdjustment->appropriationAdjustmentTransactions()
+                ->where('state', AppropriateAdjustmentTransactionState::ADD)
+            ->sum('amount') + $validatedData['amount'];
+                
+            $appropriationAdjustment->amount = $amount;
+            $appropriationAdjustment->save();
             
-        $appropriationAdjustment->amount = $amount;
-        $appropriationAdjustment->save();
+            $this->isButtonEnabled = false;
+        }
 
         session()->flash('status', 'Fund was added!');
         return redirect()->route('appropriationAdjustments.show', $appropriationAdjustment->id);

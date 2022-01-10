@@ -76,7 +76,8 @@
                                     </div>                                    
                                     
                                     <div class="text-right mt-5">
-                                        <button type="submit" class="button w-24 bg-theme-1 text-white">Add</button>
+                                        <button wire:loading.attr="disabled" type="submit"
+                                            class="button w-24 bg-theme-1 text-white">Add</button>
                                     </div>
                                 </div>
                             </div>
