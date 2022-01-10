@@ -24,7 +24,7 @@ class Task extends Model
     
     public function cards()
     {
-        return $this->belongsToMany(Card::class)->wherePivot('is_completed',0)->withTimestamps();
+        return $this->belongsToMany(Card::class)->wherePivot('is_completed', 0)->withTimestamps();
     }
     
     public function checklists()

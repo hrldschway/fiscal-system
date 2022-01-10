@@ -49,9 +49,11 @@
                     </td>
 
                     <td class="px-6 py-1 border-b border-gray-500">
+                        @foreach ($incomingCard->cardItems as $cardItem)
                         <div class="text-sm leading-5 text-blue-900">
-                            {{ $incomingCard->chartOfAccount->code . ' | ' . $incomingCard->chartOfAccount->name }}
+                            {{ $cardItem->chartOfAccount->code . ' | ' . $cardItem->chartOfAccount->name }}
                         </div>
+                        @endforeach
                     </td>
 
                     <td class="px-6 py-1 border-b border-gray-500">
