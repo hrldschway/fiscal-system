@@ -6,8 +6,10 @@
                     Obligation Request Create Form
                 </h2>
             </div>
+            
             <div class="text-right">
-                <button type="submit" class="button w-24 bg-theme-1 text-white">
+                <button wire:loading.attr="disabled" type="submit"
+                    class="button w-24 bg-theme-1 text-white">
                     Create
                 </button>
             </div>
