@@ -231,7 +231,11 @@ class Create extends Component
 
         if ($chartOfAccount) {
             $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
-                ->where('state', AroState::APPROVED)->latest()->first();
+                ->whereHas('allotmentReleaseOrder', function ($query) {
+                    $query->where('responsibility_center_id', $this->responsibilityCenterId);
+                })->where('state', AroState::APPROVED)
+                ->latest()
+                ->first();
         }
 
         if ($allotmentReleaseOrderItem) {
