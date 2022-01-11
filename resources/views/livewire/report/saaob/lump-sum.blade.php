@@ -1,9 +1,30 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 grid grid-cols-12 gap-6">
+            <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                    <div wire:ignore class="flex justify-end items-center w-full">
+                        <select id="responsibility_center_type_id" class="input rounded-l-md w-full box border h-10"
+                            name="responsibility_center_type_id"></select>
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-6 whitespace-no-wrap"
+                            style="padding: 9px">
+                            Responsibility Center Type
+                        </span>
+                    </div>
 
-            @can('print_saaob_report')
-                <div class="col-span-12 overflow-x-auto ml-6">
+                    <div wire:ignore class="flex justify-end items-center w-full">
+                        <select class="input rounded-l-md w-full box border h-10" id="allotmentClassId"
+                            name="allotment_class_id">
+                            <option value="">All</option>
+                        </select>
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md whitespace-no-wrap"
+                            style=" padding: 9px">
+                            Allotment Class
+                        </span>
+                    </div>
+                </div>
+
+                @can('print_saaob_report')
                     <div class="intro-y mt-8 sm:mt-0 flex justify-end">
                         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end mr-3">
                             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
@@ -35,8 +56,8 @@
                             Print
                         </a>
                     </div>
-                </div>
-            @endcan
+                @endcan
+            </div>
             
             <div class="col-span-12 overflow-x-auto">
                 <div class="intro-y mt-8 sm:mt-0">
