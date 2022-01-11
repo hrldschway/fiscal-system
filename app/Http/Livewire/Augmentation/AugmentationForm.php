@@ -102,7 +102,7 @@ class AugmentationForm extends Component
 
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->destination_chart_of_account_id);
 
-        if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
+        if ($chartOfAccount->appropriationAdjustments->isNotEmpty() && $this->augmentation->destinationResponsibilityCenter) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
             
             $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $this->augmentation->destinationResponsibilityCenter);
