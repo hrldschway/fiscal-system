@@ -150,7 +150,7 @@ class CardController extends Controller
 
         $task = $card->tasks()->latest()->first();
         $board = $card->boards()->latest()->first();
-        $checklists = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->get();
+        $checklists = ChecklistTask::whereIn('chart_of_account_id', $card->cardItems()->pluck('chart_of_account_id'))->get();
         $isPublic = true;
 
         return view('card.showPublic', compact('card', 'totalChecklist', 'task', 'board', 'checklists', 'isPublic'));
