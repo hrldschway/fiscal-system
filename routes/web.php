@@ -170,6 +170,7 @@ Route::middleware('auth')->group(function () {
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->middleware('can:viewAppropriationSources,' . Card::class)->name('appropriationSources');
         Route::name('saaob.')->prefix('saaob')->group(function() {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('index');
+            Route::get('lump-sum-overview', [ReportController::class, 'lumpSumIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('lumpSumIndex');
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->middleware('can:viewAccountingReport,' . Card::class)->name('accounting');
@@ -184,6 +185,7 @@ Route::middleware('auth')->group(function () {
             Route::get('appropriation-adjustment/{responsibilityCenter}', [ReportController::class, 'printAppropriationAdjustment'])->middleware('can:printAppropriationAdjustmentsReport,' . Card::class)->name('appropriationAdjustment');
             Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->middleware('can:printObligations,' . Card::class)->name('obligations');
             Route::get('allotment-release-order/{allotmentReleaseOrder}', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
+            Route::get('saaob-lump-sum', [ReportController::class, 'printLumpSum'])->middleware('can:printLumpSum,' . Card::class)->name('lumpSum');
         });
     });
 

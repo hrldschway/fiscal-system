@@ -24,6 +24,11 @@ class ReportController extends Controller
         return view('report.saaob.index');
     }
 
+    public function lumpSumIndex()
+    {
+        return view('report.saaob.lump-sum');
+    }
+
     public function summaryOfAllotmentReleases()
     {
         return view('report.statement-of-allotment-releases');
@@ -387,6 +392,15 @@ class ReportController extends Controller
         })->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses', 'allotmentReleaseOrder'));
+
+        $fileName = 'allotment-release-order-report' . '.pdf';
+
+        return $pdf->stream($fileName);
+    }
+
+    public function printLumpSum()
+    {
+        $pdf = PDF::loadView('report.pdf.saaob-lump-sum');
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 
