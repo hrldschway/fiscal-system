@@ -232,6 +232,28 @@ class CardController extends Controller
 
         $this->createHistories(['inprogress'], $board, $task, $card);
 
+        $cardItems = $card->cardItems;
+
+        foreach ($cardItems as $cardItem) {
+            $chartOfAccount = $cardItem->chartOfAccount;
+
+            $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+                ->whereHas('allotmentReleaseOrder', function ($query) use ($card) {
+                    $query->where('responsibility_center_id', $card->responsibilityCenter->id);
+                })->where('state', AroState::APPROVED)
+                ->latest()
+                ->first();
+
+            $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
+                'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
+                'user_id' => auth()->user()->id,
+                'amount' => $cardItem->amount,
+                'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
+            ]);
+    
+            $allotmentReleaseOrderItemTransaction->save();
+        }
+
         // move to trait
         // $smsNotification = new SmsNotification;
 
