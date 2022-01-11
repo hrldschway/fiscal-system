@@ -226,8 +226,7 @@
 
                             <td class="text-left">
                                 <span
-                                    class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "
-                                    Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
+                                    class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
                                     $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
                                     @endphp text-white text-xs">{{ $card->state }}</span>
                             </td>
