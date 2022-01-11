@@ -3,11 +3,8 @@
 namespace App\Http\Livewire\Augmentation;
 
 use App\Enums\AllotmentReleaseOrderItemTransactionState;
-use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AllotmentReleaseOrderItemTransaction;
-use App\Models\AppropriationAdjustment;
-use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\Augmentation;
 use App\Models\ChartOfAccount;
 use App\Services\AppropriationAdjustmentService;
@@ -60,6 +57,19 @@ class AllotmentAugmentationForm extends Component
         return ChartOfAccount::find($chartOfAccountId);
     }
 
+    public function getEmptyAppropriationDetails()
+    {
+        return [
+            'total_appropriation' => 0,
+            'reserved' => 0,
+            'net_program' => 0,
+            'prior_release' => 0,
+            'present_release' => 0,
+            'total_release' => 0,
+            'balance_appropriation' => 0,
+        ];
+    }
+
     public function updatedAugmentationSourceResponsibilityCenterId()
     {
         $this->reset(['appropriationDetails', 'allowedAmount']);
@@ -69,23 +79,14 @@ class AllotmentAugmentationForm extends Component
     public function updatedAugmentationSourceChartOfAccountId()
     {
         $this->calculateAllowedAmount();
+        $this->appropriationDetails = $this->getEmptyAppropriationDetails();
         $this->dispatchBrowserEvent('reset-allotment-release-order-item');
 
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->source_chart_of_account_id);
 
-        if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
+        if ($chartOfAccount->appropriationAdjustments->isNotEmpty() && $this->augmentation->sourceResponsibilityCenter) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $appropriationAdjustment->responsibilityCenter);
-        } else {
-            $this->appropriationDetails = [
-                'total_appropriation' => 0,
-                'reserved' => 0,
-                'net_program' => 0,
-                'prior_release' => 0,
-                'present_release' => 0,
-                'total_release' => 0,
-                'balance_appropriation' => 0,
-            ];
+            $this->appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $this->augmentation->sourceResponsibilityCenter);
         }
     }
 
@@ -96,22 +97,14 @@ class AllotmentAugmentationForm extends Component
 
     public function updatedAugmentationDestinationChartOfAccountId()
     {
+        $this->destinationAppropriationDetails = $this->getEmptyAppropriationDetails();
+        
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->destination_chart_of_account_id);
 
-        if ($chartOfAccount->appropriationAdjustments->isNotEmpty()) {
+        if ($chartOfAccount->appropriationAdjustments->isNotEmpty() && $this->augmentation->destinationResponsibilityCenter) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
 
-            $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $appropriationAdjustment->responsibilityCenter);
-        } else {
-            $this->destinationAppropriationDetails = [
-                'total_appropriation' => 0,
-                'reserved' => 0,
-                'net_program' => 0,
-                'prior_release' => 0,
-                'present_release' => 0,
-                'total_release' => 0,
-                'balance_appropriation' => 0,
-            ];
+            $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $this->augmentation->destinationResponsibilityCenter);
         }
     }
 
