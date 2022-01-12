@@ -5,5 +5,5 @@
 @endsection
 
 @section('subcontent')
-@livewire('cards.mode-of-payment', ['board' => $board->id, 'card' => $card->id, 'employee' => $employee->id])
+    @livewire('cards.mode-of-payment', ['boardId' => $board->id, 'taskId' => $task->id, 'cardId' => $card->id])
 @endsection
