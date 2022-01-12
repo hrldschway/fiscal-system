@@ -132,7 +132,9 @@
                             {{ $cardItem->chartOfAccount->name }}
 
                             @if ($card->cardItems->count() > 1 && $itemCount < $card->cardItems->count())
-                                {{ $itemCount += 1 }}
+                                @php
+                                    $itemCount += 1;
+                                @endphp
                                 |
                             @endif
                         @endforeach

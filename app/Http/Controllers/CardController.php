@@ -200,15 +200,15 @@ class CardController extends Controller
 
     public function approved(Request $request, Board $board, Task $task, Card $card)
     {
-        $card->state = CardState::APPROVED();
-        $card->save();
+        // $card->state = CardState::APPROVED();
+        // $card->save();
 
-        $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+        // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
 
-        $this->createHistories(['card', 'task'], $board, $task, $card);
+        // $this->createHistories(['card', 'task'], $board, $task, $card);
 
-        $this->boardRunningDay($board, $card, "end");
-        $this->taskRunningDay($task, $card, "end");
+        // $this->boardRunningDay($board, $card, "end");
+        // $this->taskRunningDay($task, $card, "end");
 
         // move to trait
         // $smsNotification = new SmsNotification;
@@ -222,7 +222,8 @@ class CardController extends Controller
         // $smsNotification->save();
 
         // return redirect()->route('boards.completed', [$board, $card]);
-        return redirect()->route('cards.modeOfPayment', [$board, $card]);
+
+        return view('card.mode-of-payment', compact('board', 'task', 'card'));
     }
 
     public function inProgress(Request $request, Board $board, Task $task, Card $card)
@@ -556,10 +557,37 @@ class CardController extends Controller
             'hasMorePages' => $payees->hasMorePages(),
         ]);
     }
-
-    public function modeOfPayment(Board $board, Card $card, Employee $employee)
+    
+    public function getEmployees(Request $request)
     {
-        return view('card.mode-of-payment', compact('board', 'card', 'employee'));
+        $employees = Employee::query();
+
+        $employees->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(first_name, ''),
+                IF(middle_name IS NULL, '',
+                CONCAT(' ', middle_name)),
+                IF(last_name IS NULL, '',
+                CONCAT(' ', last_name)))
+                as text");
+
+        if ($request->search) {
+            $employees->where('first_name', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('middle_name', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('last_name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $employees = $employees->paginate(5);
+
+        return response()->json([
+            'results' => $employees->items(),
+            'hasMorePages' => $employees->hasMorePages(),
+        ]);
+    }
+
+    public function modeOfPayment(Board $board, Task $task, Card $card)
+    {
+        return view('card.mode-of-payment', compact('board', 'task', 'card'));
     }
 
     public function editAMount(Board $board, Task $task, Card $card)
