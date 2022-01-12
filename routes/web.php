@@ -233,6 +233,7 @@ Route::middleware('auth')->group(function () {
         Route::get('cards/report-summary-transactions', [CardController::class, 'reportSummaryTransactions'])->middleware('can:viewSummaryTransactions,' . Card::class)->name('reportSummaryTransactions');
         Route::get('cards/payees', [CardController::class, 'getPayees'])->middleware('can:create,' . Card::class)->name('payees');
         Route::get('cards/chart-of-accounts', [CardController::class, 'getChartOfAccounts'])->middleware('can:create,' . Card::class)->name('chartOfAccounts');
+        Route::get('cards/employees', [CardController::class, 'getEmployees'])->middleware('can:create,' . Card::class)->name('employees');
         Route::get('obligation-requests/public/cards/{card}', [CardController::class, 'showPublic'])->name('showPublic');
         Route::get('boards/{board}/cards/create', [CardController::class, 'create'])->middleware('can:create,' . Card::class)->name('create');
         Route::get('cards/responsibility-centers', [CardController::class, 'getResponsibilityCenters'])->middleware('can:create,' . Card::class)->name('responsibilityCenters');
@@ -241,7 +242,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/trails', [CardController::class, 'trails'])->name('trails');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/edit-amount', [CardController::class, 'editAmount'])->middleware('can:update,card')->name('editAmount');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approve', [CardController::class, 'approve'])->middleware('can:update,card')->name('approve');
-        Route::get('boards/{board}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->middleware('can:update,card')->name('modeOfPayment');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->middleware('can:update,card')->name('modeOfPayment');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->middleware('can:update,card')->name('suspendForm');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->middleware('can:update,card')->name('cancelForm');
 
