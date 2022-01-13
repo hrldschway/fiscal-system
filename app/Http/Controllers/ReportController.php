@@ -403,17 +403,19 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-<<<<<<< app/Http/Controllers/ReportController.php
     public function printScbaa()
     {
         $pdf = PDF::loadView('report.pdf.scbaa')->setPaper('a4', 'landscape');
-=======
+        $fileName = 'scbaa-report' . '.pdf';
+
+        return $pdf->stream($fileName);
+    }
+
     public function printLumpSum()
     {
         $pdf = PDF::loadView('report.pdf.saaob-lump-sum');
->>>>>>> app/Http/Controllers/ReportController.php
 
-        $fileName = 'allotment-release-order-report' . '.pdf';
+        $fileName = 'saaob-lump-sum-report' . '.pdf';
 
         return $pdf->stream($fileName);
     }
