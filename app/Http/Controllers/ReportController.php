@@ -24,6 +24,11 @@ class ReportController extends Controller
         return view('report.saaob.index');
     }
 
+    public function scbaaIndex()
+    {
+        return view('report.scbaa');
+    }
+
     public function lumpSumIndex()
     {
         return view('report.saaob.lump-sum');
@@ -76,7 +81,7 @@ class ReportController extends Controller
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
-        
+
         if ($responsibilityCenterType) {
             $responsibilityCenters->whereHas('responsibilityCenterType', function ($query) use ($responsibilityCenterType) {
                 $query->where('id', $responsibilityCenterType->id);
@@ -386,7 +391,7 @@ class ReportController extends Controller
     public function printAllotmentReleaseOrders(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
         $chartOfAccountIds = AllotmentReleaseOrderItem::distinct('chart_of_account_id')->pluck('chart_of_account_id');
-        
+
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->whereHas('allotmentReleaseOrderItems', function ($query) use ($allotmentReleaseOrder) {
             $query->where('allotment_release_order_id', $allotmentReleaseOrder->id);
         })->get()->groupBy('allotment_class_id');
@@ -398,11 +403,19 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
+    public function printScbaa()
+    {
+        $pdf = PDF::loadView('report.pdf.scbaa')->setPaper('a4', 'landscape');
+        $fileName = 'scbaa-report' . '.pdf';
+
+        return $pdf->stream($fileName);
+    }
+
     public function printLumpSum()
     {
         $pdf = PDF::loadView('report.pdf.saaob-lump-sum');
 
-        $fileName = 'allotment-release-order-report' . '.pdf';
+        $fileName = 'saaob-lump-sum-report' . '.pdf';
 
         return $pdf->stream($fileName);
     }
