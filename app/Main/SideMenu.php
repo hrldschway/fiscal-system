@@ -128,6 +128,7 @@ class SideMenu
                         'route_name' => 'reports.scbaa.index',
                         'params' => [],
                         'title' => 'SCBAA'
+                    ],
                     'saaob-lump-sum' => [
                         'icon' => '',
                         'route_name' => 'reports.saaob.lumpSumIndex',
