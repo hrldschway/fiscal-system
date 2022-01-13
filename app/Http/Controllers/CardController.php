@@ -150,7 +150,7 @@ class CardController extends Controller
 
         $task = $card->tasks()->latest()->first();
         $board = $card->boards()->latest()->first();
-        $checklists = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->get();
+        $checklists = ChecklistTask::whereIn('chart_of_account_id', $card->cardItems()->pluck('chart_of_account_id'))->get();
         $isPublic = true;
 
         return view('card.showPublic', compact('card', 'totalChecklist', 'task', 'board', 'checklists', 'isPublic'));
@@ -200,15 +200,15 @@ class CardController extends Controller
 
     public function approved(Request $request, Board $board, Task $task, Card $card)
     {
-        $card->state = CardState::APPROVED();
-        $card->save();
+        // $card->state = CardState::APPROVED();
+        // $card->save();
 
-        $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
+        // $task->cards()->updateExistingPivot($card->id, ['is_completed' => 1]);
 
-        $this->createHistories(['card', 'task'], $board, $task, $card);
+        // $this->createHistories(['card', 'task'], $board, $task, $card);
 
-        $this->boardRunningDay($board, $card, "end");
-        $this->taskRunningDay($task, $card, "end");
+        // $this->boardRunningDay($board, $card, "end");
+        // $this->taskRunningDay($task, $card, "end");
 
         // move to trait
         // $smsNotification = new SmsNotification;
@@ -222,7 +222,8 @@ class CardController extends Controller
         // $smsNotification->save();
 
         // return redirect()->route('boards.completed', [$board, $card]);
-        return redirect()->route('cards.modeOfPayment', [$board, $card]);
+
+        return view('card.mode-of-payment', compact('board', 'task', 'card'));
     }
 
     public function inProgress(Request $request, Board $board, Task $task, Card $card)
@@ -231,6 +232,28 @@ class CardController extends Controller
         $card->save();
 
         $this->createHistories(['inprogress'], $board, $task, $card);
+
+        $cardItems = $card->cardItems;
+
+        foreach ($cardItems as $cardItem) {
+            $chartOfAccount = $cardItem->chartOfAccount;
+
+            $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+                ->whereHas('allotmentReleaseOrder', function ($query) use ($card) {
+                    $query->where('responsibility_center_id', $card->responsibilityCenter->id);
+                })->where('state', AroState::APPROVED)
+                ->latest()
+                ->first();
+
+            $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
+                'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
+                'user_id' => auth()->user()->id,
+                'amount' => $cardItem->amount,
+                'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
+            ]);
+    
+            $allotmentReleaseOrderItemTransaction->save();
+        }
 
         // move to trait
         // $smsNotification = new SmsNotification;
@@ -353,29 +376,40 @@ class CardController extends Controller
 
         $this->createHistories(['cancel-card'], $board, $task, $card, $comment->id);
 
-        $chartOfAccount = $card->chartOfAccount;
-        $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
-            ->where('state', AroState::APPROVED)->latest()->first();
+        $cardItems = $card->cardItems;
 
-        $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
-            'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
-            'user_id' => auth()->user()->id,
-            'amount' => $card->amount,
-            'state' => AllotmentReleaseOrderItemTransactionState::ADD,
-        ]);
+        foreach ($cardItems as $cardItem) {
+            $chartOfAccount = $cardItem->chartOfAccount;
 
-        $allotmentReleaseOrderItemTransaction->save();
+            $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
+                ->whereHas('allotmentReleaseOrder', function ($query) use ($card) {
+                    $query->where('responsibility_center_id', $card->responsibilityCenter->id);
+                })->where('state', AroState::APPROVED)
+                ->latest()
+                ->first();
+
+            $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
+                'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
+                'user_id' => auth()->user()->id,
+                'amount' => $cardItem->amount,
+                'state' => AllotmentReleaseOrderItemTransactionState::ADD,
+            ]);
+    
+            $allotmentReleaseOrderItemTransaction->save();
+        }
 
         $checklistCompletedUsers = CompletedChecklist::select('user_id')->where('card_id', $card->id)->whereNotNull('user_id')->distinct()->get();
 
-        foreach ($checklistCompletedUsers as $checklistCompletedUser) {
-            $myNotification = new MyNotification();
-            $myNotification->user_id  = $checklistCompletedUser->user->id;
-            $myNotification->card_id  = $card->id;
-            $myNotification->cancelled_by = auth()->user()->id;
-            $myNotification->message = $request->message;
-            $myNotification->type = "Cancelled";
-            $myNotification->save();
+        if ($checklistCompletedUsers->isNotEmpty()) {
+            foreach ($checklistCompletedUsers as $checklistCompletedUser) {
+                $myNotification = new MyNotification();
+                $myNotification->user_id  = $checklistCompletedUser->user->id;
+                $myNotification->card_id  = $card->id;
+                $myNotification->cancelled_by = auth()->user()->id;
+                $myNotification->message = $request->message;
+                $myNotification->type = "Cancelled";
+                $myNotification->save();
+            }
         }
 
         return redirect()->route('boards.board', $board->id)->withStatus('Card was canceled!');
@@ -523,10 +557,37 @@ class CardController extends Controller
             'hasMorePages' => $payees->hasMorePages(),
         ]);
     }
-
-    public function modeOfPayment(Board $board, Card $card, Employee $employee)
+    
+    public function getEmployees(Request $request)
     {
-        return view('card.mode-of-payment', compact('board', 'card', 'employee'));
+        $employees = Employee::query();
+
+        $employees->select('id')
+            ->selectRaw("CONCAT(
+                IFNULL(first_name, ''),
+                IF(middle_name IS NULL, '',
+                CONCAT(' ', middle_name)),
+                IF(last_name IS NULL, '',
+                CONCAT(' ', last_name)))
+                as text");
+
+        if ($request->search) {
+            $employees->where('first_name', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('middle_name', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('last_name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $employees = $employees->paginate(5);
+
+        return response()->json([
+            'results' => $employees->items(),
+            'hasMorePages' => $employees->hasMorePages(),
+        ]);
+    }
+
+    public function modeOfPayment(Board $board, Task $task, Card $card)
+    {
+        return view('card.mode-of-payment', compact('board', 'task', 'card'));
     }
 
     public function editAMount(Board $board, Task $task, Card $card)

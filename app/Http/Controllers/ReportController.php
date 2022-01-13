@@ -27,6 +27,9 @@ class ReportController extends Controller
     public function scbaaIndex()
     {
         return view('report.scbaa');
+    public function lumpSumIndex()
+    {
+        return view('report.saaob.lump-sum');
     }
 
     public function summaryOfAllotmentReleases()
@@ -398,9 +401,15 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
+<<<<<<< app/Http/Controllers/ReportController.php
     public function printScbaa()
     {
         $pdf = PDF::loadView('report.pdf.scbaa')->setPaper('a4', 'landscape');
+=======
+    public function printLumpSum()
+    {
+        $pdf = PDF::loadView('report.pdf.saaob-lump-sum');
+>>>>>>> app/Http/Controllers/ReportController.php
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 

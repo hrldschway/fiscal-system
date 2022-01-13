@@ -48,6 +48,9 @@ class AppropriationAdjustmentObserver
 
         $appropriationAdjustmentTransaction->state = AppropriateAdjustmentTransactionState::ADD();
         $appropriationAdjustmentTransaction->reference = $appropriationAdjustment->reference;
-        $appropriationAdjustmentTransaction->save();
+
+        if ($appropriationAdjustmentTransaction->amount != 0) {
+            $appropriationAdjustmentTransaction->save();
+        }
     }
 }

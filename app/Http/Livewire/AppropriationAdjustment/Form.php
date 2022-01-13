@@ -13,6 +13,7 @@ class Form extends Component
     public AppropriationAdjustment $appropriationAdjustment;
     public $appropriationAdjustmentId;
     public $appropriationDetails, $totalAppropriation, $totalAppropriationAdjustment;
+    public $isButtonEnabled = true;
 
     public function rules()
     {
@@ -100,6 +101,11 @@ class Form extends Component
     {
         $this->cleanForm();
         $this->getAppropriationDetails();
+
+        if ($this->appropriationAdjustment->responsibilityCenter->allotmentReleaseOrders->isEmpty()) {
+            $this->getEmptyAppropriationDetails();
+        }
+        
         $this->totalAppropriation = $this->getTotalAppropriation();
     }
 
@@ -127,7 +133,10 @@ class Form extends Component
 
     public function addMore()
     {
-        $this->saveAppropriationAdjustment();
+        if ($this->isButtonEnabled) {
+            $this->saveAppropriationAdjustment();
+            $this->isButtonEnabled = false;
+        }
 
         session()->flash('status', 'Fund was created!');
         return redirect()->route('appropriationAdjustments.create', [
@@ -146,7 +155,10 @@ class Form extends Component
             return redirect()->route('appropriationAdjustments.show', $this->appropriationAdjustment->id);
         }
 
-        $this->saveAppropriationAdjustment();
+        if ($this->isButtonEnabled) {
+            $this->saveAppropriationAdjustment();
+            $this->isButtonEnabled = false;
+        }
 
         session()->flash('status', 'Fund was created!');
         return redirect()->route('appropriationAdjustments.index');

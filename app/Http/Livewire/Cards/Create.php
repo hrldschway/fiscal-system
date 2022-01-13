@@ -42,6 +42,8 @@ class Create extends Component
     public $cardItemRemarks = [];
     public $cardItemPresentRelease = [];
 
+    public $isButtonEnabled = true;
+
     protected function rules()
     {
         $validations = [];
@@ -229,7 +231,11 @@ class Create extends Component
 
         if ($chartOfAccount) {
             $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
-                ->where('state', AroState::APPROVED)->latest()->first();
+                ->whereHas('allotmentReleaseOrder', function ($query) {
+                    $query->where('responsibility_center_id', $this->responsibilityCenterId);
+                })->where('state', AroState::APPROVED)
+                ->latest()
+                ->first();
         }
 
         if ($allotmentReleaseOrderItem) {
@@ -248,46 +254,48 @@ class Create extends Component
     {
         $validatedData = $this->validate();
 
-        $board = Board::find($this->boardId);
-        $task = $board->tasks()->first();
+        if ($this->isButtonEnabled) {
+            $board = Board::find($this->boardId);
+            $task = $board->tasks()->first();
 
-        $payee = explode('-', $validatedData['payee']);
-        $payeeableId = $payee[0];
-        $payeeableType = "App\Models\\" . $payee[1];
+            $payee = explode('-', $validatedData['payee']);
+            $payeeableId = $payee[0];
+            $payeeableType = "App\Models\\" . $payee[1];
 
-        $card = new Card();
-        $card->payeeable_id = $payeeableId;
-        $card->payeeable_type = $payeeableType;
-        $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
-        $card->function_program_project_id = $validatedData['functionProgramProjectId'];
-        $card->amount = $validatedData['amount'];
-        $card->remarks = $validatedData['remarks'];
-        $card->state = CardState::INPROGRESS;
-        $card->year = date('Y');
+            $card = new Card();
+            $card->payeeable_id = $payeeableId;
+            $card->payeeable_type = $payeeableType;
+            $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
+            $card->function_program_project_id = $validatedData['functionProgramProjectId'];
+            $card->amount = $validatedData['amount'];
+            $card->remarks = $validatedData['remarks'];
+            $card->state = CardState::INPROGRESS;
+            $card->year = date('Y');
 
-        // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
-        $card->reference_number = date('Y-m-d') . '-';
-        $card->save();
+            // Todo: maybe use this id generator https://laravelarticle.com/laravel-custom-id-generator
+            $card->reference_number = date('Y-m-d') . '-';
+            $card->save();
 
-        $task->cards()->attach($card->id);
-        $board->cards()->attach($card->id);
+            $task->cards()->attach($card->id);
+            $board->cards()->attach($card->id);
 
-        $fundAccountItem = $fundAccountItem = FundAccountItem::where('responsibility_center_id', $card->responsibility_center_id)->first();
-        $fundAccount = $fundAccountItem->fundAccount;
+            $fundAccountItem = $fundAccountItem = FundAccountItem::where('responsibility_center_id', $card->responsibility_center_id)->first();
+            $fundAccount = $fundAccountItem->fundAccount;
 
-        $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $card->id;
-        $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
-        $card->save();
+            $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $card->id;
+            $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
+            $card->save();
 
-        $this->saveCardItems($card, $task);
-        $this->createHistories(['card', 'task'], $board, $task, $card);
-        $this->boardRunningDay($board, $card, "start");
-        $this->taskRunningDay($task, $card, "start");
+            $this->saveCardItems($card, $task);
+            $this->createHistories(['card', 'task'], $board, $task, $card);
+            $this->boardRunningDay($board, $card, "start");
+            $this->taskRunningDay($task, $card, "start");
+
+            $this->isButtonEnabled = false;
+        }
 
         return redirect()->route('boards.board', $board->id);
     }
-
-
 
     public function mount($boardId)
     {

@@ -77,9 +77,9 @@
                                  Send to Treasury Board
                              </a>
                          @elseif ($board->name == "Treasury")
-                             <a href="{{ route('cards.approved', [$task->board, $task->id, $card->id]) }}"
+                             <a href="{{ route('cards.approved', [$task->board->id, $task->id, $card->id]) }}"
                                  class="flex items-center block p-2 transition duration-300 ease-in-out bg-blue-500 dark:bg-dark-1 hover:bg-blue-200 dark:hover:bg-dark-2 rounded-md text-white">
-                                 <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approved
+                                 <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approve
                              </a>
                          @endif
                      @endif
@@ -191,12 +191,16 @@
          <div class="w-full flex justify-center border-t border-gray-200 dark:border-dark-5 mt-2">
              <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
          </div>
-         <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
-            <a href="{{ route('checklists.create', ['cardId' => $card->id, $board->id, $task->id]) }}"
-                class="button text-white bg-theme-1 shadow-md mr-4">
-                Add Checklist
-            </a>
-        </div>
+
+        @if ($card->state != App\Enums\CardState::APPROVED)
+            <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
+                <a href="{{ route('checklists.create', ['cardId' => $card->id, $board->id, $task->id]) }}"
+                    class="button text-white bg-theme-1 shadow-md mr-4">
+                    Add Checklist
+                </a>
+            </div>
+        @endif
+
          <div class="clearfix"></div>
          <div class="flex items-center px-5 py-3 border-gray-200 dark:border-dark-5">
              <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
