@@ -10,7 +10,7 @@
 <div class="mt-3">
     <label class="text-small text-gray-800">Code</label>
     <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" value="{{ old('code', $functionProgramProject->code ?? null) }}" 
-    placeholder="Enter code" @if ($functionProgramProject->code != null) readonly @endif required autofocus>
+    placeholder="Enter code"  required autofocus>
 
     @error('code')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
