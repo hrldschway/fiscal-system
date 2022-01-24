@@ -374,7 +374,7 @@
                 </div>
             </div>
             <div class="text-right">
-                <span class="d-block mt-10 text-pink text-lg font-bold font-italic">ARO NO. {{ date('Y-') }}</span>
+                <span class="d-block mt-10 text-pink text-lg font-bold font-italic">ARO NO. {{ date('Y-') . $allotmentReleaseOrder->id }}</span>
                 <span class="d-block mt-10">Date of Issue: {{ date('F, j Y') }}</span>
                 <span class="d-block">Page 1 of 1 pages</span>
             </div>
