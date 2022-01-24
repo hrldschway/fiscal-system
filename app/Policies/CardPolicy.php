@@ -226,4 +226,11 @@ class CardPolicy
             return true;
         }
     }
+
+    public function printAllotmentReleaseOrders(User $user)
+    {
+        if ($user->can('print_allotment_release_orders')) {
+            return true;
+        }
+    }
 }
