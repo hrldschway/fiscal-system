@@ -124,7 +124,7 @@
 
                                     <td>
                                         <input wire:model.lazy="cardItemAmount.{{ $value }}" type="number"
-                                            min="0" class="input w-full border text-right"
+                                            min="0" class="input w-full border text-right" step="any"
                                             name="cardItemAmount.{{ $value }}">
 
                                         <div class="text-right">
