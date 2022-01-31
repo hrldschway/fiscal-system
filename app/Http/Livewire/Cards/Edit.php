@@ -91,7 +91,7 @@ class Edit extends Component
                 $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
                 $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
-                $this->cardItemPresentRelease[$key] = $currentPresentRelease;
+                $this->cardItemPresentRelease[$key] = $currentPresentRelease + $this->cardItemAmount[$key];
             }
         }
     }
