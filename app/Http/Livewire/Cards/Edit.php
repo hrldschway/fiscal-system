@@ -193,6 +193,8 @@ class Edit extends Component
             $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
                 'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
                 'user_id' => auth()->user()->id,
+                'source_id' => $this->card->id,
+                'source_type' => get_class($this->card),
                 'amount' => $amount,
                 'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
             ]);
@@ -234,7 +236,6 @@ class Edit extends Component
                     continue;
                 }
 
-                // dump('b');
                 $cardItem = new CardItem();
                 $cardItem->card_id = $this->card->id;
                 $cardItem->task_id = $this->task->id;
