@@ -82,6 +82,7 @@ class Edit extends Component
         foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
             $cardItem = CardItem::find($key);
+            $cardItemAmount = $cardItem->amount ?? 0;
 
             if ($chartOfAccount) {
                 $cardTotalAmount = CardItem::whereHas('card', function ($query) {
@@ -93,7 +94,7 @@ class Edit extends Component
                 $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
                 $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
-                $this->cardItemPresentRelease[$key] = $currentPresentRelease + $cardItem->amount ?? 0;
+                $this->cardItemPresentRelease[$key] = $currentPresentRelease + $cardItemAmount;
             }
         }
     }
