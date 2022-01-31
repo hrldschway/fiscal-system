@@ -63,6 +63,10 @@
                         <div class="input w-full border mt-1">
                             <span>{{ number_format($amount, 2) }}</span>
                         </div>
+
+                        @error('amount')
+                            <div class="text-red-800">{{ $message }}</div>
+                        @enderror
                     </div>
                     <!-- Amount -->
 
