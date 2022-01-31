@@ -218,9 +218,9 @@ class Edit extends Component
             $this->validate([
                 'amount' => 'lte:' . $this->card->voucher->amount,
             ], [
-                'amount.lte' => 'The :attribute must be less than or equal ' . $this->card->voucher->amount,
+                'amount.lte' => 'The :attribute must be less than or equal the voucher amount of ' . $this->card->voucher->amount,
             ], [
-                'amount' => 'Voucher Amount',
+                'amount' => 'amount',
             ]);
         }
 
