@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Cards;
 use App\Enums\AllotmentReleaseOrderItemTransactionState;
 use App\Enums\AroState;
 use App\Enums\CardState;
+use App\Enums\Department;
 use App\Models\AllotmentReleaseOrderItemTransaction;
 use App\Models\Board;
 use App\Models\Card;
@@ -80,6 +81,7 @@ class Edit extends Component
     {
         foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
+            $cardItem = CardItem::find($key);
 
             if ($chartOfAccount) {
                 $cardTotalAmount = CardItem::whereHas('card', function ($query) {
@@ -91,7 +93,7 @@ class Edit extends Component
                 $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
                 $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
-                $this->cardItemPresentRelease[$key] = $currentPresentRelease + $this->cardItemAmount[$key];
+                $this->cardItemPresentRelease[$key] = $currentPresentRelease + $cardItem->amount ?? 0;
             }
         }
     }
@@ -210,6 +212,12 @@ class Edit extends Component
     public function updateCard()
     {
         $validatedData = $this->validate();
+
+        if ($this->card->voucher && $this->board->department == Department::ACCOUNTING) {
+            $this->validate([
+                'amount' => 'lte:' . $this->card->voucher->amount,
+            ]);
+        }
 
         if ($this->isButtonEnabled) {
             $cardItemIds = $this->card->cardItems()->pluck('id');
