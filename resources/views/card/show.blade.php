@@ -36,8 +36,7 @@
 
              @can('cards_edit')
                  @if ($card->state !== 'Approved')
-                     @if ($board->department == App\Enums\Department::BUDGET)
-                         {{-- <a href="{{ route('cards.editAmount', [$board->id, $task->id, $card->id]) }}" --}}
+                     @if ($board->department == App\Enums\Department::BUDGET || $board->department == App\Enums\Department::ACCOUNTING)
                         <a href="{{ route('cards.edit', [$board->id, $task->id, $card->id]) }}"
                              class="flex items-center p-2 transition duration-300 ease-in-out bg-green-600 dark:bg-dark-1 hover:bg-green-300 dark:hover:bg-dark-2 rounded-md mr-2 text-white">
                              <i data-feather="edit" class="w-4 h-4 mr-2"></i> Edit
