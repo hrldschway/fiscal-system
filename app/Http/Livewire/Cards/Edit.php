@@ -217,6 +217,10 @@ class Edit extends Component
         if ($this->card->voucher && $this->board->department == Department::ACCOUNTING) {
             $this->validate([
                 'amount' => 'lte:' . $this->card->voucher->amount,
+            ], [
+                'amount.lte' => 'The :attribute must be less than or equal ' . $this->card->voucher->amount,
+            ], [
+                'amount' => 'Voucher Amount',
             ]);
         }
 
