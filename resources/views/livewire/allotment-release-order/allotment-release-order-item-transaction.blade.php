@@ -70,10 +70,11 @@
                         @endforeach
                     </tbody>
                 </table>
-                <div class="flex  flex-start">
-                    <div>
+                @if (method_exists($transactions, 'links'))
+                    <div class="flex justify-center">
+                        {{ $transactions->links() }}
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </div>

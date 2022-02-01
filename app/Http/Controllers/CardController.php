@@ -595,6 +595,12 @@ class CardController extends Controller
         return view('card.edit-amount', compact('board', 'task', 'card'));
     }
 
+
+    public function edit (Board $board, Task $task, Card $card)
+    {
+        return view('card.edit', compact('board', 'task', 'card'));
+    }
+
     public function updateAmount(Request $request, Board $board, Task $task, Card $card)
     {
         $chartOfAccount = $card->chartOfAccount;
