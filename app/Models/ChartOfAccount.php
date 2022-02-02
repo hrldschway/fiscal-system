@@ -171,4 +171,9 @@ class ChartOfAccount extends Model
     {
         return $this->hasMany(ChecklistTask::class);
     }
+
+    public function saaobReport()
+    {
+        return $this->hasOne(SaaobReport::class);
+    }
 }
