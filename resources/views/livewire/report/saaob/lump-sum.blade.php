@@ -88,7 +88,7 @@
                                         <tr>
                                             <td class="text-left w-1/2">
                                                 <div class="grid grid-flow-row auto-rows-max">
-                                                    <div class="font-bold italic">
+                                                    <div class="font-bold italic uppercase">
                                                         {{ object_get($allotmentClass, 'class', null) }}
                                                     </div>
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
