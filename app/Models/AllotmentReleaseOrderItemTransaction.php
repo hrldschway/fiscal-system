@@ -12,6 +12,8 @@ class AllotmentReleaseOrderItemTransaction extends Model
     protected $fillable = [
         'allotment_release_order_item_id',
         'user_id',
+        'source_id',
+        'source_type',
         'amount',
         'state'
     ];

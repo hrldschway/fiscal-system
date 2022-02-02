@@ -5,9 +5,12 @@ namespace App\Http\Livewire\AllotmentReleaseOrder;
 use App\Enums\AllotmentReleaseOrderItemTransactionState;
 use App\Models\AllotmentReleaseOrderItemTransaction as AllotmentReleaseOrderItemTransactionModel;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class AllotmentReleaseOrderItemTransaction extends Component
 {
+    use WithPagination; 
+
     public $allotmentReleaseOrderItemId;
 
     public $search;

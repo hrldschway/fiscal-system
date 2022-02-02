@@ -249,6 +249,7 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/mode-of-payments', [CardController::class, 'modeOfPayment'])->middleware('can:update,card')->name('modeOfPayment');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspendForm'])->middleware('can:update,card')->name('suspendForm');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancelForm'])->middleware('can:update,card')->name('cancelForm');
+        Route::get('boards/{board}/tasks/{task}/cards/{card}/edit', [CardController::class, 'edit'])->middleware('can:update,card')->name('edit');
 
         // state
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approved', [CardController::class, 'approved'])->middleware('can:update,card')->name('approved');
