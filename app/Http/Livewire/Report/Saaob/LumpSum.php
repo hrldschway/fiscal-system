@@ -16,7 +16,7 @@ class LumpSum extends Component
     public static function getAllotmentClasses(ResponsibilityCenter $responsibilityCenter)
     {
         DB::select('CALL prepareSaaobCoaSP(?, ?)', [$responsibilityCenter->id, getSelectedYear()]);
-        $chartOfAccountIds = SaaobReport::distinct('chart_of_account_id')->pluck('id');
+        $chartOfAccountIds = SaaobReport::pluck('id');
         return ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
     }
 
