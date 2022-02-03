@@ -14,22 +14,25 @@
                 </div>
 
                 @can('print_saaob_report')
-                    <div class="intro-y mt-8 sm:mt-0 flex justify-end">
-                        <a href="{{ route('reports.print.lumpSum') }}" target="_blank"
-                            class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
+                    @if ($responsibilityCenterType)
+                        <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                            <a href="{{ route('reports.print.lumpSum', ['responsibilityCenterType' => $responsibilityCenterType->id]) }}"
+                                target="_blank"
+                                class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
                         transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
                         dark:hover:bg-gray-700 focus:outline-none">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                                class="feather feather-printer w-4 h-4 mr-2">
-                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
-                                </path>
-                                <rect x="6" y="14" width="12" height="8"></rect>
-                            </svg>
-                            Print
-                        </a>
-                    </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                    </path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                                Print
+                            </a>
+                        </div>
+                    @endif
                 @endcan
             </div>
 
@@ -63,6 +66,13 @@
                         </thead>
                         <tbody>
                             @if ($responsibilityCenterType)
+                                @php
+                                    $totalAppropriation = 0;
+                                    $totalAllotment = 0;
+                                    $totalObligation = 0;
+                                    $totalAppropriationBalance = 0;
+                                    $totalAllotmentBalance = 0;
+                                @endphp
                                 @foreach ($responsibilityCenterType->responsibilityCenters as $responsibilityCenter)
                                     <tr>
                                         <td class="text-left">
@@ -102,7 +112,6 @@
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @php $totalAppropriation = 0; @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         <div>
                                                             {{ object_get($chartOfAccount, 'code', null) }}
@@ -116,58 +125,61 @@
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @php $totalAppropriation = 0; @endphp
+                                                    @php $totalAllotmentClassAppropriation = 0; @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $totalAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
+                                                            $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
                                                         @endphp
                                                         <div>@money(object_get($chartOfAccount->saaobReport,
                                                             'appropriation', 0), 'PHP')</div>
                                                     @endforeach
                                                     <div class="grid grid-flow-row auto-rows-max">
-                                                        @money($totalAppropriation, 'PHP')
+                                                        @php $totalAppropriation += $totalAllotmentClassAppropriation @endphp
+                                                        @money($totalAllotmentClassAppropriation, 'PHP')
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @php $totalAllotment = 0; @endphp
+                                                    @php $totalAllotmentClassAllotment = 0; @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $totalAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
+                                                            $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
                                                         @endphp
                                                         <div>@money(object_get($chartOfAccount->saaobReport,
                                                             'allotment', 0), 'PHP')</div>
                                                     @endforeach
                                                     <div class="grid grid-flow-row auto-rows-max">
-                                                        @money($totalAllotment, 'PHP')
+                                                        @php $totalAllotment += $totalAllotmentClassAllotment @endphp
+                                                        @money($totalAllotmentClassAllotment, 'PHP')
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @php $totalObligation = 0; @endphp
+                                                    @php $totalAllotmentClassObligation = 0; @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $totalObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
+                                                            $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
                                                         @endphp
                                                         <div>@money(object_get($chartOfAccount->saaobReport,
                                                             'obligations', 0), 'PHP')</div>
                                                     @endforeach
                                                     <div class="grid grid-flow-row auto-rows-max">
-                                                        @money($totalObligation, 'PHP')
+                                                        @php $totalObligation += $totalAllotmentClassObligation @endphp
+                                                        @money($totalAllotmentClassObligation, 'PHP')
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @php $totalAppropriationBalance = 0; @endphp
+                                                    @php $totalAllotmentClassAppropriationBalance = 0; @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $totalAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
+                                                            $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
                                                         @endphp
                                                         <div>
                                                             @money(object_get($chartOfAccount->saaobReport,
@@ -175,17 +187,18 @@
                                                         </div>
                                                     @endforeach
                                                     <div class="grid grid-flow-row auto-rows-max">
-                                                        @money($totalAppropriationBalance, 'PHP')
+                                                        @php $totalAppropriationBalance += $totalAllotmentClassAppropriationBalance @endphp
+                                                        @money($totalAllotmentClassAppropriationBalance, 'PHP')
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="text-center">
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
-                                                    @php $totalAllotmentBalance = 0; @endphp
+                                                    @php $totalAllotmentClassAllotmentBalance = 0; @endphp
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
                                                         @php
-                                                            $totalAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
+                                                            $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
                                                         @endphp
                                                         <div>
                                                             @money(object_get($chartOfAccount->saaobReport,
@@ -193,13 +206,49 @@
                                                         </div>
                                                     @endforeach
                                                     <div class="grid grid-flow-row auto-rows-max">
-                                                        @money($totalAllotmentBalance, 'PHP')
+                                                        @php $totalAllotmentBalance += $totalAllotmentClassAllotmentBalance @endphp
+                                                        @money($totalAllotmentClassAllotmentBalance, 'PHP')
                                                     </div>
                                                 </div>
                                             </td>
                                         </tr>
                                     @endforeach
                                 @endforeach
+                                <tr>
+                                    <td class="text-left w-1/2">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            <div class="italic uppercase font-bold">
+                                                Total {{ object_get($responsibilityCenterType, 'name', null) }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center"></td>
+                                    <td class="text-center">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            @money($totalAppropriation, 'PHP')
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            @money($totalAllotment, 'PHP')
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            @money($totalObligation, 'PHP')
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            @money($totalAppropriationBalance, 'PHP')
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            @money($totalAllotmentBalance, 'PHP')
+                                        </div>
+                                    </td>
+                                </tr>
                             @endif
                         </tbody>
                     </table>

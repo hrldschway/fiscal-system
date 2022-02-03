@@ -3,7 +3,8 @@
 
 <head>
     <title>
-        {{-- SAAOB Report for {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }} --}}
+        SAAOB LUMP Sum for year {{ Carbon\Carbon::today()->startOfYear()->format('F j, Y') }} to
+        {{ Carbon\Carbon::today()->format('F j, Y') }}
     </title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <style>
@@ -28,6 +29,7 @@
             font-weight: normal;
             font-size: 9px;
         }
+
         .d-block {
             display: block;
         }
@@ -74,6 +76,14 @@
             flex-direction: row;
         }
 
+        .uppercase {
+            text-transform: uppercase;
+        }
+
+        .italic {
+            font-style: italic;
+        }
+
     </style>
 </head>
 
@@ -84,11 +94,10 @@
         <span class="d-block">Municipality of Dr. Jose P. Rizal</span>
         <span class="d-block">MUNICIPAL BUDGET OFFICE</span>
         <span class="d-block blank-space font-bold">
-            STATEMENT OF APPROPRIATION, ALLOTMENTS, OBLIGATIONS, AND BALANCES LUMP SUM
+            STATEMENT OF APPROPRIATION, ALLOTMENTS, OBLIGATIONS, AND BALANCES
         </span>
         <span class="text-center">
-            {{-- {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }} --}}
-            January 10, 2022 to January 11, 2022
+            As of {{ Carbon\Carbon::today()->format('F j, Y') }}
         </span>
     </div>
     <table>
@@ -118,88 +127,188 @@
             </tr>
         </thead>
         <tbody>
-            {{-- @foreach ($responsibilityCenters as $responsibilityCenter) --}}
+            @php
+                $totalAppropriation = 0;
+                $totalAllotment = 0;
+                $totalObligation = 0;
+                $totalAppropriationBalance = 0;
+                $totalAllotmentBalance = 0;
+            @endphp
+            @foreach ($responsibilityCenterType->responsibilityCenters as $responsibilityCenter)
                 <tr>
                     <td>
-                        <div class="font-bold">
-                            GENERAL PUBLIC SERVICES
+                        <div class="font-bold uppercase">
+                            {{ object_get($responsibilityCenterType, 'name', null) }}
                         </div>
                     </td>
                     <td colspan="6"></td>
                 </tr>
                 <tr>
-                    <td class="text-left">
+                    <td class="text-left font-bold">
                         <div>
-                            <div class="font-bold">
-                                1011
+                            <div>
+                                {{ object_get($responsibilityCenter, 'code', null) }}
                             </div>
                             <div>
-                                Executive Services
+                                {{ object_get($responsibilityCenter, 'title', null) }}
                             </div>
                         </div>
                     </td>
                     <td colspan="6"></td>
                 </tr>
-                <tr>
-                    <td>
-                        <div class="font-bold">
-                            Allotment Class
-                        </div>
-                    </td>
-                    <td colspan="6"></td>
-                </tr>
-                <tr>
-                    <td class="text-left w-1/2">
-                        <div class="font-small">Chart Of Account</div>
-                        <div class="font-small">Chart Of Account</div>
-                    </td>
-                    <td class="text-center">
-                        <div class="font-small">11-01</div>
-                        <div class="font-small">11-01</div>
-                    </td>
-                    <td class="text-right">
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                        <div class="font-small">{{ number_format(123.45, 2) }}</div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="italic uppercase">Total Allotment Class</div>
-                    </td>
-                    <td></td>
-                    <td class="text-right">
-                        <div>{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div>{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div>{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div>{{ number_format(123.45, 2) }}</div>
-                    </td>
-                    <td class="text-right">
-                        <div>{{ number_format(123.45, 2) }}</div>
-                    </td>
-                </tr>
-            {{-- @endforeach --}}
+                @php
+                    $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter);
+                @endphp
+                @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
+                    @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
+                    <tr>
+                        <td>
+                            <div class="font-bold italic uppercase">
+                                {{ object_get($allotmentClass, 'class', null) }}
+                            </div>
+                        </td>
+                        <td colspan="6"></td>
+                    </tr>
+                    <tr>
+                        <td class="text-left w-1/2">
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                <div class="font-small">{{ object_get($chartOfAccount, 'name', null) }}</div>
+                            @endforeach
+                        </td>
+                        <td class="text-center">
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                <div class="font-small">{{ object_get($chartOfAccount, 'code', null) }}</div>
+                            @endforeach
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotmentClassAppropriation = 0; @endphp
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                @php
+                                    $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
+                                @endphp
+                                <div class="font-small">
+                                    {{ number_format(object_get($chartOfAccount->saaobReport, 'appropriation', 0), 2) }}
+                                </div>
+                            @endforeach
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotmentClassAllotment = 0; @endphp
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                @php
+                                    $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
+                                @endphp
+                                <div class="font-small">
+                                    {{ number_format(object_get($chartOfAccount->saaobReport, 'allotment', 0), 2) }}
+                                </div>
+                            @endforeach
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotmentClassObligation = 0; @endphp
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                @php
+                                    $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
+                                @endphp
+                                <div class="font-small">
+                                    {{ number_format(object_get($chartOfAccount->saaobReport, 'obligations', 0), 2) }}
+                                </div>
+                            @endforeach
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotmentClassAppropriationBalance = 0; @endphp
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                @php
+                                    $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
+                                @endphp
+                                <div class="font-small">
+                                    {{ number_format(object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0), 2) }}
+                                </div>
+                            @endforeach
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotmentClassAllotmentBalance = 0; @endphp
+                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                @php
+                                    $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
+                                @endphp
+                                <div class="font-small">
+                                    {{ number_format(object_get($chartOfAccount->saaobReport, 'allotment_balance', 0), 2) }}
+                                </div>
+                            @endforeach
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="font-bold italic uppercase">
+                                Total {{ object_get($allotmentClass, 'class', null) }}
+                            </div>
+                        </td>
+                        <td></td>
+                        <td class="text-right">
+                            @php $totalAppropriation += $totalAllotmentClassAppropriation; @endphp
+                            <div class="font-small">
+                                {{ number_format($totalAllotmentClassAppropriation, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotment += $totalAllotmentClassAllotment; @endphp
+                            <div class="font-small">
+                                {{ number_format($totalAllotmentClassAllotment, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right">
+                            @php $totalObligation += $totalAllotmentClassObligation; @endphp
+                            <div class="font-small">
+                                {{ number_format($totalAllotmentClassObligation, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right">
+                            @php $totalAppropriationBalance += $totalAllotmentClassAppropriationBalance; @endphp
+                            <div class="font-small">
+                                {{ number_format($totalAllotmentClassAppropriationBalance, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right">
+                            @php $totalAllotmentBalance += $totalAllotmentClassAllotmentBalance; @endphp
+                            <div class="font-small">
+                                {{ number_format($totalAllotmentClassAllotmentBalance, 2) }}
+                            </div>
+                        </td>
+                    </tr>
+                @endforeach
+            @endforeach
+            <tr>
+                <td>
+                    <div class="font-bold italic uppercase">
+                        Total {{ object_get($responsibilityCenterType, 'name', null) }}
+                    </div>
+                </td>
+                <td></td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAppropriation, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAllotment, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalObligation, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAppropriationBalance, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAllotmentBalance, 2) }}
+                    </div>
+                </td>
+            </tr>
         </tbody>
     </table>
 </body>
