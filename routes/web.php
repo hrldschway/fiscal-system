@@ -189,7 +189,7 @@ Route::middleware('auth')->group(function () {
             Route::get('obligations/{responsibilityCenter}', [ReportController::class, 'printObligations'])->middleware('can:printObligations,' . Card::class)->name('obligations');
             Route::get('allotment-release-order/{allotmentReleaseOrder}', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
             Route::get('scbaa', [ReportController::class, 'printScbaa'])->middleware('can:printScbaa,' . Card::class)->name('scbaa');
-            Route::get('saaob-lump-sum', [ReportController::class, 'printLumpSum'])->middleware('can:printLumpSum,' . Card::class)->name('lumpSum');
+            Route::get('saaob-lump-sum/{responsibilityCenterType}', [ReportController::class, 'printLumpSum'])->middleware('can:printLumpSum,' . Card::class)->name('lumpSum');
         });
     });
 
