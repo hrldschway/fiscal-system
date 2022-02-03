@@ -58,7 +58,7 @@ class ReportController extends Controller
             ->whereHas('responsibilityCenters');
 
         if ($request->search) {
-            $responsibilityCenterTypes->where('name','LIKE', '%' . $request->search . '%');
+            $responsibilityCenterTypes->where('name', 'LIKE', '%' . $request->search . '%');
         }
 
         $responsibilityCenterTypes = $responsibilityCenterTypes->paginate(5);
@@ -411,9 +411,11 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-    public function printLumpSum()
+    public function printLumpSum(ResponsibilityCenterType $responsibilityCenterType)
     {
-        $pdf = PDF::loadView('report.pdf.saaob-lump-sum');
+        $responsibilityCenterType->responsibilityCenters;
+        
+        $pdf = PDF::loadView('report.pdf.saaob-lump-sum', compact('responsibilityCenterType'));
 
         $fileName = 'saaob-lump-sum-report' . '.pdf';
 
