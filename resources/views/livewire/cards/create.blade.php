@@ -167,7 +167,7 @@
                                         @enderror
                                     </td>
                                     <td style="width: 25%">
-                                        <input wire:model.lazy="cardItemAmount.0" type="number" min="0"
+                                        <input wire:model.lazy="cardItemAmount.0" type="number" min="0" step="any"
                                             class="input w-full border text-right mt-5" name="cardItemAmount.0">
                                         <div class="text-right">
                                             <span class="mr-2 mt-2">
@@ -210,7 +210,7 @@
                                         </td>
                                         <td>
                                             <input wire:model.lazy="cardItemAmount.{{ $value }}" type="number"
-                                                min="0" class="input w-full border text-right"
+                                                min="0" class="input w-full border text-right" step="any"
                                                 name="cardItemAmount.{{ $value }}">
                                             <div class="text-right">
                                                 <span class="mr-2 mt-2">
