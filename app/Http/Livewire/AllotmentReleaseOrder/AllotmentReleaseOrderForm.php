@@ -10,6 +10,7 @@ use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
 use BenSampo\Enum\Rules\EnumValue;
+use Illuminate\Support\Arr;
 use Livewire\Component;
 
 class AllotmentReleaseOrderForm extends Component
@@ -172,7 +173,7 @@ class AllotmentReleaseOrderForm extends Component
                 $query->where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id);
             })->where('state', AroState::APPROVED)
             ->get();
-        
+
         return $allotmentReleaseOrderItems->sum('present_release');
     }
 
@@ -180,27 +181,27 @@ class AllotmentReleaseOrderForm extends Component
     {
         $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
         $this->totalAppropriation[$inputIndex] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($this->allotmentReleaseOrder->responsibility_center_id);
-        $this->netProgram[$inputIndex] = $this->totalAppropriation[$inputIndex] - $this->reserved[$inputIndex];
+        $this->netProgram[$inputIndex] = floatval($this->totalAppropriation[$inputIndex]) - floatval($this->reserved[$inputIndex]);
         $this->priorRelease[$inputIndex] = $this->getPriorRelease($chartOfAccount);
-        $this->totalRelease[$inputIndex] = $this->priorRelease[$inputIndex] + $this->presentRelease[$inputIndex];
-        $this->balanceAppropriation[$inputIndex] = $this->totalAppropriation[$inputIndex] - $this->totalRelease[$inputIndex];
+        $this->totalRelease[$inputIndex] = floatval($this->priorRelease[$inputIndex]) + floatval($this->presentRelease[$inputIndex]);
+        $this->balanceAppropriation[$inputIndex] = floatval($this->totalAppropriation[$inputIndex]) - floatval($this->totalRelease[$inputIndex]);
     }
 
     public function updatedReserved()
     {
-        $this->netProgram[0] = $this->totalAppropriation[0] - $this->reserved[0];
+        $this->netProgram[0] = floatval($this->totalAppropriation[0]) - floatval($this->reserved[0]);
         foreach ($this->inputs as $input) {
-            $this->netProgram[$input] = $this->totalAppropriation[$input] - $this->reserved[$input];
+            $this->netProgram[$input] = floatval($this->totalAppropriation[$input]) - floatval($this->reserved[$input]);
         }
     }
 
     public function updatedPresentRelease()
     {
-        $this->totalRelease[0] = $this->priorRelease[0] + $this->presentRelease[0];
-        $this->balanceAppropriation[0] = $this->totalAppropriation[0] - $this->totalRelease[0];
+        $this->totalRelease[0] = floatval($this->priorRelease[0]) + floatval($this->presentRelease[0]);
+        $this->balanceAppropriation[0] = floatval($this->totalAppropriation[0]) - floatval($this->totalRelease[0]);
         foreach ($this->inputs as $input) {
-            $this->totalRelease[$input] = $this->priorRelease[$input] + $this->presentRelease[$input];
-            $this->balanceAppropriation[$input] = $this->totalAppropriation[$input] - $this->totalRelease[$input];
+            $this->totalRelease[$input] = floatval($this->priorRelease[$input]) + floatval($this->presentRelease[$input]);
+            $this->balanceAppropriation[$input] = floatval($this->totalAppropriation[$input]) - floatval($this->totalRelease[$input]);
         }
     }
 
@@ -238,7 +239,7 @@ class AllotmentReleaseOrderForm extends Component
         $this->validate();
 
         $message = 'The allotment release order was created.';
-        if($this->allotmentReleaseOrder->id) {
+        if ($this->allotmentReleaseOrder->id) {
             $message = 'The allotment release order was updated.';
         }
 
@@ -275,12 +276,7 @@ class AllotmentReleaseOrderForm extends Component
             $allotmentReleaseOrderItem->save();
         }
 
-        if ($this->allotmentReleaseOrder->id) {
-            session()->flash('status', $message);
-        } else {
-            session()->flash('status', $message);
-        }
-
+        session()->flash('status', $message);
         return redirect()->route('allotmentReleaseOrders.show', $this->allotmentReleaseOrder->id);
     }
 
@@ -296,8 +292,9 @@ class AllotmentReleaseOrderForm extends Component
         $appropriationSourceTypes = $this->getAppropriationSourceTypes();
         $allotmentReleaseOrderTypes = $this->getAllotmentReleaseOrderTypes();
 
-        return view('livewire.allotment-release-order.allotment-release-order-form',
-            compact('appropriationSourceTypes', 'allotmentReleaseOrderTypes')
-        );
+        return view('livewire.allotment-release-order.allotment-release-order-form', compact(
+            'appropriationSourceTypes',
+            'allotmentReleaseOrderTypes'
+        ));
     }
 }

@@ -149,11 +149,11 @@ Route::middleware('auth')->group(function () {
         Route::get('creditors/create', [CreditorController::class, 'create'])->middleware('can:create,' . Creditor::class)->name('create');
         Route::get('creditors/{creditor}', [CreditorController::class, 'show'])->middleware('can:view,creditor')->name('show');
         Route::get('creditors/{creditor}/edit', [CreditorController::class, 'edit'])->middleware('can:update,creditor')->name('edit');
-    
+
         Route::post('creditors', [CreditorController::class, 'store'])->middleware('can:create,' . Creditor::class)->name('store');
-    
+
         Route::put('creditors/{creditor}', [CreditorController::class, 'update'])->middleware('can:update,creditor')->name('update');
-        
+
         Route::delete('creditors/{creditor}', [CreditorController::class, 'destroy'])->middleware('can:delete,creditor')->name('destroy');
     });
 
@@ -168,17 +168,17 @@ Route::middleware('auth')->group(function () {
         Route::get('augmentations', [ReportController::class, 'augmentationReport'])->middleware('can:viewAugmentationReport,' . Card::class)->name('augmentationReport');
         Route::get('appropriation-adjustments', [ReportController::class, 'appropriationAdjustmentReport'])->middleware('can:viewAppropriationAdjustmentReport,' . Card::class)->name('appropriationAdjustmentReport');
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->middleware('can:viewAppropriationSources,' . Card::class)->name('appropriationSources');
-        Route::name('saaob.')->prefix('saaob')->group(function() {
+        Route::name('saaob.')->prefix('saaob')->group(function () {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('index');
             Route::get('lump-sum-overview', [ReportController::class, 'lumpSumIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('lumpSumIndex');
         });
-        Route::name('scbaa.')->prefix('scbaa')->group(function() {
+        Route::name('scbaa.')->prefix('scbaa')->group(function () {
             Route::get('scbaa-overview', [ReportController::class, 'scbaaIndex'])->middleware('can:viewScbaaReport,' . Card::class)->name('index');
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->middleware('can:viewAccountingReport,' . Card::class)->name('accounting');
 
-        Route::name('print.')->prefix('print')->group(function() {
+        Route::name('print.')->prefix('print')->group(function () {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->middleware('can:printSaaobReport,' . Card::class)->name('saaob');
             Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->middleware('can:printAppropriationSourcesReport,' . Card::class)->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->middleware('can:printSummaryTransactions,' . Card::class)->name('summaryTransaction');
@@ -255,9 +255,9 @@ Route::middleware('auth')->group(function () {
         Route::get('boards/{board}/tasks/{task}/cards/{card}/approved', [CardController::class, 'approved'])->middleware('can:update,card')->name('approved');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/in-progress', [CardController::class, 'inProgress'])->middleware('can:update,card')->name('inProgress');
         Route::get('boards/{board}/tasks/{task}/cards/{card}/next-board', [CardController::class, 'nextBoard'])->middleware('can:update,card')->name('nextBoard');
-        
+
         Route::post('boards/{board}/cards', [CardController::class, 'store'])->middleware('can:create,' . Card::class)->name('store');
-        
+
         Route::put('boards/{board}/tasks/{task}/cards/{card}/update-amount', [CardController::class, 'updateAmount'])->middleware('can:update,card')->name('updateAmount');
         Route::put('boards/{board}/tasks/{task}/cards/{card}/suspend', [CardController::class, 'suspend'])->middleware('can:update,card')->name('suspend');
         Route::put('boards/{board}/tasks/{task}/cards/{card}/cancel', [CardController::class, 'cancel'])->middleware('can:update,card')->name('cancel');
@@ -346,9 +346,9 @@ Route::middleware('auth')->group(function () {
         Route::get('fund-accounts/{fundAccount}/edit', [FundAccountController::class, 'edit'])->middleware('can:update,fundAccount')->name('edit');
 
         Route::post('fund-accounts', [FundAccountController::class, 'store'])->middleware('can:create,' . FundAccount::class)->name('store');
-        
+
         Route::put('fund-accounts/{fundAccount}', [FundAccountController::class, 'update'])->middleware('can:update,fundAccount')->name('update');
-        
+
         Route::delete('fund-accounts/{fundAccount}', [FundAccountController::class, 'destroy'])->middleware('can:delete,fundAccount')->name('destroy');
         Route::delete('fund-accounts/{fundAccount}/sub-fund-accounts/{subFundAccount}/detach', [FundAccountController::class, 'detachSubFundAccount'])->middleware('can:update,fundAccount')->name('detachSubFundAccount');
     });
@@ -360,9 +360,9 @@ Route::middleware('auth')->group(function () {
         Route::get('fund-accounts/function-program-projects', [FundAccountItemController::class, 'getFunctionProgramProjects'])->middleware('can:create,' . FundAccountItem::class)->name('functionProgramProjects');
 
         Route::post('fund-accounts{fundAccount}/fund-account-items', [FundAccountItemController::class, 'store'])->middleware('can:create,' . FundAccountItem::class)->name('store');
-        
+
         Route::put('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'update'])->middleware('can:update,fundAccountItem')->name('update');
-        
+
         Route::delete('fund-accounts/{fundAccount}/fund-account-items/{fundAccountItem}', [FundAccountItemController::class, 'destroy'])->middleware('can:delete,fundAccountItem')->name('destroy');
     });
 
@@ -461,6 +461,7 @@ Route::middleware('auth')->group(function () {
         Route::get('chart-of-accounts', [AllotmentReleaseOrderController::class, 'getChartOfAccounts'])->middleware('can:create,' . AllotmentReleaseOrder::class)->name('chartOfAccounts');
         Route::get('fund-accounts', [AllotmentReleaseOrderController::class, 'getFundAccounts'])->middleware('can:create,' . AllotmentReleaseOrder::class)->name('fundAccounts');
         Route::get('{allotmentReleaseOrder}', [AllotmentReleaseOrderController::class, 'show'])->middleware('can:view,allotmentReleaseOrder')->name('show');
+        Route::get('{allotmentReleaseOrder}/add-items', [AllotmentReleaseOrderController::class, 'addItem'])->middleware('can:update,allotmentReleaseOrder')->name('addItem');
         Route::get('{allotmentReleaseOrder}/edit', [AllotmentReleaseOrderController::class, 'edit'])->middleware('can:update,allotmentReleaseOrder')->name('edit');
 
         Route::get('{allotmentReleaseOrder}/allotment-release-order-item/{allotmentReleaseOrderItem}/edit', [AllotmentReleaseOrderController::class, 'editItem'])->middleware('can:update,allotmentReleaseOrderItem')->name('editItem');

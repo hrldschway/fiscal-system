@@ -3,23 +3,33 @@
         <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">
             Allotment Release Order Items
         </h2>
-        
-        @if ($toApproveAroItemsCount && auth()->user()->hasAnyRole(['Super Admin', 'Budget Admin']))
-            <div>
+
+        <div>
+
+            <a href="{{ route('allotmentReleaseOrders.addItem', $allotmentReleaseOrder->id) }}"
+                class="button text-white bg-theme-1 shadow-md mr-2">Add Item</a>
+            @if ($toApproveAroItemsCount && auth()->user()->hasAnyRole(['Super Admin', 'Budget Admin']))
                 @if (!$isSelectable)
-                    <button wire:click="approveAll" class="button text-white bg-theme-1 shadow-md mr-2">Approve All</button>
-                    <button wire:click="selectItems" class="button text-black bg-theme-8 shadow-md mr-2">Select Items</button>
+                    <button wire:click="approveAll" class="button text-white bg-theme-1 shadow-md mr-2">
+                        Approve All
+                    </button>
+                    <button wire:click="selectItems" class="button text-black bg-theme-8 shadow-md mr-2">
+                        Select Items
+                    </button>
                 @else
                     <button wire:click="approveMarked"
                         class="button text-white bg-theme-1 shadow-md mr-2 
-                            @if (empty($selectedAllotmentReleaseOrderItems))
-                                cursor-not-allowed
-                            @endif"
-                            @if (empty($selectedAllotmentReleaseOrderItems)) disabled @endif>Approve Marked</button>
-                    <button wire:click="cancelSelect" class="button text-white bg-theme-6 shadow-md mr-2">Cancel</button>
+                            @if (empty($selectedAllotmentReleaseOrderItems)) cursor-not-allowed @endif"
+                        @if (empty($selectedAllotmentReleaseOrderItems)) disabled @endif>
+                        Approve Marked
+                    </button>
+                    <button wire:click="cancelSelect" class="button text-white bg-theme-6 shadow-md mr-2">
+                        Cancel
+                    </button>
                 @endif
-            </div>
-        @endif
+            @endif
+        </div>
+
     </div>
 
     <div class="grid grid-cols-16 gap-6 overflow-x-auto">
@@ -30,7 +40,9 @@
                         <tr style="font-size: 12px">
                             @if ($isSelectable)
                                 <th>
-                                    <input type="checkbox" wire:model="selectAll" class="input flex-none border border-gray-500" style="height: 13px; width:13px"/>
+                                    <input type="checkbox" wire:model="selectAll"
+                                        class="input flex-none border border-gray-500"
+                                        style="height: 13px; width:13px" />
                                 </th>
                             @endif
                             <th class="text-left whitespace">
@@ -77,7 +89,8 @@
                                             <input type="checkbox" wire:model="selectedAllotmentReleaseOrderItems"
                                                 wire:key="aro-item-{{ $allotmentReleaseOrderItem->id }}"
                                                 value="{{ $allotmentReleaseOrderItem->id }}"
-                                                class="input flex-none border border-gray-500" style="height: 13px; width:13px"/>
+                                                class="input flex-none border border-gray-500"
+                                                style="height: 13px; width:13px" />
                                         @endif
                                     </td>
                                 @endif
@@ -93,7 +106,7 @@
                                         ({{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'name', null) }})
                                     </a>
                                 </td>
-                                
+
                                 <td class="text-left">
                                     @money($allotmentReleaseOrderItem->total_appropriation, 'PHP')
                                 </td>
@@ -128,9 +141,7 @@
 
                                 <td class="text-center">
                                     @can('allotment_release_order_items_edit')
-                                        @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) &&
-                                            ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL 
-                                            || $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED))
+                                        @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) && ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL || $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED))
                                             <div class="flex items-center">
                                                 <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})"
                                                     xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +159,7 @@
                                                 </svg>
                                             </div>
                                         @endif
-                                    
+
                                         @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::REJECTED)
                                             <a
                                                 href="{{ route('allotmentReleaseOrders.editItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
@@ -164,7 +175,7 @@
                                     @can('allotment_release_order_items_show')
                                         @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::APPROVED)
                                             <a
-                                                href="{{ route('allotmentReleaseOrders.itemTransactions', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
+                                                href="{{ route('allotmentReleaseOrders.itemTransactions', [$allotmentReleaseOrder->id,$allotmentReleaseOrderItem->id]) }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-theme-11"
                                                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"

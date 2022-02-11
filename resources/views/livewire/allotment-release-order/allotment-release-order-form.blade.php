@@ -8,8 +8,8 @@
                     </h2>
                 </div>
                 <div class="text-right">
-                    <button wire:click="save" wire:loading.attr="disabled" 
-                        type="submit" class="button w-24 bg-theme-1 text-white">
+                    <button wire:click="save" wire:loading.attr="disabled" type="submit"
+                        class="button w-24 bg-theme-1 text-white">
                         Save
                     </button>
                 </div>
@@ -27,7 +27,7 @@
                                 value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
                                 @foreach ($allotmentReleaseOrderTypes as $allotmentReleaseOrderType)
                                     <option value="{{ $allotmentReleaseOrderType }}"
-                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType ? 'selected' : null }}>
+                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType? 'selected': null }}>
                                         {{ $allotmentReleaseOrderType }}
                                     </option>
                                 @endforeach
@@ -131,7 +131,7 @@
                                 value="{{ old('appropriation_source_type', $allotmentReleaseOrder->appropriation_source_type ?? null) }}">
                                 @foreach ($appropriationSourceTypes as $appropriationSourceType)
                                     <option value="{{ $appropriationSourceType }}"
-                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->appropriation_source_type == $appropriationSourceType ? 'selected' : null }}>
+                                        {{ isset($allotmentReleaseOrder) &&$allotmentReleaseOrder->appropriation_source_type == $appropriationSourceType? 'selected': null }}>
                                         {{ $appropriationSourceType }}
                                     </option>
                                 @endforeach
@@ -246,6 +246,9 @@
                             <td class="text-center">
                                 <input wire:model.lazy="reserved.0" type="number" min="0" class="input w-full border"
                                     name="reserved.0">
+                                @error('reserved.0')
+                                    <div class="text-red-800">{{ $message }}</div>
+                                @enderror
                             </td>
                             <td class="text-center">
                                 <span>{{ Arr::get($netProgram, '0', null) }}</span>
@@ -256,6 +259,9 @@
                             <td class="text-center">
                                 <input wire:model.lazy="presentRelease.0" type="number" min="0"
                                     class="input w-full border" name="presentRelease.0">
+                                @error('presentRelease.0')
+                                    <div class="text-red-800">{{ $message }}</div>
+                                @enderror
                             </td>
                             <td class="text-center">
                                 <span>{{ Arr::get($totalRelease, '0', null) }}</span>
@@ -294,6 +300,9 @@
                                 <td class="text-center">
                                     <input wire:model.lazy="reserved.{{ $value }}" type="number" min="0"
                                         class="input w-full border" name="reserved.{{ $value }}">
+                                    @error('reserved.' . $value)
+                                        <div class="text-red-800">{{ $message }}</div>
+                                    @enderror
                                 </td>
                                 <td class="text-center">
                                     <span>{{ Arr::get($netProgram, $value, null) }}</span>
@@ -304,6 +313,9 @@
                                 <td class="text-center">
                                     <input wire:model.lazy="presentRelease.{{ $value }}" type="number" min="0"
                                         class="input w-full border" name="presentRelease.{{ $value }}">
+                                    @error('reserved.' . $value)
+                                        <div class="text-red-800">{{ $message }}</div>
+                                    @enderror
                                 </td>
                                 <td class="text-center">
                                     <span>{{ Arr::get($totalRelease, $value, null) }}</span>
@@ -360,7 +372,7 @@
 
             @this.set('allotmentReleaseOrder.appropriation_source_type', $('#appropriation_source_type').val());
             @this.set('allotmentReleaseOrder.type', $('#type').val());
-            
+
             $('#fund_account_id').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.fund_account_id', e.target.value);
                 $('#function_program_project_id').empty();
@@ -386,7 +398,7 @@
                 @this.set('chartOfAccountId.0', e.target.value);
                 @this.setChartOfAccount(0, e.target.value);
             });
-            
+
             $('#type').on('change', function(e) {
                 @this.set('allotmentReleaseOrder.type', e.target.value);
             });
@@ -401,7 +413,8 @@
                         data: function(params) {
                             var query = {
                                 selected: @this.chartOfAccountId,
-                                responsibility_center: @this.allotmentReleaseOrder.responsibility_center_id,
+                                responsibility_center: @this.allotmentReleaseOrder
+                                    .responsibility_center_id,
                                 search: params.term,
                                 page: params.page || 1
                             }
