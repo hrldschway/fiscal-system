@@ -26,7 +26,7 @@ class Edit extends Component
     public $responsibilityCenterId;
     
     public $amount;
-    public $presentRelease;
+    public $totalRelease;
     public $appropriationDetails;
 
     public $inputNo = 0;
@@ -34,7 +34,7 @@ class Edit extends Component
     public $cardItemChartOfAccountId = [];
     public $cardItemAmount = [];
     public $cardItemRemarks = [];
-    public $cardItemPresentRelease = [];
+    public $cardItemAvailableAmount = [];
 
     public $hasItemAdded = false;
     public $isButtonEnabled = true;
@@ -48,12 +48,27 @@ class Edit extends Component
         foreach ($this->inputs as $input) {
             $validations = array_merge([
                 'cardItemChartOfAccountId.' . $input => ['required'],
-                'cardItemAmount.' . $input => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, $input, 0)],
+                'cardItemAmount.' . $input => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemAvailableAmount, $input, 0)],
                 'cardItemRemarks.' . $input => ['nullable'],
             ], $validations);
         }
 
         return $validations;
+    }
+
+    protected function validationAttributes()
+    {
+        $attributes = [];
+
+        foreach ($this->inputs as $input) {
+            $attributes = array_merge([
+                'cardItemChartOfAccountId.' . $input => 'Chart of Account',
+                'cardItemAmount.' . $input => 'amount',
+                'cardItemRemarks.' . $input => 'remarks',
+            ], $attributes);
+        }
+
+        return $attributes;
     }
 
     public function updated($propertyName)
@@ -69,15 +84,15 @@ class Edit extends Component
             $this->dispatchBrowserEvent('render-edit-select', ['cardItemId' => $key, 'chartOfAccountId' => $chartOfAccountId, 'coaName' => $coaName]);
         }
         
-        $this->calculateAvailablePresentRelease();
+        $this->calculateAvailableAmount();
     }
 
     public function cleanForm()
     {
-        $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
+        $this->reset(['appropriationDetails', 'totalRelease', 'amount']);
     }
 
-    protected function calculateAvailablePresentRelease()
+    protected function calculateAvailableAmount()
     {
         foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
@@ -93,8 +108,8 @@ class Edit extends Component
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
                 $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
-                $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
-                $this->cardItemPresentRelease[$key] = $currentPresentRelease + $cardItemAmount;
+                $currectAvailableAmount = $appropriationDetails['total_release'] - $cardTotalAmount;
+                $this->cardItemAvailableAmount[$key] = $currectAvailableAmount + $cardItemAmount;
             }
         }
     }
@@ -115,19 +130,21 @@ class Edit extends Component
                     ->where('responsibility_center_id', $this->responsibilityCenterId);
             })->where('chart_of_account_id', $chartOfAccountId)->sum('amount');
 
-            $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
+            $cardItem = $this->card->cardItems()->where('chart_of_account_id', $chartOfAccount->id)->first();
+
+            $this->totalRelease = ($this->appropriationDetails['total_release'] - $cardTotalAmount) + object_get($cardItem, 'amount', 0);
         }
     }
     
     public function updatedCardItemChartOfAccountId()
     {
-        $this->calculateAvailablePresentRelease();
+        $this->calculateAvailableAmount();
         $this->amount = array_sum($this->cardItemAmount);
     }
 
     public function updatedCardItemAmount()
     {
-        $this->calculateAvailablePresentRelease();
+        $this->calculateAvailableAmount();
         $this->amount = array_sum($this->cardItemAmount);
     }
 
@@ -177,7 +194,7 @@ class Edit extends Component
             }
         }
 
-        $this->calculateAvailablePresentRelease();
+        $this->calculateAvailableAmount();
         $this->amount = array_sum($this->cardItemAmount);
     }
 
@@ -290,6 +307,8 @@ class Edit extends Component
             $this->cardItemAmount[$cardItem->id] = $cardItem->amount;
             $this->cardItemRemarks[$cardItem->id] = $cardItem->remarks;
         }
+
+        $this->cardItemAroDetails($this->card->cardItems()->latest()->first()->chartOfAccount->id);
     }
 
     public function render()

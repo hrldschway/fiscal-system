@@ -6,7 +6,6 @@ use App\Enums\AllotmentReleaseOrderItemTransactionState;
 use App\Enums\AroState;
 use App\Enums\CardState;
 use App\Models\AllotmentReleaseOrderItemTransaction;
-use App\Models\AppropriationAdjustment;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\CardItem;
@@ -25,7 +24,7 @@ class Create extends Component
     use Historable, RunningDay;
 
     public $boardId;
-    public $presentRelease;
+    public $totalRelease;
     public $appropriationDetails;
     public $payee;
     public $payeeableId;
@@ -40,7 +39,7 @@ class Create extends Component
     public $cardItemChartOfAccountId = [];
     public $cardItemAmount = [];
     public $cardItemRemarks = [];
-    public $cardItemPresentRelease = [];
+    public $cardItemAvailableAmount = [];
 
     public $isButtonEnabled = true;
 
@@ -50,7 +49,7 @@ class Create extends Component
         foreach ($this->inputs as $input) {
             $validations = array_merge([
                 'cardItemChartOfAccountId.' . $input => ['required'],
-                'cardItemAmount.' . $input => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, $input, 0)],
+                'cardItemAmount.' . $input => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemAvailableAmount, $input, 0)],
                 'cardItemRemarks.' . $input => ['nullable'],
             ], $validations);
         }
@@ -63,7 +62,7 @@ class Create extends Component
             'remarks' => ['nullable'],
 
             'cardItemChartOfAccountId.0' => ['required'],
-            'cardItemAmount.0' => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemPresentRelease, 0, 0)],
+            'cardItemAmount.0' => ['required', 'numeric', 'lte:' . Arr::get($this->cardItemAvailableAmount, 0, 0)],
             'cardItemRemarks.0' => ['nullable'],
         ], $validations);
     }
@@ -73,7 +72,7 @@ class Create extends Component
         $messages = [];
         foreach ($this->inputs as $input) {
             $messages = array_merge(['The card item amount must be less than or equal to '
-                . number_format(Arr::get($this->cardItemPresentRelease, $input, 0), 2) . '.'], $messages);
+                . number_format(Arr::get($this->cardItemAvailableAmount, $input, 0), 2) . '.'], $messages);
         }
 
         return array_merge([
@@ -81,7 +80,7 @@ class Create extends Component
             'cardItemAmount.*.required' => 'Please enter an amount.',
             'cardItemAmount.*.numeric' => 'Please enter a valid amount.',
             'cardItemAmount.0.lte' => 'The card item amount must be less than or equal to '
-                . number_format(Arr::get($this->cardItemPresentRelease, 0, 0), 2) . '.'
+                . number_format(Arr::get($this->cardItemAvailableAmount, 0, 0), 2) . '.'
         ], $messages);
     }
 
@@ -109,7 +108,7 @@ class Create extends Component
         }
     }
 
-    protected function calculateAvailablePresentRelease()
+    protected function calculateAvailableAmount()
     {
         foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
@@ -122,8 +121,8 @@ class Create extends Component
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
                 $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
                 $appropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $responsibilityCenter);
-                $currentPresentRelease = $appropriationDetails['present_release'] - $cardTotalAmount;
-                $this->cardItemPresentRelease[$key] = $currentPresentRelease;
+                $currectAvailableAmount = $appropriationDetails['total_release'] - $cardTotalAmount;
+                $this->cardItemAvailableAmount[$key] = $currectAvailableAmount;
             }
         }
     }
@@ -144,7 +143,7 @@ class Create extends Component
                     ->where('responsibility_center_id', $this->responsibilityCenterId);
             })->where('chart_of_account_id', $chartOfAccountId)->sum('amount');
 
-            $this->presentRelease = $this->appropriationDetails['present_release'] - $cardTotalAmount;
+            $this->totalRelease = $this->appropriationDetails['total_release'] - $cardTotalAmount;
         }
     }
 
@@ -155,7 +154,7 @@ class Create extends Component
 
     public function cleanForm()
     {
-        $this->reset(['appropriationDetails', 'presentRelease', 'amount']);
+        $this->reset(['appropriationDetails', 'totalRelease', 'amount']);
     }
 
     public function resetInputs()
@@ -168,7 +167,7 @@ class Create extends Component
         $this->cardItemChartOfAccountId = [];
         $this->cardItemAmount = [];
         $this->cardItemRemarks = [];
-        $this->cardItemPresentRelease = [];
+        $this->cardItemAvailableAmount = [];
     }
 
     public function updatedResponsibilityCenterId()
@@ -216,12 +215,12 @@ class Create extends Component
 
     public function updatedCardItemChartOfAccountId()
     {
-        $this->calculateAvailablePresentRelease();
+        $this->calculateAvailableAmount();
     }
 
     public function updatedCardItemAmount()
     {
-        $this->calculateAvailablePresentRelease();
+        $this->calculateAvailableAmount();
         $this->amount = array_sum($this->cardItemAmount);
     }
 
