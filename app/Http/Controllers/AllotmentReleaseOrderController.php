@@ -28,6 +28,11 @@ class AllotmentReleaseOrderController extends Controller
         return view('allotmentReleaseOrder.create');
     }
 
+    public function addItem(AllotmentReleaseOrder $allotmentReleaseOrder)
+    {
+        return view('allotmentReleaseOrder.add-item', compact('allotmentReleaseOrder'));
+    }
+
     public function show(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
         $allotmentReleaseOrder->functionProgramProject;
@@ -128,7 +133,11 @@ class AllotmentReleaseOrderController extends Controller
                 ->where('responsibility_center_id', $request->responsibility_center)
                 ->distinct()->pluck('chart_of_account_id');
         }
-        $selected = $request->selected && is_array($request->selected) ? $request->selected : [];
+        $allotmentReleaseOrder = AllotmentReleaseOrder::find($request->allotment_release_order);
+        $allotmentReleaseOrderItems = $allotmentReleaseOrder
+            ? $allotmentReleaseOrder->allotmentReleaseOrderItems()->pluck('chart_of_account_id')->toArray() : [];
+        $selected = $request->selected && is_array($request->selected)
+            ? array_merge($request->selected, $allotmentReleaseOrderItems) : $allotmentReleaseOrderItems;
         $chartOfAccounts = ChartOfAccount::query();
         $chartOfAccounts->select('id')
             ->selectRaw("CONCAT(
