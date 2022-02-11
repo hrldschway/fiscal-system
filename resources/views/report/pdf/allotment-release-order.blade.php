@@ -252,8 +252,6 @@
                                     $query->where('responsibility_center_id', $allotmentReleaseOrder->responsibilityCenter->id);
                                 })->where('state', App\Enums\AroState::APPROVED)->latest()->first();
 
-                            // dd($allotmentReleaseOrderItem);
-
                             array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
                             array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
                             array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
