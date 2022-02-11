@@ -24,7 +24,7 @@
 
 <div class="mt-3">
     <label class="text-small text-gray-800">Code</label>
-    <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" placeholder="Enter code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" @if ($responsibilityCenter->code != null) readonly @endif required autofocus>
+    <input id="code" type="text" class="input w-full border mt-1 @error('code') is-invalid @enderror" name="code" placeholder="Enter code" value="{{ old('code', $responsibilityCenter->code ?? null) }}" required autofocus>
 
     @error('code')
         <span class="mr-2 mt-1 text-theme-6">{{ $message }}</span>
@@ -118,6 +118,13 @@
                     }
                 },
             });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val("{{ $responsibilityCenter->responsibility_center_type_id }}")
+                .text(
+                    "{{ object_get($responsibilityCenter->responsibilityCenterType, 'name', null) }} "
+                );
+            $("#responsibility_center_type_id").append($newOption).trigger('change');
         }
     </script>
 @endpush
