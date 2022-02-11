@@ -134,7 +134,7 @@
                                         <div class="text-right">
                                             <span class="mr-2 mt-2">
                                                 Available:
-                                                {{ number_format(Arr::get($cardItemPresentRelease, $value, 0), 2) }}
+                                                {{ number_format(Arr::get($cardItemAvailableAmount, $value, 0), 2) }}
                                             </span>
                                         </div>
 
@@ -237,7 +237,7 @@
                                     Present Release
                                 </label>
                                 <input class="input w-full border mt-1" name="amount"
-                                    value="{{ $presentRelease }}" readonly>
+                                    value="{{ $appropriationDetails['present_release'] }}" readonly>
                             </div>
 
                             <div class="mt-3">
@@ -245,7 +245,7 @@
                                     Total Release
                                 </label>
                                 <input class="input w-full border mt-1" name="amount"
-                                    value="{{ $appropriationDetails['total_release'] }}" readonly>
+                                    value="{{ $totalRelease }}" readonly>
                             </div>
 
                             <div class="mt-3">

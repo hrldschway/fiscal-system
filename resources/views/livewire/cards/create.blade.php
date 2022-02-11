@@ -172,7 +172,7 @@
                                         <div class="text-right">
                                             <span class="mr-2 mt-2">
                                                 Available:
-                                                {{ number_format(Arr::get($cardItemPresentRelease, 0, 0), 2) }}
+                                                {{ number_format(Arr::get($cardItemAvailableAmount, 0, 0), 2) }}
                                             </span>
                                         </div>
                                         @error('cardItemAmount.0')
@@ -215,7 +215,7 @@
                                             <div class="text-right">
                                                 <span class="mr-2 mt-2">
                                                     Available:
-                                                    {{ number_format(Arr::get($cardItemPresentRelease, $value, 0), 2) }}
+                                                    {{ number_format(Arr::get($cardItemAvailableAmount, $value, 0), 2) }}
                                                 </span>
                                             </div>
                                             @error('cardItemAmount.' . $value)
@@ -313,7 +313,7 @@
                                         Present Release
                                     </label>
                                     <input class="input w-full border mt-1" name="amount"
-                                        value="{{ $presentRelease }}" readonly>
+                                        value="{{ $appropriationDetails['present_release'] }}" readonly>
                                 </div>
 
                                 <div class="mt-3">
@@ -321,7 +321,7 @@
                                         Total Release
                                     </label>
                                     <input class="input w-full border mt-1" name="amount"
-                                        value="{{ $appropriationDetails['total_release'] }}" readonly>
+                                        value="{{ $totalRelease }}" readonly>
                                 </div>
 
                                 <div class="mt-3">
@@ -364,7 +364,6 @@
                 @this.set('responsibilityCenterId', e.target.value);
                 $('#chart_of_account_id').empty();
                 $('#function_program_project_id').empty();
-                renderChartOfAccountsSelect(e.target.value);
                 renderFunctionProgramProjectsSelect(e.target.value);
             });
 
