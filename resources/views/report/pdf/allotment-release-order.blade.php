@@ -247,20 +247,46 @@
                     </tr>
                     @foreach ($chartOfAccounts as $chartOfAccount)
                         @php
-                            $allotmentReleaseOrderItem = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)->where('allotment_release_order_id', $allotmentReleaseOrder->id)->first();
+                            $allotmentReleaseOrderItems = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
+                                ->whereHas('allotmentReleaseOrder', function ($query) use ($allotmentReleaseOrder) {
+                                    $query->where('responsibility_center_id', $allotmentReleaseOrder->responsibilityCenter->id);
+                                })->where('state', App\Enums\AroState::APPROVED);
+                                
+                            $aroItemIds = $allotmentReleaseOrderItems->pluck('id');
+                
+                            if ($allotmentReleaseOrder->allotmentReleaseOrderItems()->whereIn('id', $aroItemIds)->count() > 0) {
+                                $allotmentReleaseOrderItems->where('allotment_release_order_id', $allotmentReleaseOrder->id);
+                            }
+
+                            $allotmentReleaseOrderItem = $allotmentReleaseOrderItems->latest()->first();
+
                             array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
                             array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
                             array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
-                            array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
+                            if ($allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id) array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
                         @endphp
                         <tr>
                             <td class="text-left"></td>
                             <td class="text-left">{{ $chartOfAccount->name }}</td>
                             <td class="text-center">{{ $chartOfAccount->code }}</td>
                             <td class="text-right">{{ number_format($allotmentReleaseOrderItem->total_appropriation, 2) }}</td>
-                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->reserved, 2) }}</td>
-                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->prior_release, 2) }}</td>
-                            <td class="text-right">{{ number_format($allotmentReleaseOrderItem->present_release, 2) }}</td>
+                            <td class="text-right">
+                                @if ($allotmentReleaseOrderItem->reserved > 0)
+                                    {{ number_format($allotmentReleaseOrderItem->reserved, 2) }}
+                                @endif
+                            </td>
+
+                            <td class="text-right">
+                                @if ($allotmentReleaseOrderItem->prior_release > 0)
+                                    {{ number_format($allotmentReleaseOrderItem->prior_release, 2) }}
+                                @endif
+                            </td>
+
+                            <td class="text-right">
+                                @if ($allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id)
+                                    {{ number_format($allotmentReleaseOrderItem->present_release, 2) }}
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                     @php 
