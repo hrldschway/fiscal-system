@@ -390,11 +390,13 @@ class ReportController extends Controller
 
     public function printAllotmentReleaseOrders(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
-        $chartOfAccountIds = AllotmentReleaseOrderItem::distinct('chart_of_account_id')->pluck('chart_of_account_id');
+        $responsibilityCenter = $allotmentReleaseOrder->responsibilityCenter;
 
-        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->whereHas('allotmentReleaseOrderItems', function ($query) use ($allotmentReleaseOrder) {
-            $query->where('allotment_release_order_id', $allotmentReleaseOrder->id);
-        })->get()->groupBy('allotment_class_id');
+        $chartOfAccountIds = AllotmentReleaseOrderItem::whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenter) {
+            $query->where('responsibility_center_id', $responsibilityCenter->id);
+        })->where('state', AroState::APPROVED)->distinct('chart_of_account_id')->pluck('chart_of_account_id');
+
+        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses', 'allotmentReleaseOrder'));
 

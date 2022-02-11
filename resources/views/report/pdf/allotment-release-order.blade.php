@@ -247,7 +247,13 @@
                     </tr>
                     @foreach ($chartOfAccounts as $chartOfAccount)
                         @php
-                            $allotmentReleaseOrderItem = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)->where('allotment_release_order_id', $allotmentReleaseOrder->id)->first();
+                            $allotmentReleaseOrderItem = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
+                                ->whereHas('allotmentReleaseOrder', function ($query) use ($allotmentReleaseOrder) {
+                                    $query->where('responsibility_center_id', $allotmentReleaseOrder->responsibilityCenter->id);
+                                })->where('state', App\Enums\AroState::APPROVED)->latest()->first();
+
+                            // dd($allotmentReleaseOrderItem);
+
                             array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
                             array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
                             array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
