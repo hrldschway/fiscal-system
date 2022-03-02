@@ -14,6 +14,7 @@ use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
+use App\Models\Signatory;
 use Illuminate\Http\Request;
 use PDF;
 
@@ -397,8 +398,15 @@ class ReportController extends Controller
         })->where('state', AroState::APPROVED)->distinct('chart_of_account_id')->pluck('chart_of_account_id');
 
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
+        $municipalBudgetOfficer = Signatory::where('position', 'Municipal Budget Officer')->first();
+        $municipalMayor = Signatory::where('position', 'Municipal Mayor')->first();
 
-        $pdf = PDF::loadView('report.pdf.allotment-release-order', compact('allotmentClasses', 'allotmentReleaseOrder'));
+        $pdf = PDF::loadView('report.pdf.allotment-release-order', compact(
+            'allotmentClasses',
+            'allotmentReleaseOrder',
+            'municipalBudgetOfficer',
+            'municipalMayor',
+        ));
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 
