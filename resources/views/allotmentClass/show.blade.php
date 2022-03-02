@@ -1,66 +1,71 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Allotment Class Details</title>
+    <title>Allotment Class Details</title>
 @endsection
 
 @section('breadcrumbs')
-<a href="{{ route('allotmentClasses.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
-<i data-feather="chevron-right" class="breadcrumb__icon"></i>
-<span class="breadcrumb text-gray-600">Details</span>
+    <a href="{{ route('allotmentClasses.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+    <i data-feather="chevron-right" class="breadcrumb__icon"></i>
+    <span class="breadcrumb text-gray-600">Details</span>
 @endsection
 
 @section('subcontent')
-<div class="intro-y flex mt-8">
-    <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Allotment Class Details</h2>
-</div>
+    <div class="intro-y flex mt-8">
+        <h2 class="text-lg font-medium text-gray-800 whitespace-no-wrap">Allotment Class Details</h2>
+    </div>
 
-<div class="grid grid-cols-16 gap-6 mt-3">
-    <div class="col-span-12 grid grid-cols-12 gap-6">
-        <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
-            <div class="report-box">
-                <div class="box p-5">
-                    <div class="flex flex-row justify-end">
-                        <a href="{{ route('allotmentClasses.edit', $allotmentClass->id) }}">
-                            <i data-feather="edit" class="report-box__icon text-theme-11"></i>
-                        </a>
+    <div class="grid grid-cols-16 gap-6 mt-3">
+        <div class="col-span-12 grid grid-cols-12 gap-6">
+            <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
+                <div class="report-box">
+                    <div class="box p-5">
+                        <div class="flex flex-row justify-end">
+                            <a href="{{ route('allotmentClasses.edit', $allotmentClass->id) }}">
+                                <i data-feather="edit" class="report-box__icon text-theme-11"></i>
+                            </a>
+                        </div>
+                        <table class="min-w-max w-3/4 table-auto">
+                            <tbody>
+
+                                <tr class="w-full flex items-start justify-between">
+                                    <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                        Code:
+                                    </td>
+                                    <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                        {{ $allotmentClass->code }}
+                                    </td>
+                                </tr>
+
+                                <tr class="w-full flex items-start justify-between">
+                                    <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                        Acronym:
+                                    </td>
+                                    <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                        {{ $allotmentClass->acronym }}
+                                    </td>
+                                </tr>
+
+                                <tr class="w-full flex items-start justify-between">
+                                    <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
+                                        Reference Number:
+                                    </td>
+                                    <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
+                                        {{ $allotmentClass->class }}
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
                     </div>
-                    <table
-                        class="min-w-max w-3/4 table-auto">
-                        <tbody>
-
-                            <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
-                                    Code:
-                                </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
-                                    {{ $allotmentClass->code }}
-                                </td>
-                            </tr>
-
-                            <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
-                                    Acronym:
-                                </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
-                                    {{ $allotmentClass->acronym }}
-                                </td>
-                            </tr>
-
-                            <tr class="w-full flex items-start justify-between">
-                                <td class="w-1/2 py-1 px-3 text-left text-base font-medium text-gray-800 leading-none">
-                                    Reference Number:
-                                </td>
-                                <td class="w-full py-1 px-3 text-left text-base font-normal text-gray-800 leading-5">
-                                    {{ $allotmentClass->class }}
-                                </td>
-                            </tr>
-
-                        </tbody>
-                    </table>
                 </div>
             </div>
         </div>
+
+        <div class="col-span-12 intro-y box mt-3">
+            @livewire('allotment-class.allotment-class-chart-of-accounts',
+            ['allotmentClassId' => $allotmentClass->id],
+            key('allotment-class-chart-of-accounts-' . $allotmentClass->id))
+        </div>
     </div>
-</div>
 @endsection
