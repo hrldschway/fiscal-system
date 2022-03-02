@@ -29,13 +29,7 @@ class ChartOfAccountController extends Controller
      */
     public function create(ChartOfAccount $chartOfAccount)
     {
-        $allotmentClasses = AllotmentClass::all('id', 'code', 'acronym', 'class');
-
-        $revisions = Revision::all('id', 'title', 'year');
-
-        $parentChartOfAccounts = ChartOfAccount::orderBy('code')->get();
-
-        return view('chart_of_account.create', compact('allotmentClasses', 'revisions', 'parentChartOfAccounts', 'chartOfAccount'));
+        return view('chart_of_account.create', compact('chartOfAccount'));
     }
 
     /**
