@@ -29,9 +29,9 @@ class Index extends Component
                 ->orWhere('position', 'LIKE', '%' . $this->search . '%');
         }
 
-        if ($this->selectedBoard != 'All') {
-            $signatories->where('board_id', $this->selectedBoard);
-        }
+        // if ($this->selectedBoard != 'All') {
+        //     $signatories->where('board_id', $this->selectedBoard);
+        // }
 
         return $signatories->paginate();
     }
@@ -39,8 +39,8 @@ class Index extends Component
     public function render()
     {
         $signatories = $this->getSignatory();
-        $boards = Board::where('department', '!=', Department::MAYORS_OFFICE)->get();
+        // $boards = Board::where('department', '!=', Department::MAYORS_OFFICE)->get();
 
-        return view('livewire.signatory.index', compact('signatories', 'boards'));
+        return view('livewire.signatory.index', compact('signatories'));
     }
 }

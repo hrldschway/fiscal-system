@@ -1,4 +1,4 @@
-<div class="mt-3">
+{{-- <div class="mt-3">
     <label class="text-small text-gray-800">Board</label>
 
     <div class="mt-1">
@@ -10,7 +10,7 @@
     @error('board_id')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
-</div>
+</div> --}}
 
 <div class="mt-3">
     <label class="text-small text-gray-800">Name</label>
@@ -23,7 +23,7 @@
     @enderror
 </div>
 
-<div class="mt-3">
+{{-- <div class="mt-3">
     <label class="text-small text-gray-800">Position</label>
 
     <div class="mt-1">
@@ -33,9 +33,20 @@
     @error('position')
         <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
     @enderror
+</div> --}}
+
+<div class="mt-3">
+    <label class="text-small text-gray-800">Position</label>
+
+    <input id="position" type="text" class="input w-full border mt-1 @error('position') is-invalid @enderror" 
+        name="position" placeholder="Enter position" value="{{ old('position', $signatory->position ?? null) }}" required autofocus>
+
+    @error('position')
+        <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+    @enderror
 </div>
 
-@push('scripts')
+{{-- @push('scripts')
     <script>
         $(document).ready(function() {
             renderBoardsSelect();
@@ -102,4 +113,4 @@
             });
         }
     </script>
-@endpush
+@endpush --}}
