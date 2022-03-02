@@ -41,10 +41,10 @@ class SignatoryController extends Controller
      */
     public function store(SignatoryRequest $request)
     {
-        $position = Role::find($request->validated()['position']);
-
+        // $position = Role::find($request->validated()['position']);
+        
         $signatory = new Signatory($request->validated());
-        $signatory->position = $position->name;
+        // $signatory->position = $position->name;
         $signatory->save();
         
         return redirect()->route('signatories.index')->withStatus('Signatory was added!');
