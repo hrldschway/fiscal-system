@@ -387,7 +387,13 @@
             <div class="text-left">
                 <span class="d-block font-bold">RECOMMENDED BY:</span>
                 <div class="mt-10 ml-75">
-                    <span class="d-block text-md font-bold">VILMAR B. MANAEG</span>
+                    <span class="d-block text-md font-bold">
+                        @if ($municipalBudgetOfficer)
+                            {{ strtoupper($municipalBudgetOfficer->name) }}
+                        @else
+                            Municipal Budget Officer
+                        @endif
+                    </span>
                     <span class="d-block ml-5">Municipal Budget Officer</span>
                 </div>
             </div>
@@ -395,7 +401,13 @@
             <div class="text-center">
                 <span class="d-block font-bold">APPROVED:</span>
                 <div class="mt-10 ml-100">
-                    <span class="d-block text-md font-bold">OTOL J. ODI</span>
+                    <span class="d-block text-md font-bold">
+                        @if ($municipalMayor)
+                            {{ strtoupper($municipalMayor->name) }}
+                        @else
+                            Municipal Mayor
+                        @endif
+                    </span>
                     <span class="d-block">Municipal Mayor</span>
                 </div>
             </div>
