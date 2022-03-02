@@ -22,7 +22,7 @@
                     </div>
                 </div>
 
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                {{-- <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
                     <div wire:ignore class="flex justify-end items-center" style="width: 330px; max-width: 330px">
                         <select wire:model="selectedBoard" name="board_id" id="board_id" class="input rounded-l-md w-full box border h-10">
                             <option value="All">All</option>
@@ -34,7 +34,7 @@
                         </select>
                         <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Board</button>
                     </div>
-                </div>
+                </div> --}}
             </div>
             
             <div class="col-span-12 overflow-x-auto mt-6">
@@ -42,7 +42,7 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">BOARD</th>
+                                {{-- <th class="text-left whitespace-no-wrap">BOARD</th> --}}
                                 <th class="text-left whitespace-no-wrap">NAME</th>
                                 <th class="text-left whitespace-no-wrap">POSITION</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
@@ -51,7 +51,7 @@
                         <tbody>
                             @foreach ($signatories as $signatory)
                                 <tr class="intro-x h-auto">
-                                    <td class="text-left">{{ $signatory->board->name }}</td>
+                                    {{-- <td class="text-left">{{ $signatory->board->name }}</td> --}}
                                     <td class="text-left">{{ $signatory->name }}</td>
                                     <td class="text-left">{{ $signatory->position }}</td>
                                     <td class="text-right">
@@ -85,7 +85,7 @@
     </div>
 </div>
 
-@push('scripts')
+{{-- @push('scripts')
     <script>
         $(document).ready(function() {
             renderBoardsSelect();
@@ -102,4 +102,4 @@
             });
         }
     </script>
-@endpush
+@endpush --}}
