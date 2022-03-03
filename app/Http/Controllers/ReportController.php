@@ -325,7 +325,7 @@ class ReportController extends Controller
             $responsibilityCenter->id,
             $request->allotmentClassId,
             $dateRange
-        )->get()->groupBy('allotment_class_id');
+        )->whereHas('allotmentReleaseOrderItems')->get()->groupBy('allotment_class_id');
 
         $pdf = PDF::loadView('report.pdf.allotment-release', compact(
             'allotmentClasses',
