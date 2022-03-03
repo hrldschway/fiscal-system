@@ -50,6 +50,7 @@ class AllotmentReleaseOrder extends Model
     {
         $query->where(function ($query) use ($search) {
             $query->Where('type', 'LIKE', '%' . $search . '%')
+                ->orwhere('id', 'LIKE', '%' . $search . '%')
                 ->orWhere('appropriation_source_type', 'LIKE', '%' . $search . '%')
                 ->orWhereHas('functionProgramProject', function ($query) use ($search) {
                     $query->where('name', 'LIKE', '%' . $search . '%');

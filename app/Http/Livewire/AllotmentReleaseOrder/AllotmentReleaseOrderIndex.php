@@ -4,10 +4,23 @@ namespace App\Http\Livewire\AllotmentReleaseOrder;
 
 use App\Models\AllotmentReleaseOrder;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class AllotmentReleaseOrderIndex extends Component
 {
+    use WithPagination;
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'page' => ['except' => 1],    
+    ];
+    
     public $search;
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
 
     public function getAllotmentReleaseOrders()
     {

@@ -12,6 +12,11 @@ class Index extends Component
 
     public $search;
 
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'page' => ['except' => 1],
+    ];
+
     public function updatedSearch()
     {
         $this->resetPage();
