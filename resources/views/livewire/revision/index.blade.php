@@ -77,7 +77,7 @@
                                                                 <div class="text-3xl mt-5">
                                                                     Are you sure?
                                                                 </div> 
-                                                                <div class="text-gray-600 mt-2">Do you really want to delete {{ $revision->title }}? 
+                                                                <div class="text-gray-600 mt-2">Do you really want to delete <span class="text-theme-9 font-bold">{{ $revision->title }}</span>? 
                                                                     <br>This process cannot be undone.
                                                                 </div> 
                                                             </div> 
