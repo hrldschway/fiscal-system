@@ -14,7 +14,8 @@
 
         table,
         td,
-        th {
+        th,
+        tr {
             border: 1px solid black;
         }
 
@@ -62,6 +63,18 @@
         }
         .font-small {
             font-size: 10px;
+        }
+
+        .border-color-gray {
+            border-top: 1px solid #808080 !important;
+            border-bottom: 1px solid #808080 !important;
+        }
+
+        .border-right-gray {
+            border-right: 1px solid #808080 !important;
+        }  
+        .border-left-gray {
+            border-left: 1px solid #808080 !important;
         }
 
     </style>
@@ -117,101 +130,59 @@
                 </tr>
                 @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
                     @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
-                    <tr>
-                        <td class="text-left">
-                            <div class="grid grid-flow-row auto-rows-max">
-                                <div class="font-bold italic">
-                                    {{ Str::upper($allotmentClass->class) }}
-                                </div>
-                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                    <div class="ml-4 font-small">{{ $chartOfAccount->name }}
-                                    </div>
-                                    @php
-                                        $allotmentReleaseOrderItems = $chartOfAccount
-                                            ->allotmentReleaseOrderItems()
-                                            ->whereHas('allotmentReleaseOrder', function ($query) use ($startDate, $endDate) {
-                                                $query->whereBetween('date_of_issue', [$startDate, $endDate]);
-                                            })
-                                            ->get();
-                                    @endphp
-                                    @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
+                    <tr class="border-color-gray">
+                        <td class="border-color-gray" colspan="4">
+                            <div class="font-bold italic">
+                                {{ Str::upper($allotmentClass->class) }}
+                            </div>
+                        </td>
+                        @foreach ($chartOfAccounts as $chartOfAccount)
+                        <tr>
+                            <td class="border-color-gray" colspan="4">
+                                {{ $chartOfAccount->name }}
+                                @php
+                                $allotmentReleaseOrderItems = $chartOfAccount
+                                    ->allotmentReleaseOrderItems()
+                                    ->whereHas('allotmentReleaseOrder', function ($query) use ($startDate, $endDate) {
+                                        $query->whereBetween('date_of_issue', [$startDate, $endDate]);
+                                    })
+                                    ->get();
+                                @endphp
+                                @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
+                                <tr>
+                                    <td class="border-color-gray border-right-gray">
                                         <div class="ml-8 font-small">
                                             {{ $allotmentReleaseOrderItem->allotmentReleaseOrder->date_of_issue }}
                                         </div>
-                                    @endforeach
-                                    <div>&nbsp;</div>
-                                @endforeach
-                            </div>
-                        </td>
-                        <td class="text-center">
-                            <div class="grid grid-flow-row auto-rows-max">
-                                <div>&nbsp;</div>
-                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                    <div class="ml-4">&nbsp;</div>
-                                    @php
-                                        $allotmentReleaseOrderItems = $chartOfAccount
-                                            ->allotmentReleaseOrderItems()
-                                            ->whereHas('allotmentReleaseOrder', function ($query) use ($startDate, $endDate) {
-                                                $query->whereBetween('date_of_issue', [$startDate, $endDate]);
-                                            })
-                                            ->get();
-                                    @endphp
-                                    @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
+                                    </td>
+                                    <td class="border-color-gray border-right-gray">
                                         <div class="font-small">
                                             {{ object_get($allotmentReleaseOrderItem, 'reference_no', 'Reference No.') }}
                                         </div>
-                                    @endforeach
-                                    <div>&nbsp;</div>
-                                @endforeach
-                            </div>
-                        </td>
-                        <td class="text-center">
-                            <div class="grid grid-flow-row auto-rows-max">
-                                <div>&nbsp;</div>
-                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                    <div class="ml-4">&nbsp;</div>
-                                    @php
-                                        $allotmentReleaseOrderItems = $chartOfAccount
-                                            ->allotmentReleaseOrderItems()
-                                            ->whereHas('allotmentReleaseOrder', function ($query) use ($startDate, $endDate) {
-                                                $query->whereBetween('date_of_issue', [$startDate, $endDate]);
-                                            })
-                                            ->get();
-                                    @endphp
-                                    @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
+                                    </td>
+                                    <td class="border-color-gray border-right-gray">
                                         <div class="font-small">
                                             {{ Str::title(Str::snake(class_basename($allotmentReleaseOrderItem->allotmentReleaseOrder), ' ')) }}
                                         </div>
-                                    @endforeach
-                                    <div>&nbsp;</div>
-                                @endforeach
-                            </div>
-                        </td>
-                        <td class="text-right">
-                            <div class="grid grid-flow-row auto-rows-max">
-                                <div>&nbsp;</div>
-                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                    <div class="ml-4">&nbsp;</div>
-                                    @php
-                                        $allotmentReleaseOrderItems = $chartOfAccount
-                                            ->allotmentReleaseOrderItems()
-                                            ->whereHas('allotmentReleaseOrder', function ($query) use ($startDate, $endDate) {
-                                                $query->whereBetween('date_of_issue', [$startDate, $endDate]);
-                                            })
-                                            ->get();
-                                    @endphp
-                                    @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
+                                    </td>
+                                    <td class="text-right border-left-gray border-color-gray">
                                         <div class="font-small">
                                             {{ number_format($allotmentReleaseOrderItem->total_release, 2) }}
                                         </div>
-                                    @endforeach
-                                    <div class="font-bold">
-                                        Total {{ $chartOfAccount->code }}:
-                                        {{ number_format($allotmentReleaseOrderItems->sum('total_release'), 2) }}
-                                    </div>
+                                    </td>
+                                </tr>
                                 @endforeach
-                            </div>
-                        </td>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="border-color-gray text-right">
+                                <div class="font-bold font-small">
+                                    Total {{ $chartOfAccount->code }}:
+                                    {{ number_format($allotmentReleaseOrderItems->sum('total_release'), 2) }}
+                                </div>
+                            </td>
+                        </tr>
+                        @endforeach
                     </tr>
                 @endforeach
             </tbody>

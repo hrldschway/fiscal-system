@@ -72,7 +72,7 @@
                                     <td class="text-left">
                                         {{ $allotmentReleaseOrder->type }}
                                     </td>
-                                    <td class="text-left">
+                                    <td class="text-left whitespace-no-wrap">
                                         @if ($allotmentReleaseOrder->fundAccount)
                                             {{ $allotmentReleaseOrder->fundAccount->code }}
                                             ({{ $allotmentReleaseOrder->fundAccount->name }})
@@ -87,10 +87,10 @@
                                             ({{ $allotmentReleaseOrder->responsibilityCenter->title }})
                                         </a>
                                     </td>
-                                    <td class="text-left">
+                                    <td class="text-left whitespace-no-wrap">
                                         {{ $allotmentReleaseOrder->appropriation_source_type }}
                                     </td>
-                                    <td class="text-left">
+                                    <td class="text-left whitespace-no-wrap">
                                         {{ date('F j, Y', strtotime($allotmentReleaseOrder->date_of_issue)) }}
                                     </td>
                                     <td class="text-left">

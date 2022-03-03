@@ -2,7 +2,7 @@
     <div class="col-span-12 grid grid-cols-12 gap-6">
         <div class="col-span-12 grid grid-cols-12 gap-6">
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-between">
                     <div wire:ignore class="flex justify-end items-center w-full">
                         <select id="responsibility_center_type_id" class="input rounded-l-md w-full box border h-10"
                             name="responsibility_center_type_id"></select>
@@ -15,7 +15,7 @@
                     <div wire:ignore class="flex justify-end items-center w-full">
                         <select id="responsibilityCenterId" class="input rounded-l-md w-full box border h-10"
                             name="responsibility_center_id"></select>
-                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md whitespace-no-wrap"
+                        <span class="rounded-r-md text-gray bg-theme-8 mr-6 shadow-md whitespace-no-wrap"
                             style="padding: 9px">
                             Responsibility Center
                         </span>
@@ -139,7 +139,7 @@
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div></div>
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>{{ $chartOfAccount->code }}</div>
+                                                    <div class="whitespace-no-wrap">{{ $chartOfAccount->code }}</div>
                                                 @endforeach
                                             </div>
                                         </td>
@@ -276,7 +276,7 @@
         function renderResponsibilityCenterTypeSelect() {
             $('#responsibility_center_type_id').select2({
                 placeholder: 'Select a responsibility center type.',
-                width: "100%",
+                width: "200px",
                 allowClear: true,
                 ajax: {
                     url: "{{ route('reports.responsibilityCenterTypes') }}",
@@ -309,7 +309,7 @@
         function renderResponsibilityCenterSelect(responsibilityCenterTypeId = null) {
             $('#responsibilityCenterId').select2({
                 placeholder: 'Select a responsibility center.',
-                width: "100%",
+                width: "200px",
                 allowClear: true,
                 ajax: {
                     url: "{{ route('reports.responsibilityCenters') }}",
@@ -342,7 +342,7 @@
 
         function renderAllotmentClassSelect() {
             $('#allotmentClassId').select2({
-                width: '170px',
+                width: '200px',
                 dropdownAutoWidth: true,
                 ajax: {
                     url: "{{ route('reports.allotmentClasses') }}",
