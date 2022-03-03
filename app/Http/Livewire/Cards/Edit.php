@@ -24,10 +24,12 @@ class Edit extends Component
     public Card $card;
 
     public $responsibilityCenterId;
-    
     public $amount;
     public $totalRelease;
     public $appropriationDetails;
+    public $payee;
+    public $functionProgramProjectId;
+    public $remarks;
 
     public $inputNo = 0;
     public $inputs = [];
@@ -53,7 +55,15 @@ class Edit extends Component
             ], $validations);
         }
 
-        return $validations;
+        return array_merge([
+            'payee' => ['nullable'],
+            'responsibilityCenterId' => ['required', 'exists:responsibility_centers,id'],
+            'functionProgramProjectId' => ['required', 'exists:function_program_projects,id'],
+            'amount' => ['required', 'numeric', 'gt:0'],
+            'remarks' => ['nullable'],
+        ], $validations);
+
+        // return $validations;
     }
 
     protected function validationAttributes()
@@ -89,7 +99,7 @@ class Edit extends Component
 
     public function cleanForm()
     {
-        $this->reset(['appropriationDetails', 'totalRelease', 'amount']);
+        $this->reset(['appropriationDetails', 'totalRelease']);
     }
 
     protected function calculateAvailableAmount()
@@ -281,7 +291,20 @@ class Edit extends Component
             }
 
             $card = Card::find($this->card->id);
+
+            if ($validatedData['payee']) {
+                $payee = explode('-', $validatedData['payee']);
+                $payeeableId = $payee[0];
+                $payeeableType = "App\Models\\" . $payee[1];
+                
+                $card->payeeable_id = $payeeableId;
+                $card->payeeable_type = $payeeableType;
+            }
+
+            $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
+            $card->function_program_project_id = $validatedData['functionProgramProjectId'];
             $card->amount = $card->cardItems->sum('amount');
+            $card->remarks = $validatedData['remarks'];
             $card->save();
 
             $this->isButtonEnabled = false;
@@ -295,8 +318,11 @@ class Edit extends Component
         $this->board = Board::find($boardId);
         $this->task = Task::find($taskId);
         $this->card = Card::find($cardId);
+
         $this->responsibilityCenterId = $this->card->responsibilityCenter->id;
+        $this->functionProgramProjectId = $this->card->functionProgramProject->id;
         $this->amount = $this->card->amount;
+        $this->remarks = $this->card->remarks;
 
         foreach ($this->card->cardItems as $cardItem) {
             $this->inputNo = $cardItem->id;
