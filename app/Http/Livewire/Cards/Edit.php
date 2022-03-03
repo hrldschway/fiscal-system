@@ -145,6 +145,22 @@ class Edit extends Component
             $this->totalRelease = ($this->appropriationDetails['total_release'] - $cardTotalAmount) + object_get($cardItem, 'amount', 0);
         }
     }
+
+    public function updatedResponsibilityCenterId()
+    {
+        if ($this->card->responsibilityCenter->id != $this->responsibilityCenterId) {
+            $this->reset([
+                'amount',
+                'inputNo',
+                'inputs',
+                'cardItemChartOfAccountId',
+                'cardItemAmount',
+                'cardItemRemarks',
+                'appropriationDetails',
+                'totalRelease'
+            ]);
+        }
+    }
     
     public function updatedCardItemChartOfAccountId()
     {
@@ -210,11 +226,12 @@ class Edit extends Component
 
     public function saveAllotmentReleaseOrderItemTransaction($chartOfAccountId, $amount, $type = 'Subtract')
     {
+        $card = Card::find($this->card->id);
         $chartOfAccount = ChartOfAccount::find($chartOfAccountId);
 
         $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
-            ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->where('responsibility_center_id', $this->card->responsibilityCenter->id);
+            ->whereHas('allotmentReleaseOrder', function ($query) use ($card) {
+                $query->where('responsibility_center_id', $card->responsibilityCenter->id);
             })->where('state', AroState::APPROVED)
             ->latest()
             ->first();
@@ -223,8 +240,8 @@ class Edit extends Component
             $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction([
                 'allotment_release_order_item_id' => $allotmentReleaseOrderItem->id,
                 'user_id' => auth()->user()->id,
-                'source_id' => $this->card->id,
-                'source_type' => get_class($this->card),
+                'source_id' => $card->id,
+                'source_type' => get_class($card),
                 'amount' => $amount,
                 'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
             ]);
@@ -252,6 +269,19 @@ class Edit extends Component
         }
 
         if ($this->isButtonEnabled) {
+            if ($this->card->responsibilityCenter->id != $validatedData['responsibilityCenterId']) {
+                $card = Card::find($this->card->id);
+                $cardItems = $card->cardItems;
+
+                foreach ($cardItems as $cardItem) {
+                    $this->saveAllotmentReleaseOrderItemTransaction($cardItem->chartOfAccount->id, $cardItem->amount, AllotmentReleaseOrderItemTransactionState::ADD);
+                    $cardItem->delete();
+                }
+                
+                $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
+                $card->save();
+            }
+
             $cardItemIds = $this->card->cardItems()->pluck('id');
 
             foreach ($validatedData['cardItemChartOfAccountId'] as $key => $cardItemChartOfAccountId) {
@@ -285,13 +315,9 @@ class Edit extends Component
                 $cardItem->save();
                 
                 $this->saveAllotmentReleaseOrderItemTransaction($cardItem->chart_of_account_id, $cardItem->amount);
-
-                $this->card->amount = $this->card->cardItems->sum('amount');
-                $this->card->save();
             }
 
             $card = Card::find($this->card->id);
-
             if ($validatedData['payee']) {
                 $payee = explode('-', $validatedData['payee']);
                 $payeeableId = $payee[0];
@@ -301,7 +327,6 @@ class Edit extends Component
                 $card->payeeable_type = $payeeableType;
             }
 
-            $card->responsibility_center_id = $validatedData['responsibilityCenterId'];
             $card->function_program_project_id = $validatedData['functionProgramProjectId'];
             $card->amount = $card->cardItems->sum('amount');
             $card->remarks = $validatedData['remarks'];
