@@ -9,10 +9,11 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use App\Traits\Historable;
 use App\Traits\RunningDay;
+use Livewire\WithPagination;
 
 class DisbursementVoucher extends Component
 {
-	use Historable, RunningDay;
+	use Historable, RunningDay, WithPagination;
 
     public $boardId;
     
@@ -78,7 +79,7 @@ class DisbursementVoucher extends Component
                 $query->where('accounting_received_date', null);
             })->when($board->department == Department::TREASURY, function ($query) {
                 $query->where('treasury_received_date', null);
-            })->get();
+            })->paginate(5);
         
         return view('livewire.cards.incoming-cards.disbursement-voucher', compact('board', 'incomingCards'));
     }
