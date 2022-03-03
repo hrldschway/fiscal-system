@@ -93,7 +93,7 @@
                         <tbody>
                             @foreach ($appropriationAdjustments as $appropriationAdjustment)
                                 <tr class="intro-x h-auto">
-                                    <td class="text-left">
+                                    <td class="text-left whitespace-no-wrap">
                                         {{ date('F j, Y', strtotime($appropriationAdjustment->date_of_entry)) }}</td>
                                     <td class="text-left">
                                         <a href="{{ route('appropriationSources.show', $appropriationAdjustment->appropriationSource->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
