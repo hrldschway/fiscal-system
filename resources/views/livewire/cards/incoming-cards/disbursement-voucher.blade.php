@@ -49,11 +49,26 @@
                     </td>
 
                     <td class="px-6 py-1 border-b border-gray-500">
-                        @foreach ($incomingCard->cardItems as $cardItem)
                         <div class="text-sm leading-5 text-blue-900">
-                            {{ $cardItem->chartOfAccount->code . ' | ' . $cardItem->chartOfAccount->name }}
+                            <div class="text-center"> 
+                                <a href="javascript:;" data-toggle="modal" data-target="#basic-modal-preview-{{ $incomingCard->id }}" class="flex justify-center">
+                                    View COA
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye block ml-2 text-orange-500"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </a> 
+                            </div> 
+                            <div id="basic-modal-preview-{{ $incomingCard->id }}" class="modal" tabindex="-1" aria-hidden="true"> 
+                                <div class="modal-dialog flex justify-center mt-10"> 
+                                    <div class="modal-content" style="width: 500px; background-color:white"> 
+                                        <a data-dismiss="modal" href="javascript:;" class="flex justify-end p-2"> <i data-feather="x" class="w-8 h-8 text-red-500"></i> </a>
+                                        <div class="modal-body p-5 text-center rounded">
+                                            @foreach ($incomingCard->cardItems as $cardItem)
+                                                {{ $cardItem->chartOfAccount->code . ' | ' . $cardItem->chartOfAccount->name }}<br>
+                                            @endforeach
+                                        </div> 
+                                    </div> 
+                                </div>
+                            </div> 
                         </div>
-                        @endforeach
                     </td>
 
                     <td class="px-6 py-1 border-b border-gray-500">
@@ -98,5 +113,10 @@
             @endforeach
         </tbody>
     </table>
+    @if (method_exists($incomingCards, 'links'))
+        <div class="flex flex-start mt-2">
+            {{ $incomingCards->links() }}
+        </div>
+    @endif
 </div>
 @endif
