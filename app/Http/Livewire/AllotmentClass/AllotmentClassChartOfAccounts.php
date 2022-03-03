@@ -4,9 +4,17 @@ namespace App\Http\Livewire\AllotmentClass;
 
 use App\Models\AllotmentClass;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class AllotmentClassChartOfAccounts extends Component
 {
+    use WithPagination;
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+        'page' => ['except' => 1],
+    ];
+
     public $allotmentClassId, $search;
 
     protected function getAllotmentClass()
