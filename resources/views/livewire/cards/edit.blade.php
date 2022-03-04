@@ -23,50 +23,88 @@
                     <!-- Payee -->
                     <div class="mt-3">
                         <label class="text-small text-gray-700">Payee</label>
+                        <div class="mt-1 flex items-center">
+                            <div wire:ignore class="w-full">
+                                <select id="payeeable" name="payeeable" required autofocus></select>
+                            </div>
 
-                        <div class="input w-full border mt-1">
-                            <span>
-                                {{ $card->payeeable->name }}
-                            </span>
+                            <a href="{{ route('creditors.create') }}" data-toggle="tab" title="Add Creditor"
+                                class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </a>
                         </div>
+
+                        @error('payee')
+                            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+                        @enderror
                     </div>
                     <!-- Payee -->
 
                     <!-- Responsibility Center -->
                     <div class="mt-3">
                         <label class="text-small text-gray-700">Responsibility Center</label>
-                        
-                        <div class="input w-full border mt-1">
-                            <span>
-                                {{ $card->responsibilityCenter->title }}
-                            </span>
+                        <div class="mt-1 flex items-center">
+                            <div wire:ignore class="w-full">
+                                <select id="responsibility_center_id" name="responsibility_center_id" required
+                                    autofocus>
+                                </select>
+                            </div>
+
+                            <a href="{{ route('responsibilityCenters.create') }}" data-toggle="tab"
+                                title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
+                                style="background-color: #dfdede">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </a>
                         </div>
+
+                        @error('responsibilityCenterId')
+                            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+                        @enderror
                     </div>
                     <!-- Responsibility Center -->
 
                     <!-- Function Program Project -->
                     <div class="mt-3">
                         <label class="text-small text-gray-700">Function Program Project</label>
-                        
-                        <div class="input w-full border mt-1">
-                            <span>
-                                {{ $card->functionProgramProject->name }}
-                            </span>
+
+                        <div class="mt-1 flex items-center">
+                            <div wire:ignore class="w-full">
+                                <select id="function_program_project_id" name="function_program_project_id" required
+                                    autofocus>
+                                </select>
+                            </div>
+
+                            <a href="{{ route('functionProgramProjects.create') }}" data-toggle="tab"
+                                title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
+                                style="background-color: #dfdede">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                            </a>
                         </div>
+
+                        @error('functionProgramProjectId')
+                            <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+                        @enderror
                     </div>
                     <!-- Function Program Project -->
 
                     <!-- Amount -->
                     <div class="mt-3">
                         <label class="text-small text-gray-700">Amount</label>
-
                         <div class="input w-full border mt-1">
                             <span>{{ number_format($amount, 2) }}</span>
                         </div>
-
-                        @error('amount')
-                            <div class="text-red-800">{{ $message }}</div>
-                        @enderror
                     </div>
                     <!-- Amount -->
 
@@ -74,10 +112,16 @@
                     <div class="mt-3">
                         <label for="remarks" class="text-small text-gray-700">Remarks:</label>
 
-                        <div class="input w-full border mt-1">
-                            <span>
-                                {{ $card->remarks }}
-                            </span>
+                        <div class="mt-1">
+                            <textarea wire:model.lazy="remarks" id="remarks" placeholder="Enter remarks"
+                                class="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none 
+                                        @error('remarks') is-invalid @enderror"
+                                rows="4" name="remarks" autofocus>
+                            </textarea>
+
+                            @error('remarks')
+                                <span class="mr-2 mt-2 text-theme-6">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
                     <!-- Remarks -->
@@ -350,6 +394,123 @@
                     @this.cardItemAroDetails(e.target.value);
                 });
             })
+        });
+    </script>
+    
+    <script>
+        $(document).ready(function() {
+            renderPayeesSelect();
+            renderResponsibilityCentersSelect();
+            renderFunctionProgramProjectsSelect();
+
+            $('#payeeable').on('change', function(e) {
+                @this.set('payee', e.target.value);
+            });
+
+            $('#responsibility_center_id').on('change', function(e) {
+                @this.set('responsibilityCenterId', e.target.value);
+                $('#chart_of_account_id').empty();
+                $('#function_program_project_id').empty();
+                renderFunctionProgramProjectsSelect(e.target.value);
+            });
+
+            $('#function_program_project_id').on('change', function(e) {
+                @this.set('functionProgramProjectId', e.target.value);
+            });
+
+            function renderPayeesSelect() {
+                $('#payeeable').select2({
+                    placeholder: 'Select a payee.',
+                    width: "100%",
+                    ajax: {
+                        url: "{{ route('cards.payees') }}",
+                        data: function(params) {
+                            var query = {
+                                search: params.term,
+                                page: params.page || 1
+                            }
+
+                            return query;
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data.results,
+                                pagination: {
+                                    more: data.hasMorePages,
+                                },
+                            };
+                        }
+                    },
+                });
+
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $card->payeeable_id }}")
+                    .text("{{ object_get($card->payeeable, 'name', null) }}");
+                $("#payeeable").append($newOption).trigger('change');
+            }
+
+            function renderResponsibilityCentersSelect() {
+                $('#responsibility_center_id').select2({
+                    placeholder: 'Select a responsibility center.',
+                    width: "100%",
+                    ajax: {
+                        url: "{{ route('cards.responsibilityCenters') }}",
+                        data: function(params) {
+                            var query = {
+                                search: params.term,
+                                page: params.page || 1
+                            }
+
+                            return query;
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data.results,
+                                pagination: {
+                                    more: data.hasMorePages,
+                                },
+                            };
+                        }
+                    },
+                });
+
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $card->responsibility_center_id }}")
+                    .text("{{ object_get($card->responsibilityCenter, 'title', null) }}");
+                $("#responsibility_center_id").append($newOption).trigger('change');
+            }
+
+            function renderFunctionProgramProjectsSelect(responsibilityCenterId = null) {
+                $('#function_program_project_id').select2({
+                    placeholder: 'Select a function program project.',
+                    width: "100%",
+                    ajax: {
+                        url: "{{ route('cards.functionProgramProjects') }}",
+                        data: function(params) {
+                            var query = {
+                                selectedResponsibilityCenter: responsibilityCenterId,
+                                search: params.term,
+                                page: params.page || 1
+                            }
+
+                            return query;
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data.results,
+                                pagination: {
+                                    more: data.hasMorePages,
+                                },
+                            };
+                        }
+                    },
+                });
+
+                var $newOption = $("<option selected='selected'></option>")
+                    .val("{{ $card->function_program_project_id }}")
+                    .text("{{ object_get($card->functionProgramProject, 'name', null) }}");
+                $("#function_program_project_id").append($newOption).trigger('change');
+            }
         });
     </script>
 @endpush
