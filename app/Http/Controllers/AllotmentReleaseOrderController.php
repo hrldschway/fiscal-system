@@ -75,7 +75,7 @@ class AllotmentReleaseOrderController extends Controller
 
         if ($request->search) {
             $functionProgramProjects->where('code', 'LIKE', '%' . $request->search . '%')
-                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+                ->orWhere('name', 'LIKE', '%' . $request->search . '%');
         }
 
         $functionProgramProjects = $functionProgramProjects->paginate(5);
