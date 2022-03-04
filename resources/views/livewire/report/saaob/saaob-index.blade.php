@@ -79,32 +79,32 @@
                         <table class="table table-report sm:mt-2">
                             <thead>
                                 <tr>
-                                    <th class="text-left">
+                                    <th class="text-left whitespace-no-wrap">
                                         FUNCTION / PROGRAM PROJECT / ACTIVITY
                                     </th>
-                                    <th class="text-center">
+                                    <th class="text-center whitespace-no-wrap">
                                         ACCOUNT CODE
                                     </th>
-                                    <th class="text-center">
+                                    <th class="text-center whitespace-no-wrap">
                                         APPROPRIATION
                                     </th>
-                                    <th class="text-center">
+                                    <th class="text-center whitespace-no-wrap">
                                         ALLOTMENT
                                     </th>
-                                    <th class="text-center">
+                                    <th class="text-center whitespace-no-wrap">
                                         OBLIGATIONS
                                     </th>
-                                    <th class="text-center">
+                                    <th class="text-center whitespace-no-wrap">
                                         APPROPRIATION BALANCE
                                     </th>
-                                    <th class="text-center">
+                                    <th class="text-center whitespace-no-wrap">
                                         ALLOTMENT BALANCE
                                     </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="text-left">
+                                    <td class="text-left whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold">
                                                 {{ Str::upper(object_get($responsibilityCenter->responsibilityCenterType, 'name', null)) }}
@@ -123,7 +123,7 @@
                                 @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
                                     @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
                                     <tr>
-                                        <td class="text-left w-1/2">
+                                        <td class="text-left w-1/2 whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div class="font-bold italic">
                                                     {{ Str::upper($allotmentClass->class) }}
@@ -131,19 +131,19 @@
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                                     <div>{{ $chartOfAccount->name }}</div>
                                                 @endforeach
-                                                <div class="italic uppercase">Total {{ $allotmentClass->class }}
+                                                <div class="font-bold italic uppercase">Total {{ $allotmentClass->class }}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div></div>
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div class="whitespace-no-wrap">{{ $chartOfAccount->code }}</div>
+                                                    <div>{{ $chartOfAccount->code }}</div>
                                                 @endforeach
                                             </div>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
                                                 @php $responsibilityCenterTotalAppropriationAmount = [] @endphp
@@ -156,12 +156,12 @@
                                                         ₱{{ number_format($appropriationAmount, 2) }}
                                                     </div>
                                                 @endforeach
-                                                <div>
+                                                <div class="font-bold">
                                                     ₱{{ number_format(array_sum($responsibilityCenterTotalAppropriationAmount), 2) }}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
                                                 @php $responsibilityCenterTotalAllotmentAmount = [] @endphp
@@ -174,12 +174,12 @@
                                                         ₱{{ number_format($allotmentAmount, 2) }}
                                                     </div>
                                                 @endforeach
-                                                <div>
+                                                <div class="font-bold">
                                                     ₱{{ number_format(array_sum($responsibilityCenterTotalAllotmentAmount), 2) }}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
                                                 @php $responsibilityCenterTotalObligationAmount = [] @endphp
@@ -192,12 +192,12 @@
                                                         ₱{{ number_format($obligationAmount, 2) }}
                                                     </div>
                                                 @endforeach
-                                                <div>
+                                                <div class="font-bold">
                                                     ₱{{ number_format(array_sum($responsibilityCenterTotalObligationAmount), 2) }}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
                                                 @php $responsibilityCenterBalanceAppropriationAmount = [] @endphp
@@ -210,12 +210,12 @@
                                                         ₱{{ number_format($balanceAppropriationAmount, 2) }}
                                                     </div>
                                                 @endforeach
-                                                <div>
+                                                <div class="font-bold">
                                                     ₱{{ number_format(array_sum($responsibilityCenterBalanceAppropriationAmount), 2) }}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
                                                 @php $responsibilityCenterBalanceAllotmentAmount = [] @endphp
@@ -228,7 +228,7 @@
                                                         ₱{{ number_format($balanceAllotmentAmount, 2) }}
                                                     </div>
                                                 @endforeach
-                                                <div>
+                                                <div class="font-bold">
                                                     ₱{{ number_format(array_sum($responsibilityCenterBalanceAllotmentAmount), 2) }}
                                                 </div>
                                             </div>

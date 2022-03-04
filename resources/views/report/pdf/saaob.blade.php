@@ -28,6 +28,7 @@
             font-weight: normal;
             font-size: 9px;
         }
+
         .d-block {
             display: block;
         }
@@ -64,6 +65,15 @@
             font-size: 9px;
         }
 
+        .no-border {
+            border: 0;
+        }
+
+        .nox-border {
+            border-top: 0;
+            border-bottom: 0;
+        }
+
     </style>
 </head>
 
@@ -80,6 +90,7 @@
             {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }}
         </span>
     </div>
+
     <table>
         <thead>
             <tr>
@@ -129,6 +140,14 @@
                 <td colspan="6"></td>
             </tr>
 
+            @php
+                $totalAppropriation = 0;
+                $totalAllotment = 0;
+                $totalObligation = 0;
+                $totalAppropriationBalance = 0;
+                $totalAllotmentBalance = 0;
+            @endphp
+
             @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
                 @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
                 <tr>
@@ -139,111 +158,148 @@
                     </td>
                     <td colspan="6"></td>
                 </tr>
+
+                @php
+                    $totalAllotmentClassAppropriation = 0;
+                    $totalAllotmentClassAllotment = 0;
+                    $totalAllotmentClassObligation = 0;
+                    $totalAllotmentClassAppropriationBalance = 0;
+                    $totalAllotmentClassAllotmentBalance = 0;
+                @endphp
+
+                @foreach ($chartOfAccounts as $chartOfAccount)
+                    <tr>
+                        <td class="text-left nox-border">
+                            <div class="font-small">
+                                {{ object_get($chartOfAccount, 'name', null) }}
+                            </div>
+                        </td>
+                        <td class="text-center nox-border">
+                            <div class="font-small">
+                                {{ object_get($chartOfAccount, 'code', null) }}
+                            </div>
+                        </td>
+                        <td class="text-right nox-border">
+                            @php
+                                $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
+                                $totalAllotmentClassAppropriation += $appropriationAmount;
+                            @endphp
+                            <div class="font-small">
+                                {{ number_format($appropriationAmount, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right nox-border">
+                            @php
+                                $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
+                                $totalAllotmentClassAllotment += $allotmentAmount;
+                            @endphp
+                            <div class="font-small">
+                                {{ number_format($allotmentAmount, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right nox-border">
+                            @php
+                                $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
+                                $totalAllotmentClassObligation += $obligationAmount;
+                            @endphp
+                            <div class="font-small">
+                                {{ number_format($obligationAmount, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right nox-border">
+                            @php
+                                $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
+                                $totalAllotmentClassAppropriationBalance += $balanceAppropriationAmount;
+                            @endphp
+                            <div class="font-small">
+                                {{ number_format($balanceAppropriationAmount, 2) }}
+                            </div>
+                        </td>
+                        <td class="text-right nox-border">
+                            @php
+                                $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
+                                $totalAllotmentClassAllotmentBalance += $balanceAllotmentAmount;
+                            @endphp
+                            <div class="font-small">
+                                {{ number_format($balanceAllotmentAmount, 2) }}
+                            </div>
+                        </td>
+                    </tr>
+                @endforeach
+
                 <tr>
-                    <td class="text-left w-1/2">
-                        <div>
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                <div class="font-small">{{ $chartOfAccount->name }}</div>
-                            @endforeach
-                            <div class="italic uppercase font-small">Total {{ $allotmentClass->class }}
-                            </div>
+                    <td>
+                        <div class="font-bold italic uppercase font-small">
+                            Total {{ $allotmentClass->class }}
                         </div>
                     </td>
-                    <td class="text-center">
-                        <div>
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                <div class="font-small">{{ $chartOfAccount->code }}</div>
-                            @endforeach
-                        </div>
-                        <div>&nbsp;</div>
-                    </td>
+                    <td></td>
                     <td class="text-right">
-                        <div>
-                            @php $responsibilityCenterTotalAppropriationAmount = [] @endphp
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                @php
-                                    $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                    array_push($responsibilityCenterTotalAppropriationAmount, $appropriationAmount);
-                                @endphp
-                                <div class="font-small">
-                                    {{ number_format($appropriationAmount, 2) }}
-                                </div>
-                            @endforeach
-                            <div class="font-small">
-                                {{ number_format(array_sum($responsibilityCenterTotalAppropriationAmount), 2) }}
-                            </div>
+                        @php $totalAppropriation += $totalAllotmentClassAppropriation; @endphp
+                        <div class="font-small">
+                            {{ number_format($totalAllotmentClassAppropriation, 2) }}
                         </div>
                     </td>
                     <td class="text-right">
-                        <div>
-                            @php $responsibilityCenterTotalAllotmentAmount = [] @endphp
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                @php
-                                    $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                    array_push($responsibilityCenterTotalAllotmentAmount, $allotmentAmount);
-                                @endphp
-                                <div class="font-small">
-                                    {{ number_format($allotmentAmount, 2) }}
-                                </div>
-                            @endforeach
-                            <div class="font-small">
-                                {{ number_format(array_sum($responsibilityCenterTotalAllotmentAmount), 2) }}
-                            </div>
+                        @php $totalAllotment += $totalAllotmentClassAllotment; @endphp
+                        <div class="font-small">
+                            {{ number_format($totalAllotmentClassAllotment, 2) }}
                         </div>
                     </td>
                     <td class="text-right">
-                        <div>
-                            @php $responsibilityCenterTotalObligationAmount = [] @endphp
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                @php
-                                    $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                    array_push($responsibilityCenterTotalObligationAmount, $obligationAmount);
-                                @endphp
-                                <div class="font-small">
-                                    {{ number_format($obligationAmount, 2) }}
-                                </div>
-                            @endforeach
-                            <div class="font-small">
-                                {{ number_format(array_sum($responsibilityCenterTotalObligationAmount), 2) }}
-                            </div>
+                        @php $totalObligation += $totalAllotmentClassObligation; @endphp
+                        <div class="font-small">
+                            {{ number_format($totalAllotmentClassObligation, 2) }}
                         </div>
                     </td>
                     <td class="text-right">
-                        <div>
-                            @php $responsibilityCenterBalanceAppropriationAmount = [] @endphp
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                @php
-                                    $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                    array_push($responsibilityCenterBalanceAppropriationAmount, $balanceAppropriationAmount);
-                                @endphp
-                                <div class="font-small">
-                                    {{ number_format($balanceAppropriationAmount, 2) }}
-                                </div>
-                            @endforeach
-                            <div class="font-small">
-                                {{ number_format(array_sum($responsibilityCenterBalanceAppropriationAmount), 2) }}
-                            </div>
+                        @php $totalAppropriationBalance += $totalAllotmentClassAppropriationBalance; @endphp
+                        <div class="font-small">
+                            {{ number_format($totalAllotmentClassAppropriationBalance, 2) }}
                         </div>
                     </td>
                     <td class="text-right">
-                        <div>
-                            @php $responsibilityCenterBalanceAllotmentAmount = [] @endphp
-                            @foreach ($chartOfAccounts as $chartOfAccount)
-                                @php
-                                    $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                    array_push($responsibilityCenterBalanceAllotmentAmount, $balanceAllotmentAmount);
-                                @endphp
-                                <div class="font-small">
-                                    {{ number_format($balanceAllotmentAmount, 2) }}
-                                </div>
-                            @endforeach
-                            <div class="font-small">
-                                {{ number_format(array_sum($responsibilityCenterBalanceAllotmentAmount), 2) }}
-                            </div>
+                        @php $totalAllotmentBalance += $totalAllotmentClassAllotmentBalance; @endphp
+                        <div class="font-small">
+                            {{ number_format($totalAllotmentClassAllotmentBalance, 2) }}
                         </div>
                     </td>
                 </tr>
             @endforeach
+
+            <tr>
+                <td>
+                    <div class="font-bold font-small italic uppercase">
+                        Total {{ object_get($responsibilityCenter, 'title', null) }}
+                    </div>
+                </td>
+                <td></td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAppropriation, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAllotment, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalObligation, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAppropriationBalance, 2) }}
+                    </div>
+                </td>
+                <td class="text-right">
+                    <div class="font-small">
+                        {{ number_format($totalAllotmentBalance, 2) }}
+                    </div>
+                </td>
+            </tr>
         </tbody>
     </table>
 </body>
