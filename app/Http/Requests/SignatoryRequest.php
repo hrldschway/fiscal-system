@@ -24,9 +24,11 @@ class SignatoryRequest extends FormRequest
     public function rules()
     {
         return [
-            // 'board_id' => ['required', 'exists:boards,id'],
             'name' => ['bail', 'required'],
             'position' => ['bail', 'required'],
+            'label' => ['bail', 'required'],
+            'report' => ['bail', 'required'],
+            'location' => ['bail', 'required'],
         ];
     }
 }
