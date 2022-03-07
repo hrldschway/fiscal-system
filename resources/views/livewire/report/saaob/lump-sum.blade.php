@@ -113,7 +113,7 @@
                                                 <div class="grid grid-flow-row auto-rows-max">
                                                     <div>&nbsp;</div>
                                                     @foreach ($chartOfAccounts as $chartOfAccount)
-                                                        <div>
+                                                        <div class="whitespace-no-wrap">
                                                             {{ object_get($chartOfAccount, 'code', null) }}
                                                         </div>
                                                     @endforeach
