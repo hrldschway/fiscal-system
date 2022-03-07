@@ -96,8 +96,14 @@ class ReportController extends Controller
 
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
+        $fetched = $responsibilityCenters->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsibilityCenters->items())
+                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+        }
+
         return response()->json([
-            'results' => $responsibilityCenters->items(),
+            'results' => $fetched,
             'hasMorePages' => $responsibilityCenters->hasMorePages()
         ]);
     }
@@ -175,8 +181,14 @@ class ReportController extends Controller
         }
         $allotmentClasses = $allotmentClasses->paginate(5);
 
+        $fetched = $allotmentClasses->items();
+        if ($request->page <= 1) {
+            $fetched = collect($allotmentClasses->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
         return response()->json([
-            'results' => collect($allotmentClasses->items())->prepend(['id' => '', 'text' => 'All'])->toArray(),
+            'results' => $fetched,
             'hasMorePages' => $allotmentClasses->hasMorePages()
         ]);
     }
@@ -424,7 +436,7 @@ class ReportController extends Controller
     public function printLumpSum(ResponsibilityCenterType $responsibilityCenterType)
     {
         $responsibilityCenterType->responsibilityCenters;
-        
+
         $pdf = PDF::loadView('report.pdf.saaob-lump-sum', compact('responsibilityCenterType'));
 
         $fileName = 'saaob-lump-sum-report' . '.pdf';
