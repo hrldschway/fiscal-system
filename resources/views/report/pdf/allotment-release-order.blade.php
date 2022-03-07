@@ -389,7 +389,8 @@
                     <span class="d-block font-bold">
                         {{ strtoupper($leftSignatory->label) }};
                     </span>
-                    <div class="mt-10 ml-75">
+
+                    <div class="mt-10 ml-75" style="margin-top: 30px">
                         <span class="d-block text-md font-bold">
                             {{ strtoupper($leftSignatory->name) }}
                         </span>
@@ -406,7 +407,8 @@
                     <span class="d-block font-bold">
                         {{ strtoupper($middleSignatory->label) }};
                     </span>
-                    <div class="mt-10 ml-100">
+
+                    <div class="mt-10 ml-100" style="margin-top: 30px">
                         <span class="d-block text-md font-bold">
                             {{ strtoupper($middleSignatory->name) }}
                         </span>
