@@ -1,5 +1,5 @@
 <div>
-    <div class="grid grid-cols-16 gap-6">
+    <div class="grid grid-cols-16">
         <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
             <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
@@ -43,39 +43,65 @@
                 </div>
             </div>
             
-            <div class="col-span-12 mt-6 overflow-x-auto">
-                <div class="intro-y mt-8 sm:mt-0">
-                    <table class="table table-report sm:mt-2">
+            <div class="col-span-12 intro-y">
+                <div class="bg-white rounded-md overflow-x-auto" style="border: 12px solid white">
+                    <table class="min-w-full">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">ALLOTMENT CLASS</th>
-                                <th class="text-left whitespace-no-wrap">REVISION</th>
-                                <th class="text-left whitespace-no-wrap">CODE</th>
-                                <th class="text-left whitespace-no-wrap">ACCOUNT TITLE</th>
-                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ALLOTMENT CLASS
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    REVISION
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    CODE
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACCOUNT TITLE
+                                </th>
+                                <th class="px-3 pr-8 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACTION
+                                </th>
                             </tr>
                         </thead>
                         @if ($chartOfAccounts->isNotEmpty())
-                            <tbody>
-                                @foreach ($chartOfAccounts as $chartOfAccount)
+                        <tbody>
+                            @foreach ($chartOfAccounts as $chartOfAccount)
                                 <tr class="intro-x">
-                                    <td class="text-left">
-                                        @if ($chartOfAccount->allotmentClass)
-                                            <a href="{{ route('allotmentClasses.show', $chartOfAccount->allotmentClass->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
-                                                {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
-                                            </a>
-                                        @endif
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            @if ($chartOfAccount->allotmentClass)
+                                                <a href="{{ route('allotmentClasses.show', $chartOfAccount->allotmentClass->id) }}" class="text-blue-600">
+                                                    {{ $chartOfAccount->allotmentClass->code }} - {{ $chartOfAccount->allotmentClass->class }}
+                                                </a>
+                                            @endif
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        @if ($chartOfAccount->revision)
-                                            <a href="{{ route('revisions.show', $chartOfAccount->revision->id) }}" class="text-theme-1 dark:text-theme-10 truncate">
-                                                {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}     
-                                            </a>
-                                        @endif
+                
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            @if ($chartOfAccount->allotmentClass)
+                                                <a href="{{ route('revisions.show', $chartOfAccount->revision->id) }}" class="text-blue-600">
+                                                    {{ $chartOfAccount->revision->title }} - {{ $chartOfAccount->revision->year }}
+                                                </a>
+                                            @endif
+                                        </div>
                                     </td>
-                                    <td class="text-left">{{ $chartOfAccount->code }}</td>
-                                    <td class="text-left">{{ $chartOfAccount->name }}</td>
-                                    <td class="text-right">
+                
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            {{ $chartOfAccount->code }}
+                                        </div>
+                                    </td>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            {{ $chartOfAccount->name }}
+                                        </div>
+                                    </td>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="flex justify-end">
                                             @can('chart_of_accounts_show')
                                                 <a href="{{ route('chartOfAccounts.show', $chartOfAccount->id) }}" class="mr-2">
@@ -134,17 +160,18 @@
                                             @endcan
                                         </div>
                                     </td>
-                                @endforeach
-                            </tbody>
+                                </tr>
+                            @endforeach
+                        </tbody>
                         @endif
                     </table>
-
-                    @if(method_exists($chartOfAccounts, 'links'))
-                        <div class="flex  flex-start"> 
-                            {{ $chartOfAccounts->links() }}
-                        </div>
-                    @endif
                 </div>
+
+                @if(method_exists($chartOfAccounts, 'links'))
+                    <div class="flex justify-center mt-3"> 
+                        {{ $chartOfAccounts->links() }}
+                    </div>
+                @endif
             </div>
         </div>
     </div>

@@ -37,76 +37,94 @@
                 </div>
             </div>
 
-            <div class="intro-y overflow-auto lg:overflow-visible mt-8 sm:mt-0">
-                <table class="table table-report sm:mt-2">
-                    <thead>
-                        <tr>
-                            <th class="text-left whitespace-no-wrap">
-                                Code
-                            </th>
-                            <th class="text-left whitespace-no-wrap">
-                                Description
-                            </th>
-                            <th class="text-left whitespace-no-wrap">
-                                Chart of Account
-                            </th>
-                            <th class="text-left whitespace-no-wrap">
-                                User
-                            </th>
-                            <th class="text-center whitespace-no-wrap text-right">
-                                Action
-                            </th>
-                        </tr>
-                    </thead>
-                    @if ($checklistTasks->isNotEmpty())
-                        <tbody>
-                            @foreach ($checklistTasks as $checklistTask)
-                                <tr class="intro-x">
-                                    <td class="text-left">
-                                        {{ $checklistTask->checklist->code }}
-                                    </td>
-                                    <td class="text-left">
-                                        {{ $checklistTask->checklist->description }}
-                                    </td>
-                                    <td class="text-left">
-                                        {{ $checklistTask->chartOfAccount->code }}
-                                        ({{ $checklistTask->chartOfAccount->name }})
-                                    </td>
-                                    <td class="text-left">
-                                        {{ $checklistTask->user->name }}
-                                    </td>
-                                    <td>
-                                        <div wire:key="delete-checklist-task-{{ $checklistTask->id }}" class="flex justify-end">
-                                            <form wire:submit.prevent="delete({{ $checklistTask->id }})"
-                                                method="POST">
-                                                @csrf
-                                                @method('DELETE')
+            <div class="col-span-12 mt-6 intro-y">
+                <div class="bg-white rounded-md overflow-x-auto" style="border: 12px solid white">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    CODE
+                                </th>
+                                <th class="px-6 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    DESCRIPTION
+                                </th>
+                                <th class="px-6 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    CHART OF ACCOUNT
+                                </th>
+                                <th class="px-6 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    USER
+                                </th>
+                                <th class="px-6 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACTION
+                                </th>
+                            </tr>
+                        </thead>
+                        @if ($checklistTasks->isNotEmpty())
+                            <tbody>
+                                @foreach ($checklistTasks as $checklistTask)
+                                    <tr class="intro-x">
+                                        <td class="px-6 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $checklistTask->checklist->code }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-6 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $checklistTask->checklist->description }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-6 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $checklistTask->chartOfAccount->code }}
+                                                ({{ $checklistTask->chartOfAccount->name }})
+                                            </div>
+                                        </td>
 
-                                                <button type="submit">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                                                        class="feather feather-trash report-box__icon text-theme-11">
-                                                        <polyline points="3 6 5 6 21 6"></polyline>
-                                                        <path
-                                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    @endif
-                </table>
-                @if (method_exists($checklistTasks, 'links'))
-                    <div class="flex justify-center">
+                                        <td class="px-6 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $checklistTask->user->name }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-6 py-1 border-b border-gray-500">
+                                            <div class="flex justify-end">
+                                                <div wire:key="delete-checklist-task-{{ $checklistTask->id }}" class="flex justify-end">
+                                                    <form wire:submit.prevent="delete({{ $checklistTask->id }})"
+                                                        method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+        
+                                                        <button type="submit">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                                class="feather feather-trash report-box__icon text-theme-11">
+                                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                                <path
+                                                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                                                </path>
+                                                            </svg>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        @endif
+                    </table>
+                </div>
+
+                @if(method_exists($checklistTasks, 'links'))
+                    <div class="flex justify-center mt-3"> 
                         {{ $checklistTasks->links() }}
                     </div>
                 @endif
             </div>
+
         </div>
     </div>
 </div>
