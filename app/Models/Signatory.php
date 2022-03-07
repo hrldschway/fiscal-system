@@ -9,14 +9,11 @@ class Signatory extends Model
 {
     use HasFactory;
 
-    protected $fillable =[
-        // 'board_id',
+    protected $fillable = [
         'position',
         'name',
+        'label',
+        'report',
+        'location',
     ];
-
-    // public function board()
-    // {
-    //     return $this->belongsTo(Board::class);
-    // }
 }

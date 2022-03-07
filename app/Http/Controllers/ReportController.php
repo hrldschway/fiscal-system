@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\AroState;
 use App\Enums\Department;
+use App\Enums\Report;
+use App\Enums\SignatoryLocation;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -398,14 +400,24 @@ class ReportController extends Controller
         })->where('state', AroState::APPROVED)->distinct('chart_of_account_id')->pluck('chart_of_account_id');
 
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
-        $municipalBudgetOfficer = Signatory::where('position', 'Municipal Budget Officer')->first();
-        $municipalMayor = Signatory::where('position', 'Municipal Mayor')->first();
+        // $municipalBudgetOfficer = Signatory::where('position', 'Municipal Budget Officer')->first();
+        // $municipalMayor = Signatory::where('position', 'Municipal Mayor')->first();
+
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::ALLOTMENT_RELEASE_ORDER_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::ALLOTMENT_RELEASE_ORDER_REPORT)
+            ->first();
 
         $pdf = PDF::loadView('report.pdf.allotment-release-order', compact(
             'allotmentClasses',
             'allotmentReleaseOrder',
-            'municipalBudgetOfficer',
-            'municipalMayor',
+            // 'municipalBudgetOfficer',
+            // 'municipalMayor',
+            'leftSignatory',
+            'middleSignatory',
         ));
 
         $fileName = 'allotment-release-order-report' . '.pdf';
