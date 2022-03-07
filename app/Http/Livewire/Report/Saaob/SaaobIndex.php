@@ -8,9 +8,12 @@ use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
 use Illuminate\Support\Facades\Cookie;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class SaaobIndex extends Component
 {
+    use WithPagination;
+
     protected $queryString = [
         'responsibilityCenterTypeId' => ['except' => ''],
         'responsibilityCenterId' => ['except' => ''],
@@ -28,6 +31,11 @@ class SaaobIndex extends Component
     public $endDate;
 
     public $selectedYear;
+
+    public function updated()
+    {
+        $this->resetPage();
+    }
 
     public function setDateRange()
     {
@@ -47,28 +55,40 @@ class SaaobIndex extends Component
         return ResponsibilityCenterType::find($this->responsibilityCenterTypeId);
     }
 
-    public function getResponsibilityCenter()
+    public function getSelectedResponsibilityCenter()
     {
         $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
         if ($responsibilityCenter) $responsibilityCenter->responsibilityCenterType;
         return $responsibilityCenter;
     }
 
+    public function getResponsibilityCenters()
+    {
+        $responsibilityCenterType = $this->getResponsibilityCenterType();
+        if ($responsibilityCenterType) {
+            return $responsibilityCenterType->responsibilityCenters()
+                ->orderBy('title')->paginate(5);
+        }
+        return ResponsibilityCenter::orderBy('title')->paginate(5);
+    }
+
     public function getAllotmentWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
     {
+        $allotmentClassId = $this->allotmentClassId != 'all' ? $this->allotmentClassId : null;
+
         $dateRange = $this->startDate && $this->endDate
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
         $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
             $responsibilityCenter->id,
-            $this->allotmentClassId,
+            $allotmentClassId,
             $dateRange
         )->get()->groupBy('allotment_class_id');
 
         return $allotmentClasses;
     }
 
-    public function getAllotmentClass()
+    public function getSelectedAllotmentClass()
     {
         return AllotmentClass::find($this->allotmentClassId);
     }
@@ -80,7 +100,8 @@ class SaaobIndex extends Component
 
     public function updatedResponsibilityCenterTypeId()
     {
-        $this->reset(['responsibilityCenterId', 'allotmentClassId']);
+        $this->responsibilityCenterId = 'all';
+        $this->allotmentClassId = 'all';
     }
 
     public function mount()
@@ -88,18 +109,27 @@ class SaaobIndex extends Component
         $this->selectedYear = getSelectedYear();
         $this->startDate = $this->selectedYear . '-01-01';
         $this->endDate = $this->selectedYear . '-12-31';
+        $this->responsibilityCenterId = request()->responsibilityCenterId ?? 'all';
+        $this->allotmentClassId = request()->allotmentClassId ?? 'all';
     }
 
     public function render()
     {
         $responsibilityCenterType = $this->getResponsibilityCenterType();
-        $responsibilityCenter = $this->getResponsibilityCenter();
-        $allotmentClass = $this->getAllotmentClass();
-        $allotmentClasses = $responsibilityCenter
-            ? $this->getAllotmentWithChartOfAccounts($responsibilityCenter)
+        $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
+        $responsibilityCenters = $this->getResponsibilityCenters();
+        $selectedAllotmentClass = $this->getSelectedAllotmentClass();
+        $allotmentClasses = $selectedResponsibilityCenter
+            ? $this->getAllotmentWithChartOfAccounts($selectedResponsibilityCenter)
             : collect();
         return view('livewire.report.saaob.saaob-index',
-            compact('allotmentClass', 'allotmentClasses', 'responsibilityCenter', 'responsibilityCenterType')
+            compact(
+                'selectedAllotmentClass',
+                'allotmentClasses',
+                'selectedResponsibilityCenter',
+                'responsibilityCenters',
+                'responsibilityCenterType'
+            )
         );
     }
 }
