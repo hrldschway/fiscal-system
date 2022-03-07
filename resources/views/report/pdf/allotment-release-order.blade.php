@@ -384,33 +384,39 @@
             </span>
         </div>
         <div class="items-center mt-15">
-            <div class="text-left">
-                <span class="d-block font-bold">RECOMMENDED BY:</span>
-                <div class="mt-10 ml-75">
-                    <span class="d-block text-md font-bold">
-                        @if ($municipalBudgetOfficer)
-                            {{ strtoupper($municipalBudgetOfficer->name) }}
-                        @else
-                            Municipal Budget Officer
-                        @endif
+            @if ($leftSignatory)
+                <div class="text-left">
+                    <span class="d-block font-bold">
+                        {{ strtoupper($leftSignatory->label) }};
                     </span>
-                    <span class="d-block ml-5">Municipal Budget Officer</span>
-                </div>
-            </div>
+                    <div class="mt-10 ml-75">
+                        <span class="d-block text-md font-bold">
+                            {{ strtoupper($leftSignatory->name) }}
+                        </span>
 
-            <div class="text-center">
-                <span class="d-block font-bold">APPROVED:</span>
-                <div class="mt-10 ml-100">
-                    <span class="d-block text-md font-bold">
-                        @if ($municipalMayor)
-                            {{ strtoupper($municipalMayor->name) }}
-                        @else
-                            Municipal Mayor
-                        @endif
+                        <span class="d-block ml-5">
+                            {{ $leftSignatory->position }}
+                        </span>
+                    </div>
+                </div> 
+            @endif
+            
+            @if ($middleSignatory)
+                <div class="text-center">
+                    <span class="d-block font-bold">
+                        {{ strtoupper($middleSignatory->label) }};
                     </span>
-                    <span class="d-block">Municipal Mayor</span>
+                    <div class="mt-10 ml-100">
+                        <span class="d-block text-md font-bold">
+                            {{ strtoupper($middleSignatory->name) }}
+                        </span>
+                        <span class="d-block">
+                            {{ $middleSignatory->position }}
+                        </span>
+                    </div>
                 </div>
-            </div>
+            @endif
+
             <div class="text-right">
                 <span class="d-block mt-10 text-pink text-lg font-bold font-italic">ARO NO. {{ date('Y-') . $allotmentReleaseOrder->id }}</span>
                 <span class="d-block mt-10">Date of Issue: {{ date('F, j Y') }}</span>
