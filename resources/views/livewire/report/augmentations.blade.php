@@ -1,26 +1,24 @@
 <div class="grid grid-cols-16 gap-6">
     <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8 justify-between">
-            <div class="col-span-12 flex justify-start items-center">
-                <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
-                        id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
-                        style=" padding: 9px">Responsibility Center</button>
-                </div>
-                <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                    <select wire:model.lazy="allotmentClassId" name="allotmentClass" id="allotment_class_id"
-                        class="input rounded-l-md w-full box border h-10">
-                        <option value="All">All</option>
-                        @foreach ($allotmentClasses as $allotmentClass)
-                            <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
-                                {{ $allotmentClass->class }}</option>
-                        @endforeach
-                    </select>
-                    <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
-                        style=" padding: 9px">Allotment Class</button>
-                </div>
+            <div wire:ignore class="flex justify-start items-center mr-6" style="width: 330px; max-width: 330px">
+                <select wire:model.lazy="responsibilityCenterId" name="responsibilityCenter"
+                    id="source_responsibility_center_id" class="input rounded-l-md w-full box border h-10">
+                </select>
+                <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                    style=" padding: 9px">Responsibility Center</button>
+            </div>
+            <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
+                <select wire:model.lazy="allotmentClassId" name="allotmentClass" id="allotment_class_id"
+                    class="input rounded-l-md w-full box border h-10">
+                    <option value="All">All</option>
+                    @foreach ($allotmentClasses as $allotmentClass)
+                        <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
+                            {{ $allotmentClass->class }}</option>
+                    @endforeach
+                </select>
+                <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
+                    style=" padding: 9px">Allotment Class</button>
             </div>
             <div class="col-span-12 flex justify-end items-center">
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
