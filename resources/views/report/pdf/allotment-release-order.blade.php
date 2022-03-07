@@ -387,7 +387,7 @@
             @if ($leftSignatory)
                 <div class="text-left">
                     <span class="d-block font-bold">
-                        {{ strtoupper($leftSignatory->label) }};
+                        {{ strtoupper($leftSignatory->label) }}:
                     </span>
 
                     <div class="mt-10 ml-75" style="margin-top: 30px">
@@ -405,7 +405,7 @@
             @if ($middleSignatory)
                 <div class="text-center">
                     <span class="d-block font-bold">
-                        {{ strtoupper($middleSignatory->label) }};
+                        {{ strtoupper($middleSignatory->label) }}:
                     </span>
 
                     <div class="mt-10 ml-100" style="margin-top: 30px">
