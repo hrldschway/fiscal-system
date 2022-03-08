@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\AroState;
 use App\Enums\Department;
+use App\Enums\Report;
+use App\Enums\SignatoryLocation;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -221,12 +223,28 @@ class ReportController extends Controller
             $dateRange
         )->get()->groupBy('allotment_class_id');
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::SAAOB_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::SAAOB_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::SAAOB_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.saaob', compact(
             'responsibilityCenter',
             'allotmentClasses',
             'startDate',
-            'endDate'
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
+
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
@@ -243,12 +261,28 @@ class ReportController extends Controller
             $query->whereBetween('date_of_entry', [$startDate, $endDate]);
         })->get();
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::APPROPRIATION_SOURCE_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::APPROPRIATION_SOURCE_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::APPROPRIATION_SOURCE_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.appropriation-source', compact(
             'appropriationSources',
             'appropriationSource',
             'startDate',
-            'endDate'
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
+
         $fileName = 'appropriation-source-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
@@ -268,12 +302,28 @@ class ReportController extends Controller
             })
             ->get();
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::SUMMARY_OF_TRANSACTIONS_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::SUMMARY_OF_TRANSACTIONS_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::SUMMARY_OF_TRANSACTIONS_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.summary-transaction', compact(
             'cards',
             'isPaid',
             'startDate',
-            'endDate'
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
+
         $fileName = 'summary-transaction-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
@@ -300,12 +350,28 @@ class ReportController extends Controller
                 });
             })->get();
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::ACCOUNTING_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::ACCOUNTING_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::ACCOUNTING_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.accounting-report', compact(
             'cards',
             'selectedFundAccount',
             'startDate',
-            'endDate'
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
+        
         $fileName = 'accounting-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
@@ -322,11 +388,26 @@ class ReportController extends Controller
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)
             ->get()->groupBy('allotment_class_id');
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::AUGMENTATION_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::AUGMENTATION_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::AUGMENTATION_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.augmentation-report', compact(
             'responsibilityCenter',
             'allotmentClasses',
             'startDate',
             'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
 
         $fileName = 'augmentation-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
@@ -345,11 +426,26 @@ class ReportController extends Controller
             $dateRange
         )->whereHas('allotmentReleaseOrderItems')->get()->groupBy('allotment_class_id');
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::ALLOTMENT_RELEASE_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::ALLOTMENT_RELEASE_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::ALLOTMENT_RELEASE_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.allotment-release', compact(
             'allotmentClasses',
             'responsibilityCenter',
             'startDate',
-            'endDate'
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
@@ -375,14 +471,30 @@ class ReportController extends Controller
             });
         })->whereBetween('date_of_entry', [$startDate, $endDate])->get();
 
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
+            ->first();
+
         $pdf = PDF::loadView('report.pdf.appropriation-adjustment', compact(
             'appropriationAdjustments',
             'responsibilityCenter',
             'responsibilityCenterId',
             'allotmentClassId',
             'startDate',
-            'endDate'
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
         ));
+
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
@@ -416,14 +528,20 @@ class ReportController extends Controller
         })->where('state', AroState::APPROVED)->distinct('chart_of_account_id')->pluck('chart_of_account_id');
 
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
-        $municipalBudgetOfficer = Signatory::where('position', 'Municipal Budget Officer')->first();
-        $municipalMayor = Signatory::where('position', 'Municipal Mayor')->first();
+
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::ALLOTMENT_RELEASE_ORDER_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::ALLOTMENT_RELEASE_ORDER_REPORT)
+            ->first();
 
         $pdf = PDF::loadView('report.pdf.allotment-release-order', compact(
             'allotmentClasses',
             'allotmentReleaseOrder',
-            'municipalBudgetOfficer',
-            'municipalMayor',
+            'leftSignatory',
+            'middleSignatory',
         ));
 
         $fileName = 'allotment-release-order-report' . '.pdf';
@@ -443,7 +561,24 @@ class ReportController extends Controller
     {
         $responsibilityCenterType->responsibilityCenters;
 
-        $pdf = PDF::loadView('report.pdf.saaob-lump-sum', compact('responsibilityCenterType'));
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::SAAOB_LUMP_SUM_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::SAAOB_LUMP_SUM_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::SAAOB_LUMP_SUM_REPORT)
+            ->first();
+        
+        $pdf = PDF::loadView('report.pdf.saaob-lump-sum', compact(
+            'responsibilityCenterType',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
+        ));
 
         $fileName = 'saaob-lump-sum-report' . '.pdf';
 

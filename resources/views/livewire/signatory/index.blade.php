@@ -42,18 +42,22 @@
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
-                                {{-- <th class="text-left whitespace-no-wrap">BOARD</th> --}}
                                 <th class="text-left whitespace-no-wrap">NAME</th>
                                 <th class="text-left whitespace-no-wrap">POSITION</th>
+                                <th class="text-left whitespace-no-wrap">LABEL</th>
+                                <th class="text-left whitespace-no-wrap">REPORT</th>
+                                <th class="text-left whitespace-no-wrap">LOCATION</th>
                                 <th class="text-right whitespace-no-wrap">ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($signatories as $signatory)
                                 <tr class="intro-x h-auto">
-                                    {{-- <td class="text-left">{{ $signatory->board->name }}</td> --}}
                                     <td class="text-left">{{ $signatory->name }}</td>
                                     <td class="text-left">{{ $signatory->position }}</td>
+                                    <td class="text-left">{{ $signatory->label }}</td>
+                                    <td class="text-left">{{ $signatory->report }}</td>
+                                    <td class="text-left">{{ $signatory->location }}</td>
                                     <td class="text-right">
                                         @can('signatories_delete')
                                             <div class="flex justify-end">
