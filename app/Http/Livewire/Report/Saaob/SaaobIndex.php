@@ -100,8 +100,8 @@ class SaaobIndex extends Component
 
     public function updatedResponsibilityCenterTypeId()
     {
-        $this->responsibilityCenterId = 'all';
         $this->allotmentClassId = 'all';
+        $this->dispatchBrowserEvent('reset-select-options');
     }
 
     public function mount()
