@@ -191,6 +191,10 @@ Route::middleware('auth')->group(function () {
             Route::get('scbaa', [ReportController::class, 'printScbaa'])->middleware('can:printScbaa,' . Card::class)->name('scbaa');
             Route::get('saaob-lump-sum/{responsibilityCenterType}', [ReportController::class, 'printLumpSum'])->middleware('can:printLumpSum,' . Card::class)->name('lumpSum');
         });
+
+        Route::name('export.')->prefix('export')->group(function () {
+            Route::get('summary-transaction/export', [ReportController::class, 'summaryTransactionsExport'])->name('summaryTransactionsExport');
+        });
     });
 
     Route::get('obligation-request', [ObligationRequestController::class, 'index'])->name('obligationRequests.index');
