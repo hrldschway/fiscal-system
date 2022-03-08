@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Department;
+use App\Enums\Report;
+use App\Enums\SignatoryLocation;
 use App\Enums\UserRole;
 use App\Http\Requests\SignatoryRequest;
 use App\Models\Board;
@@ -30,7 +32,10 @@ class SignatoryController extends Controller
      */
     public function create()
     {
-        return view('signatory.create');
+        $reports = Report::getValues();
+        $locations = SignatoryLocation::getValues();
+
+        return view('signatory.create', compact('reports', 'locations'));
     }
 
     /**
@@ -41,10 +46,7 @@ class SignatoryController extends Controller
      */
     public function store(SignatoryRequest $request)
     {
-        // $position = Role::find($request->validated()['position']);
-        
         $signatory = new Signatory($request->validated());
-        // $signatory->position = $position->name;
         $signatory->save();
         
         return redirect()->route('signatories.index')->withStatus('Signatory was added!');
