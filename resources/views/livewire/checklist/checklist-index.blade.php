@@ -38,7 +38,7 @@
             </div>
 
             <div class="col-span-12 mt-6 intro-y">
-                <div class="bg-white rounded-md overflow-x-auto" style="border: 12px solid white">
+                <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
                     <table class="min-w-full">
                         <thead>
                             <tr>

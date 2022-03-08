@@ -85,82 +85,129 @@
                     </div>
                 </div>
             </div>
-            
-            <div class="col-span-12 overflow-x-auto">
-                <div class="intro-y sm:mt-0">
-                    <table class="table table-report sm:mt-2">
+
+            <div class="col-span-12 intro-y">
+                <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
+                    <table class="min-w-full">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">OBR No.</th>
-                                <th class="text-left whitespace-no-wrap">Voucher No.</th>
-                                <th class="text-left whitespace-no-wrap">Reviewer</th>
-                                <th class="text-left whitespace-no-wrap">Approver</th>
-                                <th class="text-left whitespace-no-wrap">Transaction Date</th>
-                                <th class="text-left whitespace-no-wrap">Fund</th>
-                                <th class="text-left whitespace-no-wrap">Date Received</th>
-                                <th class="text-left whitespace-no-wrap">Date Forwarded</th>
-                                <th class="text-left whitespace-no-wrap">Status</th>
-                                <th class="text-right whitespace-no-wrap">Amount</th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    OBR NO.
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left text-xs leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    VOUCHER NO.
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    REVIEWER
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left text-xs leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    APPROVER
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    TRANSACTION DATE
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left text-xs leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    FUND
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    DATE RECEIVED
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left text-xs leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    DATE FORWARDED
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left text-xs leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    STATUS  
+                                </th>
+                                <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-right text-xs leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    AMOUNT
+                                </th>
                             </tr>
                         </thead>
-                        <tbody>
-                            @foreach ($cards as $card)
-                            <tr class="intro-x h-auto">
-                                <td class="text-left text-xs">
-                                    {{ $card->obligation_number }}
-                                </td>
+                        @if ($cards->isNotEmpty())
+                            <tbody>
+                                @foreach ($cards as $card)
+                                    <tr class="intro-x">
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                {{ $card->obligation_number }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                @if ($card->voucher)
+                                                    {{ $card->voucher->reference_number }}
+                                                @endif
+                                            </div>
+                                        </td>
+                    
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                {{ $card->reviewer }}
+                                            </div>
+                                        </td>
 
-                                <td class="text-left text-xs">
-                                    @if ($card->voucher)
-                                        {{ $card->voucher->reference_number }}
-                                    @endif
-                                </td>
-                                
-                                <td class="text-left text-xs">
-                                    {{ $card->reviewer }}
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                {{ $card->approver }}
+                                            </div>
+                                        </td>
 
-                                <td class="text-left text-xs">
-                                    {{ $card->approver }}
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
+                                            </div>
+                                        </td>
 
-                                <td class="text-left text-xs">
-                                    {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                {{ $card->fund_account }}
+                                            </div>
+                                        </td>
 
-                                <td class="text-left text-xs">
-                                    {{ $card->fund_account }}
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
+                                            </div>
+                                        </td>
 
-                                <td class="text-left text-xs">
-                                    {{ Carbon\Carbon::parse($card->accounting_received_date)->format('F j, Y') }}
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                @if ($card->accounting_forwarded_date)
+                                                {{ Carbon\Carbon::parse($card->accounting_forwarded_date)->format('F j, Y') }}
+                                                @endif
+                                            </div>
+                                        </td>
 
-                                <td class="text-left text-xs">
-                                    {{ $card->accounting_forwarded_date }}
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                <span class="px-2 py-1 text-xs rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
+                                                    $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
+                                                    @endphp text-white text-xs">
+                                                    {{ $card->state }}
+                                                </span>
+                                            </div>
+                                        </td>
 
-                                <td class="text-left">
-                                    <span
-                                        class="px-2 py-1 text-xs rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
-                                        $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
-                                        @endphp text-white text-xs">{{ $card->state }}</span>
-                                </td>
-
-                                <td class="text-right text-xs">
-                                    @money($card->amount ?? 0, 'PHP')
-                                </td>
+                                        <td class="text-xs px-3 py-1 border-b border-gray-500 text-right whitespace-no-wrap">
+                                            <div class="text-xs leading-5">
+                                                @money($card->amount ?? 0, 'PHP')
+                                            </div>
+                                        </td>
+                                    </tr>
                                 @endforeach
-                        </tbody>
+                            </tbody>
+                        @endif
                     </table>
-
-                    @if(method_exists($cards, 'links'))
-                        <div class="flex  flex-start">
-                            {{ $cards->links() }}
-                        </div>
-                    @endif
                 </div>
+
+                @if(method_exists($cards, 'links'))
+                    <div class="flex justify-center mt-3"> 
+                        {{ $cards->links() }}
+                    </div>
+                @endif
             </div>
+
         </div>
     </div>
 </div>

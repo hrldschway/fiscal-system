@@ -75,7 +75,7 @@
 
             <!-- BEGIN: Weekly Top Products -->
             <div class="col-span-12 intro-y">
-                <div class="bg-white rounded-md overflow-x-auto" style="border: 12px solid white">
+                <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
                     <table class="min-w-full">
                         <thead>
                             <tr>

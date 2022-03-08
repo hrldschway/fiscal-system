@@ -75,80 +75,116 @@
         </div>
 
         <!-- BEGIN: Weekly Top Products -->
-        <div class="col-span-12 overflow-x-auto">
-            <div class="intro-y mt-8 sm:mt-0">
-                @if ($responsibilityCenter)
-                    <table class="table table-report sm:mt-2">
-                        <thead>
-                            <tr>
-                                <th class="text-left whitespace">DATE ENTRY</th>
-                                <th class="text-left whitespace">APPROPRIATION SOURCE</th>
-                                <th class="text-left whitespace">SOURCE RESPONSIBILITY CENTER</th>
-                                <th class="text-left whitespace">SOURCE CHART OF ACCOUNT</th>
-                                <th class="text-left whitespace">DESTINATION RESPONSIBILITY CENTER</th>
-                                <th class="text-left whitespace">DESTINATION CHART OF ACCOUNT</th>
-                                <th class="text-left whitespace">AMOUNT</th>
-                            </tr>
-                        </thead>
+        <div class="col-span-12 intro-y">
+            <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
+                <table class="min-w-full">
+                    <thead>
+                        <tr>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                DATE ENTRY
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                APPROPRIATION SOURCE
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                SOURCE RESPONSIBILITY CENTER
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                SOURCE CHART OF ACCOUNT
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                DESTINATION RESPONSIBILITY CENTER
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                DESTINATION CHART OF ACCOUNT
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                AMOUNT
+                            </th>
+                        </tr>
+                    </thead>
+                    @if ($augmentations->isNotEmpty())
                         <tbody>
                             @foreach ($augmentations as $augmentation)
-                                <tr class="intro-x h-auto">
-                                    <td class="text-left">
-                                        {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                <tr class="intro-x">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}"
-                                            class="text-theme-1 dark:text-theme-10 truncate">
-                                            {{ $augmentation->AppropriationSource->title }}
-                                        </a>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}"
+                                                class="text-blue-600">
+                                                {{ $augmentation->AppropriationSource->title }}
+                                            </a>
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}"
-                                            class="text-theme-1 dark:text-theme-10 truncate">
-                                            {{ $augmentation->sourceResponsibilityCenter->code }} -
-                                            {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
-                                        </a>
+
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}"
+                                                class="text-blue-600">
+                                                {{ $augmentation->sourceResponsibilityCenter->code }} -
+                                                {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                            </a>
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}"
-                                            class="text-theme-1 dark:text-theme-10 truncate">
-                                            {{ $augmentation->sourceChartOfAccount->code }} -
-                                            {{ ucwords($augmentation->sourceChartOfAccount->name) }}
-                                        </a>
+
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}"
+                                                class="text-blue-600">
+                                                {{ $augmentation->sourceChartOfAccount->code }} -
+                                                {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                                            </a>
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        @if ($augmentation->destinationResponsibilityCenter)
+
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            @if ($augmentation->destinationResponsibilityCenter)
                                             <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}"
-                                                class="text-theme-1 dark:text-theme-10 truncate">
+                                                class="text-blue-600">
                                                 {{ $augmentation->destinationResponsibilityCenter->code }} -
                                                 {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
                                             </a>
                                         @endif
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        @if ($augmentation->destinationChartOfAccount)
-                                            <a href="{{ route('chartOfAccounts.show', $augmentation->destinationChartOfAccount->id) }}"
-                                                class="text-theme-1 dark:text-theme-10 truncate">
-                                                {{ $augmentation->destinationChartOfAccount->code }} -
-                                                {{ ucwords($augmentation->destinationChartOfAccount->name) }}
-                                            </a>
-                                        @endif
+
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            @if ($augmentation->destinationChartOfAccount)
+                                                <a href="{{ route('chartOfAccounts.show', $augmentation->destinationChartOfAccount->id) }}"
+                                                    class="text-blue-600">
+                                                    {{ $augmentation->destinationChartOfAccount->code }} -
+                                                    {{ ucwords($augmentation->destinationChartOfAccount->name) }}
+                                                </a>
+                                            @endif
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        @money($augmentation->amount ?? 0, 'PHP')
+
+                                    <td class="px-3 py-1 border-b border-gray-500 text-right">
+                                        <div class="text-sm leading-5">
+                                            @money($augmentation->amount ?? 0, 'PHP')
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
                         </tbody>
-                    </table>
-                @endif
-                @if (method_exists($augmentations, 'links'))
-                    <div class="flex  flex-start">
-                        {{ $augmentations->links() }}
-                    </div>
-                @endif
+                    @endif
+                </table>
             </div>
+
+            @if(method_exists($augmentations, 'links'))
+                <div class="flex justify-center mt-3"> 
+                    {{ $augmentations->links() }}
+                </div>
+            @endif
         </div>
+
     </div>
 </div>
 

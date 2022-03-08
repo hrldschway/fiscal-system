@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <div class="col-span-12 overflow-x-auto ml-6">
+            <div class="col-span-12">
                 <div class="intro-y mt-8 sm:mt-0 flex justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end mr-3">
                         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
