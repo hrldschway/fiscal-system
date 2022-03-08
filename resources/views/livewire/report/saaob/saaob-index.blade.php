@@ -561,7 +561,11 @@
             window.addEventListener('set-date-range', event => {
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
-            })
+            });
+
+            window.addEventListener('reset-select-options', event => {
+                renderAllotmentClassSelect();
+            });
         });
 
         function renderResponsibilityCenterTypeSelect() {
@@ -598,7 +602,7 @@
         }
 
         function renderResponsibilityCenterSelect(responsibilityCenterTypeId = null) {
-            $('#responsibilityCenterId').select2({
+            $('#responsibilityCenterId').html('').select2({
                 placeholder: 'Select a responsibility center.',
                 width: "200px",
                 ajax: {
@@ -627,13 +631,12 @@
                 ? "{{ object_get($selectedResponsibilityCenter, 'code', null) }} " 
                 + "- ({{ object_get($selectedResponsibilityCenter, 'title', null) }})" : 'All';
             var $newOption = $("<option selected='selected'></option>")
-                .val(@this.responsibilityCenterId)
-                .text(responsibilityCenterTitle);
+                .val(@this.responsibilityCenterId).text(responsibilityCenterTitle);
             $("#responsibilityCenterId").append($newOption).trigger('change');
         }
 
         function renderAllotmentClassSelect() {
-            $('#allotmentClassId').select2({
+            $('#allotmentClassId').html('').select2({
                 placeholder: 'Select an allotment class.',
                 width: '200px',
                 ajax: {
@@ -656,10 +659,10 @@
                     }
                 },
             });
-
-            var $newOption = $("<option selected='selected'></option>")
-                .val(@this.allotmentClassId).text("{{ object_get($selectedAllotmentClass, 'class', null) }}");
-            $("#allotmentClassId").append($newOption).trigger('change');
+            
+            const selectedAllotmentClass = $("<option selected='selected'></option>")
+                .val(@this.allotmentClassId).text("{{ object_get($selectedAllotmentClass, 'class', 'All') }}");
+            $("#allotmentClassId").append(selectedAllotmentClass).trigger('change');
         }
 
         function renderDateRangeInput() {
