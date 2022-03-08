@@ -24,6 +24,7 @@ class SaaobIndex extends Component
 
     public $responsibilityCenterTypeId;
     public $responsibilityCenterId;
+    public $responsibilityCenterText;
     public $allotmentClassId;
 
     public $dateRange;
@@ -60,6 +61,13 @@ class SaaobIndex extends Component
         $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
         if ($responsibilityCenter) $responsibilityCenter->responsibilityCenterType;
         return $responsibilityCenter;
+    }
+
+    public function getSelectedResponsibilityText()
+    {
+        $responsibilityCenter = $this->getSelectedResponsibilityCenter();
+        $this->responsibilityCenterText = $responsibilityCenter
+            ? $responsibilityCenter->code . '- (' . $responsibilityCenter->title . ')' : 'All';
     }
 
     public function getResponsibilityCenters()
@@ -100,6 +108,13 @@ class SaaobIndex extends Component
 
     public function updatedResponsibilityCenterTypeId()
     {
+        $responsibilityCenterType = $this->getResponsibilityCenterType();
+        if ($responsibilityCenterType) {
+            if($responsibilityCenterType->responsibilityCenters()
+                ->where('id', $this->responsibilityCenterId)->doesntExist()) {
+                $this->responsibilityCenterId = 'all';
+            }
+        }
         $this->allotmentClassId = 'all';
         $this->dispatchBrowserEvent('reset-select-options');
     }
@@ -118,6 +133,7 @@ class SaaobIndex extends Component
     {
         $responsibilityCenterType = $this->getResponsibilityCenterType();
         $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
+        $this->getSelectedResponsibilityText();
         $responsibilityCenters = $this->getResponsibilityCenters();
         $selectedAllotmentClass = $this->getSelectedAllotmentClass();
         $allotmentClasses = $selectedResponsibilityCenter
