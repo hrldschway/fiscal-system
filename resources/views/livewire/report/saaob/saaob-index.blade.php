@@ -569,10 +569,9 @@
         });
 
         function renderResponsibilityCenterTypeSelect() {
-            $('#responsibility_center_type_id').select2({
+            $('#responsibility_center_type_id').html('').select2({
                 placeholder: 'Select a responsibility center type.',
                 width: "200px",
-                allowClear: true,
                 ajax: {
                     url: "{{ route('reports.responsibilityCenterTypes') }}",
                     data: function(params) {
@@ -596,8 +595,7 @@
 
             var $newOption = $("<option selected='selected'></option>")
                 .val("{{ $responsibilityCenterTypeId }}")
-                .text("{{ object_get($responsibilityCenterType, 'name', null) }}"
-                );
+                .text("{{ object_get($responsibilityCenterType, 'name', 'All') }}");
             $("#responsibility_center_type_id").append($newOption).trigger('change');
         }
 
@@ -659,7 +657,7 @@
                     }
                 },
             });
-            
+
             const selectedAllotmentClass = $("<option selected='selected'></option>")
                 .val(@this.allotmentClassId).text("{{ object_get($selectedAllotmentClass, 'class', 'All') }}");
             $("#allotmentClassId").append(selectedAllotmentClass).trigger('change');
