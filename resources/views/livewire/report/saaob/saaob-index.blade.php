@@ -256,7 +256,7 @@
                                                             array_push($responsibilityCenterBalanceAllotmentAmount, $balanceAllotmentAmount);
                                                         @endphp
                                                         <div>
-                                                            
+                                                            ₱{{ number_format($balanceAllotmentAmount, 2) }}
                                                         </div>
                                                     @endforeach
                                                     <div class="font-bold">
