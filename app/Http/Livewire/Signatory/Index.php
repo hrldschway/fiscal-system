@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Signatory;
 
 use App\Enums\Department;
+use App\Enums\Report;
 use App\Models\Board;
 use App\Models\Signatory;
 use Livewire\Component;
@@ -13,7 +14,7 @@ class Index extends Component
     use WithPagination;
     
     public $search;
-    public $selectedBoard = 'All';
+    public $selectedReport = 'All';
 
     public function updatedSearch()
     {
@@ -29,18 +30,18 @@ class Index extends Component
                 ->orWhere('position', 'LIKE', '%' . $this->search . '%');
         }
 
-        // if ($this->selectedBoard != 'All') {
-        //     $signatories->where('board_id', $this->selectedBoard);
-        // }
+        if ($this->selectedReport != 'All') {
+            $signatories->where('report', $this->selectedReport);
+        }
 
-        return $signatories->paginate();
+        return $signatories->orderBy('report')->paginate();
     }
 
     public function render()
     {
         $signatories = $this->getSignatory();
-        // $boards = Board::where('department', '!=', Department::MAYORS_OFFICE)->get();
+        $reports = Report::getValues();
 
-        return view('livewire.signatory.index', compact('signatories'));
+        return view('livewire.signatory.index', compact('signatories', 'reports'));
     }
 }

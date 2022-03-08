@@ -21,6 +21,20 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
+                    <div wire:ignore class="flex justify-end items-center" style="width: 330px; max-width: 330px">
+                        <select wire:model="selectedReport" name="report" id="report" class="input rounded-l-md w-full box border h-10">
+                            <option value="All">All</option>
+                            @foreach ($reports as $report)
+                                <option value="{{ $report }}">
+                                    {{ $report }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap" style=" padding: 9px">Report</button>
+                    </div>
+                </div>
             </div>
 
             <div class="col-span-12 intro-y">
@@ -84,6 +98,13 @@
                     
                                         <td class="px-3 py-1 border-b border-gray-500">
                                             <div class="flex justify-end">
+                                                @can('signatories_edit')
+                                                    <a href="{{ route('signatories.edit', $signatory->id) }}">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                        </svg>
+                                                    </a>
+                                                @endcan
                                                 @can('signatories_delete')
                                                     <form action="{{ route('signatories.destroy', $signatory->id) }}" method="POST">
                                                         @csrf
@@ -114,3 +135,22 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            renderReportsSelect();
+
+            $('#report').on('change', function (e) {
+                @this.set('selectedReport', e.target.value);
+            });
+        });
+
+        function renderReportsSelect() {
+            $('#report').select2({
+                placeholder: 'Select report',
+                width: "200px"
+            });
+        }
+    </script>
+@endpush
