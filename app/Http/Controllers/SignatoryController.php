@@ -11,6 +11,7 @@ use App\Models\Board;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Role;
 
 class SignatoryController extends Controller
@@ -46,10 +47,53 @@ class SignatoryController extends Controller
      */
     public function store(SignatoryRequest $request)
     {
+        $this->validateSignatory($request);
+
         $signatory = new Signatory($request->validated());
         $signatory->save();
         
         return redirect()->route('signatories.index')->withStatus('Signatory was added!');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Signatory  $signatory
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Signatory $signatory)
+    {
+        $reports = Report::getValues();
+        $locations = SignatoryLocation::getValues();
+
+        return view('signatory.edit', compact('signatory', 'reports', 'locations'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Signatory  $signatory
+     * @return \Illuminate\Http\Response
+     */
+    public function update(SignatoryRequest $request, Signatory $signatory)
+    {
+        $signatory->fill($request->validated())->save();
+        
+        return redirect()->route('signatories.index')->withStatus('Signatory was updated!');
+    }
+
+    public function validateSignatory(SignatoryRequest $request)
+    {
+        $recordedSignatory = Signatory::where('report', $request->validated()['report'])
+            ->where('location', $request->validated()['location'])->first();
+
+        if ($recordedSignatory) {
+            Validator::make($request->all(), [
+                'report' => ['required', 'unique:signatories,report'],
+                'location' => ['required', 'unique:signatories,location'],
+            ])->validate();
+        }
     }
 
     /**

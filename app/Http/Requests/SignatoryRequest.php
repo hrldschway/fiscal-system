@@ -27,8 +27,8 @@ class SignatoryRequest extends FormRequest
             'name' => ['bail', 'required'],
             'position' => ['bail', 'required'],
             'label' => ['bail', 'required'],
-            'report' => ['bail', 'required'],
-            'location' => ['bail', 'required'],
+            'report' => ['bail', $this->method('PUT') ? 'nullable' : 'required'],
+            'location' => ['bail', $this->method('PUT') ? 'nullable' : 'required'],
         ];
     }
 }
