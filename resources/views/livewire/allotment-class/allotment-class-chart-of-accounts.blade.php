@@ -25,7 +25,7 @@
         </div>
     </div>
 
-    <div class="p-5 overflow-x-auto" id="basic-table">
+    <div class="p-5 col-span-12" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
                 @if ($chartOfAccounts->isNotEmpty())
@@ -59,7 +59,7 @@
                                         @endif
                                     </td>
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">{{ $chartOfAccount->code }}</td>
-                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">{{ $chartOfAccount->name }}</td>
+                                    <td class="px-3 py-1 border-b border-gray-500">{{ $chartOfAccount->name }}</td>
                                     <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="flex justify-end">
                                             <a href="{{ route('chartOfAccounts.show', $chartOfAccount->id) }}"
