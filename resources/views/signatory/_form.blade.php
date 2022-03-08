@@ -35,11 +35,11 @@
     <label class="text-small text-gray-800">Report</label>
 
     <div class="mt-1">
-        <select id="report" name="report" class="w-full" required>
+        <select id="report" name="report" class="w-full" @if (isset($signatory)) disabled @endif required>
 
             <option value=""></option>
             @foreach ($reports as $report)
-                <option value="{{ $report }}">
+                <option value="{{ $report }}" {{ (isset($signatory) && $signatory->report == $report ? 'selected' : null) }}>
                     {{ $report }}
                 </option>
             @endforeach
@@ -55,12 +55,11 @@
     <label class="text-small text-gray-800">Location</label>
 
     <div class="mt-1">
-        <select id="location" name="location" class="w-full"
-            value="{{ old('location', $signatory->location ?? null) }}" required>
+        <select id="location" name="location" class="w-full" @if (isset($signatory)) disabled @endif required>
 
             <option value=""></option>
             @foreach ($locations as $location)
-                <option value="{{ $location }}">
+                <option value="{{ $location }}" {{ (isset($signatory) && $signatory->location == $location ? 'selected' : null) }}>
                     {{ $location }}
                 </option>
             @endforeach
