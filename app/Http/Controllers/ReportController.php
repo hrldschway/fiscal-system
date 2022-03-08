@@ -63,9 +63,15 @@ class ReportController extends Controller
         }
 
         $responsibilityCenterTypes = $responsibilityCenterTypes->paginate(5);
+        
+        $fetched = $responsibilityCenterTypes->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsibilityCenterTypes->items())
+                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+        }
 
         return response()->json([
-            'results' => $responsibilityCenterTypes->items(),
+            'results' => $fetched,
             'hasMorePages' => $responsibilityCenterTypes->hasMorePages()
         ]);
     }
