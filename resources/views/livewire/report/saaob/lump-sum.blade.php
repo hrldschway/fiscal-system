@@ -13,27 +13,37 @@
                     </div>
                 </div>
 
-                @can('print_saaob_report')
-                    @if ($responsibilityCenterType)
-                        <div class="intro-y mt-8 sm:mt-0 flex justify-end">
-                            <a href="{{ route('reports.print.lumpSum', ['responsibilityCenterType' => $responsibilityCenterType->id]) }}"
-                                target="_blank"
-                                class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
-                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
-                        dark:hover:bg-gray-700 focus:outline-none">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
-                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
-                                    </path>
-                                    <rect x="6" y="14" width="12" height="8"></rect>
-                                </svg>
-                                Print
+                <div class="dropdown ml-2">
+                    <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+
+                    <div class="dropdown-box">
+                        <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
+                            <a href="{{ route('signatories.index') }}" target="_blank"
+                            class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" 
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg> Signatory
                             </a>
+
+                            @can('print_saaob_report')
+                                @if ($responsibilityCenterType)
+                                    <a href="{{ route('reports.print.lumpSum', ['responsibilityCenterType' => $responsibilityCenterType->id]) }}"
+                                        class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md" target="_blank">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1"fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                                        </svg> Print
+                                    </a>
+                                @endif
+                            @endcan
                         </div>
-                    @endif
-                @endcan
+                    </div>
+                </div>
             </div>
 
             <div class="col-span-12 overflow-x-auto">
