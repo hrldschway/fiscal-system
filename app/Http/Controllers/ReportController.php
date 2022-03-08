@@ -6,6 +6,7 @@ use App\Enums\AroState;
 use App\Enums\Department;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
+use App\Exports\SummaryOfTransactionsExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -565,5 +566,10 @@ class ReportController extends Controller
         $fileName = 'saaob-lump-sum-report' . '.pdf';
 
         return $pdf->stream($fileName);
+    }
+
+    public function summaryTransactionsExport(Request $request)
+    {
+        return new SummaryOfTransactionsExport($request);
     }
 }
