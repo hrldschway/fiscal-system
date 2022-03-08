@@ -109,6 +109,7 @@ class SaaobIndex extends Component
         $this->selectedYear = getSelectedYear();
         $this->startDate = $this->selectedYear . '-01-01';
         $this->endDate = $this->selectedYear . '-12-31';
+        $this->responsibilityCenterTypeId = request()->responsibilityCenterTypeId ?? 'all';
         $this->responsibilityCenterId = request()->responsibilityCenterId ?? 'all';
         $this->allotmentClassId = request()->allotmentClassId ?? 'all';
     }
