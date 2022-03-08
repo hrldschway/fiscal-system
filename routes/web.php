@@ -536,8 +536,11 @@ Route::middleware('auth')->group(function () {
         Route::get('signatories/create', [SignatoryController::class, 'create'])->middleware('can:create,' . Signatory::class)->name('create');
         Route::get('signatories/boards', [SignatoryController::class, 'boards'])->middleware('can:create,' . Signatory::class)->name('boards');
         Route::get('signatories/positions', [SignatoryController::class, 'getPositions'])->middleware('can:create,' . Signatory::class)->name('positions');
+        Route::get('signatories/{signatory}/edit', [SignatoryController::class, 'edit'])->middleware('can:update,signatory')->name('edit');
 
         Route::post('signatories', [SignatoryController::class, 'store'])->middleware('can:create,' . Signatory::class)->name('store');
+        
+        Route::put('signatories/{signatory}', [SignatoryController::class, 'update'])->middleware('can:update,signatory')->name('update');
 
         Route::delete('signatories/{signatory}', [SignatoryController::class, 'destroy'])->middleware('can:delete,signatory')->name('destroy');
     });
