@@ -7,6 +7,7 @@ use App\Enums\Department;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
 use App\Exports\AccountingReportExport;
+use App\Exports\AppropriationSourceExport;
 use App\Exports\SummaryOfTransactionsExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
@@ -574,5 +575,10 @@ class ReportController extends Controller
     public function accountingExport(Request $request)
     {
         return new AccountingReportExport($request);
+    }
+
+    public function appropriationSourceExport(Request $request)
+    {
+        return new AppropriationSourceExport($request);
     }
 }
