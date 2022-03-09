@@ -226,55 +226,45 @@
                                 </td>
                                 <td class="border-bottom border-right text-right">
                                     @php $totalAllotmentClassAppropriation = 0; @endphp
-                                    {{-- @foreach ($chartOfAccounts as $chartOfAccount) --}}
-                                        @php
-                                            $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
-                                        @endphp
-                                    {{-- @endforeach --}}
+                                    @php
+                                        $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
+                                    @endphp
                                     <div class="font-small">
                                         {{ number_format(object_get($chartOfAccount->saaobReport, 'appropriation', 0), 2) }}
                                     </div>
                                 </td>
                                 <td class="border-bottom border-right text-right">
                                     @php $totalAllotmentClassAllotment = 0; @endphp
-                                    {{-- @foreach ($chartOfAccounts as $chartOfAccount) --}}
-                                        @php
-                                            $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
-                                        @endphp
-                                    {{-- @endforeach --}}
+                                    @php
+                                        $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
+                                    @endphp
                                     <div class="font-small">
                                         {{ number_format(object_get($chartOfAccount->saaobReport, 'allotment', 0), 2) }}
                                     </div>
                                 </td>
                                 <td class="border-bottom border-right text-right">
                                     @php $totalAllotmentClassObligation = 0; @endphp
-                                    {{-- @foreach ($chartOfAccounts as $chartOfAccount) --}}
-                                        @php
-                                            $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
-                                        @endphp
-                                    {{-- @endforeach --}}
+                                    @php
+                                        $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
+                                    @endphp
                                     <div class="font-small">
                                         {{ number_format(object_get($chartOfAccount->saaobReport, 'obligations', 0), 2) }}
                                     </div>
                                 </td>
                                 <td class="border-bottom border-right text-right">
                                     @php $totalAllotmentClassAppropriationBalance = 0; @endphp
-                                    {{-- @foreach ($chartOfAccounts as $chartOfAccount) --}}
-                                        @php
-                                            $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
-                                        @endphp
-                                    {{-- @endforeach --}}
+                                    @php
+                                        $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
+                                    @endphp
                                     <div class="font-small">
                                         {{ number_format(object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0), 2) }}
                                     </div>
                                 </td>
                                 <td class="border-bottom border-right text-right">
                                     @php $totalAllotmentClassAllotmentBalance = 0; @endphp
-                                    {{-- @foreach ($chartOfAccounts as $chartOfAccount) --}}
-                                        @php
-                                            $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
-                                        @endphp
-                                    {{-- @endforeach --}}
+                                    @php
+                                        $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
+                                    @endphp
                                     <div class="font-small">
                                         {{ number_format(object_get($chartOfAccount->saaobReport, 'allotment_balance', 0), 2) }}
                                     </div>
@@ -289,58 +279,63 @@
                             </td>
                             <td></td>
                             <td class="text-right">
+                                @php $totalAllotmentClassAppropriation = 0; @endphp
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                     @php
                                         $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
                                     @endphp
                                 @endforeach
                                 <div class="font-small">
-                                    @php $totalAppropriation += $totalAllotmentClassAppropriation; @endphp
                                     {{ number_format($totalAllotmentClassAppropriation, 2) }}
+                                    @php $totalAppropriation += $totalAllotmentClassAppropriation; @endphp
                                 </div>
                             </td>
                             <td class="text-right">
+                                @php $totalAllotmentClassAllotment = 0; @endphp
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                     @php
                                         $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
                                     @endphp
                                 @endforeach
                                 <div class="font-small">
-                                    @php $totalAllotment += $totalAllotmentClassAllotment; @endphp
                                     {{ number_format($totalAllotmentClassAllotment, 2) }}
+                                    @php $totalAllotment += $totalAllotmentClassAllotment; @endphp
                                 </div>
                             </td>
                             <td class="text-right">
+                                @php $totalAllotmentClassObligation = 0; @endphp
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                     @php
                                         $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
                                     @endphp
                                 @endforeach
                                 <div class="font-small">
-                                    @php $totalObligation += $totalAllotmentClassObligation; @endphp
                                     {{ number_format($totalAllotmentClassObligation, 2) }}
+                                    @php $totalObligation += $totalAllotmentClassObligation; @endphp
                                 </div>
                             </td>
                             <td class="text-right">
+                                @php $totalAllotmentClassAppropriationBalance = 0; @endphp
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                     @php
                                         $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
                                     @endphp
                                 @endforeach
                                 <div class="font-small">
-                                    @php $totalAppropriationBalance += $totalAllotmentClassAppropriationBalance; @endphp
                                     {{ number_format($totalAllotmentClassAppropriationBalance, 2) }}
+                                    @php $totalAppropriationBalance += $totalAllotmentClassAppropriationBalance; @endphp
                                 </div>
                             </td>
                             <td class="text-right">
+                                @php $totalAllotmentClassAllotmentBalance = 0; @endphp
                                 @foreach ($chartOfAccounts as $chartOfAccount)
                                     @php
                                         $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
                                     @endphp
                                 @endforeach
                                 <div class="font-small">
-                                    @php $totalAllotmentBalance += $totalAllotmentClassAllotmentBalance; @endphp
                                     {{ number_format($totalAllotmentClassAllotmentBalance, 2) }}
+                                    @php $totalAllotmentBalance += $totalAllotmentClassAllotmentBalance; @endphp
                                 </div>
                             </td>
                         </tr>
