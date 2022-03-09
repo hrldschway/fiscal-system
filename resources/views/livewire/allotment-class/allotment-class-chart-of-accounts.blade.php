@@ -7,7 +7,7 @@
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-3">
                 <div class="w-56 relative text-gray-700 dark:text-gray-300">
-                    <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
+                    <input wire:model="search" type="text" class="input w-56 bg-gray-200 box pr-10 placeholder-theme-13"
                         placeholder="Search...">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -25,34 +25,42 @@
         </div>
     </div>
 
-    <div class="p-5 overflow-x-auto" id="basic-table">
+    <div class="p-5 col-span-12" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
                 @if ($chartOfAccounts->isNotEmpty())
-                    <table class="table">
+                    <table class="min-w-full">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">ALLOTMENT CLASS</th>
-                                <th class="text-left whitespace-no-wrap">CODE</th>
-                                <th class="text-left whitespace-no-wrap">ACCOUNT TITLE</th>
-                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ALLOTMENT CLASS
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    CODE
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACCOUNT TITLE
+                                </th>
+                                <th class="px-3 pr-8 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACTION
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($chartOfAccounts as $chartOfAccount)
                                 <tr class="intro-x">
-                                    <td class="text-left">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         @if ($allotmentClass)
                                             <a href="{{ route('allotmentClasses.show', $allotmentClass->id) }}"
-                                                class="text-theme-1 dark:text-theme-10 truncate">
+                                                class="text-blue-600">
                                                 {{ $allotmentClass->code }} -
                                                 {{ $allotmentClass->class }}
                                             </a>
                                         @endif
                                     </td>
-                                    <td class="text-left">{{ $chartOfAccount->code }}</td>
-                                    <td class="text-left">{{ $chartOfAccount->name }}</td>
-                                    <td class="text-right">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">{{ $chartOfAccount->code }}</td>
+                                    <td class="px-3 py-1 border-b border-gray-500">{{ $chartOfAccount->name }}</td>
+                                    <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="flex justify-end">
                                             <a href="{{ route('chartOfAccounts.show', $chartOfAccount->id) }}"
                                                 class="mr-2">

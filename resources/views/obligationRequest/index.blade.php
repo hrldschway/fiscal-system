@@ -1,12 +1,12 @@
 @extends('../layout/' . $layout)
 
 @section('subhead')
-<title>Obligation Request</title>
+<title>Obligation Requestasd</title>
 @endsection
 
 @section('subcontent')
 <div class="grid grid-cols-16 gap-6">
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12 gap-6">
+    <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-8">
             <a href=" {{ route('obligationRequests.create') }}">
                 <button class="button text-white bg-theme-1 shadow-md mr-2">Add New Obligation Request</button>
