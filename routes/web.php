@@ -14,7 +14,6 @@ use App\Http\Controllers\ChartOfAccountController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
-use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
@@ -190,6 +189,12 @@ Route::middleware('auth')->group(function () {
             Route::get('allotment-release-order/{allotmentReleaseOrder}', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
             Route::get('scbaa', [ReportController::class, 'printScbaa'])->middleware('can:printScbaa,' . Card::class)->name('scbaa');
             Route::get('saaob-lump-sum/{responsibilityCenterType}', [ReportController::class, 'printLumpSum'])->middleware('can:printLumpSum,' . Card::class)->name('lumpSum');
+        });
+
+        Route::name('export.')->prefix('export')->group(function () {
+            Route::get('summary-transaction/export', [ReportController::class, 'summaryTransactionsExport'])->middleware('can:exportSummaryTransactions,' . Card::class)->name('summaryTransactionsExport');
+            Route::get('accounting/export', [ReportController::class, 'accountingExport'])->middleware('can:exportAccountingReport,' . Card::class)->name('accountingExport');
+            Route::get('appropriation-source/export', [ReportController::class, 'appropriationSourceExport'])->middleware('can:exportAppropriationSourcesReport,' . AppropriationSource::class)->name('appropriationSourceExport');
         });
     });
 

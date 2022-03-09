@@ -6,6 +6,9 @@ use App\Enums\AroState;
 use App\Enums\Department;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
+use App\Exports\AccountingReportExport;
+use App\Exports\AppropriationSourceExport;
+use App\Exports\SummaryOfTransactionsExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
@@ -335,20 +338,17 @@ class ReportController extends Controller
         $endDate = $request->endDate;
 
         $cards = Card::whereHas('boards', function ($query) {
-            $query->where('department', '!=', Department::BUDGET);
-        })
-            ->where('accounting_received_date', '!=', null)
+                $query->where('department', '!=', Department::BUDGET);
+            })->where('accounting_received_date', '!=', null)
             ->whereBetween('created_at', [$startDate, $endDate])
             ->when($selectedFundAccount != 'All', function ($query) use ($selectedFundAccount) {
-                $query->whereHas('chartOfAccount', function ($query) use ($selectedFundAccount) {
-                    $query->whereHas('allotmentReleaseOrderItems', function ($query) use ($selectedFundAccount) {
-                        $query->where('state', AroState::APPROVED)
-                            ->whereHas('allotmentReleaseOrder', function ($query) use ($selectedFundAccount) {
-                                $query->where('fund_account_id', $selectedFundAccount);
-                            });
+                $query->whereHas('responsibilityCenter', function ($query) use ($selectedFundAccount) {
+                    $query->whereHas('fundAccountItems', function ($query) use ($selectedFundAccount) {
+                        $query->where('fund_account_id', $selectedFundAccount);
                     });
                 });
-            })->get();
+            })
+            ->get();
 
         $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
             ->where('report', Report::ACCOUNTING_REPORT)
@@ -469,7 +469,7 @@ class ReportController extends Controller
             $query->whereHas('chartOfAccount', function ($query) use ($allotmentClassId) {
                 $query->where('allotment_class_id', $allotmentClassId);
             });
-        })->whereBetween('date_of_entry', [$startDate, $endDate])->get();
+        })->whereBetween('date_of_entry', [$startDate, $endDate])->orderByDesc('date_of_entry')->get();
 
         $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
             ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
@@ -583,5 +583,20 @@ class ReportController extends Controller
         $fileName = 'saaob-lump-sum-report' . '.pdf';
 
         return $pdf->stream($fileName);
+    }
+
+    public function summaryTransactionsExport(Request $request)
+    {
+        return new SummaryOfTransactionsExport($request);
+    }
+
+    public function accountingExport(Request $request)
+    {
+        return new AccountingReportExport($request);
+    }
+
+    public function appropriationSourceExport(Request $request)
+    {
+        return new AppropriationSourceExport($request);
     }
 }

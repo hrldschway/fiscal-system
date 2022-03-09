@@ -71,33 +71,27 @@ class Index extends Component
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
         $cards = Card::whereHas('boards', function ($query) {
-                        $query->where('department', '!=', Department::BUDGET);
-                    })
-                    ->where('accounting_received_date', '!=', null)
-                    ->when($this->search, function ($query) {
-                        $query->where(function ($query) {
-                            $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
-                                ->orWhereHas('voucher', function ($query) {
-                                    $query->where('reference_number', 'LIKE', '%' . $this->search . '%');
-                                });
-                        });
-                     })
-                    ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
-                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                        ->whereDate('created_at', '<=', $dateRange['endDate']);
-                    })
-                    ->when($this->selectedFundAccount != 'All', function ($query) {
-                        $query->whereHas('chartOfAccount', function ($query) {
-                            $query->whereHas('allotmentReleaseOrderItems', function ($query) {
-                                $query->where('state', AroState::APPROVED)
-                                    ->whereHas('allotmentReleaseOrder', function ($query) {
-                                        $query->where('fund_account_id', $this->selectedFundAccount);
+                    $query->where('department', '!=', Department::BUDGET);
+                })->where('accounting_received_date', '!=', null)
+                ->when($this->search, function ($query) {
+                    $query->where(function ($query) {
+                        $query->where('obligation_number', 'LIKE', '%' . $this->search . '%')
+                            ->orWhereHas('voucher', function ($query) {
+                                $query->where('reference_number', 'LIKE', '%' . $this->search . '%');
+                            });
+                    });
+                    })->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
+                    $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                    ->whereDate('created_at', '<=', $dateRange['endDate']);
+                })->when($this->selectedFundAccount != 'All', function ($query) {
+                    $query->whereHas('responsibilityCenter', function ($query) {
+                        $query->whereHas('fundAccountItems', function ($query) {
+                            $query->where('fund_account_id', $this->selectedFundAccount);
                         });
                     });
-                });
-            })->when($this->selectedState != 'All', function ($query) {
-                $query->where('state', $this->selectedState);
-        })->get()->paginate();
+                })->when($this->selectedState != 'All', function ($query) {
+                        $query->where('state', $this->selectedState);
+                })->get()->paginate();
 
         $fundAccounts = FundAccount::all();
 
