@@ -139,10 +139,17 @@ class ReportController extends Controller
             $responsibilityCentersWithAro->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
+
         $responsibilityCentersWithAro = $responsibilityCentersWithAro->paginate(5);
+        
+        $fetched = $responsibilityCentersWithAro->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsibilityCentersWithAro->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
 
         return response()->json([
-            'results' => $responsibilityCentersWithAro->items(),
+            'results' => $fetched,
             'hasMorePages' => $responsibilityCentersWithAro->hasMorePages()
         ]);
     }
