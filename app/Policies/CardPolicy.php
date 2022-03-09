@@ -240,4 +240,11 @@ class CardPolicy
             return true;
         }
     }
+
+    public function exportAccountingReport(User $user)
+    {
+        if ($user->can('export_accounting_report')) {
+            return true;
+        }
+    }
 }
