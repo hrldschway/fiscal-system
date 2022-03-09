@@ -1,6 +1,21 @@
 @if($incomingCards->count() > 0)
-<div class="overflow-x-auto">
-    <h2 class="intro-y text-xl font-medium mr-auto mt-2">Incoming Cards</h2>
+<div class="overflow-x-auto p-1">
+    <div class="flex items-center justify-between w-full">
+        <h2 class="intro-y text-xl font-medium mr-auto mt-2">Incoming Cards</h2>
+        <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
+            <div class="w-56 relative text-gray-700 dark:text-gray-300">
+                <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
+                    placeholder="Search...">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+        </div>
+    </div>
     <table class="min-w-full">
         <thead>
             <tr>
@@ -60,10 +75,16 @@
                                 <div class="modal-dialog flex justify-center mt-10"> 
                                     <div class="modal-content" style="width: 500px; background-color:white"> 
                                         <a data-dismiss="modal" href="javascript:;" class="flex justify-end p-2"> <i data-feather="x" class="w-8 h-8 text-red-500"></i> </a>
-                                        <div class="modal-body p-5 text-center rounded">
-                                            @foreach ($incomingCard->cardItems as $cardItem)
-                                                {{ $cardItem->chartOfAccount->code . ' | ' . $cardItem->chartOfAccount->name }}<br>
-                                            @endforeach
+                                        <div class="modal-body px-5 pb-5 rounded flex flex-col">
+                                            <span class="text-xl font-medium mb-2 text-center">{{ $incomingCard->payeeable->name }}</span>
+                                            <ul>  
+                                                @foreach ($incomingCard->cardItems as $cardItem)
+                                                <li>
+                                                    <span class="text-lg">&bull;</span>
+                                                    {{ $cardItem->chartOfAccount->code . ' | ' . $cardItem->chartOfAccount->name }}
+                                                </li>
+                                                @endforeach
+                                            </ul>
                                         </div> 
                                     </div> 
                                 </div>

@@ -36,40 +36,76 @@
                     </div>
                 </div>
             </div>
-            
-            <div class="col-span-12 overflow-x-auto mt-6">
-                <div class="intro-y mt-8 sm:mt-0">
-                    <table class="table table-report sm:mt-2">
+
+            <div class="col-span-12 intro-y">
+                <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
+                    <table class="min-w-full">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">NAME</th>
-                                <th class="text-left whitespace-no-wrap">POSITION</th>
-                                <th class="text-left whitespace-no-wrap">LABEL</th>
-                                <th class="text-left whitespace-no-wrap">REPORT</th>
-                                <th class="text-left whitespace-no-wrap">LOCATION</th>
-                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    NAME
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    POSITION
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    LABEL
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    REPORT
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    LOCATION
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACTION
+                                </th>
                             </tr>
                         </thead>
-                        <tbody>
-                            @foreach ($signatories as $signatory)
-                                <tr class="intro-x h-auto">
-                                    <td class="text-left">{{ $signatory->name }}</td>
-                                    <td class="text-left">{{ $signatory->position }}</td>
-                                    <td class="text-left">{{ $signatory->label }}</td>
-                                    <td class="text-left">{{ $signatory->report }}</td>
-                                    <td class="text-left">{{ $signatory->location }}</td>
-                                    <td class="text-right">
-                                        <div class="flex justify-end">
-                                            @can('signatories_edit')
-                                                <a href="{{ route('signatories.edit', $signatory->id) }}">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                    </svg>
-                                                </a>
-                                            @endcan
+                        @if ($signatories->isNotEmpty())
+                            <tbody>
+                                @foreach ($signatories as $signatory)
+                                    <tr class="intro-x">
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $signatory->name }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $signatory->position }}
+                                            </div>
+                                        </td>
 
-                                            @can('signatories_delete')
-                                                <div class="ml-2">
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $signatory->label }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $signatory->report }}
+                                            </div>
+                                        </td>
+
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $signatory->location }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-3 py-1 border-b border-gray-500">
+                                            <div class="flex justify-end">
+                                                @can('signatories_edit')
+                                                    <a href="{{ route('signatories.edit', $signatory->id) }}">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                        </svg>
+                                                    </a>
+                                                @endcan
+                                                @can('signatories_delete')
                                                     <form action="{{ route('signatories.destroy', $signatory->id) }}" method="POST">
                                                         @csrf
                                                         @method('DELETE')
@@ -79,22 +115,23 @@
                                                             </svg>
                                                         </button>
                                                     </form>
-                                                </div>
-                                            @endcan
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        @endif
                     </table>
-
-                    @if(method_exists($signatories, 'links'))
-                        <div class="flex  flex-start">
-                            {{ $signatories->links() }}
-                        </div>
-                    @endif
                 </div>
+
+                @if(method_exists($signatories, 'links'))
+                    <div class="flex justify-center mt-3"> 
+                        {{ $signatories->links() }}
+                    </div>
+                @endif
             </div>
+
         </div>
     </div>
 </div>

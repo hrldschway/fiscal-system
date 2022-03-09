@@ -7,7 +7,7 @@
         <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
             <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0 mr-3">
                 <div class="w-56 relative text-gray-800 dark:text-gray-300">
-                    <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13" placeholder="Search...">
+                    <input wire:model="search" type="text" class="input w-56 box pr-10 bg-gray-200 placeholder-theme-13" placeholder="Search...">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
                         class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
@@ -26,41 +26,41 @@
     <div class="p-5 overflow-x-auto" id="basic-table">
         <div class="preview" style="display: block; opacity: 1;">
             <div class="overflow-x-auto">
-                <table class="table">
+                <table class="min-w-full">
                     <thead>
                         <tr>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Allotment Class</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Revision</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Code</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-left">Account Title</th>
-                            <th class="border-b-2 dark:border-dark-5 whitespace-nowrap text-right">Action</th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">Allotment Class</th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">Revision</th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">Code</th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">Account Title</th>
+                            <th class="px-3 pr-8 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">Action</th>
                         </tr>
                     </thead>
                     @if ($subChartOfAccounts->isNotEmpty())
                         <tbody>
                             @foreach ($subChartOfAccounts as $subChartOfAccount)
-                                <tr>
-                                    <td class="border-b dark:border-dark-5 text-left">
+                                <tr class="intro-x">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         @if ($subChartOfAccount->allotmentClass)
                                             {{ $subChartOfAccount->allotmentClass->code }} - {{ $subChartOfAccount->allotmentClass->class }}     
                                         @endif
                                     </td>
 
-                                    <td class="border-b dark:border-dark-5 text-left">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         @if ($subChartOfAccount->revision)
                                             {{ $subChartOfAccount->revision->title }} - {{ $subChartOfAccount->revision->year }}     
                                         @endif
                                     </td>
 
-                                    <td class="border-b dark:border-dark-5 text-left">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         {{ $subChartOfAccount->code }}
                                     </td>
 
-                                    <td class="border-b dark:border-dark-5 text-left">
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         {{ $subChartOfAccount->name }}
                                     </td>
 
-                                    <td class="border-b dark:border-dark-5 text-right">
+                                    <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="flex justify-end">
                                             <a href="{{ route('chartOfAccounts.show', $subChartOfAccount->id) }}" class="mr-2">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
