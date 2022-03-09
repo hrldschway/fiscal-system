@@ -37,18 +37,6 @@ class AccountingReportExport implements FromQuery, WithHeadings, WithMapping, Sh
                 $query->where('department', '!=', Department::BUDGET);
             })->where('accounting_received_date', '!=', null)
             ->whereBetween('created_at', [$this->request->startDate, $this->request->endDate])
-
-            // ->when($this->request->selectedFundAccount != 'All', function ($query) {
-            //     $query->whereHas('chartOfAccount', function ($query) {
-            //         $query->whereHas('allotmentReleaseOrderItems', function ($query) {
-            //             $query->where('state', AroState::APPROVED)
-            //                 ->whereHas('allotmentReleaseOrder', function ($query) {
-            //                     $query->where('fund_account_id', $this->request->selectedFundAccount);
-            //                 });
-            //         });
-            //     });
-            // })
-
             ->when($this->request->selectedFundAccount != 'All', function ($query) {
                 $query->whereHas('responsibilityCenter', function ($query) {
                     $query->whereHas('fundAccountItems', function ($query) {
