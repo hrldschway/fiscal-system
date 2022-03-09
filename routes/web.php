@@ -194,6 +194,7 @@ Route::middleware('auth')->group(function () {
         Route::name('export.')->prefix('export')->group(function () {
             Route::get('summary-transaction/export', [ReportController::class, 'summaryTransactionsExport'])->middleware('can:exportSummaryTransactions,' . Card::class)->name('summaryTransactionsExport');
             Route::get('accounting/export', [ReportController::class, 'accountingExport'])->middleware('can:exportAccountingReport,' . Card::class)->name('accountingExport');
+            Route::get('appropriation-source/export', [ReportController::class, 'appropriationSourceExport'])->middleware('can:exportAppropriationSourcesReport,' . AppropriationSource::class)->name('appropriationSourceExport');
         });
     });
 
