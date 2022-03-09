@@ -17,7 +17,7 @@ class AppropriationSourceExport implements FromQuery, WithHeadings, WithMapping,
 
     private Request $request;
 
-    private $fileName = "accounting-report.xlsx";
+    private $fileName = "appropriation-sources-report.xlsx";
 
     public function __construct(Request $request)
     {
