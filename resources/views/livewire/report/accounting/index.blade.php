@@ -51,49 +51,51 @@
                 </div>
             </div>
 
-            <div class="dropdown flex col-span-12 justify-end">
-                <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
+            <div class="flex col-span-12 justify-end">
+                <div class="dropdown">
+                    <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+        
+                    <div class="dropdown-box">
+                        <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
+                            <a href="{{ route('signatories.index') }}" target="_blank"
+                            class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" 
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg> Signatory
+                            </a>
+        
+                                @if ($cards->isNotEmpty())
+                                    @can('print_accounting_report')
+                                        <a href="{{ route('reports.print.accountingReport', [
+                                                'selectedFundAccount' => $selectedFundAccount,
+                                                'startDate' => $startDate,
+                                                'endDate' => $endDate
+                                            ]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md" target="_blank">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1"fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                                            </svg> Print
+                                        </a>
+                                    @endcan
     
-                <div class="dropdown-box">
-                    <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
-                        <a href="{{ route('signatories.index') }}" target="_blank"
-                        class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" 
-                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                            </svg> Signatory
-                        </a>
-    
-                            @if ($cards->isNotEmpty())
-                                @can('print_accounting_report')
-                                    <a href="{{ route('reports.print.accountingReport', [
-                                            'selectedFundAccount' => $selectedFundAccount,
-                                            'startDate' => $startDate,
-                                            'endDate' => $endDate
-                                        ]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md" target="_blank">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1"fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                                        </svg> Print
-                                    </a>
-                                @endcan
-
-                                @can('export_accounting_report')
-                                    <a href="{{ route('reports.export.accountingExport', [
-                                            'selectedFundAccount' => $selectedFundAccount,
-                                            'startDate' => $startDate,
-                                            'endDate' => $endDate
-                                        ]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md" target="_blank">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                        </svg> Export
-                                    </a>
-                                @endcan
-                            @endif
+                                    @can('export_accounting_report')
+                                        <a href="{{ route('reports.export.accountingExport', [
+                                                'selectedFundAccount' => $selectedFundAccount,
+                                                'startDate' => $startDate,
+                                                'endDate' => $endDate
+                                            ]) }}" class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md" target="_blank">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                            </svg> Export
+                                        </a>
+                                    @endcan
+                                @endif
+                        </div>
                     </div>
                 </div>
             </div>
