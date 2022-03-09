@@ -103,4 +103,11 @@ class AppropriationSourcePolicy
     {
         return $user->hasRole(UserRole::SUPER_ADMIN);
     }
+
+    public function exportAppropriationSourcesReport(User $user)
+    {
+        if ($user->can('export_appropriation_sources_report')) {
+            return true;
+        }
+    }
 }
