@@ -14,7 +14,6 @@ use App\Http\Controllers\ChartOfAccountController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ResponsibilityCenterController;
-use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
@@ -193,7 +192,8 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::name('export.')->prefix('export')->group(function () {
-            Route::get('summary-transaction/export', [ReportController::class, 'summaryTransactionsExport'])->name('summaryTransactionsExport');
+            Route::get('summary-transaction/export', [ReportController::class, 'summaryTransactionsExport'])->middleware('can:exportSummaryTransactions,' . Card::class)->name('summaryTransactionsExport');
+            Route::get('accounting/export', [ReportController::class, 'accountingExport'])->middleware('can:exportAccountingReport,' . Card::class)->name('accountingExport');
         });
     });
 
