@@ -24,7 +24,7 @@ class SummaryIndex extends Component
     public $allotmentClassId;
 
     public $responsibilityCenterText;
-    
+
     public $dateRange;
 
     public $startDate;
@@ -54,7 +54,7 @@ class SummaryIndex extends Component
     protected function getSelectedResponsibilityCenterText()
     {
         $responsibilityCenter = $this->getSelectedResponsibilityCenter();
-        $this->responsibilityCenterText = $responsibilityCenter ? $responsibilityCenter->code 
+        $this->responsibilityCenterText = $responsibilityCenter ? $responsibilityCenter->code
             . ' - (' . $responsibilityCenter->title . ')' : 'All';
     }
 
@@ -66,10 +66,8 @@ class SummaryIndex extends Component
         $responsibilityCenters = ResponsibilityCenter::query();
         if ($selectedResponsibilityCenterId) {
             $responsibilityCenters = $responsibilityCenters->where('id', $selectedResponsibilityCenterId);
-        } else {
-            $responsibilityCenters = $responsibilityCenters->orderBy('code');
         }
-        $responsibilityCenters = $responsibilityCenters->paginate(5);
+        $responsibilityCenters = $responsibilityCenters->paginate(1, ['*'], 'summaryPage');
         return $responsibilityCenters;
     }
 
