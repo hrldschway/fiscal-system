@@ -9,5 +9,5 @@
 @endsection
 
 @section('subcontent')
-    @livewire('report.summary-of-allotment-releases', key('report-summary-of-allotment-releases-' . auth()->user()->id))
+    @livewire('reports.allotment-release.summary-index', key('allotment-release-summary-index-' . object_get(auth()->user(), 'id', 0)))
 @endsection
