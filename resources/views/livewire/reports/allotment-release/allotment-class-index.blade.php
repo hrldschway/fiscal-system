@@ -6,14 +6,4 @@
         'startDate' => $startDate, 'endDate' => $endDate
         ], 'allotment-release-chart-of-account-' . $allotmentClass->id . '-'. now())
     @endforeach
-
-    @if (method_exists($allotmentClasses, 'links'))
-        <tr>
-            <td colspan="4">
-                <div class="flex justify-center">
-                    {{ $allotmentClasses->links() }}
-                </div>
-            </td>
-        </tr>
-    @endif
 </div>
