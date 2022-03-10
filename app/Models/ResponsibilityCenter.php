@@ -55,7 +55,7 @@ class ResponsibilityCenter extends Model
 
     public function augmentations() 
     {
-        return $this->hasMany(Augmentation::class);
+        return $this->hasMany(Augmentation::class, 'source_responsibility_center_id');
     }
 
     public function responsibilityCenterType()
