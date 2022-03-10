@@ -37,6 +37,11 @@ class Index extends Component
 
     public $selectedYear;
 
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+
     public function setDateRange()
     {
         $this->dispatchBrowserEvent('set-date-range');
@@ -52,22 +57,37 @@ class Index extends Component
 
     public function getAppropriationAdjustments()
     {
-        return AppropriationAdjustment::searchAppropriationAdjustments($this->search)
-            ->when($this->responsibilityCenterId != 'All', function ($query) {
-                $query->where('responsibility_center_id', $this->responsibilityCenterId);
-            })->when($this->chartOfAccountId != 'All', function ($query) {
-                $query->where('chart_of_account_id', $this->chartOfAccountId);
-            })->when($this->allotmentClassId != 'All', function ($query) {
+        $appropriationAdjustments = AppropriationAdjustment::query();
+    
+        if ($this->search) {
+            $appropriationAdjustments->where(function ($query) {
+                $query->whereHas('appropriationSource', function ($query) {
+                    $query->where('title', 'LIKE', '%' . $this->search . '%');
+                })->orWhereHas('chartOfAccount', function ($query) {
+                    $query->where('code', 'LIKE', '%' . $this->search . '%');
+                    $query->orWhere('name', 'LIKE', '%' . $this->search . '%');
+                });
+            });
+        }
+
+        if($this->responsibilityCenterId != 'All') {
+            $appropriationAdjustments->where('responsibility_center_id', $this->responsibilityCenterId);
+        }
+
+        if ($this->chartOfAccountId != 'All') {
+            $appropriationAdjustments->where('chart_of_account_id', $this->chartOfAccountId);
+        }
+
+        if ($this->allotmentClassId != 'All') {
+            $appropriationAdjustments->where(function ($query) {
                 $query->whereHas('chartOfAccount', function ($query) {
                     $query->where('allotment_class_id', $this->allotmentClassId);
                 });
-            })->whereBetween('date_of_entry', [$this->startDate, $this->endDate])
-            ->orderByDesc('date_of_entry')->paginate();
-    }
+            });
+        }
 
-    public function updatedSearch()
-    {
-        $this->resetPage();
+        return $appropriationAdjustments->whereBetween('date_of_entry', [$this->startDate, $this->endDate])
+            ->orderByDesc('date_of_entry')->paginate();
     }
 
     public function mount()
