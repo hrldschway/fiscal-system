@@ -9,13 +9,8 @@
                     style=" padding: 9px">Responsibility Center</button>
             </div>
             <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
-                <select wire:model.lazy="allotmentClassId" name="allotmentClass" id="allotment_class_id"
-                    class="input rounded-l-md w-full box border h-10">
-                    <option value="All">All</option>
-                    @foreach ($allotmentClasses as $allotmentClass)
-                        <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
-                            {{ $allotmentClass->class }}</option>
-                    @endforeach
+                <select name="allotmentClass" id="allotment_class_id" class="input rounded-l-md w-full box border h-10">
+                    <option value="all">All</option>
                 </select>
                 <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
                     style=" padding: 9px">Allotment Class</button>
@@ -37,7 +32,8 @@
 
                 <div class="dropdown ml-2">
                     <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
@@ -45,26 +41,29 @@
                     <div class="dropdown-box">
                         <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
                             <a href="{{ route('signatories.index') }}" target="_blank"
-                            class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" 
+                                class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                 </svg> Signatory
                             </a>
 
                             @if ($isPrintable)
                                 <a href="{{ route('reports.print.augmentationReport', [
-                                        'responsibilityCenter' => $responsibilityCenter,
-                                        'allotmentClass' => $allotmentClass,
-                                        'responsibilityCenterId' => $responsibilityCenterId,
-                                        'allotmentClassId' => $allotmentClassId,
-                                        'startDate' => $startDate,
-                                        'endDate' => $endDate,
-                                    ]) }}"
-                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md" target="_blank">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1"fill="none"
+                                    'responsibilityCenter' => $selectedResponsibilityCenter,
+                                    'allotmentClass' => $selectedAllotmentClass,
+                                    'responsibilityCenterId' => $responsibilityCenterId,
+                                    'allotmentClassId' => $allotmentClassId,
+                                    'startDate' => $startDate,
+                                    'endDate' => $endDate,
+                                ]) }}"
+                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md"
+                                    target="_blank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                                     </svg> Print
                                 </a>
                             @endif
@@ -74,37 +73,43 @@
             </div>
         </div>
 
-        <!-- BEGIN: Weekly Top Products -->
         <div class="col-span-12 intro-y">
             <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
                 <table class="min-w-full">
                     <thead>
                         <tr>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 DATE ENTRY
                             </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 APPROPRIATION SOURCE
                             </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 SOURCE RESPONSIBILITY CENTER
                             </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 SOURCE CHART OF ACCOUNT
                             </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 DESTINATION RESPONSIBILITY CENTER
                             </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 DESTINATION CHART OF ACCOUNT
                             </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            <th
+                                class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                 AMOUNT
                             </th>
                         </tr>
                     </thead>
-                    @if ($augmentations->isNotEmpty())
-                        <tbody>
+                    <tbody>
+                        @if ($augmentations->isNotEmpty())
                             @foreach ($augmentations as $augmentation)
                                 <tr class="intro-x">
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
@@ -112,7 +117,7 @@
                                             {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
                                         </div>
                                     </td>
-                
+
                                     <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="text-sm leading-5">
                                             <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}"
@@ -145,12 +150,12 @@
                                     <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="text-sm leading-5">
                                             @if ($augmentation->destinationResponsibilityCenter)
-                                            <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}"
-                                                class="text-blue-600">
-                                                {{ $augmentation->destinationResponsibilityCenter->code }} -
-                                                {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
-                                            </a>
-                                        @endif
+                                                <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}"
+                                                    class="text-blue-600">
+                                                    {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                                    {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
+                                                </a>
+                                            @endif
                                         </div>
                                     </td>
 
@@ -173,18 +178,16 @@
                                     </td>
                                 </tr>
                             @endforeach
-                        </tbody>
-                    @endif
+                        @endif
+                    </tbody>
                 </table>
             </div>
-
-            @if(method_exists($augmentations, 'links'))
-                <div class="flex justify-center mt-3"> 
+            @if (method_exists($augmentations, 'links'))
+                <div class="flex justify-center mt-3">
                     {{ $augmentations->links() }}
                 </div>
             @endif
         </div>
-
     </div>
 </div>
 
@@ -210,14 +213,37 @@
         });
 
         function renderAllotmentClassesSelect() {
-            $('#allotment_class_id').select2({
+            $('#allotment_class_id').html('').select2({
                 placeholder: 'Select a allotment class.',
-                width: "400px"
+                width: 'resolve',
+                ajax: {
+                    url: "{{ route('reports.allotmentClasses') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
             });
+
+            const selectedAllotmentClass = $("<option selected='selected'></option>")
+                .val("{{ $responsibilityCenterId }}")
+                .text("{{ object_get($selectedAllotmentClass, 'class', 'All') }}");
+            $("#allotment_class_id").append(selectedAllotmentClass).trigger('change');
         }
 
         function renderDateRangeInput() {
-            console.log(@this.selectedYear);
             const dateRange = $('#dateRange');
             let options = {
                 autoApply: true,
@@ -244,12 +270,11 @@
         }
 
         function renderResponsibilityCenterSelect() {
-            $('#source_responsibility_center_id').select2({
+            $('#source_responsibility_center_id').html('').select2({
                 placeholder: 'Select a responsibility center.',
-                width: "330px",
-                allowClear: true,
+                width: "resolve",
                 ajax: {
-                    url: "{{ route('reports.responsibilityCenters') }}",
+                    url: "{{ route('reports.responsibilityCentersWithAugmentations') }}",
                     data: function(params) {
                         var query = {
                             search: params.term,
@@ -269,12 +294,10 @@
                 },
             });
 
-            if ("{{ $responsibilityCenter }}") {
-                var $newOption = $("<option selected='selected'></option>")
-                    .val("{{ $responsibilityCenterId }}")
-                    .text("{{ object_get($responsibilityCenter, 'code', null) }} - ({!! object_get($responsibilityCenter, 'title', null) !!})");
-                $("#source_responsibility_center_id").append($newOption).trigger('change');
-            }
+            const selectedResponsibilityCenter = $("<option selected='selected'></option>")
+                .val("{{ $responsibilityCenterId }}")
+                .text(@this.responsibilityCenterText);
+            $("#source_responsibility_center_id").append(selectedResponsibilityCenter).trigger('change');
         }
     </script>
 @endpush

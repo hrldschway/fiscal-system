@@ -65,7 +65,7 @@ class ReportController extends Controller
         }
 
         $responsibilityCenterTypes = $responsibilityCenterTypes->paginate(5);
-        
+
         $fetched = $responsibilityCenterTypes->items();
         if ($request->page <= 1) {
             $fetched = collect($responsibilityCenterTypes->items())
@@ -118,23 +118,31 @@ class ReportController extends Controller
 
     public function getResponsibilityCentersWithAugmentations(Request $request)
     {
-        $sourceIds = Augmentation::distinct('source_responsibility_center_id')->pluck('source_responsibility_center_id');
-        $responsibilityCentersWithAugmentations = ResponsibilityCenter::whereIn('id', $sourceIds)->get();
-        $responsibilityCentersWithAugmentations->select('id')
-            ->selectRaw("CONCAT(
+        $sourceIds = Augmentation::distinct('source_responsibility_center_id')
+            ->pluck('source_responsibility_center_id');
+
+        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters = $responsibilityCenters->whereIn('id', $sourceIds)
+            ->select('id')->selectRaw("CONCAT(
                 IFNULL(code, ''),
                 IF(title IS NULL, '',
-                CONCAT(' (', title , ')')))
+                CONCAT(' (', title, ')')))
                 as text");
+
         if ($request->search) {
-            $responsibilityCentersWithAugmentations->where('code', 'LIKE', '%' . $request->search . '%')
-                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+            $responsibilityCenters = $responsibilityCenters->searchAugmentations($request->search);
         }
-        $responsibilityCentersWithAugmentations = $responsibilityCentersWithAugmentations->paginate(5);
+        $responsibilityCenters = $responsibilityCenters->paginate(5);
+
+        $fetched = $responsibilityCenters->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsibilityCenters->items())
+                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+        }
 
         return response()->json([
-            'results' => $responsibilityCentersWithAugmentations->items(),
-            'hasMorePages' => $responsibilityCentersWithAugmentations->hasMorePages()
+            'results' => $fetched,
+            'hasMorePages' => $responsibilityCenters->hasMorePages()
         ]);
     }
 
@@ -378,7 +386,7 @@ class ReportController extends Controller
             'middleSignatory',
             'rightSignatory',
         ));
-        
+
         $fileName = 'accounting-report-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
@@ -577,7 +585,7 @@ class ReportController extends Controller
         $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
             ->where('report', Report::SAAOB_LUMP_SUM_REPORT)
             ->first();
-        
+
         $pdf = PDF::loadView('report.pdf.saaob-lump-sum', compact(
             'responsibilityCenterType',
             'leftSignatory',
