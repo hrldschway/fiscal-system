@@ -28,7 +28,7 @@ class ChartOfAccountIndex extends Component
                             $query->whereBetween('date_of_issue', [$this->startDate, $this->endDate]);
                         });
                 });
-            })->orderBy('code')->paginate(5);
+            })->orderBy('code')->get();
         return $chartOfAccounts;
     }
 
