@@ -4,12 +4,9 @@ namespace App\Http\Livewire\Reports\AllotmentRelease;
 
 use App\Models\AllotmentClass;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 class AllotmentClassIndex extends Component
 {
-    use WithPagination;
-
     public $responsibilityCenterId;
 
     public $allotmentClassId;
@@ -41,7 +38,7 @@ class AllotmentClassIndex extends Component
             $allotmentClasses = $allotmentClasses->orderBy('class');
         }
 
-        $allotmentClasses = $allotmentClasses->paginate(5);
+        $allotmentClasses = $allotmentClasses->get();
         return $allotmentClasses;
     }
 
