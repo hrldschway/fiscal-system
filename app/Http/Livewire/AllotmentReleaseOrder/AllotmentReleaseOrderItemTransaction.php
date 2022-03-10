@@ -24,16 +24,19 @@ class AllotmentReleaseOrderItemTransaction extends Component
 
     public function getTransactions()
     {
-        $transactions = AllotmentReleaseOrderItemTransactionModel::query();
-        $transactions->where('allotment_release_order_item_id', $this->allotmentReleaseOrderItemId);
+        $transactions = AllotmentReleaseOrderItemTransactionModel::where('allotment_release_order_item_id', $this->allotmentReleaseOrderItemId);
+
         if ($this->state && $this->state !== 'All') {
             $transactions->where('state', $this->state);
         }
         if ($this->search) {
-            $transactions->whereHas('user', function ($query) {
-                $query->where('name', 'LIKE', '%' . $this->search . '%');
-            })->orWhere('amount', $this->search);
+            $transactions->where(function ($query) {
+                $query->whereHas('user', function ($query) {
+                    $query->where('name', 'LIKE', '%' . $this->search . '%');
+                })->orWhere('amount', 'LIKE', '%' . $this->search . '%');
+            });
         }
+        
         $transactions = $transactions->paginate();
 
         return $transactions;

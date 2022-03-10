@@ -65,9 +65,15 @@ class ReportController extends Controller
         }
 
         $responsibilityCenterTypes = $responsibilityCenterTypes->paginate(5);
+        
+        $fetched = $responsibilityCenterTypes->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsibilityCenterTypes->items())
+                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+        }
 
         return response()->json([
-            'results' => $responsibilityCenterTypes->items(),
+            'results' => $fetched,
             'hasMorePages' => $responsibilityCenterTypes->hasMorePages()
         ]);
     }
@@ -98,8 +104,14 @@ class ReportController extends Controller
 
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
+        $fetched = $responsibilityCenters->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsibilityCenters->items())
+                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+        }
+
         return response()->json([
-            'results' => $responsibilityCenters->items(),
+            'results' => $fetched,
             'hasMorePages' => $responsibilityCenters->hasMorePages()
         ]);
     }
@@ -184,8 +196,14 @@ class ReportController extends Controller
         }
         $allotmentClasses = $allotmentClasses->paginate(5);
 
+        $fetched = $allotmentClasses->items();
+        if ($request->page <= 1) {
+            $fetched = collect($allotmentClasses->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
         return response()->json([
-            'results' => collect($allotmentClasses->items())->prepend(['id' => '', 'text' => 'All'])->toArray(),
+            'results' => $fetched,
             'hasMorePages' => $allotmentClasses->hasMorePages()
         ]);
     }

@@ -6,8 +6,11 @@
 
         <div>
 
-            <a href="{{ route('allotmentReleaseOrders.addItem', $allotmentReleaseOrder->id) }}"
-                class="button text-white bg-theme-1 shadow-md mr-2">Add Item</a>
+            <a href="{{ route('allotmentReleaseOrders.addItem', $allotmentReleaseOrder->id) }}">
+                <button class="button text-white bg-theme-1 shadow-md mr-2">
+                    Add Item
+                </button>
+            </a>
             @if ($toApproveAroItemsCount && auth()->user()->hasAnyRole(['Super Admin', 'Budget Admin']))
                 @if (!$isSelectable)
                     <button wire:click="approveAll" class="button text-white bg-theme-1 shadow-md mr-2">
@@ -32,59 +35,59 @@
 
     </div>
 
-    <div class="grid grid-cols-16 gap-6 overflow-x-auto">
-        <div class="col-span-12 grid grid-cols-12 gap-6">
-            <div class="col-span-12 sm:col-span-6 xl:col-span-12 intro-y">
-                <table class="table table-report sm:mt-2">
-                    <thead>
-                        <tr style="font-size: 12px">
-                            @if ($isSelectable)
-                                <th>
-                                    <input type="checkbox" wire:model="selectAll"
-                                        class="input flex-none border border-gray-500"
-                                        style="height: 13px; width:13px" />
-                                </th>
-                            @endif
-                            <th class="text-left whitespace">
-                                ID
+    <div class="col-span-12 mt-6 intro-y">
+        <div class="bg-white rounded-md overflow-x-auto box" style="border: 12px solid white">
+            <table class="min-w-full">
+                <thead>
+                    <tr>
+                        @if ($isSelectable)
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-xs text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                <input type="checkbox" wire:model="selectAll"
+                                    class="input flex-none border border-gray-500"
+                                    style="height: 13px; width:13px" />
                             </th>
-                            <th class="text-left whitespace">
-                                Object of Expenditures
-                            </th>
-                            <th class="text-left whitespace">
-                                Total Appropriation
-                            </th>
-                            <th class="text-left whitespace">
-                                Reserved
-                            </th>
-                            <th class="text-left whitespace">
-                                Net Program
-                            </th>
-                            <th class="text-left whitespace">
-                                Prior Release
-                            </th>
-                            <th class="text-left whitespace">
-                                This Release
-                            </th>
-                            <th class="text-left whitespace">
-                                Total Release
-                            </th>
-                            <th class="text-left whitespace">
-                                Balance Appropriation
-                            </th>
-                            <th class="text-left whitespace">
-                                State
-                            </th>
-                            <th class="text-right whitespace">
-                                Action
-                            </th>
-                        </tr>
-                    </thead>
+                        @endif
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            ID
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            OBJECT OF EXPENDITURES
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            TOTAL APPROPRIATION
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            RESERVED
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            NET PROGRAM
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            PRIOR RELEASE
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            THIS RELEASE
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            TOTAL RELEASE
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            BALANCE APPROPRIATION
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            STATE
+                        </th>
+                        <th class="text-xs px-3 py-2 border-b-2 border-gray-300 text-right leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                            ACTION
+                        </th>
+                    </tr>
+                </thead>
+                @if ($allotmentReleaseOrderItems->isNotEmpty())
                     <tbody>
                         @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
-                            <tr class="intro-x" style="font-size: 12px">
+                            <tr class="intro-x">
                                 @if ($isSelectable)
-                                    <td>
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap text-xs">
                                         @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL)
                                             <input type="checkbox" wire:model="selectedAllotmentReleaseOrderItems"
                                                 wire:key="aro-item-{{ $allotmentReleaseOrderItem->id }}"
@@ -94,125 +97,148 @@
                                         @endif
                                     </td>
                                 @endif
-
-                                <td class="text-left">
-                                    {{ $allotmentReleaseOrderItem->id }}
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        {{ $allotmentReleaseOrderItem->id }}
+                                    </div>
+                                </td>
+            
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        <a href="{{ route('chartOfAccounts.show', $allotmentReleaseOrderItem->chartOfAccount->id) }}"
+                                            class="text-blue-600">
+                                            {{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'code', null) }}
+                                            ({{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'name', null) }})
+                                        </a>
+                                    </div>
+                                </td>
+            
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->total_appropriation, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    <a href="{{ route('chartOfAccounts.show', $allotmentReleaseOrderItem->chartOfAccount->id) }}"
-                                        class="text-theme-1 dark:text-theme-10 truncate">
-                                        {{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'code', null) }}
-                                        ({{ object_get($allotmentReleaseOrderItem->chartOfAccount, 'name', null) }})
-                                    </a>
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->reserved, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->total_appropriation, 'PHP')
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->net_program, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->reserved, 'PHP')
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->prior_release ?? 0, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->net_program, 'PHP')
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->present_release ?? 0, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->prior_release ?? 0, 'PHP')
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->total_release ?? 0, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->present_release ?? 0, 'PHP')
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        @money($allotmentReleaseOrderItem->balance_appropriation ?? 0, 'PHP')
+                                    </div>
                                 </td>
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->total_release ?? 0, 'PHP')
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-xs leading-5">
+                                        {{ $allotmentReleaseOrderItem->state }}
+                                    </div>
                                 </td>
+            
+                                <td class="px-3 py-1 border-b border-gray-500">
+                                    <div class="flex justify-end">
+                                        @can('allotment_release_order_items_edit')
+                                            @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) && ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL || $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED))
+                                                <div class="flex items-center">
+                                                    <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})"
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        class="h-5 w-5 text-blue-600 cursor-pointer mr-1" title="Approved"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M5 13l4 4L19 7" />
+                                                    </svg>
+                                                    <svg wire:click="rejected({{ $allotmentReleaseOrderItem->id }})"
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        class="h-5 w-5 text-red-600 cursor-pointer" title="Rejected" fill="none"
+                                                        viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                            d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </div>
+                                            @endif
 
-                                <td class="text-left">
-                                    @money($allotmentReleaseOrderItem->balance_appropriation ?? 0, 'PHP')
-                                </td>
+                                            @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::REJECTED)
+                                                <a
+                                                    href="{{ route('allotmentReleaseOrders.editItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                    </svg>
+                                                </a>
+                                            @endif
+                                        @endcan
 
-                                <td class="text-left" style="font-size: 12px">
-                                    {{ $allotmentReleaseOrderItem->state }}
-                                </td>
-
-                                <td class="text-center">
-                                    @can('allotment_release_order_items_edit')
-                                        @if (Auth::user()->hasAnyRole(['Super Admin', 'Budget Admin']) && ($allotmentReleaseOrderItem->state == App\Enums\AroState::FOR_APPROVAL || $allotmentReleaseOrderItem->state == App\Enums\AroState::DELETED))
-                                            <div class="flex items-center">
-                                                <svg wire:click="approved({{ $allotmentReleaseOrderItem->id }})"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-5 w-5 text-blue-600 cursor-pointer mr-1" title="Approved"
-                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                                <svg wire:click="rejected({{ $allotmentReleaseOrderItem->id }})"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    class="h-5 w-5 text-red-600 cursor-pointer" title="Rejected" fill="none"
-                                                    viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M6 18L18 6M6 6l12 12" />
-                                                </svg>
-                                            </div>
-                                        @endif
-
-                                        @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::REJECTED)
-                                            <a
-                                                href="{{ route('allotmentReleaseOrders.editItem', [$allotmentReleaseOrder->id, $allotmentReleaseOrderItem->id]) }}">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600"
-                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                </svg>
-                                            </a>
-                                        @endif
-                                    @endcan
-
-                                    @can('allotment_release_order_items_show')
-                                        @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::APPROVED)
-                                            <a
-                                                href="{{ route('allotmentReleaseOrders.itemTransactions', [$allotmentReleaseOrder->id,$allotmentReleaseOrderItem->id]) }}">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-theme-11"
-                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        @endif
-                                    @endcan
+                                        @can('allotment_release_order_items_show')
+                                            @if ($allotmentReleaseOrderItem->state == App\Enums\AroState::APPROVED)
+                                                <a
+                                                    href="{{ route('allotmentReleaseOrders.itemTransactions', [$allotmentReleaseOrder->id,$allotmentReleaseOrderItem->id]) }}">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-theme-11"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                                        </path>
+                                                    </svg>
+                                                </a>
+                                            @endif
+                                        @endcan
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                     <tfoot>
-                        <tr class="text-blue-700" style="font-size: 13px">
-                            <th></th>
-                            <th class="text-center text-lg">Total</th>
-                            <th>@money($totalAppropriation, 'PHP')</th>
-                            <th>@money($reserved, 'PHP')</th>
-                            <th>@money($netProgram, 'PHP')</th>
-                            <th>@money($priorRelease, 'PHP')</th>
-                            <th>@money($presentRelease, 'PHP')</th>
-                            <th>@money($totalRelease, 'PHP')</th>
-                            <th>@money($balanceAppropriation, 'PHP')</th>
-                            <th></th>
-                            <th></th>
+                        <tr class="-intro-x" style="font-size: 13px">
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600"></th>
+                            <th class="text-center px-3 py-1 whitespace-no-wrap text-sm font-bold">Total</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($totalAppropriation, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($reserved, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($netProgram, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($priorRelease, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($presentRelease, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($totalRelease, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600">@money($balanceAppropriation, 'PHP')</th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600"></th>
+                            <th class="px-3 py-1 whitespace-no-wrap text-left text-blue-600"></th>
                         </tr>
                     </tfoot>
-                </table>
-                @if (method_exists($allotmentReleaseOrderItems, 'links'))
-                    <div class="flex justify-center">
-                        {{ $allotmentReleaseOrderItems->links() }}
-                    </div>
                 @endif
-            </div>
+            </table>
         </div>
+
+        @if(method_exists($allotmentReleaseOrderItems, 'links'))
+            <div class="flex justify-center mt-3"> 
+                {{ $allotmentReleaseOrderItems->links() }}
+            </div>
+        @endif
     </div>
+
 </div>

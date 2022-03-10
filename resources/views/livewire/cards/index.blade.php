@@ -29,7 +29,7 @@
             @endif
         </div>
     </div>
-    <div class="col-span-12 xxl:col-span-9 grid grid-cols-12">
+    <div class="col-span-12 xxl:col-span-12 grid grid-cols-12">
         <div class="intro-y col-span-12 flex flex-wrap justify-between sm:flex-no-wrap items-center mt-5 mb-6">
             <div class="flex justify-start">
                 <div class="w-full sm:w-auto mt-3 sm:mt-0 sm:ml-auto md:ml-0">
@@ -177,89 +177,118 @@
             </div>
         </div>
 
-        <div class="col-span-12 overflow-x-auto">
-            <div class="intro-y sm:mt-0">
-                <table class="table table-report sm:mt-2">
+        <div class="col-span-12 mt-6 intro-y">
+            <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
+                <table class="min-w-full">
                     <thead>
                         <tr>
-                            <th class="text-left whitespace-no-wrap">DATE OF ENTRY</th>
-                            <th class="text-left whitespace-no-wrap">OBR #</th>
-                            <th class="text-left whitespace-no-wrap">PAYEE</th>
-                            <th class="text-left whitespace-no-wrap">AMOUNT</th>
-                            <th class="text-left whitespace-no-wrap">DEPARTMENT</th>
-                            <th class="text-left whitespace-no-wrap">STATE</th>
-                            <th class="text-right whitespace-no-wrap">ACTION</th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                DATE OF ENTRY
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                OBR #
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                PAYEE
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                AMOUNT
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                DEPARTMENT
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                STATE
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                ACTION
+                            </th>
                         </tr>
                     </thead>
                     @if ($cards->isNotEmpty())
                         <tbody>
                             @foreach ($cards as $card)
                                 <tr class="intro-x">
-                                    <td class="text-left">
-                                        {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
+                                        </div>
+                                    </td>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            {{ $card->obligation_number }}
+                                        </div>
+                                    </td>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            <a class="text-theme-1 dark:text-theme-10 truncate" 
+                                                @if ($card->payeeable_type == 'App\Models\Employee')
+                                                    href="{{ route('employees.show', $card->payeeable_id) }}"
+                                                @elseif ($card->payeeable_type == 'App\Models\Creditor')
+                                                    href="{{ route('creditors.show', $card->payeeable_id) }}"
+                                                @endif>
+                                                {{ $card->payeeable->name }}
+                                            </a>
+                                        </div>
                                     </td>
 
-                                    <td class="text-left">
-                                        {{ $card->obligation_number }}
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            @money($card->amount ?? 0, 'PHP')
+                                        </div>
+                                    </td>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            @if ($card->boards->first())
+                                                <a class="text-theme-1 dark:text-theme-10 truncate"
+                                                    href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+                                            @endif
+                                        </div>
                                     </td>
 
-                                    <td class="text-left">
-                                        <a class="text-theme-1 dark:text-theme-10 truncate" @if ($card->payeeable_type == 'App\Models\Employee')
-                                            href="{{ route('employees.show', $card->payeeable_id) }}"
-                                        @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                            href="{{ route('creditors.show', $card->payeeable_id) }}"
-                            @endif>
-                            {{ $card->payeeable->name }}
-                            </a>
-                            </td>
-
-                            <td class="text-left">
-                                @money($card->amount ?? 0, 'PHP')
-                            </td>
-
-                            <td class="text-left">
-                                @if ($card->boards->first())
-                                    <a class="text-theme-1 dark:text-theme-10 truncate"
-                                        href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
-                                @endif
-                            </td>
-
-                            <td class="text-left">
-                                <span
-                                    class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
-                                    $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
-                                    @endphp text-white text-xs">{{ $card->state }}</span>
-                            </td>
-
-                            <td class="text-right">
-                                <div class="flex justify-end">
-                                    @if ($card->tasks->first())
-                                        <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}"
-                                            class="mr-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                            </svg>
-                                        </a>
-                                    @endif
-                                </div>
-                            </td>
-                            </tr>
-                    @endforeach
-                    </tbody>
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5"> 
+                                            <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
+                                                $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
+                                                @endphp text-white text-xs">
+                                                {{ $card->state }}
+                                            </span>
+                                        </div>
+                                    </td>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="flex justify-end">
+                                            @if ($card->tasks->first())
+                                                <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}"
+                                                    class="mr-2">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                    </svg>
+                                                </a>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
                     @endif
                 </table>
-
-                @if (method_exists($cards, 'links'))
-                    <div class="flex  flex-start">
-                        {{ $cards->links() }}
-                    </div>
-                @endif
             </div>
+
+            @if(method_exists($cards, 'links'))
+                <div class="flex justify-center mt-3"> 
+                    {{ $cards->links() }}
+                </div>
+            @endif
         </div>
+
     </div>
 </div>
 

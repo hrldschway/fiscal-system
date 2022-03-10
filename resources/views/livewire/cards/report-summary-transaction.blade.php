@@ -37,6 +37,37 @@
             </div>
         </div>
 
+        <div class="col-span-12 mb-6 mt-2">
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount of All OBR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-2xl font-bold leading-8">@money($totalUnpaid ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Amount of Unpaid OBR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-12 sm:col-span-4 intro-y">
+                    <div class="report-box zoom-in">
+                        <div class="box p-5">
+                            <div class="text-xl font-bold leading-8">@money($totalPaid ?? 0, 'PHP')</div>
+                            <div class="text-base text-gray-600 mt-1">Total Paid Vouchers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="dropdown flex col-span-12 justify-end">
             <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -72,114 +103,121 @@
             </div>
         </div>
 
-        <div class="col-span-12 mb-6 mt-2">
-            <div class="grid grid-cols-12 gap-6">
-                <div class="col-span-12 sm:col-span-4 intro-y">
-                    <div class="report-box zoom-in">
-                        <div class="box p-5">
-                            <div class="text-xl font-bold leading-8">@money($totalAmount ?? 0, 'PHP')</div>
-                            <div class="text-base text-gray-600 mt-1">Total Amount of All OBR</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-span-12 sm:col-span-4 intro-y">
-                    <div class="report-box zoom-in">
-                        <div class="box p-5">
-                            <div class="text-2xl font-bold leading-8">@money($totalUnpaid ?? 0, 'PHP')</div>
-                            <div class="text-base text-gray-600 mt-1">Total Amount of Unpaid OBR</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-span-12 sm:col-span-4 intro-y">
-                    <div class="report-box zoom-in">
-                        <div class="box p-5">
-                            <div class="text-xl font-bold leading-8">@money($totalPaid ?? 0, 'PHP')</div>
-                            <div class="text-base text-gray-600 mt-1">Total Paid Vouchers</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-span-12 overflow-x-auto">
-            <div class="intro-y sm:mt-0">
-                <table class="table table-report sm:mt-2">
+        <div class="col-span-12 mt-6 intro-y">
+            <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
+                <table class="min-w-full">
                     <thead>
                         <tr>
-                            <th class="text-left">OBR No.</th>
-                            <th class="text-left">DATE OF ENTRY</th>
-                            <th class="text-left">VOUCHER No. & Date</th>
-                            <th class="text-left">PAYEE</th>
-                            <th class="text-left">PARTICULARS</th>
-                            <th class="text-left">STATUS</th>
-                            <th class="text-right">TOTAL AMOUNT</th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                OBR No.
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                DATE OF ENTRY
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                VOUCHER No. & Date
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                PAYEE
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                PARTICULARS
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                STATUS
+                            </th>
+                            <th class="px-3 py-2 border-b-2 border-gray-300 text-right leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                TOTAL AMOUNT
+                            </th>
                         </tr>
                     </thead>
                     @if ($cards->isNotEmpty())
                         <tbody>
                             @foreach ($cards as $card)
                                 <tr class="intro-x">
-                                    <td class="text-left">{{ $card->obligation_number }}</td>
-                                    <td class="text-left">
-                                        {{ date('F j, Y', strtotime($card->created_at)) }}</td>
-                                    <td class="text-left text-theme-1">
-                                        @if ($card->voucher)
-                                            <a href="{{ route('vouchers.show', $card->voucher->id) }}">
-                                                {{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP') <span class="text-red-400">|</span> {{ $card->accounting_received_date }}
-                                            </a>
-                                        @endif
+                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                        <div class="text-sm leading-5">
+                                            {{ $card->obligation_number }}
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        <a class="text-theme-1 dark:text-theme-10 truncate" 
-                                            @if ($card->payeeable_type == 'App\Models\Employee')
-                                                href="{{ route('employees.show', $card->payeeable_id) }}"
-                                            @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                                href="{{ route('creditors.show', $card->payeeable_id) }}"
-                                            @endif>
-                                            {{ $card->payeeable->name }}
-                                        </a>
+                
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            {{ date('F j, Y', strtotime($card->created_at)) }}
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        @php
-                                            $itemCount = 1;
-                                        @endphp
-                                        
-                                        @foreach ($card->cardItems as $cardItem)
-                                            {{ $cardItem->chartOfAccount->name }}
 
-                                            @if ($card->cardItems->count() > 1 && $itemCount < $card->cardItems->count())
-                                                @php
-                                                    $itemCount += 1;
-                                                @endphp
-                                                |
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">             
+                                            @if ($card->voucher)
+                                                <a href="{{ route('vouchers.show', $card->voucher->id) }}">
+                                                    {{ $card->voucher->reference_number }} - @money($card->voucher->amount ?? 0, 'PHP') <span class="text-red-400">|</span> {{ $card->accounting_received_date }}
+                                                </a>
                                             @endif
-                                        @endforeach
+                                        </div>
                                     </td>
-                                    <td class="text-left">
-                                        @if ($card->modeOfPayment)
-                                            <div class="py-1 px-2 rounded-full text-xs bg-theme-9 text-white cursor-pointer font-medium text-center">Paid</div>
-                                        @else
-                                            <div class="py-1 px-2 rounded-full text-xs bg-theme-11 text-white cursor-pointer font-medium text-center">Unpaid</div>
-                                        @endif
+                
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            <a class="text-theme-1 dark:text-theme-10 truncate" 
+                                                @if ($card->payeeable_type == 'App\Models\Employee')
+                                                    href="{{ route('employees.show', $card->payeeable_id) }}"
+                                                @elseif ($card->payeeable_type == 'App\Models\Creditor')
+                                                    href="{{ route('creditors.show', $card->payeeable_id) }}"
+                                                @endif>
+                                                {{ $card->payeeable->name }}
+                                            </a>
+                                        </div>
                                     </td>
-                                    <td class="text-right">
-                                        @money($card->amount ?? 0, 'PHP')
+
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            @php
+                                                $itemCount = 1;
+                                            @endphp
+                                            
+                                            @foreach ($card->cardItems as $cardItem)
+                                                {{ $cardItem->chartOfAccount->name }}
+
+                                                @if ($card->cardItems->count() > 1 && $itemCount < $card->cardItems->count())
+                                                    @php
+                                                        $itemCount += 1;
+                                                    @endphp
+                                                    |
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                    </td>
+
+                                    <td class="px-3 py-1 border-b border-gray-500">
+                                        <div class="text-sm leading-5">
+                                            @if ($card->modeOfPayment)
+                                                <div class="py-1 px-2 rounded-full text-xs bg-theme-9 text-white cursor-pointer font-medium text-center">Paid</div>
+                                            @else
+                                                <div class="py-1 px-2 rounded-full text-xs bg-theme-11 text-white cursor-pointer font-medium text-center">Unpaid</div>
+                                            @endif
+                                        </div>
+                                    </td>
+
+                                    <td class="px-3 py-1 border-b border-gray-500 text-right">
+                                        <div class="text-sm leading-5">
+                                            @money($card->amount ?? 0, 'PHP')
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
                         </tbody>
                     @endif
                 </table>
-
-                @if (method_exists($cards, 'links'))
-                    <div class="flex  flex-start">
-                        {{ $cards->links() }}
-                    </div>
-                @endif
             </div>
+
+            @if(method_exists($cards, 'links'))
+                <div class="flex justify-center mt-3"> 
+                    {{ $cards->links() }}
+                </div>
+            @endif
         </div>
+
     </div>
 </div>
 

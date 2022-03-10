@@ -33,40 +33,63 @@
             </div>
     
             <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 overflow-x-auto mt-6">
-                <div class="intro-y mt-8 sm:mt-0">
-                    <table class="table table-report sm:mt-2">
+            <div class="col-span-12 intro-y">
+                <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
+                    <table class="min-w-full">
                         <thead>
                             <tr>
-                                <th class="text-left whitespace-no-wrap">Task</th>
-                                <th class="text-left whitespace-no-wrap">Board</th>
-                                <th class="text-right whitespace-no-wrap">ACTION</th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    TASK
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    BOARD
+                                </th>
+                                <th class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACTION
+                                </th>
                             </tr>
                         </thead>
-                        <tbody>
-                            @foreach ($tasks as $task)
-                            <tr class="intro-x">
-                                <td class="text-left whitespace-no-wrap">{{ $task->name }}</td>
-                                <td class="text-left whitespace-no-wrap">{{ $task->board->name }}</td>
-                                <td class="flex justify-end">
-                                    @can('tasks_edit')
-                                        <a href="{{ route('tasks.edit', [$task->board->id, $task->id]) }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                            </svg>
-                                        </a>
-                                    @endcan
-                                </td>
+                        @if ($tasks->isNotEmpty())
+                            <tbody>
+                                @foreach ($tasks as $task)
+                                    <tr class="intro-x">
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $task->name }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                            <div class="text-sm leading-5">
+                                                {{ $task->board->name }}
+                                            </div>
+                                        </td>
+                    
+                                        <td class="px-3 py-1 border-b border-gray-500">
+                                            <div class="flex justify-end">
+                                                @can('tasks_edit')
+                                                    <a href="{{ route('tasks.edit', [$task->board->id, $task->id]) }}">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                        </svg>
+                                                    </a>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    </tr>
                                 @endforeach
-                        </tbody>
+                            </tbody>
+                        @endif
                     </table>
-                    @if(method_exists($tasks, 'links'))
-                    <div class="flex  flex-start">
+                </div>
+
+                @if(method_exists($tasks, 'links'))
+                    <div class="flex justify-center mt-3"> 
                         {{ $tasks->links() }}
                     </div>
-                    @endif
-                </div>
+                @endif
             </div>
+
         </div>
     </div>
 </div>
