@@ -79,14 +79,4 @@
             </div>
         </td>
     </tr>
-
-    @if (method_exists($chartOfAccounts, 'links'))
-        <tr>
-            <td colspan="4">
-                <div class="flex justify-center">
-                    {{ $chartOfAccounts->links() }}
-                </div>
-            </td>
-        </tr>
-    @endif
 </div>
