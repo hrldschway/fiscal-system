@@ -5,12 +5,9 @@ namespace App\Http\Livewire\Reports\AllotmentRelease;
 use App\Models\AllotmentClass;
 use App\Models\ChartOfAccount;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 class ChartOfAccountIndex extends Component
 {
-    use WithPagination;
-    
     public $responsibilityCenterId, $allotmentClassId, $startDate, $endDate;
 
     public function getAllotmentClass()
