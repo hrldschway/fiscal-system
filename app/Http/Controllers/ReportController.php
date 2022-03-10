@@ -530,10 +530,8 @@ class ReportController extends Controller
     {
         $responsibilityCenter = $allotmentReleaseOrder->responsibilityCenter;
 
-        $chartOfAccountIds = AllotmentReleaseOrderItem::whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenter) {
-            $query->where('responsibility_center_id', $responsibilityCenter->id);
-        })->where('state', AroState::APPROVED)->distinct('chart_of_account_id')->pluck('chart_of_account_id');
-
+        $chartOfAccountIds = AppropriationAdjustment::where('responsibility_center_id', $responsibilityCenter->id)->pluck('chart_of_account_id');
+        
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
 
         $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
