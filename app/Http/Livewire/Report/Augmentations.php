@@ -15,17 +15,19 @@ class Augmentations extends Component
 
     protected $queryString = [
         'search' => ['except' => ''],
-        'responsibilityCenterId' => ['except' => 'All'],
-        'allotmentClassId' => ['except' => 'All'],
+        'responsibilityCenterId' => ['except' => ''],
+        'allotmentClassId' => ['except' => ''],
         'startDate' => ['except' => ''],
         'endDate' => ['except' => '']
     ];
 
     public $search;
 
-    public $responsibilityCenterId = 'All';
+    public $responsibilityCenterId;
 
-    public $allotmentClassId = 'All';
+    public $responsibilityCenterText;
+
+    public $allotmentClassId;
 
     public $dateRange;
 
@@ -36,6 +38,11 @@ class Augmentations extends Component
     public $selectedYear;
 
     public $isPrintable = false;
+
+    protected function setId($value)
+    {
+        return $value && is_int(abs($value)) ? $value : 'all';
+    }
 
     public function setDateRange()
     {
@@ -55,34 +62,81 @@ class Augmentations extends Component
         $this->resetPage();
     }
 
-    public function getResponsibilityCenter()
+    public function updatedResponsibilityCenterId()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedAllotmentClassId()
+    {
+        $this->resetPage();
+    }
+
+    public function getSelectedResponsibilityCenter()
     {
         $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
         if ($responsibilityCenter) $responsibilityCenter->responsibilityCenterType;
         return $responsibilityCenter;
     }
 
+    public function getSelectedResponsibilityText()
+    {
+        $responsibilityCenter = $this->getSelectedResponsibilityCenter();
+        $this->responsibilityCenterText = $responsibilityCenter
+            ? $responsibilityCenter->code . '- (' . $responsibilityCenter->title . ')' : 'All';
+    }
+
     public function getAllotmentClass()
     {
-        $allotmentClass = AllotmentClass::find($this->allotmentClassId);
-        return $allotmentClass;
+        return AllotmentClass::find($this->allotmentClassId);
     }
 
     public function checkIfPrintable()
     {
         $hasAugmentation = Augmentation::searchAugmentations($this->search)
-            ->when($this->responsibilityCenterId != 'All', function ($query) {
+            ->when($this->responsibilityCenterId != 'all', function ($query) {
                 $query->where('source_responsibility_center_id', $this->responsibilityCenterId);
-            })->when($this->allotmentClassId != 'All', function ($query) {
+            })->when($this->allotmentClassId != 'all', function ($query) {
                 $query->whereHas('sourceChartOfAccount', function ($query) {
                     $query->where('allotment_class_id', $this->allotmentClassId);
                 });
             })->whereBetween('date_entry', [$this->startDate, $this->endDate])
             ->latest()->exists();
 
-        $responsibilityCenter = $this->getResponsibilityCenter();
+        $responsibilityCenter = $this->getSelectedResponsibilityCenter();
 
         $this->isPrintable = $responsibilityCenter && $hasAugmentation;
+    }
+
+    public function getResponsibilityCenters()
+    {
+        $selectedResponsibilityCenterId = $this->responsibilityCenterId != 'all'
+            ? $this->responsibilityCenterId : null;
+
+        $responsibilityCenters = ResponsibilityCenter::query()
+            ->whereHas('augmentations');
+        if ($selectedResponsibilityCenterId) {
+            $responsibilityCenters = $responsibilityCenters
+                ->where('id', $selectedResponsibilityCenterId);
+        }
+        $responsibilityCenters = $responsibilityCenters->get();
+        return $responsibilityCenters;
+    }
+
+    public function getAugmentations()
+    {
+        $responsibilityCenters = $this->getResponsibilityCenters()->pluck('id');
+        $augmentations = Augmentation::query();
+        $augmentations = $augmentations->searchAugmentations($this->search)
+            ->whereIn('source_responsibility_center_id', $responsibilityCenters);
+        if ($this->allotmentClassId != 'all') {
+            $augmentations = $augmentations->whereHas('sourceChartOfAccount', function ($query) {
+                $query->where('allotment_class_id', $this->allotmentClassId);
+            });
+        }
+        $augmentations = $augmentations->whereBetween('date_entry', [$this->startDate, $this->endDate])->latest();
+        $augmentations = $augmentations->paginate();
+        return $augmentations;
     }
 
     public function mount()
@@ -91,43 +145,23 @@ class Augmentations extends Component
             ? (string) Cookie::get('selected-year') : date('Y');
         $this->startDate = $this->selectedYear . '-01-01';
         $this->endDate = $this->selectedYear . '-12-31';
-    }
-
-    public function getAugmentations()
-    {
-        return Augmentation::searchAugmentations($this->search)
-            ->when($this->responsibilityCenterId != 'All', function ($query) {
-                $query->where('source_responsibility_center_id', $this->responsibilityCenterId);
-            })
-            ->when($this->allotmentClassId != 'All', function ($query) {
-                $query->whereHas('sourceChartOfAccount', function ($query) {
-                    $query->where('allotment_class_id', $this->allotmentClassId);
-                });
-            })
-            ->whereBetween('date_entry', [$this->startDate, $this->endDate])
-            ->latest()->paginate();
+        $this->responsibilityCenterId = $this->setId(request()->setResponsibilityCenterId);
+        $this->allotmentClassId = $this->setId(request()->allotmentClassId);
     }
 
     public function render()
     {
-        $sourceIds = Augmentation::distinct('source_responsibility_center_id')->pluck('source_responsibility_center_id');
-        $responsibilityCenters = ResponsibilityCenter::whereIn('id', $sourceIds)->get();
-
+        $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
-
-        $responsibilityCenter = $this->getResponsibilityCenter();
-
-        $allotmentClass = $this->getAllotmentClass();
-
-        $augmentations = $this->getAugmentations($responsibilityCenter, $allotmentClass);
+        $selectedAllotmentClass = $this->getAllotmentClass();
+        $augmentations = $this->getAugmentations();
 
         $this->checkIfPrintable();
+        $this->getSelectedResponsibilityText();
 
         return view('livewire.report.augmentations', compact(
-            'responsibilityCenters',
-            'responsibilityCenter',
-            'allotmentClasses',
-            'allotmentClass',
+            'selectedResponsibilityCenter',
+            'selectedAllotmentClass',
             'augmentations'
         ));
     }
