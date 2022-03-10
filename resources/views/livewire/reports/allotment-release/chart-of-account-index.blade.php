@@ -19,7 +19,7 @@
                 @endforeach
             </div>
         </td>
-        <td class="text-center">
+        <td class="text-center whitespace-no-wrap">
             <div class="grid grid-flow-row auto-rows-max">
                 <div>&nbsp;</div>
                 @foreach ($chartOfAccounts as $chartOfAccount)
@@ -34,7 +34,7 @@
                 @endforeach
             </div>
         </td>
-        <td class="text-center">
+        <td class="text-center whitespace-no-wrap">
             <div class="grid grid-flow-row auto-rows-max">
                 <div>&nbsp;</div>
                 @foreach ($chartOfAccounts as $chartOfAccount)
@@ -52,7 +52,7 @@
                 @endforeach
             </div>
         </td>
-        <td class="text-right">
+        <td class="text-right whitespace-no-wrap">
             <div class="grid grid-flow-row auto-rows-max">
                 <div>&nbsp;</div>
                 @foreach ($chartOfAccounts as $chartOfAccount)
