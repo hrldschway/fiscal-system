@@ -2,13 +2,19 @@
 
 namespace App\Http\Livewire\Report\Saaob;
 
+use App\Enums\DocumentHistoryType;
+use App\Enums\Report;
+use App\Enums\SignatoryLocation;
 use App\Models\AllotmentClass;
 use App\Models\ChartOfAccount;
+use App\Models\DocumentHistory;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
-use Illuminate\Support\Facades\Cookie;
+use App\Models\Signatory;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithPagination;
+use PDF;
 
 class SaaobIndex extends Component
 {
@@ -30,6 +36,8 @@ class SaaobIndex extends Component
     public $dateRange;
     public $startDate;
     public $endDate;
+    public $hasQueuedReport = false;
+    public $latestBatchId;
 
     public $selectedYear;
 
@@ -70,14 +78,33 @@ class SaaobIndex extends Component
             ? $responsibilityCenter->code . '- (' . $responsibilityCenter->title . ')' : 'All';
     }
 
+    public function getResponsibilityCenterQuery()
+    {
+        $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
+        $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
+        $responsibilityCenters = ResponsibilityCenter::query();
+        if ($selectedResponsibilityCenterType) {
+            $responsibilityCenters = $responsibilityCenters->where('responsibility_center_type_id', $selectedResponsibilityCenterType->id);
+        }
+        if ($selectedResponsibilityCenter) {
+            $responsibilityCenters = $responsibilityCenters->where('id', $selectedResponsibilityCenter->id);
+        }
+        $responsibilityCenters = $responsibilityCenters->orderBy('code');
+        return $responsibilityCenters;
+    }
+
+    public function getPaginatedResponsibilityCenters()
+    {
+        $responsibilityCenters = $this->getResponsibilityCenterQuery();
+        $responsibilityCenters = $responsibilityCenters->paginate(5);
+        return $responsibilityCenters;
+    }
+
     public function getResponsibilityCenters()
     {
-        $responsibilityCenterType = $this->getResponsibilityCenterType();
-        if ($responsibilityCenterType) {
-            return $responsibilityCenterType->responsibilityCenters()
-                ->orderBy('title')->paginate(5);
-        }
-        return ResponsibilityCenter::orderBy('title')->paginate(5);
+        $responsibilityCenters = $this->getResponsibilityCenterQuery();
+        $responsibilityCenters = $responsibilityCenters->get();
+        return $responsibilityCenters;
     }
 
     public function getAllotmentWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
@@ -96,6 +123,18 @@ class SaaobIndex extends Component
         return $allotmentClasses;
     }
 
+    public function checkIfHasQueuedReport()
+    {
+        return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
+            ->where('is_done', false)->exists();
+    }
+
+    public function getPrintedReportLatestBatch()
+    {
+        $this->latestBatchId = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
+            ->where('is_done', true)->max('batch');
+    }
+
     public function getSelectedAllotmentClass()
     {
         return AllotmentClass::find($this->allotmentClassId);
@@ -110,13 +149,91 @@ class SaaobIndex extends Component
     {
         $responsibilityCenterType = $this->getResponsibilityCenterType();
         if ($responsibilityCenterType) {
-            if($responsibilityCenterType->responsibilityCenters()
-                ->where('id', $this->responsibilityCenterId)->doesntExist()) {
+            if ($responsibilityCenterType->responsibilityCenters()
+                ->where('id', $this->responsibilityCenterId)->doesntExist()
+            ) {
                 $this->responsibilityCenterId = 'all';
             }
         }
         $this->allotmentClassId = 'all';
         $this->dispatchBrowserEvent('reset-select-options');
+    }
+
+    public function printReport()
+    {
+        $responsibilityCenters = $this->getResponsibilityCenters();
+
+        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
+            ->where('report', Report::SAAOB_REPORT)
+            ->first();
+
+        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
+            ->where('report', Report::SAAOB_REPORT)
+            ->first();
+
+        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
+            ->where('report', Report::SAAOB_REPORT)
+            ->first();
+
+        $latestBatch = DocumentHistory::max('batch') ?? 0;
+
+        foreach ($responsibilityCenters as $responsibilityCenter) {
+            $data = collect([
+                'responsibilityCenterId' => $responsibilityCenter->id,
+                'startDate' => $this->startDate,
+                'endDate' => $this->endDate,
+                'leftSignatory' => object_get($leftSignatory, 'id'),
+                'middleSignatory' => object_get($middleSignatory, 'id'),
+                'rightSignatory' => object_get($rightSignatory, 'id', null),
+            ])->toJson();
+
+            $documentHistory = new DocumentHistory([
+                'batch' => $latestBatch + 1,
+                'data' => $data,
+                'document_type' => DocumentHistoryType::SAAOB,
+            ]);
+            $documentHistory->save();
+        }
+        $this->hasQueuedReport = true;
+    }
+
+    public function processPrintableReport()
+    {
+        if (!$this->checkIfHasQueuedReport()) {
+            $this->hasQueuedReport = false;
+            return;
+        }
+        $reportToProcess = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
+            ->where('is_done', false)->first();
+
+        $reportData = json_decode($reportToProcess->data, true);
+
+        $responsibilityCenters = ResponsibilityCenter::where('id', $reportData['responsibilityCenterId'])->get();
+        $startDate = $reportData['startDate'];
+        $endDate = $reportData['endDate'];
+        $leftSignatory = Signatory::find($reportData['leftSignatory']);
+        $middleSignatory = Signatory::find($reportData['middleSignatory']);
+        $rightSignatory = Signatory::find($reportData['rightSignatory']);
+
+        $pdf = PDF::loadView('report.pdf.saaob', compact(
+            'responsibilityCenters',
+            'startDate',
+            'endDate',
+            'leftSignatory',
+            'middleSignatory',
+            'rightSignatory',
+        ));
+
+        $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
+        $fileName = DocumentHistoryType::SAAOB . ' Report #' . $reportToProcess->batch . ' ' . ' for ';
+        $fileName .= object_get($responsibilityCenters->first(), 'code', null) . ' for ' . ' dates ';
+        $fileName .= $startDate . ' to ' . $endDate . '.pdf';
+        Storage::put('public/pdf/' . $fileName, $pdf->output());
+        $pdf->download($fileName);
+
+        $reportToProcess->file_path = 'public/pdf/' . $fileName;
+        $reportToProcess->is_done = true;
+        $reportToProcess->save();
     }
 
     public function mount()
@@ -127,6 +244,7 @@ class SaaobIndex extends Component
         $this->responsibilityCenterTypeId = request()->responsibilityCenterTypeId ?? 'all';
         $this->responsibilityCenterId = request()->responsibilityCenterId ?? 'all';
         $this->allotmentClassId = request()->allotmentClassId ?? 'all';
+        $this->hasQueuedReport = $this->checkIfHasQueuedReport();
     }
 
     public function render()
@@ -134,11 +252,12 @@ class SaaobIndex extends Component
         $responsibilityCenterType = $this->getResponsibilityCenterType();
         $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
         $this->getSelectedResponsibilityText();
-        $responsibilityCenters = $this->getResponsibilityCenters();
+        $responsibilityCenters = $this->getPaginatedResponsibilityCenters();
         $selectedAllotmentClass = $this->getSelectedAllotmentClass();
         $allotmentClasses = $selectedResponsibilityCenter
             ? $this->getAllotmentWithChartOfAccounts($selectedResponsibilityCenter)
             : collect();
+        $this->getPrintedReportLatestBatch();
         return view('livewire.report.saaob.saaob-index',
             compact(
                 'selectedAllotmentClass',
