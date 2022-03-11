@@ -42,6 +42,21 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function updatedResponsibilityCenterId()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedAllotmentClassId()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedChartOfAccountId()
+    {
+        $this->resetPage();
+    }
+
     public function setDateRange()
     {
         $this->dispatchBrowserEvent('set-date-range');
@@ -85,9 +100,9 @@ class Index extends Component
                 });
             });
         }
-
+        
         return $appropriationAdjustments->whereBetween('date_of_entry', [$this->startDate, $this->endDate])
-            ->orderByDesc('date_of_entry')->paginate();
+            ->orderByDesc('date_of_entry')->orderByDesc('id')->paginate();
     }
 
     public function mount()
