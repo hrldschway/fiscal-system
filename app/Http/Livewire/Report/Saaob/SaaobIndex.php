@@ -14,6 +14,7 @@ use App\Models\Signatory;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Webklex\PDFMerger\Facades\PDFMergerFacade as PDFMerger;
 use PDF;
 
 class SaaobIndex extends Component
@@ -225,13 +226,13 @@ class SaaobIndex extends Component
         ));
 
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        $fileName = DocumentHistoryType::SAAOB . ' Report #' . $reportToProcess->batch . ' ' . ' for ';
-        $fileName .= object_get($responsibilityCenters->first(), 'code', null) . ' for ' . ' dates ';
-        $fileName .= $startDate . ' to ' . $endDate . '.pdf';
+        $fileName = DocumentHistoryType::SAAOB . '_Report_#' . $reportToProcess->batch . '_for_dates';
+        $fileName .= object_get($responsibilityCenters->first(), 'code', null) . '_dating_from_';
+        $fileName .= $startDate . '_to_' . $endDate . '.pdf';
         Storage::put('public/pdf/' . $fileName, $pdf->output());
         $pdf->download($fileName);
 
-        $reportToProcess->file_path = 'public/pdf/' . $fileName;
+        $reportToProcess->file_path = '/storage/pdf/' . $fileName;
         $reportToProcess->is_done = true;
         $reportToProcess->save();
     }
@@ -267,5 +268,19 @@ class SaaobIndex extends Component
                 'responsibilityCenterType'
             )
         );
+    }
+
+    public function mergeDocuments() {
+        $documentHistories = DocumentHistory::where('is_done', true)
+            ->limit(5)->get();
+
+        $oMerger = PDFMerger::init();
+
+        foreach($documentHistories as $documentHistory) {
+            $oMerger->addPDF(public_path() . $documentHistory->file_path, 'all');
+        }
+
+        $oMerger->merge();
+        Storage::put('public/pdf/' . DocumentHistoryType::SAAOB . '-complete-' . $this->latestBatchId++, $oMerger->output());
     }
 }
