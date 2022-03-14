@@ -264,7 +264,8 @@
 
             $('#allotment_class_id').on('change', function(e) {
                 @this.set('allotmentClassId', e.target.value);
-                $('#chart_of_account_id').empty();
+                @this.set('chartOfAccountId', 'All');
+                $('#chart_of_account_id').val('All').trigger('change');
                 renderChartOfAccountsSelect(e.target.value);
             });
 
