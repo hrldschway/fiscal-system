@@ -14,6 +14,8 @@ class DocumentHistory extends Model
         'data',
         'document_type',
         'file_path',
-        'is_done'
+        'html',
+        'is_done',
+        'is_merge_file'
     ];
 }
