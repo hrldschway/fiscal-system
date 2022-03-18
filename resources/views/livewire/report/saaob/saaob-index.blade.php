@@ -116,7 +116,7 @@
                                 <div class="col-span-12">
                                     <div class="text-center">
                                         The Printable Report has been created. #{{ $mergedDocumentHistory->id }}
-                                        <a href="{{ route('reports.saaob.previewDocument', $mergedDocumentHistory->id) }}" target="_blank">
+                                        <a href="{{ route('reports.print.previewDocument', $mergedDocumentHistory->id) }}" target="_blank">
                                             SAAOB #{{ $mergedDocumentHistory->batch }}
                                         </a>
                                     </div>
