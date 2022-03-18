@@ -190,6 +190,8 @@ Route::middleware('auth')->group(function () {
             Route::get('allotment-release-order/{allotmentReleaseOrder}', [ReportController::class, 'printAllotmentReleaseOrders'])->middleware('can:printAllotmentReleaseOrders,' . Card::class)->name('allotmentReleaseOrders');
             Route::get('scbaa', [ReportController::class, 'printScbaa'])->middleware('can:printScbaa,' . Card::class)->name('scbaa');
             Route::get('saaob-lump-sum/{responsibilityCenterType}', [ReportController::class, 'printLumpSum'])->middleware('can:printLumpSum,' . Card::class)->name('lumpSum');
+
+            Route::get('preview/{documentHistory}', [ReportController::class, 'previewDocument'])->name('previewDocument');
         });
     });
 
@@ -539,7 +541,7 @@ Route::middleware('auth')->group(function () {
         Route::get('signatories/{signatory}/edit', [SignatoryController::class, 'edit'])->middleware('can:update,signatory')->name('edit');
 
         Route::post('signatories', [SignatoryController::class, 'store'])->middleware('can:create,' . Signatory::class)->name('store');
-        
+
         Route::put('signatories/{signatory}', [SignatoryController::class, 'update'])->middleware('can:update,signatory')->name('update');
 
         Route::delete('signatories/{signatory}', [SignatoryController::class, 'destroy'])->middleware('can:delete,signatory')->name('destroy');
