@@ -14,6 +14,7 @@ use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
+use App\Models\DocumentHistory;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
 use App\Models\Signatory;
@@ -161,7 +162,7 @@ class ReportController extends Controller
         }
 
         $responsibilityCentersWithAro = $responsibilityCentersWithAro->paginate(5);
-        
+
         $fetched = $responsibilityCentersWithAro->items();
         if ($request->page <= 1) {
             $fetched = collect($responsibilityCentersWithAro->items())
@@ -539,7 +540,7 @@ class ReportController extends Controller
         $responsibilityCenter = $allotmentReleaseOrder->responsibilityCenter;
 
         $chartOfAccountIds = AppropriationAdjustment::where('responsibility_center_id', $responsibilityCenter->id)->pluck('chart_of_account_id');
-        
+
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
 
         $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
@@ -596,5 +597,16 @@ class ReportController extends Controller
         $fileName = 'saaob-lump-sum-report' . '.pdf';
 
         return $pdf->stream($fileName);
+    }
+
+    public function previewDocument(DocumentHistory $documentHistory)
+    {
+        $filePath = public_path() . $documentHistory->file_path;
+
+        if (!file_exists($filePath)) {
+            return redirect()->back()->withStatus('The printable report does not exists in storage.');
+        }
+
+        return response()->file($filePath);
     }
 }
