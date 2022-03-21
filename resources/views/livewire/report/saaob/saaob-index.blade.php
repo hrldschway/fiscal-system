@@ -61,7 +61,7 @@
                         </button>
 
                         <div class="dropdown-box">
-                            <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
+                            <div class="dropdown-menu__content box dark:bg-dark-1 p-2" style="width: 175px">
                                 <a href="{{ route('signatories.index') }}" target="_blank"
                                     class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
@@ -69,6 +69,14 @@
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                     </svg> Signatory
+                                </a>
+
+                                <a href="{{ route('documentHistories.index', $reportType) }}" target="_blank"
+                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                    <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" fill="none" class="h-5 w-5" viewBox="0 0 24 24" stroke-width="1">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+                                      </svg>View Print Report
                                 </a>
 
                                 @can('print_saaob_report')

@@ -18,6 +18,7 @@ use App\Http\Controllers\DisbursementVoucherController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CreditorController;
+use App\Http\Controllers\DocumentHistoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\RevisionController;
@@ -545,5 +546,9 @@ Route::middleware('auth')->group(function () {
         Route::put('signatories/{signatory}', [SignatoryController::class, 'update'])->middleware('can:update,signatory')->name('update');
 
         Route::delete('signatories/{signatory}', [SignatoryController::class, 'destroy'])->middleware('can:delete,signatory')->name('destroy');
+    });
+
+    Route::name('documentHistories.')->prefix('document-histories')->group(function () {
+        Route::get('{reportType}', [DocumentHistoryController::class, 'index'])->name('index');
     });
 });

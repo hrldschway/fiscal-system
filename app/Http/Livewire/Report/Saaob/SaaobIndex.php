@@ -43,6 +43,7 @@ class SaaobIndex extends Component
     public $latestBatchId;
     public $selectedYear;
     public $createdDocumentId;
+    public $reportType;
 
     public function getListeners()
     {
@@ -331,6 +332,7 @@ class SaaobIndex extends Component
         $this->responsibilityCenterId = request()->responsibilityCenterId ?? 'all';
         $this->allotmentClassId = request()->allotmentClassId ?? 'all';
         $this->hasQueuedReport = $this->checkIfHasQueuedReport();
+        $this->reportType = DocumentHistoryType::SAAOB;
     }
 
     public function render()
