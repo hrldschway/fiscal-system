@@ -10,7 +10,7 @@
     <style>
         * {
             font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: 12px;
+            font-size: 15px;
         }
 
         table,
@@ -27,7 +27,7 @@
 
         th {
             font-weight: normal;
-            font-size: 9px;
+            font-size: 12px;
         }
 
         .d-block {
@@ -63,7 +63,7 @@
         }
 
         .font-small {
-            font-size: 9px;
+            font-size: 12px;
         }
 
         .balance {
@@ -130,6 +130,15 @@
 
         .border-left {
             border-left: 1px solid black !important;
+        }
+
+        .no-border {
+            border: 0;
+        }
+
+        .nox-border {
+            border-top: 0;
+            border-bottom: 0;
         }
 
     </style>
