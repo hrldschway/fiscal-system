@@ -15,27 +15,52 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class LumpSum extends Component
 {
+    use LivewireAlert;
     use WithPagination;
 
+    public $reportType;
     public $responsibilityCenterTypeId;
     public $responsibilityCenterTypeText;
-    public $latestBatchId;
     public $hasQueuedReport = false;
+    public $createdDocumentId;
 
     protected $queryString = [
+        'page' => ['except' => ''],
         'responsibilityCenterTypeId' => ['except' => '']
     ];
+
+    protected function getListeners()
+    {
+        return [
+            'viewDocument'
+        ];
+    }
+
+    public function updatedResponsibilityCenterTypeId()
+    {
+        $this->resetPage();
+    }
 
     public static function getAllotmentClasses(ResponsibilityCenter $responsibilityCenter)
     {
         DB::select('CALL prepareSaaobCoaSP(?, ?)', [$responsibilityCenter->id, getSelectedYear()]);
         $chartOfAccountIds = SaaobReport::pluck('chart_of_account_id');
         return ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
+    }
+
+    public function getAllotmentClassesWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
+    {
+        $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
+            $responsibilityCenter->id,
+        )->get()->groupBy('allotment_class_id');
+
+        return $allotmentClasses;
     }
 
     public function getResponsibilityCenterType()
@@ -72,10 +97,10 @@ class LumpSum extends Component
             ->whereDate('created_at', Carbon::today())->exists();
     }
 
-    public function getPrintedReportLatestBatch()
+    public function getDocumentLatestBatch()
     {
         return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB_LUMP_SUM)
-            ->where('is_done', true)->max('batch') ?? 0;
+            ->max('batch') ?? 0;
     }
 
     public function printReport()
@@ -86,8 +111,7 @@ class LumpSum extends Component
             }
 
             $this->hasQueuedReport = true;
-            $this->getPrintedReportLatestBatch();
-            $latestBatch = $this->latestBatchId;
+            $latestBatch = $this->getDocumentLatestBatch();
             $responsibilityCenterTypes = $this->getResponsibilityCenterTypes();
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
                 ->where('report', Report::SAAOB_LUMP_SUM_REPORT)
@@ -102,7 +126,7 @@ class LumpSum extends Component
             $batchHTML = '';
             foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
                 $html = view('report.pdf.saaob-lump-sum.content', [
-                    'responsibilityCenterType' => $responsibilityCenterType
+                    'responsibilityCenterType' => $responsibilityCenterType,
                 ])->render();
 
                 $batchHTML .= removeSpacesInHTML($html);
@@ -124,8 +148,7 @@ class LumpSum extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
-            dump($th);
-            // $this->printErrorMessage();
+            $this->printErrorMessage();
         }
     }
 
@@ -158,9 +181,41 @@ class LumpSum extends Component
         }
     }
 
+    public function printSuccessMessage()
+    {
+        return $this->alert('success', 'Print Request Status', [
+            'confirmButtonText' => 'View Document',
+            'onConfirmed' => 'viewDocument',
+            'position' => 'center',
+            'showConfirmButton' => true,
+            'text' => 'The printable document requested is now ready.',
+            'toast' => false,
+            'timer' => null
+        ]);
+    }
+
+    public function printErrorMessage()
+    {
+        return $this->alert('error', 'Print Request Status', [
+            'position' => 'center',
+            'text' => 'Cannot process the requested document. Please call the administrator to help you to fix the issue.',
+            'position' => 'center',
+            'showConfirmButton' => true,
+            'toast' => false,
+            'timer' => null
+        ]);
+    }
+
+    public function viewDocument()
+    {
+        $previewDocumentURL = route('reports.print.previewDocument', $this->createdDocumentId);
+        $this->dispatchBrowserEvent('show-created-document', ['documentURL' => $previewDocumentURL]);
+    }
+
     public function mount()
     {
         $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
+        $this->reportType = DocumentHistoryType::SAAOB_LUMP_SUM;
         $this->responsibilityCenterTypeId = object_get($selectedResponsibilityCenterType, 'id', 'all');
         $this->responsibilityCenterTypeText = object_get($selectedResponsibilityCenterType, 'name', 'All');
     }
