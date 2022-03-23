@@ -18,6 +18,7 @@ class DocumentHistoryIndex extends Component
     public function getPrintableReports()
     {
         $printableReports = DocumentHistory::query();
+        $printableReports = $printableReports->where('document_type', $this->reportType);
         switch ($this->sortBy) {
             case 'newest':
                 $printableReports = $printableReports->orderByDesc('created_at');
@@ -35,7 +36,7 @@ class DocumentHistoryIndex extends Component
 
     public function mount($documentHistoryType)
     {
-        $this->reportType = $documentHistoryType;
+        $this->reportType = urldecode($documentHistoryType);
     }
 
     public function render()
