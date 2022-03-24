@@ -34,8 +34,6 @@ class AllotmentClassIndex extends Component
 
         if ($selectedAllotmentClass) {
             $allotmentClasses = $allotmentClasses->where('id', $selectedAllotmentClass);
-        } else {
-            $allotmentClasses = $allotmentClasses->orderBy('class');
         }
 
         $allotmentClasses = $allotmentClasses->get();
