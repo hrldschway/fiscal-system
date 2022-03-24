@@ -281,6 +281,8 @@ class SaaobIndex extends Component
             $html .= $mergeDocumentHistory->html;
             $html .= view('report.pdf.saaob.footer', compact('leftSignatory', 'middleSignatory', 'rightSignatory'))->render();
             $pdf = App::make('snappy.pdf.wrapper');
+            $pdf->setTimeout(10000);
+            $pdf->setOption('lowquality', true);
             $pdf->loadHTML($html);
             $fileName = DocumentHistoryType::SAAOB . '_Report-Batch-#' . $unprocessedBatch . '.pdf';
             Storage::put('public/pdf/' . $fileName, $pdf->output());
@@ -322,7 +324,8 @@ class SaaobIndex extends Component
 
     public function viewDocument()
     {
-        return redirect()->route('reports.print.previewDocument', $this->createdDocumentId);
+        $previewDocumentURL = route('reports.print.previewDocument', $this->createdDocumentId);
+        $this->dispatchBrowserEvent('show-created-document', ['documentURL' => $previewDocumentURL]);
     }
 
     public function mount()
