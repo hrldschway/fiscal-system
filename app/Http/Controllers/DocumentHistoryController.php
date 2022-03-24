@@ -9,6 +9,7 @@ class DocumentHistoryController extends Controller
 {
     public function index($reportType)
     {
+        $reportType = urldecode($reportType);
         if(!DocumentHistoryType::hasValue($reportType)) {
             return redirect()->back()->withError('Please select a valid report type.');
         }

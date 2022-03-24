@@ -198,11 +198,13 @@ class SaaobIndex extends Component
     public function printReport()
     {
         try {
-            if ($this->hasQueuedReport && $this->checkIfHasRecentlyCreatedDocument()) { $this->printErrorMessage(); }
+            if ($this->hasQueuedReport && $this->checkIfHasRecentlyCreatedDocument()) {
+                $this->printErrorMessage();
+            }
 
             $this->hasQueuedReport = true;
-            $responsibilityCenters = $this->getResponsibilityCenters();
-            $latestBatch = DocumentHistory::max('batch') ?? 0;
+            $this->getPrintedReportLatestBatch();
+            $latestBatch = $this->latestBatchId;
             $responsibilityCenterTypes = $this->getResponsibilityCenterGroupByResponsibilityCenterType();
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
                 ->where('report', Report::SAAOB_REPORT)->first();
@@ -251,7 +253,7 @@ class SaaobIndex extends Component
             $mergedDocumentHistory->save();
 
             $this->processDocumentPrintableReport();
-        } catch(\Throwable $th) {
+        } catch (\Throwable $th) {
             $this->printErrorMessage();
         }
     }

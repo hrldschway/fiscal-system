@@ -18,9 +18,19 @@ if (!function_exists('removeSpacesInHTML')) {
         $new_lines = array();
 
         foreach ($lines as $i => $line) {
-            if(!empty($line))
+            if (!empty($line))
                 $new_lines[] = trim($line);
         }
         return implode($new_lines);
+    }
+}
+
+if (!function_exists('getEloquentSqlWithBindings')) {
+    function getEloquentSqlWithBindings($query)
+    {
+        return vsprintf(str_replace('?', '%s', $query->toSql()), collect($query->getBindings())->map(function ($binding) {
+            $binding = addslashes($binding);
+            return is_numeric($binding) ? $binding : "'{$binding}'";
+        })->toArray());
     }
 }
