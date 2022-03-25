@@ -15,8 +15,7 @@
 
         table,
         td,
-        th,
-        tr {
+        th {
             border: 1px solid black;
         }
 
@@ -67,17 +66,22 @@
             font-size: 12px;
         }
 
-        .border-color-gray {
-            border-top: 1px solid #808080 !important;
-            border-bottom: 1px solid #808080 !important;
+        .balance {
+            display: flex;
+            flex-direction: column;
         }
 
-        .border-right-gray {
-            border-right: 1px solid #808080 !important;
+        .bottom {
+            display: flex;
+            flex-direction: row;
         }
 
-        .border-left-gray {
-            border-left: 1px solid #808080 !important;
+        .uppercase {
+            text-transform: uppercase;
+        }
+
+        .italic {
+            font-style: italic;
         }
 
         .items-center {
@@ -103,6 +107,22 @@
 
         .mr-50 {
             margin-right: 50px;
+        }
+
+        .border-bottom {
+            border-bottom: 1px solid #acacac;
+        }
+
+        .border-right {
+            border-right: 1px solid black !important;
+        }
+
+        .border-top {
+            border-top: 1px solid green !important;
+        }
+
+        .border-left {
+            border-left: 1px solid black !important;
         }
 
         .no-border {
@@ -132,16 +152,16 @@
     <table class="table table-report sm:mt-2">
         <thead>
             <tr>
-                <th class="text-left">
+                <th class="text-left" style="width: 50%">
                     DATED
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 15%">
                     REFERENCE NO.
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 15%">
                     SOURCE
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 20%">
                     AMOUNT
                 </th>
             </tr>
