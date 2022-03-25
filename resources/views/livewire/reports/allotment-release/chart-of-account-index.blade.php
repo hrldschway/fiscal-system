@@ -9,7 +9,7 @@
                     <div class="ml-4">
                         {{ $chartOfAccount->name }}
                     </div>
-                    @php $allotmentReleaseOrderItems = $this->getAllotmentReleaseOrderItems($chartOfAccount) @endphp
+                    @php $allotmentReleaseOrderItems = $this->getChartOfAccountAllotmentReleaseOrderItems($chartOfAccount) @endphp
                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                         <div class="ml-8">
                             {{ $allotmentReleaseOrderItem->allotmentReleaseOrder->date_of_issue }}
@@ -24,7 +24,7 @@
                 <div>&nbsp;</div>
                 @foreach ($chartOfAccounts as $chartOfAccount)
                     <div class="ml-4">&nbsp;</div>
-                    @php $allotmentReleaseOrderItems = $this->getAllotmentReleaseOrderItems($chartOfAccount) @endphp
+                    @php $allotmentReleaseOrderItems = $this->getChartOfAccountAllotmentReleaseOrderItems($chartOfAccount) @endphp
                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                         <div>
                             {{ object_get($allotmentReleaseOrderItem, 'reference_no', 'Reference No.') }}
@@ -39,7 +39,7 @@
                 <div>&nbsp;</div>
                 @foreach ($chartOfAccounts as $chartOfAccount)
                     <div class="ml-4">&nbsp;</div>
-                    @php $allotmentReleaseOrderItems = $this->getAllotmentReleaseOrderItems($chartOfAccount) @endphp
+                    @php $allotmentReleaseOrderItems = $this->getChartOfAccountAllotmentReleaseOrderItems($chartOfAccount) @endphp
                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                         <div>
                             <a href="{{ route('allotmentReleaseOrders.show', $allotmentReleaseOrderItem->allotment_release_order_id) }}"
@@ -57,23 +57,15 @@
                 <div>&nbsp;</div>
                 @foreach ($chartOfAccounts as $chartOfAccount)
                     <div class="ml-4">&nbsp;</div>
-                    @php $allotmentReleaseOrderItems = $this->getAllotmentReleaseOrderItems($chartOfAccount) @endphp
+                    @php $allotmentReleaseOrderItems = $this->getChartOfAccountAllotmentReleaseOrderItems($chartOfAccount) @endphp
                     @foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem)
                         <div>
-                            ₱{{ number_format($allotmentReleaseOrderItem->total_release, 2) }}
+                            ₱{{ number_format($allotmentReleaseOrderItem->present_release, 2) }}
                         </div>
                     @endforeach
-                    @php
-                        $allotmentReleaseOrderItemTotalRelease = $chartOfAccount
-                            ->allotmentReleaseOrderItems()
-                            ->whereHas('allotmentReleaseOrder', function ($query) use ($startDate, $endDate) {
-                                $query->whereBetween('date_of_issue', [$startDate, $endDate]);
-                            })
-                            ->sum('total_release');
-                    @endphp
                     <div>
                         Total {{ $chartOfAccount->code }}:
-                        ₱{{ number_format($allotmentReleaseOrderItemTotalRelease, 2) }}
+                        ₱{{ number_format($allotmentReleaseOrderItems->sum('present_release'), 2) }}
                     </div>
                 @endforeach
             </div>
