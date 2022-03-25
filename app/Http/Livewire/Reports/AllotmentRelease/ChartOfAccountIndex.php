@@ -25,15 +25,16 @@ class ChartOfAccountIndex extends Component
                             $query->whereBetween('date_of_issue', [$this->startDate, $this->endDate]);
                         });
                 });
-            })->orderBy('code')->get();
+            })->get();
         return $chartOfAccounts;
     }
 
-    public function getAllotmentReleaseOrderItems(ChartOfAccount $chartOfAccount)
+    public function getChartOfAccountAllotmentReleaseOrderItems(ChartOfAccount $chartOfAccount)
     {
         return $chartOfAccount->allotmentReleaseOrderItems()
             ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->whereBetween('date_of_issue', [$this->startDate, $this->endDate]);
+                $query->where('responsibility_center_id', $this->responsibilityCenterId)
+                    ->whereBetween('date_of_issue', [$this->startDate, $this->endDate]);
             })->get();
     }
 

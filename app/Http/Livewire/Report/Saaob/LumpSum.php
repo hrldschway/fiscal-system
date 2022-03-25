@@ -168,6 +168,8 @@ class LumpSum extends Component
             $html .= $unprocessedDocument->html;
             $html .= view('report.pdf.saaob-lump-sum.footer', compact('leftSignatory', 'middleSignatory', 'rightSignatory'))->render();
             $pdf = App::make('snappy.pdf.wrapper');
+            $pdf->setTimeout(10000);
+            $pdf->setOption('lowquality', true);
             $pdf->loadHTML($html);
             $fileName = preg_replace('/\s+/', '_', DocumentHistoryType::SAAOB_LUMP_SUM) . '_Report-Batch-#' . $unprocessedDocument->batch . '.pdf';
             Storage::put('public/pdf/' . $fileName, $pdf->output());

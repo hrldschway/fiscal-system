@@ -44,7 +44,7 @@
                             </svg>
                         </button>
 
-                        <div class="dropdown-box">
+                        <div class="dropdown-box" style="width: 250px;">
                             <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
                                 <a href="{{ route('signatories.index') }}" target="_blank"
                                     class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
@@ -55,44 +55,47 @@
                                     </svg> Signatory
                                 </a>
 
-                                @if($selectedResponsibilityCenter)
-                                    <a href="{{ route('reports.print.allotmentRelease', [
-                                        'responsibilityCenter' => $selectedResponsibilityCenter,
-                                        'allotmentClassId' => $allotmentClassId,
-                                        'startDate' => $startDate,
-                                        'endDate' => $endDate,
-                                    ]) }}"
-                                        class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md"
-                                        target="_blank">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                                        </svg> Print
-                                    </a>
-                                @endif
+                                <a href="{{ route('documentHistories.index', $reportType) }}" target="_blank"
+                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 pt-1" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z" />
+                                    </svg> View Requested Reports
+                                </a>
+
+                                <a wire:click="printReport()" wire:loading.class.remove="cursor-pointer"
+                                    wire:loading.class.add="pointer-events-none" wire:target="printReport"
+                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white
+                                    dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                                    </svg> Print
+                                </a>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    {{-- @if ($responsibilityCenter)
-                        <a href="{{ route('reports.print.allotmentRelease', ['responsibilityCenter' => $responsibilityCenter, 
-                            'allotmentClassId' => $allotmentClassId, 'startDate' => $startDate, 'endDate' => $endDate]) }}" target="_blank"
-                            class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
-                        transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
-                        dark:hover:bg-gray-700 focus:outline-none">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
-                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                                <path
-                                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
-                                </path>
-                                <rect x="6" y="14" width="12" height="8"></rect>
-                            </svg>
-                            Print
-                        </a>
-                    @endif --}}
+            <div class="col-span-12">
+                <div class="intro-y mt-8 sm:mt-0 flex justify-center">
+                    <div wire:loading wire:target="printReport">
+                        <div class="col-span-12">
+                            <div class="flex items-center justify-center space-x-2 animate-pulse">
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -178,7 +181,14 @@
             window.addEventListener('set-date-range', event => {
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
-            })
+            });
+
+            window.addEventListener('show-created-document', event => {
+                const documentURL = event.detail.documentURL;
+                if (documentURL) {
+                    window.open(documentURL, "_blank");
+                }
+            });
         });
 
         function renderResponsibilityCenterSelect() {
