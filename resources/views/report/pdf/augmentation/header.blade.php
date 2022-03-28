@@ -10,7 +10,7 @@
     <style>
         * {
             font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: 15px;
+            font-size: 13px;
         }
 
         table,
