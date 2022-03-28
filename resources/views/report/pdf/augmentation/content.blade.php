@@ -48,15 +48,15 @@
             <td class="augmentation-start text-center no-border" style="width: 15%">
                 {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
             </td>
-            <td class="text-center no-border" style="width: 25%">
+            <td class="text-center no-border px-1" style="width: 25%">
                 {{ $augmentation->sourceChartOfAccount->name }}<br />
                 ({{ $augmentation->sourceChartOfAccount->code }})
             </td>
-            <td class="text-center no-border" style="width: 22%">
+            <td class="text-center no-border px-1" style="width: 22%">
                 {{ $augmentation->destinationResponsibilityCenter->title }}<br />
                 ({{ $augmentation->destinationResponsibilityCenter->code }})
             </td>
-            <td class="text-center no-border" style="width: 22%">
+            <td class="text-center no-border px-1" style="width: 22%">
                 {{ $augmentation->destinationChartOfAccount->name }}<br />
                 ({{ $augmentation->destinationChartOfAccount->code }})
             </td>
