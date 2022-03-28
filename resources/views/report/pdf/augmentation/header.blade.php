@@ -179,6 +179,10 @@
             align-items: center;
         }
 
+        .px-1 {
+            padding-right: 10px;
+            padding-left: 10px;
+        }
     </style>
 </head>
 
