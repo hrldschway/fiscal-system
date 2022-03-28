@@ -197,7 +197,6 @@ class SummaryIndex extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
-            dump($th);
             $this->printErrorMessage();
         }
     }
@@ -209,8 +208,7 @@ class SummaryIndex extends Component
 
         $mergeDocumentHistory = DocumentHistory::where('document_type', DocumentHistoryType::ALLOTMENT_RELEASE)
             ->where('is_done', false)->where('is_merge_file', true)
-            ->where('batch', $unprocessedBatch)
-            ->first();
+            ->where('batch', $unprocessedBatch)->first();
 
         if ($mergeDocumentHistory) {
             $reportData = json_decode($mergeDocumentHistory->data, true);
