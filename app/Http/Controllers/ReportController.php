@@ -217,6 +217,27 @@ class ReportController extends Controller
         ]);
     }
 
+    public function getAppropriationSources(Request $request)
+    {
+        $appropriationSources = AppropriationSource::query();
+        $appropriationSources = $appropriationSources->select('id', 'title as text');
+        if ($request->search) {
+            $appropriationSources = $appropriationSources->where('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $appropriationSources = $appropriationSources->simplePaginate(5);
+
+        $fetched = $appropriationSources->items();
+        if ($request->page <= 1) {
+            $fetched = collect($appropriationSources->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
+        return response()->json([
+            'results' => $fetched,
+            'hasMorePages' => $appropriationSources->hasMorePages()
+        ]);
+    }
+
     public function appropriationSources()
     {
         return view('report.appropriation-source');
@@ -262,44 +283,6 @@ class ReportController extends Controller
         ));
 
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->stream($fileName);
-    }
-
-    public function printAppropriationSource(Request $request)
-    {
-        $appropriationSource = $request->appropriationSource;
-        $startDate = $request->startDate;
-        $endDate = $request->endDate;
-
-        $appropriationSources = AppropriationSource::when($appropriationSource != 'All', function ($query) use ($appropriationSource) {
-            $query->where('title', $appropriationSource);
-        })->whereHas('appropriationAdjustments', function ($query) use ($startDate, $endDate) {
-            $query->whereBetween('date_of_entry', [$startDate, $endDate]);
-        })->get();
-
-        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
-            ->where('report', Report::APPROPRIATION_SOURCE_REPORT)
-            ->first();
-
-        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
-            ->where('report', Report::APPROPRIATION_SOURCE_REPORT)
-            ->first();
-
-        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
-            ->where('report', Report::APPROPRIATION_SOURCE_REPORT)
-            ->first();
-
-        $pdf = PDF::loadView('report.pdf.appropriation-source', compact(
-            'appropriationSources',
-            'appropriationSource',
-            'startDate',
-            'endDate',
-            'leftSignatory',
-            'middleSignatory',
-            'rightSignatory',
-        ));
-
-        $fileName = 'appropriation-source-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
 
