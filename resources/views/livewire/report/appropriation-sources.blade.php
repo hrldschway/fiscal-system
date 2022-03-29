@@ -175,8 +175,8 @@
             renderAppropriationSourcesSelect();
             renderDateRangeInput();
 
-            $('#title').on('change', function(e) {
-                @this.set('appropriationSource', e.target.value);
+            $('#appropriation_source_id').on('change', function(e) {
+                @this.set('appropriationSourceId', e.target.value);
             });
 
             window.addEventListener('set-date-range', event => {
