@@ -34,3 +34,11 @@ if (!function_exists('getEloquentSqlWithBindings')) {
         })->toArray());
     }
 }
+
+if (!function_exists('checkIfValidDate')) {
+    function checkIfValidDate($date)
+    {
+        $tempDate = explode('-', $date);
+        return checkdate($tempDate[1], $tempDate[2], $tempDate[0]);
+    }
+}
