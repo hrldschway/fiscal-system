@@ -145,11 +145,11 @@ class AppropriationSources extends Component
             $latestBatch = $this->getDocumentLatestBatch();
             $appropriationSources = $this->getAppropriationSources();
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
-                ->where('report', Report::ALLOTMENT_RELEASE_REPORT)->first();
+                ->where('report', Report::APPROPRIATION_SOURCE_REPORT)->first();
             $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
-                ->where('report', Report::ALLOTMENT_RELEASE_REPORT)->first();
+                ->where('report', Report::APPROPRIATION_SOURCE_REPORT)->first();
             $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
-                ->where('report', Report::ALLOTMENT_RELEASE_REPORT)->first();
+                ->where('report', Report::APPROPRIATION_SOURCE_REPORT)->first();
             $startDate = $this->startDate;
             $endDate = $this->endDate;
 
