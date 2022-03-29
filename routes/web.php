@@ -164,6 +164,7 @@ Route::middleware('auth')->group(function () {
         Route::get('responsibility-centers-with-allotment-release-orders', [ReportController::class, 'getResponsibilityCentersWithAro'])->name('responsibilityCentersWithAro');
         Route::get('responsibility-centers-with-appropriation-adjustments', [ReportController::class, 'getResponsiblityCentersWithAppropriationAdjustment'])->name('responsibilityCentersWithAppropriationAdjustments');
         Route::get('responsibility-centers-with-augmentations', [ReportController::class, 'getResponsibilityCentersWithAugmentations'])->name('responsibilityCentersWithAugmentations');
+        Route::get('get-appropriation-sources', [ReportController::class, 'getAppropriationSources'])->name('getAppropriationSources');
         Route::get('allotment-classes', [ReportController::class, 'allotmentClasses'])->name('allotmentClasses');
         Route::get('statement-of-allotment-releases', [ReportController::class, 'summaryOfAllotmentReleases'])->middleware('can:viewAllotmentReleasesSummary,' . Card::class)->name('summaryOfAllotmentReleases');
         Route::get('augmentations', [ReportController::class, 'augmentationReport'])->middleware('can:viewAugmentationReport,' . Card::class)->name('augmentationReport');
@@ -181,7 +182,6 @@ Route::middleware('auth')->group(function () {
 
         Route::name('print.')->prefix('print')->group(function () {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->middleware('can:printSaaobReport,' . Card::class)->name('saaob');
-            Route::get('appropriation-source', [ReportController::class, 'printAppropriationSource'])->middleware('can:printAppropriationSourcesReport,' . Card::class)->name('appropriationSource');
             Route::get('summary-transaction', [ReportController::class, 'printSummaryTransaction'])->middleware('can:printSummaryTransactions,' . Card::class)->name('summaryTransaction');
             Route::get('accounting', [ReportController::class, 'printAccountingReport'])->middleware('can:printAccountingReport,' . Card::class)->name('accountingReport');
             Route::get('augmentation', [ReportController::class, 'printAugmentationReport'])->middleware('can:printAugmentationReport,' . Card::class)->name('augmentationReport');
