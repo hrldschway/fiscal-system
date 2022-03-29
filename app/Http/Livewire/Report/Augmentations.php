@@ -175,7 +175,7 @@ class Augmentations extends Component
 
     public function checkIfHasRecentlyCreatedDocument()
     {
-        $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB_LUMP_SUM)
+        $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::AUGMENTATION)
             ->whereDate('created_at', Carbon::today())->first();
 
         if ($hasRecentlyCreatedDocument) {
