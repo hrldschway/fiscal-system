@@ -38,7 +38,7 @@
                         </svg>
                     </button>
 
-                    <div class="dropdown-box">
+                    <div class="dropdown-box" style="width: 225px;">
                         <div class="dropdown-menu__content box dark:bg-dark-1 p-2">
                             <a href="{{ route('signatories.index') }}" target="_blank"
                                 class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
@@ -49,16 +49,23 @@
                                 </svg> Signatory
                             </a>
 
+                            <a href="{{ route('documentHistories.index', $reportType) }}" target="_blank"
+                                class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" fill="none"
+                                    class="h-6 w-6 pt-1" viewBox="0 0 24 24" stroke-width="1">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z">
+                                    </path>
+                                </svg>View Requested Reports
+                            </a>
+
                             @if ($isPrintable)
-                                <a href="{{ route('reports.print.augmentationReport', [
-                                    'responsibilityCenter' => $selectedResponsibilityCenter,
-                                    'allotmentClass' => $selectedAllotmentClass,
-                                    'responsibilityCenterId' => $responsibilityCenterId,
-                                    'allotmentClassId' => $allotmentClassId,
-                                    'startDate' => $startDate,
-                                    'endDate' => $endDate,
-                                ]) }}"
-                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md"
+                                <a wire:click="printReport()"
+                                    class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1
+                                        hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer"
                                     target="_blank">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
@@ -67,6 +74,25 @@
                                     </svg> Print
                                 </a>
                             @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-12">
+            <div class="col-span-12">
+                <div class="intro-y mt-8 sm:mt-0 flex justify-center">
+                    <div wire:loading wire:target="printReport">
+                        <div class="col-span-12">
+                            <div class="flex items-center justify-center space-x-2 animate-pulse">
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -109,80 +135,78 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if ($augmentations->isNotEmpty())
-                            @foreach ($augmentations as $augmentation)
-                                <tr class="intro-x">
-                                    <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
-                                        <div class="text-sm leading-5">
-                                            {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
-                                        </div>
-                                    </td>
+                        @foreach ($augmentations as $augmentation)
+                            <tr class="intro-x">
+                                <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
+                                    <div class="text-sm leading-5">
+                                        {{ date('F j, Y', strtotime($augmentation->date_entry)) }}
+                                    </div>
+                                </td>
 
-                                    <td class="px-3 py-1 border-b border-gray-500">
-                                        <div class="text-sm leading-5">
-                                            <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}"
+                                <td class="px-3 py-1 border-b border-gray-500">
+                                    <div class="text-sm leading-5">
+                                        <a href="{{ route('appropriationSources.show', $augmentation->appropriation_source_id) }}"
+                                            class="text-blue-600">
+                                            {{ $augmentation->AppropriationSource->title }}
+                                        </a>
+                                    </div>
+                                </td>
+
+                                <td class="px-3 py-1 border-b border-gray-500">
+                                    <div class="text-sm leading-5">
+                                        <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}"
+                                            class="text-blue-600">
+                                            {{ $augmentation->sourceResponsibilityCenter->code }} -
+                                            {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                        </a>
+                                    </div>
+                                </td>
+
+                                <td class="px-3 py-1 border-b border-gray-500">
+                                    <div class="text-sm leading-5">
+                                        <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}"
+                                            class="text-blue-600">
+                                            {{ $augmentation->sourceChartOfAccount->code }} -
+                                            {{ ucwords($augmentation->sourceChartOfAccount->name) }}
+                                        </a>
+                                    </div>
+                                </td>
+
+                                <td class="px-3 py-1 border-b border-gray-500">
+                                    <div class="text-sm leading-5">
+                                        @if ($augmentation->destinationResponsibilityCenter)
+                                            <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}"
                                                 class="text-blue-600">
-                                                {{ $augmentation->AppropriationSource->title }}
+                                                {{ $augmentation->destinationResponsibilityCenter->code }} -
+                                                {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
                                             </a>
-                                        </div>
-                                    </td>
+                                        @endif
+                                    </div>
+                                </td>
 
-                                    <td class="px-3 py-1 border-b border-gray-500">
-                                        <div class="text-sm leading-5">
-                                            <a href="{{ route('responsibilityCenters.show', $augmentation->sourceResponsibilityCenter->id) }}"
+                                <td class="px-3 py-1 border-b border-gray-500">
+                                    <div class="text-sm leading-5">
+                                        @if ($augmentation->destinationChartOfAccount)
+                                            <a href="{{ route('chartOfAccounts.show', $augmentation->destinationChartOfAccount->id) }}"
                                                 class="text-blue-600">
-                                                {{ $augmentation->sourceResponsibilityCenter->code }} -
-                                                {{ ucwords($augmentation->sourceResponsibilityCenter->title) }}
+                                                {{ $augmentation->destinationChartOfAccount->code }} -
+                                                {{ ucwords($augmentation->destinationChartOfAccount->name) }}
                                             </a>
-                                        </div>
-                                    </td>
+                                        @endif
+                                    </div>
+                                </td>
 
-                                    <td class="px-3 py-1 border-b border-gray-500">
-                                        <div class="text-sm leading-5">
-                                            <a href="{{ route('chartOfAccounts.show', $augmentation->sourceChartOfAccount->id) }}"
-                                                class="text-blue-600">
-                                                {{ $augmentation->sourceChartOfAccount->code }} -
-                                                {{ ucwords($augmentation->sourceChartOfAccount->name) }}
-                                            </a>
-                                        </div>
-                                    </td>
-
-                                    <td class="px-3 py-1 border-b border-gray-500">
-                                        <div class="text-sm leading-5">
-                                            @if ($augmentation->destinationResponsibilityCenter)
-                                                <a href="{{ route('responsibilityCenters.show', $augmentation->destinationResponsibilityCenter->id) }}"
-                                                    class="text-blue-600">
-                                                    {{ $augmentation->destinationResponsibilityCenter->code }} -
-                                                    {{ ucwords($augmentation->destinationResponsibilityCenter->title) }}
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </td>
-
-                                    <td class="px-3 py-1 border-b border-gray-500">
-                                        <div class="text-sm leading-5">
-                                            @if ($augmentation->destinationChartOfAccount)
-                                                <a href="{{ route('chartOfAccounts.show', $augmentation->destinationChartOfAccount->id) }}"
-                                                    class="text-blue-600">
-                                                    {{ $augmentation->destinationChartOfAccount->code }} -
-                                                    {{ ucwords($augmentation->destinationChartOfAccount->name) }}
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </td>
-
-                                    <td class="px-3 py-1 border-b border-gray-500 text-right">
-                                        <div class="text-sm leading-5">
-                                            @money($augmentation->amount ?? 0, 'PHP')
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        @endif
+                                <td class="px-3 py-1 border-b border-gray-500 text-right">
+                                    <div class="text-sm leading-5">
+                                        @money($augmentation->amount ?? 0, 'PHP')
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
-            @if (method_exists($augmentations, 'links'))
+            @if (method_exists($augmentations, 'links') && $augmentations->hasPages())
                 <div class="flex justify-center mt-3">
                     {{ $augmentations->links() }}
                 </div>
@@ -201,7 +225,14 @@
             window.addEventListener('set-date-range', event => {
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
-            })
+            });
+
+            window.addEventListener('show-created-document', event => {
+                const documentURL = event.detail.documentURL;
+                if (documentURL) {
+                    window.open(documentURL, "_blank");
+                }
+            });
         });
 
         $('#source_responsibility_center_id').on('change', function(e) {
