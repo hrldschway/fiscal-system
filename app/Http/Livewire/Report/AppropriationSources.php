@@ -61,6 +61,9 @@ class AppropriationSources extends Component
                 $query->whereBetween('date_of_entry', [$this->startDate, $this->endDate]);
             });
         }
+        if(AppropriationSource::find($this->appropriationSourceId)) {
+            $appropriationSources = $appropriationSources->where('id', $this->appropriationSourceId);
+        }
         $appropriationSources = $appropriationSources->latest();
         return $appropriationSources;
     }
