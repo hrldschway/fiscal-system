@@ -15,6 +15,11 @@ class AllotmentClass extends Model
         'class'
     ];
 
+    protected function getFullTitleAttribute()
+    {
+        return $this->code . ($this->class ? ' (' . $this->class . ')' : null);
+    }
+
     public function scopeSearchAllotmentClasses($query, $searchQuery = '')
     {
         return $query->where(function ($query) use ($searchQuery) {
@@ -24,10 +29,13 @@ class AllotmentClass extends Model
         });
     }
 
-    public function chartOfAccounts() 
+    public function chartOfAccounts()
     {
         return $this->hasMany(ChartOfAccount::class);
     }
 
-
+    public function appropriationAdjustments()
+    {
+        return $this->hasManyThrough(AppropriationAdjustment::class, ChartOfAccount::class);
+    }
 }
