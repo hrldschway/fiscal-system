@@ -23,7 +23,12 @@ class ResponsibilityCenter extends Model
 
     protected $enumCasts = [
         'type' => ResponsibilityCenterType::class,
-    ]; 
+    ];
+
+    protected function getFullTitleAttribute()
+    {
+        return $this->code . ($this->title ? ' (' . $this->title . ')' : null);
+    }
 
     public function employee()
     {
@@ -47,13 +52,13 @@ class ResponsibilityCenter extends Model
             });
         });
     }
-    
+
     public function allotmentReleaseOrders()
     {
         return $this->hasMany(AllotmentReleaseOrder::class);
     }
 
-    public function augmentations() 
+    public function augmentations()
     {
         return $this->hasMany(Augmentation::class, 'source_responsibility_center_id');
     }
@@ -68,7 +73,7 @@ class ResponsibilityCenter extends Model
         return $this->hasMany(FundAccountItem::class);
     }
 
-    public function appropriationAdjustments() 
+    public function appropriationAdjustments()
     {
         return $this->hasMany(AppropriationAdjustment::class);
     }
