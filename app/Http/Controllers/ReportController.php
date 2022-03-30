@@ -498,54 +498,6 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-    public function printAppropriationAdjustment(Request $request)
-    {
-        $responsibilityCenterId = $request->responsibilityCenterId;
-        $allotmentClassId = $request->allotmentClassId;
-        $chartOfAccountId = $request->chartOfAccountId;
-        $startDate = $request->startDate;
-        $endDate = $request->endDate;
-
-        $responsibilityCenter = ResponsibilityCenter::find($responsibilityCenterId);
-
-        $appropriationAdjustments = AppropriationAdjustment::when($responsibilityCenterId != 'all', function ($query) use ($responsibilityCenterId) {
-            $query->where('responsibility_center_id', $responsibilityCenterId);
-        })->when($chartOfAccountId != 'all', function ($query) use ($chartOfAccountId) {
-            $query->where('chart_of_account_id', $chartOfAccountId);
-        })->when($allotmentClassId != 'all', function ($query) use ($allotmentClassId) {
-            $query->whereHas('chartOfAccount', function ($query) use ($allotmentClassId) {
-                $query->where('allotment_class_id', $allotmentClassId);
-            });
-        })->whereBetween('date_of_entry', [$startDate, $endDate])->get();
-
-        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
-            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
-            ->first();
-
-        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
-            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
-            ->first();
-
-        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
-            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
-            ->first();
-
-        $pdf = PDF::loadView('report.pdf.appropriation-adjustment', compact(
-            'appropriationAdjustments',
-            'responsibilityCenter',
-            'responsibilityCenterId',
-            'allotmentClassId',
-            'startDate',
-            'endDate',
-            'leftSignatory',
-            'middleSignatory',
-            'rightSignatory',
-        ));
-
-        $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->stream($fileName);
-    }
-
     public function printObligations(Request $request, ResponsibilityCenter $responsibilityCenter)
     {
         $chartOfAccountIds = Card::where('responsibility_center_id', $responsibilityCenter->id)
