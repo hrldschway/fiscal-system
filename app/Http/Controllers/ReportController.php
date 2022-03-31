@@ -190,9 +190,57 @@ class ReportController extends Controller
         }
         $responsiblityCentersWithAppropriationAdjustments = $responsiblityCentersWithAppropriationAdjustments->paginate(5);
 
+        $fetched = $responsiblityCentersWithAppropriationAdjustments->items();
+        if ($request->page <= 1) {
+            $fetched = collect($responsiblityCentersWithAppropriationAdjustments->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
         return response()->json([
-            'results' => $responsiblityCentersWithAppropriationAdjustments->items(),
+            'results' => $fetched,
             'hasMorePages' => $responsiblityCentersWithAppropriationAdjustments->hasMorePages()
+        ]);
+    }
+
+    public function getAllotmentClassesWithAppropriationAdjustment(Request $request)
+    {
+        $allotmentClasses = AllotmentClass::whereHas('appropriationAdjustments');
+        if($request->search) {
+            $allotmentClasses = $allotmentClasses->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('class', 'LIKE', '%' . $request->search . '%');
+        }
+        $allotmentClasses = $allotmentClasses->simplePaginate(5);
+
+        $fetched = $allotmentClasses->items();
+        if ($request->page <= 1) {
+            $fetched = collect($allotmentClasses->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
+        return response()->json([
+            'results' => $fetched,
+            'hasMorePages' => $allotmentClasses->hasMorePages()
+        ]);
+    }
+
+    public function getChartOfAccountsWithAppropriationAdjustment(Request $request)
+    {
+        $chartOfAccounts = ChartOfAccount::whereHas('appropriationAdjustments');
+        if($request->search) {
+            $chartOfAccounts = $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('title', 'LIKE', '%' . $request->search . '%');
+        }
+        $chartOfAccounts = $chartOfAccounts->simplePaginate(5);
+
+        $fetched = $chartOfAccounts->items();
+        if ($request->page <= 1) {
+            $fetched = collect($chartOfAccounts->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
+        return response()->json([
+            'results' => $fetched,
+            'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }
 
@@ -446,54 +494,6 @@ class ReportController extends Controller
             'middleSignatory',
             'rightSignatory',
         ));
-        $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
-        return $pdf->stream($fileName);
-    }
-
-    public function printAppropriationAdjustment(Request $request)
-    {
-        $responsibilityCenterId = $request->responsibilityCenterId;
-        $allotmentClassId = $request->allotmentClassId;
-        $chartOfAccountId = $request->chartOfAccountId;
-        $startDate = $request->startDate;
-        $endDate = $request->endDate;
-
-        $responsibilityCenter = ResponsibilityCenter::find($responsibilityCenterId);
-
-        $appropriationAdjustments = AppropriationAdjustment::when($responsibilityCenterId != 'All', function ($query) use ($responsibilityCenterId) {
-            $query->where('responsibility_center_id', $responsibilityCenterId);
-        })->when($chartOfAccountId != 'All', function ($query) use ($chartOfAccountId) {
-            $query->where('chart_of_account_id', $chartOfAccountId);
-        })->when($allotmentClassId != 'All', function ($query) use ($allotmentClassId) {
-            $query->whereHas('chartOfAccount', function ($query) use ($allotmentClassId) {
-                $query->where('allotment_class_id', $allotmentClassId);
-            });
-        })->whereBetween('date_of_entry', [$startDate, $endDate])->get();
-
-        $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
-            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
-            ->first();
-
-        $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
-            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
-            ->first();
-
-        $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
-            ->where('report', Report::APPROPRIATION_ADJUSTMENT_REPORT)
-            ->first();
-
-        $pdf = PDF::loadView('report.pdf.appropriation-adjustment', compact(
-            'appropriationAdjustments',
-            'responsibilityCenter',
-            'responsibilityCenterId',
-            'allotmentClassId',
-            'startDate',
-            'endDate',
-            'leftSignatory',
-            'middleSignatory',
-            'rightSignatory',
-        ));
-
         $fileName = 'allotment-release-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
     }
