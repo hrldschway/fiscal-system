@@ -45,10 +45,11 @@ class SaaobIndex extends Component
     public $createdDocumentId;
     public $reportType;
 
-    public function getListeners()
+    protected function getListeners()
     {
         return [
-            'viewDocument'
+            'viewDocument',
+            'printReport',
         ];
     }
 
@@ -165,10 +166,9 @@ class SaaobIndex extends Component
             ->whereDate('created_at', Carbon::today())->exists();
     }
 
-    public function getPrintedReportLatestBatch()
+    public function getDocumentLatestBatch()
     {
-        $this->latestBatchId = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
-            ->where('is_done', true)->max('batch');
+        return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)->max('batch') ?? 0;
     }
 
     public function getSelectedAllotmentClass()
@@ -195,16 +195,44 @@ class SaaobIndex extends Component
         $this->dispatchBrowserEvent('reset-select-options');
     }
 
+    public function checkIfCanGeneratePrintableReport()
+    {
+        $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
+            ->where('is_done', true)->whereDate('created_at', Carbon::today())->exists();
+
+        if ($hasRecentlyCreatedDocument) {
+            return $this->alert('info', 'Recent Document Exist', [
+                'text' => 'There is a recently created printable report. Do you still want to generate a new one?',
+                'position' => 'center',
+                'timer' => null,
+                'toast' => false,
+                'showConfirmButton' => true,
+                'onConfirmed' => 'printReport',
+                'confirmButtonText' => 'Yes',
+                'showDenyButton' => true,
+                'onDenied' => '',
+            ]);
+        }
+
+        if ($this->hasQueuedReport) {
+            return $this->alert('warning', "Can't Generate Report", [
+                'position' => 'center',
+                'timer' => null,
+                'toast' => false,
+                'text' => 'There is pending print request. Please wait for it to finish and try again.',
+                'showConfirmButton' => true,
+                'onConfirmed' => '',
+            ]);
+        }
+
+        $this->emitSelf('printReport');
+    }
+
     public function printReport()
     {
         try {
-            if ($this->hasQueuedReport && $this->checkIfHasRecentlyCreatedDocument()) {
-                $this->printErrorMessage();
-            }
-
             $this->hasQueuedReport = true;
-            $this->getPrintedReportLatestBatch();
-            $latestBatch = $this->latestBatchId;
+            $latestBatch = $this->getDocumentLatestBatch();
             $responsibilityCenterTypes = $this->getResponsibilityCenterGroupByResponsibilityCenterType();
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
                 ->where('report', Report::SAAOB_REPORT)->first();
