@@ -244,7 +244,8 @@
             });
 
             Livewire.hook('message.sent', (message, component) => {
-                if (message.updateQueue[0].payload.event == 'forceGenerateReport' || message.updateQueue[0].payload.method == 'printReport') {
+                if (message.updateQueue[0].payload.event == 'printReport' || message.updateQueue[0].payload
+                    .method == 'printReport') {
                     $('#process-printable-indicator').removeClass('hidden');
                 } else {
                     $('#process-printable-indicator').addClass('hidden');
