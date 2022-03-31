@@ -41,7 +41,7 @@ class AppropriationAdjustments extends Component
     {
         return [
             'viewDocument',
-            'forceGenerateReport'
+            'forceGenerateReport' => 'printReport',
         ];
     }
 
@@ -172,44 +172,42 @@ class AppropriationAdjustments extends Component
             ->max('batch') ?? 0;
     }
 
-    public function forceGenerateReport()
+    public function checkIfCanGeneratePrintableReport()
     {
-        $this->printReport(true);
+        $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::APPROPRIATION_ADJUSTMENT)
+            ->where('is_done', true)->whereDate('created_at', Carbon::today())->exists();
+
+        if ($hasRecentlyCreatedDocument) {
+            return $this->alert('info', 'Recent Document Exist', [
+                'text' => 'There is a recently created printable report. Do you still want to generate a new one?',
+                'position' => 'center',
+                'timer' => null,
+                'toast' => false,
+                'showConfirmButton' => true,
+                'onConfirmed' => 'forceGenerateReport',
+                'confirmButtonText' => 'Yes',
+                'showDenyButton' => true,
+                'onDenied' => '',
+            ]);
+        }
+
+        if ($this->hasQueuedReport) {
+            return $this->alert('warning', "Can't Generate Report", [
+                'position' => 'center',
+                'timer' => null,
+                'toast' => false,
+                'text' => 'There is pending print request. Please wait for it to finish and try again.',
+                'showConfirmButton' => true,
+                'onConfirmed' => '',
+            ]);
+        }
+
+        $this->emitSelf('forceGenerateReport');
     }
 
-    public function printReport($forceGenerate = false)
+    public function printReport()
     {
         try {
-            if (!$forceGenerate) {
-                $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::APPROPRIATION_ADJUSTMENT)
-                    ->where('is_done', true)->whereDate('created_at', Carbon::today())->exists();
-
-                if ($hasRecentlyCreatedDocument) {
-                    return $this->alert('info', 'Recent Document Exist', [
-                        'text' => 'There is a recently created printable report. Do you still want to generate a new one?',
-                        'position' => 'center',
-                        'timer' => null,
-                        'toast' => false,
-                        'showConfirmButton' => true,
-                        'onConfirmed' => 'forceGenerateReport',
-                        'confirmButtonText' => 'Yes',
-                        'showDenyButton' => true,
-                        'onDenied' => '',
-                    ]);
-                }
-
-                if ($this->hasQueuedReport) {
-                    return $this->alert('warning', "Can't Generate Report", [
-                        'position' => 'center',
-                        'timer' => null,
-                        'toast' => false,
-                        'text' => 'There is pending print request. Please wait for it to finish and try again.',
-                        'showConfirmButton' => true,
-                        'onConfirmed' => '',
-                    ]);
-                }
-            }
-
             $this->hasQueuedReport = true;
             $latestBatch = $this->getDocumentLatestBatch();
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
@@ -221,7 +219,7 @@ class AppropriationAdjustments extends Component
             $responsibilityCenters = $this->getResponsibilityCenters();
 
             $batchHTML = '';
-            foreach($responsibilityCenters as $responsibilityCenter) {
+            foreach ($responsibilityCenters as $responsibilityCenter) {
                 $html = view('report.pdf.appropriation-adjustment.content', [
                     'responsibilityCenter' => $responsibilityCenter,
                     'allotmentClassId' => $this->allotmentClassId,
@@ -249,7 +247,6 @@ class AppropriationAdjustments extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
-            dump($th);
             $this->printErrorMessage();
         }
     }
