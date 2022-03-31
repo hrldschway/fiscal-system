@@ -31,19 +31,15 @@
                 </div>
             </div>
 
-            <div class="col-span-12" wire:loading wire:target="printReport">
-                <div class="col-span-12">
-                    <div class="intro-y mt-8 sm:mt-0 flex justify-center">
-                        <div class="col-span-12">
-                            <div class="flex items-center justify-center space-x-2 animate-pulse">
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                            </div>
-                        </div>
+            <div id="process-printable-indicator" class="col-span-12 hidden">
+                <div class="intro-y mt-8 sm:mt-0 flex justify-center">
+                    <div class="flex items-center justify-center space-x-2 animate-pulse">
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
                     </div>
                 </div>
             </div>
@@ -96,7 +92,7 @@
                             </a>
 
                             @if ($hasAppropriationAdjustment)
-                                <a wire:click="printReport()"
+                                <a wire:click="checkIfCanGeneratePrintableReport()"
                                     class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1
                                 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer"
                                     target="_blank">
@@ -244,6 +240,14 @@
                 const documentURL = event.detail.documentURL;
                 if (documentURL) {
                     window.open(documentURL, "_blank");
+                }
+            });
+
+            Livewire.hook('message.sent', (message, component) => {
+                if (message.updateQueue[0].payload.event == 'forceGenerateReport' || message.updateQueue[0].payload.method == 'printReport') {
+                    $('#process-printable-indicator').removeClass('hidden');
+                } else {
+                    $('#process-printable-indicator').addClass('hidden');
                 }
             });
         });
