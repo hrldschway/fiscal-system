@@ -41,7 +41,7 @@ class AppropriationAdjustments extends Component
     {
         return [
             'viewDocument',
-            'forceGenerateReport' => 'printReport',
+            'printReport',
         ];
     }
 
@@ -184,7 +184,7 @@ class AppropriationAdjustments extends Component
                 'timer' => null,
                 'toast' => false,
                 'showConfirmButton' => true,
-                'onConfirmed' => 'forceGenerateReport',
+                'onConfirmed' => 'printReport',
                 'confirmButtonText' => 'Yes',
                 'showDenyButton' => true,
                 'onDenied' => '',
@@ -202,7 +202,7 @@ class AppropriationAdjustments extends Component
             ]);
         }
 
-        $this->emitSelf('forceGenerateReport');
+        $this->emitSelf('printReport');
     }
 
     public function printReport()

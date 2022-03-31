@@ -92,7 +92,7 @@
                             </a>
 
                             @if ($hasAppropriationAdjustment)
-                                <a wire:click="checkIfCanGeneratePrintableReport()"
+                                <a id="print-report-button" wire:click="checkIfCanGeneratePrintableReport()"
                                     class="flex items-center block p-2 transition duration-300 ease-in-out bg-white dark:bg-dark-1
                                 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer"
                                     target="_blank">
@@ -244,10 +244,15 @@
             });
 
             Livewire.hook('message.sent', (message, component) => {
-                if (message.updateQueue[0].payload.event == 'forceGenerateReport' || message.updateQueue[0].payload.method == 'printReport') {
+                if (message.updateQueue[0].payload.event == 'printReport' || message.updateQueue[0].payload
+                    .method == 'printReport') {
                     $('#process-printable-indicator').removeClass('hidden');
+                    $('#print-report-button').removeClass('cursor-pointer');
+                    $('#print-report-button').addClass('pointer-events-none');
                 } else {
                     $('#process-printable-indicator').addClass('hidden');
+                    $('#print-report-button').addClass('cursor-pointer');
+                    $('#print-report-button').removeClass('pointer-events-none');
                 }
             });
         });
