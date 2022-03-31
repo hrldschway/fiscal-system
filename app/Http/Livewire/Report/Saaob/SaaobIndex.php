@@ -327,7 +327,6 @@ class SaaobIndex extends Component
     public function printSuccessMessage()
     {
         return $this->alert('success', 'Printable Document Status', [
-            'allowOutsideClick' => false,
             'confirmButtonText' => 'View Document',
             'onConfirmed' => 'viewDocument',
             'position' => 'center',
