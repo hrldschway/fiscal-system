@@ -83,8 +83,7 @@
                                 </a>
 
                                 @can('print_saaob_report')
-                                    <a wire:click="printReport()" wire:loading.class.remove="cursor-pointer"
-                                        wire:loading.class.add="pointer-events-none" wire:target="printReport"
+                                    <a id="print-report-button" wire:click="checkIfCanGeneratePrintableReport()"
                                         class="flex items-center block p-2 transition duration-300 ease-in-out bg-white
                                             dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
@@ -98,19 +97,17 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <div id="process-printable-indicator" class="col-span-12 hidden">
                 <div class="intro-y mt-8 sm:mt-0 flex justify-center">
-                    <div wire:loading wire:target="printReport">
-                        <div class="col-span-12">
-                            <div class="flex items-center justify-center space-x-2 animate-pulse">
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                                <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
-                            </div>
-                        </div>
+                    <div class="flex items-center justify-center space-x-2 animate-pulse">
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
                     </div>
                 </div>
             </div>
@@ -406,6 +403,22 @@
                 const documentURL = event.detail.documentURL;
                 if (documentURL) {
                     window.open(documentURL, "_blank");
+                }
+            });
+
+            Livewire.hook('message.sent', (message, component) => {
+                console.log('message event: ', message.updateQueue[0].payload.event);
+                console.log('message method: ', message.updateQueue[0].payload.method);
+
+                if (message.updateQueue[0].payload.event == 'printReport' || message.updateQueue[0].payload
+                    .method == 'printReport') {
+                    $('#process-printable-indicator').removeClass('hidden');
+                    $('#print-report-button').removeClass('cursor-pointer');
+                    $('#print-report-button').addClass('pointer-events-none');
+                } else {
+                    $('#process-printable-indicator').addClass('hidden');
+                    $('#print-report-button').addClass('cursor-pointer');
+                    $('#print-report-button').removeClass('pointer-events-none');
                 }
             });
         });
