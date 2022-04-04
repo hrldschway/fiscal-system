@@ -3,13 +3,14 @@
 
 <head>
     <title>
-        Summary Transaction Report for {{ date('F j, Y', strtotime($startDate)) }} to {{ date('F j, Y', strtotime($endDate)) }}
+        Summary Transaction Report for {{ date('F j, Y', strtotime($startDate)) }} to
+        {{ date('F j, Y', strtotime($endDate)) }}
     </title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <style>
         * {
             font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: 12px;
+            font-size: 15px;
         }
 
         table,
@@ -26,11 +27,11 @@
 
         th {
             font-weight: normal;
-            font-size: 10px;
+            font-size: 12px;
         }
 
         td {
-            font-size: 9px;
+            font-size: 12px;
         }
 
         .d-block {
@@ -89,6 +90,15 @@
         .mr-50 {
             margin-right: 50px;
         }
+
+        .no-border {
+            border: 0;
+        }
+
+        .nox-border {
+            border-top: 0;
+            border-bottom: 0;
+        }
     </style>
 </head>
 
@@ -111,22 +121,22 @@
                 <th class="text-center" style="width: 10%">
                     OBR No.
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 10%">
                     DATE ENTRY
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 10%">
                     VOUCHER NUMBER
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 10%">
                     VOUCHER DATE
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 20%">
                     PAYEE
                 </th>
-                <th class="text-center">
+                <th class="text-center" style="width: 25%">
                     PARTICULARS
                 </th>
-                <th class="text-center">
+                <th class="text-right" style="width: 15%; margin-right: 10px;">
                     TOTAL AMOUNT
                 </th>
             </tr>
@@ -134,96 +144,114 @@
         <tbody>
             @foreach ($cards as $card)
                 <tr class="intro-x">
-                    <td class="text-left">{{ $card->obligation_number }}</td>
-                    <td class="text-center">
+                    <td class="text-left" style="width: 10%">
+                        {{ $card->obligation_number }}
+                    </td>
+                    <td class="text-center" style="width: 10%">
                         {{ date('Y-m-d', strtotime($card->created_at)) }}
                     </td>
-                    <td class="text-center">
+                    <td class="text-center" style="width: 10%">
                         @if ($card->voucher)
                             {{ $card->voucher->reference_number }} - {{ $card->voucher->amount ?? 0 }}
                         @endif
                     </td>
-                    <td class="text-center">{{ $card->accounting_received_date }}</td>
-                    <td class="text-center">
+                    <td class="text-center" style="width: 10%">
+                        {{ $card->accounting_received_date }}
+                    </td>
+                    <td class="text-center" style="width: 20%">
                         {{ $card->payeeable->name }}
                     </td>
-                    <td class="text-center">
+                    <td class="text-center" style="width: 25%">
                         @php
-                            $itemCount = 1;
+                            $chartOfAccounts = App\Models\ChartOfAccount::select('name')
+                                ->whereIn('id', $card->cardItems()->pluck('id'))
+                                ->pluck('name')
+                                ->toArray();
                         @endphp
-                        
-                        @foreach ($card->cardItems as $cardItem)
-                            {{ $cardItem->chartOfAccount->name }}
-
-                            @if ($card->cardItems->count() > 1 && $itemCount < $card->cardItems->count())
-                                @php
-                                    $itemCount += 1;
-                                @endphp
-                                |
-                            @endif
-                        @endforeach
+                        {{ implode(' | ', $chartOfAccounts) }}
                     </td>
-                    <td class="text-center">{{ $card->amount ?? 0 }}</td>
+                    <td class="text-right" style="width: 15%; margin-right: 10px;">
+                        {{ number_format($card->amount ?? 0, 2) }}
+                    </td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 
-    <div class="items-center mt-15">
-        @if ($leftSignatory)
-            <div class="text-left">
-                <span class="d-block font-bold">
-                    {{ strtoupper($leftSignatory->label) }}:
-                </span>
+    <table class="no-border">
+        <tbody class="no-border">
+            <tr class="no-border">
+                <td class="text-right no-border whitespace-no-wrap" style="width: 16.67%">
+                    @if ($leftSignatory)
+                        <span class="d-block font-bold">
+                            {{ strtoupper($leftSignatory->label) }}:
+                        </span>
+                    @endif
+                </td>
+                <td class="no-border" style="width: 16.67%">&nbsp;</td>
+                <td class="text-right no-border whitespace-no-wrap" style="width: 16.66%">
+                    @if ($middleSignatory)
+                        <span class="d-block font-bold">
+                            {{ strtoupper($middleSignatory->label) }}:
+                        </span>
+                    @endif
+                </td>
+                <td class="no-border" style="width: 16.66%">&nbsp;</td>
+                <td class="text-right no-border whitespace-no-wrap" style="width: 16.67%">
+                    @if ($rightSignatory)
+                        <span class="d-block font-bold">
+                            {{ strtoupper($rightSignatory->label) }}:
+                        </span>
+                    @endif
+                </td>
+                <td class="no-border" style="width: 16.67%"></td>
+            </tr>
+            <tr>
+                <td colspan="6" class="no-border">&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="no-border">&nbsp;</td>
+            </tr>
+            <tr class="no-border">
+                <td class="no-border" style="width: 16.67%">&nbsp;</td>
+                <td class="text-left no-border" style="width: 16.67%">
+                    @if ($leftSignatory)
+                        <span class="d-block text-md font-bold">
+                            {{ strtoupper($leftSignatory->name) }}
+                        </span>
 
-                <div class="mt-10 ml-100" style="margin-top: 30px">
-                    <span class="d-block text-md font-bold">
-                        {{ strtoupper($leftSignatory->name) }}
-                    </span>
+                        <span class="d-block ml-5">
+                            {{ $leftSignatory->position }}
+                        </span>
+                    @endif
+                </td>
+                <td class="no-border" style="width: 16.67%">&nbsp;</td>
+                <td class="text-left no-border" style="width: 16.67%">
+                    @if ($middleSignatory)
+                        <span class="d-block text-md font-bold">
+                            {{ strtoupper($middleSignatory->name) }}
+                        </span>
 
-                    <span class="d-block ml-5">
-                        {{ $leftSignatory->position }}
-                    </span>
-                </div>
-            </div> 
-        @endif
+                        <span class="d-block ml-5">
+                            {{ $middleSignatory->position }}
+                        </span>
+                    @endif
+                </td>
+                <td class="no-border" width="16.67%"></td>
+                <td class="text-left no-border" width="16.67%">
+                    @if ($rightSignatory)
+                        <span class="d-block text-md font-bold">
+                            {{ strtoupper($rightSignatory->name) }}
+                        </span>
 
-        @if ($middleSignatory)
-            <div class="text-center mr-50">
-                <span class="d-block font-bold">
-                    {{ strtoupper($middleSignatory->label) }}:
-                </span>
-
-                <div class="mt-10 ml-100" style="margin-top: 30px">
-                    <span class="d-block text-md font-bold">
-                        {{ strtoupper($middleSignatory->name) }}
-                    </span>
-
-                    <span class="d-block ml-5">
-                        {{ $middleSignatory->position }}
-                    </span>
-                </div>
-            </div> 
-        @endif
-        
-        @if ($rightSignatory)
-            <div class="text-right @if (!$middleSignatory) mr-50 @endif">
-                <span class="d-block font-bold mr-100">
-                    {{ strtoupper($rightSignatory->label) }}:
-                </span>
-
-                <div class="mt-10 ml-100" style="margin-top: 30px">
-                    <span class="d-block text-md font-bold">
-                        {{ strtoupper($rightSignatory->name) }}
-                    </span>
-                    
-                    <span class="d-block">
-                        {{ $rightSignatory->position }}
-                    </span>
-                </div>
-            </div>
-        @endif
-    </div>
+                        <span class="d-block">
+                            {{ $rightSignatory->position }}
+                        </span>
+                    @endif
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </body>
 
 </html>

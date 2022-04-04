@@ -84,6 +84,8 @@
 
                                 @can('print_saaob_report')
                                     <a id="print-report-button" wire:click="checkIfCanGeneratePrintableReport()"
+                                        wire:loading.class="pointer-events-none" wire:loading.class.remove="cursor-pointer"
+                                        wire:target="checkIfCanGeneratePrintableReport"
                                         class="flex items-center block p-2 transition duration-300 ease-in-out bg-white
                                             dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none"
@@ -407,11 +409,8 @@
             });
 
             Livewire.hook('message.sent', (message, component) => {
-                console.log('message event: ', message.updateQueue[0].payload.event);
-                console.log('message method: ', message.updateQueue[0].payload.method);
-
-                if (message.updateQueue[0].payload.event == 'printReport' || message.updateQueue[0].payload
-                    .method == 'printReport') {
+                if (message.updateQueue[0].payload.event == 'printReport' ||
+                    message.updateQueue[0].payload.method == 'printReport') {
                     $('#process-printable-indicator').removeClass('hidden');
                     $('#print-report-button').removeClass('cursor-pointer');
                     $('#print-report-button').addClass('pointer-events-none');
