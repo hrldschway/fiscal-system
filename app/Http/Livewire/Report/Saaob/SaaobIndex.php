@@ -49,7 +49,8 @@ class SaaobIndex extends Component
     {
         return [
             'viewDocument',
-            'printReport',
+            'preparePrintableReport',
+            'printReport'
         ];
     }
 
@@ -197,23 +198,6 @@ class SaaobIndex extends Component
 
     public function checkIfCanGeneratePrintableReport()
     {
-        $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
-            ->where('is_done', true)->whereDate('created_at', Carbon::today())->exists();
-
-        if ($hasRecentlyCreatedDocument) {
-            return $this->alert('info', 'Recent Document Exist', [
-                'text' => 'There is a recently created printable report. Do you still want to generate a new one?',
-                'position' => 'center',
-                'timer' => null,
-                'toast' => false,
-                'showConfirmButton' => true,
-                'onConfirmed' => 'printReport',
-                'confirmButtonText' => 'Yes',
-                'showDenyButton' => true,
-                'onDenied' => '',
-            ]);
-        }
-
         if ($this->hasQueuedReport) {
             return $this->alert('warning', "Can't Generate Report", [
                 'position' => 'center',
@@ -225,7 +209,24 @@ class SaaobIndex extends Component
             ]);
         }
 
-        $this->emitSelf('printReport');
+        $hasRecentlyCreatedDocument = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
+            ->where('is_done', true)->whereDate('created_at', Carbon::today())->exists();
+
+        if ($hasRecentlyCreatedDocument) {
+            return $this->alert('info', 'Recent Document Exist', [
+                'text' => 'There is a recently created printable report. Do you still want to generate a new one?',
+                'position' => 'center',
+                'timer' => null,
+                'toast' => false,
+                'showConfirmButton' => true,
+                'onConfirmed' => 'preparePrintableReport',
+                'confirmButtonText' => 'Yes',
+                'showDenyButton' => true,
+                'onDenied' => '',
+            ]);
+        }
+
+        $this->emitSelf('preparePrintableReport');
     }
 
     public function printReport()
@@ -320,8 +321,23 @@ class SaaobIndex extends Component
             $mergeDocumentHistory->save();
 
             $this->createdDocumentId = $mergeDocumentHistory->id;
+            $this->hasQueuedReport = false;
             $this->printSuccessMessage();
         }
+    }
+
+    public function preparePrintableReport()
+    {
+        return $this->alert('info', 'Preparing Printable Report', [
+            'text' => 'Please don\'t close the tab while the printable report is being processed.',
+            'position' => 'center',
+            'timer' => null,
+            'toast' => false,
+            'showConfirmButton' => true,
+            'onConfirmed' => 'printReport',
+            'confirmButtonText' => 'Okay',
+            'allowOutsideClick' => false,
+        ]);
     }
 
     public function printSuccessMessage()
