@@ -179,6 +179,7 @@ Route::middleware('auth')->group(function () {
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->middleware('can:viewAccountingReport,' . Card::class)->name('accounting');
+        Route::get('accounting/fund-accounts', [ReportController::class, 'getFundAccounts'])->middleware('can:viewAccountingReport,' . Card::class)->name('accounting.fundAccounts');
 
         Route::name('print.')->prefix('print')->group(function () {
             Route::get('saaob/{responsibilityCenter}', [ReportController::class, 'printSaaob'])->middleware('can:printSaaobReport,' . Card::class)->name('saaob');
