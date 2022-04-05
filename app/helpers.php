@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cookie;
 
 if (!function_exists('getSelectedYear')) {
@@ -39,6 +40,6 @@ if (!function_exists('checkIfValidDate')) {
     function checkIfValidDate($date)
     {
         $tempDate = explode('-', $date);
-        return checkdate($tempDate[1], $tempDate[2], $tempDate[0]);
+        return checkdate(intval(Arr::get($tempDate, 1, 0)), intval(Arr::get($tempDate, 2, 0)), intval(Arr::get($tempDate, 0, 0)));
     }
 }
