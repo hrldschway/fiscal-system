@@ -15,6 +15,7 @@ use App\Models\Augmentation;
 use App\Models\Card;
 use App\Models\ChartOfAccount;
 use App\Models\DocumentHistory;
+use App\Models\FundAccount;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
 use App\Models\Signatory;
@@ -205,7 +206,7 @@ class ReportController extends Controller
     public function getAllotmentClassesWithAppropriationAdjustment(Request $request)
     {
         $allotmentClasses = AllotmentClass::whereHas('appropriationAdjustments');
-        if($request->search) {
+        if ($request->search) {
             $allotmentClasses = $allotmentClasses->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('class', 'LIKE', '%' . $request->search . '%');
         }
@@ -226,7 +227,7 @@ class ReportController extends Controller
     public function getChartOfAccountsWithAppropriationAdjustment(Request $request)
     {
         $chartOfAccounts = ChartOfAccount::whereHas('appropriationAdjustments');
-        if($request->search) {
+        if ($request->search) {
             $chartOfAccounts = $chartOfAccounts->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
@@ -283,6 +284,34 @@ class ReportController extends Controller
         return response()->json([
             'results' => $fetched,
             'hasMorePages' => $appropriationSources->hasMorePages()
+        ]);
+    }
+
+    public function getFundAccounts(Request $request)
+    {
+        $fundAccounts = FundAccount::select('id')
+            ->selectRaw(
+                "CONCAT(
+                IFNULL(code, ''),
+                IF(name IS NULL, '',
+                CONCAT(' (', name , ')')))
+                as text"
+            );
+        if ($request->search) {
+            $fundAccounts = $fundAccounts->where('code', 'LIKE', '%' . $request->search . '%')
+                ->where('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $fundAccounts = $fundAccounts->simplePaginate(5);
+
+        $fetched = $fundAccounts->items();
+        if ($request->page <= 1) {
+            $fetched = collect($fundAccounts->items())
+                ->prepend(['id' => 'all', 'text' => 'All', 'selected' => true])->toArray();
+        }
+
+        return response()->json([
+            'results' => $fetched,
+            'hasMorePages' => $fundAccounts->hasMorePages()
         ]);
     }
 
