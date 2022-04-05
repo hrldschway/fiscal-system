@@ -143,33 +143,10 @@ class SaaobIndex extends Component
         return $allotmentClasses;
     }
 
-    public function getLatestMergedDocumentHistoryId()
-    {
-        $documentHistory = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
-            ->where('is_done', true)->where('is_merge_file', true)->latest()->first();
-        $this->mergedDocumentHistoryId = object_get($documentHistory, 'id', null);
-    }
-
-    public function getCreatedDocument()
-    {
-        return DocumentHistory::find($this->createdDocumentId);
-    }
-
-    public function checkIfHasQueuedReport()
-    {
-        return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
-            ->where('is_done', false)->exists();
-    }
-
-    public function checkIfHasRecentlyCreatedDocument()
-    {
-        return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
-            ->whereDate('created_at', Carbon::today())->exists();
-    }
-
     public function getDocumentLatestBatch()
     {
-        return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)->max('batch') ?? 0;
+        return DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
+            ->where('is_done')->max('batch') ?? 0;
     }
 
     public function getSelectedAllotmentClass()
@@ -289,7 +266,8 @@ class SaaobIndex extends Component
 
     public function processDocumentPrintableReport()
     {
-        $unprocessedBatch = DocumentHistory::where('is_done', false)->max('batch');
+        $unprocessedBatch = DocumentHistory::where('is_done', false)
+            ->where('document_type', DocumentHistoryType::SAAOB)->max('batch');
 
         $mergeDocumentHistory = DocumentHistory::where('document_type', DocumentHistoryType::SAAOB)
             ->where('is_done', false)->where('is_merge_file', true)
@@ -379,7 +357,7 @@ class SaaobIndex extends Component
         $this->responsibilityCenterTypeId = request()->responsibilityCenterTypeId ?? 'all';
         $this->responsibilityCenterId = request()->responsibilityCenterId ?? 'all';
         $this->allotmentClassId = request()->allotmentClassId ?? 'all';
-        $this->hasQueuedReport = $this->checkIfHasQueuedReport();
+        $this->hasQueuedReport = false;
         $this->reportType = DocumentHistoryType::SAAOB;
     }
 
@@ -392,13 +370,12 @@ class SaaobIndex extends Component
         $allotmentClasses = $selectedResponsibilityCenter
             ? $this->getAllotmentWithChartOfAccounts($selectedResponsibilityCenter)
             : collect();
-        $createdDocument = $this->getCreatedDocument();
         $this->getSelectedResponsibilityText();
 
-        return view('livewire.report.saaob.saaob-index',
+        return view(
+            'livewire.report.saaob.saaob-index',
             compact(
                 'allotmentClasses',
-                'createdDocument',
                 'selectedAllotmentClass',
                 'selectedResponsibilityCenter',
                 'responsibilityCenters',
