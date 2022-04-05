@@ -78,8 +78,9 @@
                             </select>
                         </div>
 
-                        <a href="{{ route('functionProgramProjects.create') }}" data-toggle="tab" title="Add Creditor"
-                            class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
+                        <a href="{{ route('functionProgramProjects.create') }}" data-toggle="tab"
+                            title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
+                            style="background-color: #dfdede">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none"
                                 viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -197,6 +198,7 @@
                 <h2 class="p-5 mt-4 text-lg font-medium truncate">
                     Allotment Release Order Items
                 </h2>
+
                 <table class="table table-auto table-report sm:mt-2">
                     <thead>
                         <tr>
@@ -241,33 +243,36 @@
                                 @enderror
                             </td>
                             <td class="text-center">
-                                <span>{{ Arr::get($totalAppropriation, '0', null) }}</span>
+                                <span>
+                                    {{ Arr::get($totalAppropriation, '0', null) ? number_format($totalAppropriation[0], 2) : null }}
+                                </span>
                             </td>
                             <td class="text-center">
-                                <input wire:model.lazy="reserved.0" type="number" min="0" class="input w-full border"
-                                    name="reserved.0">
+                                <input wire:model.lazy="reserved.0" type="number" min="0" name="reserved.0"
+                                    class="input w-full border text-right">
                                 @error('reserved.0')
                                     <div class="text-red-800">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td class="text-center">
-                                <span>{{ Arr::get($netProgram, '0', null) }}</span>
+                                <span>{{ Arr::get($netProgram, '0', null) ? number_format($netProgram[0], 2) : null }}</span>
                             </td>
                             <td class="text-center">
-                                <span>{{ Arr::get($priorRelease, '0', null) }}</span>
+                                <span>{{ Arr::get($priorRelease, '0', null) ? number_format($priorRelease[0], 2) : null }}</span>
                             </td>
                             <td class="text-center">
+                                Present Release 0
                                 <input wire:model.lazy="presentRelease.0" type="number" min="0"
-                                    class="input w-full border" name="presentRelease.0">
+                                    class="input w-full border text-right" name="presentRelease.0">
                                 @error('presentRelease.0')
                                     <div class="text-red-800">{{ $message }}</div>
                                 @enderror
                             </td>
                             <td class="text-center">
-                                <span>{{ Arr::get($totalRelease, '0', null) }}</span>
+                                <span>{{ Arr::get($totalRelease, '0', null) ? number_format($totalRelease[0], 2) : null }}</span>
                             </td>
                             <td class="text-center">
-                                <span>{{ Arr::get($balanceAppropriation, '0', null) }}</span>
+                                <span>{{ Arr::get($balanceAppropriation, '0', null) ? number_format($balanceAppropriation[0], 2) : null }}</span>
                             </td>
                             <td>
                                 <button wire:click="initializeFirstAllotmentReleaseOrderItem" class="ml-2">
@@ -295,33 +300,44 @@
                                     @enderror
                                 </td>
                                 <td class="text-center">
-                                    <span>{{ Arr::get($totalAppropriation, $value, null) }}</span>
+                                    <span>
+                                        {{ Arr::get($totalAppropriation, $value, null) ? number_format($totalAppropriation[$value], 2) : null }}
+                                    </span>
                                 </td>
                                 <td class="text-center">
                                     <input wire:model.lazy="reserved.{{ $value }}" type="number" min="0"
-                                        class="input w-full border" name="reserved.{{ $value }}">
+                                        class="input w-full border text-right" name="reserved.{{ $value }}">
                                     @error('reserved.' . $value)
                                         <div class="text-red-800">{{ $message }}</div>
                                     @enderror
                                 </td>
                                 <td class="text-center">
-                                    <span>{{ Arr::get($netProgram, $value, null) }}</span>
+                                    <span>
+                                        {{ Arr::get($netProgram, $value, null) ? number_format($netProgram[$value], 2) : null }}
+                                    </span>
                                 </td>
                                 <td class="text-center">
-                                    <span>{{ Arr::get($priorRelease, $value, null) }}</span>
+                                    <span>
+                                        {{ Arr::get($priorRelease, $value, null) ? number_format($priorRelease[$value], 2) : null }}
+                                    </span>
                                 </td>
                                 <td class="text-center">
                                     <input wire:model.lazy="presentRelease.{{ $value }}" type="number" min="0"
-                                        class="input w-full border" name="presentRelease.{{ $value }}">
-                                    @error('reserved.' . $value)
+                                        class="input w-full border text-right"
+                                        name="presentRelease.{{ $value }}">
+                                    @error('presentRelease.' . $value)
                                         <div class="text-red-800">{{ $message }}</div>
                                     @enderror
                                 </td>
                                 <td class="text-center">
-                                    <span>{{ Arr::get($totalRelease, $value, null) }}</span>
+                                    <span>
+                                        {{ Arr::get($totalRelease, $value, null) ? number_format($totalRelease[$value], 2) : null }}
+                                    </span>
                                 </td>
                                 <td class="text-center">
-                                    <span>{{ Arr::get($balanceAppropriation, $value, null) }}</span>
+                                    <span>
+                                        {{ Arr::get($balanceAppropriation, $value, null) ? number_format($balanceAppropriation[$value], 2) : null }}
+                                    </span>
                                 </td>
                                 <td>
                                     <button wire:click="removeInput({{ $value }})" class="ml-2">
