@@ -5,7 +5,10 @@
 @endsection
 
 @section('breadcrumbs')
-    <a href="{{ route('appropriationAdjustments.index') }}" class="breadcrumb_label breadcrumb--active">Overview</a>
+    <a href="{{ route('allotmentReleaseOrders.show', $allotmentReleaseOrder->id) }}"
+        class="breadcrumb_label breadcrumb--active">
+        Allotment Release Order
+    </a>
     <i data-feather="chevron-right" class="breadcrumb__icon"></i>
     <span class="breadcrumb text-gray-600">Edit</span>
 @endsection

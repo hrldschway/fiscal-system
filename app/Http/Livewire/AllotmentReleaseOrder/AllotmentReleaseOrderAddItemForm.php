@@ -6,6 +6,7 @@ use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
+use Illuminate\Support\Arr;
 use Livewire\Component;
 
 class AllotmentReleaseOrderAddItemForm extends Component
@@ -23,10 +24,22 @@ class AllotmentReleaseOrderAddItemForm extends Component
             $validations = array_merge([
                 'chartOfAccountId.' . $input => ['required'],
                 'totalAppropriation.' . $input => ['required'],
-                'reserved.' . $input => ['required'],
+                'reserved.' . $input => ['required', function ($attribute, $value, $fail) use ($input) {
+                    $deduction = Arr::get($this->priorRelease, $input, 0) + Arr::get($this->presentRelease, $input, 0) + $value;
+                    $balanceAppropriation = Arr::get($this->totalAppropriation, $input, 0) - $deduction;
+                    if ($balanceAppropriation < 0) {
+                        $fail('The reserved amount exceeded the balance appropriation amount.');
+                    }
+                }],
                 'netProgram.' . $input => ['required'],
                 'priorRelease.' . $input => ['required'],
-                'presentRelease.' . $input => ['required', 'gt:0'],
+                'presentRelease.' . $input => ['required', 'gt:0', function ($attribute, $value, $fail) use ($input) {
+                    $deduction = Arr::get($this->priorRelease, $input, 0) + Arr::get($this->reserved, $input, 0) + $value;
+                    $balanceAppropriation = Arr::get($this->totalAppropriation, $input, 0) - $deduction;
+                    if ($balanceAppropriation < 0) {
+                        $fail('The present release exceeded the balance appropriation amount.');
+                    }
+                }],
                 'totalRelease.' . $input => ['required'],
                 'balanceAppropriation.' . $input => ['required'],
             ], $validations);
@@ -35,10 +48,22 @@ class AllotmentReleaseOrderAddItemForm extends Component
         return array_merge([
             'chartOfAccountId.0' => ['required'],
             'totalAppropriation.0' => ['required'],
-            'reserved.0' => ['required'],
+            'reserved.0' => ['required', function ($attribute, $value, $fail) {
+                $deduction = Arr::get($this->priorRelease, 0, 0) + Arr::get($this->presentRelease, 0, 0) + $value;
+                $balanceAppropriation = Arr::get($this->totalAppropriation, 0, 0) - $deduction;
+                if ($balanceAppropriation < 0) {
+                    $fail('The reserved amount exceeded the balance appropriation amount.');
+                }
+            }],
             'netProgram.0' => ['required'],
             'priorRelease.0' => ['required'],
-            'presentRelease.0' => ['required', 'gt:0'],
+            'presentRelease.0' => ['required', 'gt:0', function ($attribute, $value, $fail) {
+                $deduction = Arr::get($this->priorRelease, 0, 0) + Arr::get($this->reserved, 0, 0) + $value;
+                $balanceAppropriation = Arr::get($this->totalAppropriation, 0, 0) - $deduction;
+                if ($balanceAppropriation < 0) {
+                    $fail('The present release exceeded the balance appropriation amount.');
+                }
+            }],
             'totalRelease.0' => ['required'],
             'balanceAppropriation.0' => ['required'],
         ], $validations);
@@ -46,7 +71,18 @@ class AllotmentReleaseOrderAddItemForm extends Component
 
     protected function messages()
     {
-        return [
+        $defaultValidationMessages = [
+            'chartOfAccountId.0.required' => 'Please select a chart of account.',
+            'totalAppropriation.0.required' => 'Please enter the total appropriation.',
+            'reserved.0.required' => 'Please enter the reserved.',
+            'netProgram.0.required' => 'Please enter the net program.',
+            'priorRelease.0.required' => 'Please enter the prior release.',
+            'presentRelease.0.required' => 'Please enter the present release.',
+            'presentRelease.0.gt' => 'Present release must be greater than 0.',
+            'totalRelease.0.required' => 'Please enter the total release.',
+            'balanceAppropriation.0.required' => 'Please enter the balance appropriation.',
+        ];
+        return array_merge($defaultValidationMessages, [
             'chartOfAccountId.*.required' => 'Please select a chart of account.',
             'totalAppropriation.*.required' => 'Please enter the total appropriation.',
             'reserved.*.required' => 'Please enter the reserved.',
@@ -56,7 +92,7 @@ class AllotmentReleaseOrderAddItemForm extends Component
             'presentRelease.*.gt' => 'Present release must be greater than 0.',
             'totalRelease.*.required' => 'Please enter the total release.',
             'balanceAppropriation.*.required' => 'Please enter the balance appropriation.',
-        ];
+        ]);
     }
 
     public function updated($propertyName)
