@@ -163,8 +163,8 @@ class AllotmentReleaseOrderController extends Controller
 
     public function editItem(AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
     {
-        $availableAppropriationAmount = object_get($allotmentReleaseOrderItem, 'prior_release', 0)
-            + object_get($allotmentReleaseOrderItem, 'reserved', 0);
+        $availableAppropriationAmount = $allotmentReleaseOrderItem->total_appropriation
+            - ($allotmentReleaseOrderItem->prior_release + $allotmentReleaseOrderItem->reserved);
         return view('allotmentReleaseOrderItem.edit', compact('allotmentReleaseOrder', 'allotmentReleaseOrderItem', 'availableAppropriationAmount'));
     }
 
