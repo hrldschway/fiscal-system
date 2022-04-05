@@ -170,6 +170,15 @@ class AllotmentReleaseOrderController extends Controller
 
     public function updateItem(AllotmentReleaseOrderItemRequest $request, AllotmentReleaseOrder $allotmentReleaseOrder, AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
     {
+        $isApproved = $allotmentReleaseOrderItem->state == AroState::APPROVED;
+        if ($isApproved) {
+            $allotmentReleaseOrderItemTransaction = $allotmentReleaseOrderItem->allotmentReleaseOrderItemTransaction;
+            if ($allotmentReleaseOrderItemTransaction) {
+                $allotmentReleaseOrderItemTransaction->amount = $request->present_release;
+                $allotmentReleaseOrderItemTransaction->save();
+            }
+        }
+
         $allotmentReleaseOrderItem->fill($request->validated());
         $allotmentReleaseOrderItem->total_release = $allotmentReleaseOrderItem->prior_release + $request->present_release;
         $allotmentReleaseOrderItem->balance_appropriation = $allotmentReleaseOrderItem->total_appropriation - $allotmentReleaseOrderItem->total_release;
