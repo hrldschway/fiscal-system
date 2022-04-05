@@ -157,7 +157,7 @@
                             {{ $card->voucher->reference_number }}
                         @endif
                     </td>
-                    <td class="text-centter">{{ $card->reviewer }}</td>
+                    <td class="text-center">{{ $card->reviewer }}</td>
                     <td class="text-center">{{ $card->approver }}</td>
                     <td class="text-center">{{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}</td>
                     <td class="text-center">{{ $card->fund_account }}</td>
