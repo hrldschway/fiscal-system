@@ -367,7 +367,6 @@
                     }
                 },
             });
-            console.log('responsibility center', "{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}");
 
             if ("{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}") {
                 var $newOption = $("<option selected='selected'></option>")
