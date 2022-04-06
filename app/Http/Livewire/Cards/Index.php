@@ -5,13 +5,11 @@ namespace App\Http\Livewire\Cards;
 use App\Enums\CardState;
 use App\Models\AllotmentClass;
 use App\Models\Card;
-use App\Models\ChartOfAccount;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\ResponsibilityCenter;
 use Livewire\Component;
 use Livewire\WithPagination;
-use NunoMaduro\Collision\Adapters\Phpunit\State;
 
 class Index extends Component
 {
@@ -67,8 +65,10 @@ class Index extends Component
         }
 
         if ($this->allotmentClass != 'All') {
-            $cards = $cards->whereHas('chartOfAccount', function ($query) {
-                $query->where('allotment_class_id', $this->allotmentClass);
+            $cards = $cards->whereHas('cardItems', function ($query) {
+                $query->whereHas('chartOfAccount', function ($query) {
+                    $query->where('allotment_class_id', $this->allotmentClass);
+                });
             });
         }
 
@@ -85,7 +85,9 @@ class Index extends Component
         }
 
         if ($this->chartOfAccount != 'All') {
-            $cards = $cards->where('chart_of_account_id', $this->chartOfAccount);
+            $cards = $cards->whereHas('cardItems', function ($query) {
+                $query->where('chart_of_account_id', $this->chartOfAccount);
+            });
         }
 
         if (!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate']) {
@@ -109,6 +111,11 @@ class Index extends Component
         $this->endDate = date('Y-m-d', strtotime($endDate));
     }
 
+    public function updated()
+    {
+        $this->resetPage();
+    }
+
     public function updatedSearch()
     {
         $this->resetPage();
@@ -117,14 +124,16 @@ class Index extends Component
     public function updateCardState($cardState)
     {
         $this->selectedCardState = $cardState;
+        $this->resetPage();
     }
 
     public function updateSort($sort)
     {
         $this->sort = $sort;
+        $this->resetPage();
     }
 
-    public function getCards()
+    protected function getCardQuery()
     {
         $dateRange = $this->startDate && $this->endDate
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
@@ -148,7 +157,7 @@ class Index extends Component
         }
 
         if ($this->allotmentClass != 'All') {
-            $cards = $cards->whereHas('cardItems', function($query) {
+            $cards = $cards->whereHas('cardItems', function ($query) {
                 $query->whereHas('chartOfAccount', function ($query) {
                     $query->where('allotment_class_id', $this->allotmentClass);
                 });
@@ -168,7 +177,7 @@ class Index extends Component
         }
 
         if ($this->chartOfAccount != 'All') {
-            $cards = $cards->whereHas('cardItems', function($query) {
+            $cards = $cards->whereHas('cardItems', function ($query) {
                 $query->whereHas('chartOfAccount', function ($query) {
                     $query->where('chart_of_account_id', $this->chartOfAccount);
                 });
@@ -180,7 +189,37 @@ class Index extends Component
                 ->whereDate('created_at', '<=', $dateRange['endDate']);
         }
 
+        return $cards;
+    }
+
+    protected function getPaginatedCards()
+    {
+        $cards = $this->getCardQuery();
         return $cards->paginate();
+    }
+
+    protected function getCardTotalAmount()
+    {
+        $cards = $this->getCardQuery();
+        return $cards->sum('amount');
+    }
+
+    protected function getInProgressCardTotalAmount()
+    {
+        $cards = $this->getCardQuery();
+        return $cards->where('state', CardState::INPROGRESS)->sum('amount');
+    }
+
+    protected function getSuspendedCardTotalAmount()
+    {
+        $cards = $this->getCardQuery();
+        return $cards->where('state', CardState::SUSPENDED)->sum('amount');
+    }
+
+    protected function getApprovedTotalAmount()
+    {
+        $cards = $this->getCardQuery();
+        return $cards->where('state', CardState::APPROVED)->sum('amount');
     }
 
     public function mount($selectedCardState = null)
@@ -196,15 +235,12 @@ class Index extends Component
 
     public function render()
     {
-        $cards = $this->getCards();
-
-        $totalAmount = $cards->sum('amount');
-        $inProgressTotalAmount = $cards->where('state', CardState::INPROGRESS)->sum('amount');
-        $suspendedTotalAmount = $cards->where('state', CardState::SUSPENDED)->sum('amount');
-        $approvedTotalAmount = $cards->where('state', CardState::APPROVED)->sum('amount');
-
+        $cards = $this->getPaginatedCards();
+        $totalAmount = $this->getCardTotalAmount();
+        $inProgressTotalAmount = $this->getInProgressCardTotalAmount();
+        $suspendedTotalAmount = $this->getSuspendedCardTotalAmount();
+        $approvedTotalAmount = $this->getApprovedTotalAmount();
         $cardStates = CardState::getValues();
-
         $allotmentClasses = AllotmentClass::whereHas('chartOfAccounts')->get();
         $this->checkIfPrintable();
 
