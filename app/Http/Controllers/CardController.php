@@ -456,7 +456,7 @@ class CardController extends Controller
         $fetched = $chartOfAccounts->items();
         if ($request->page <= 1) {
             $fetched = collect($chartOfAccounts->items())
-                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+                ->prepend(['id' => 'All', 'text' => 'All'])->toArray();
         }
 
         return response()->json([
