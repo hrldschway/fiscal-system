@@ -12,7 +12,7 @@ class AttachVoucher extends Component
     public $boardId, $cardId;
     public $voucherId;
 
-    protected function rules() 
+    protected function rules()
     {
         return [
             'voucherId' => ['required']
@@ -24,7 +24,7 @@ class AttachVoucher extends Component
         $this->validateOnly($propertyName);
     }
 
-    protected function messages() 
+    protected function messages()
     {
         return [
             'voucherId.required' => 'Voucher is required.'
@@ -47,7 +47,7 @@ class AttachVoucher extends Component
         $card = $this->getCard();
         $voucher = Voucher::find($this->voucherId);
         $amountUsed = $voucher->cards()->sum('amount');
-        
+
         $remainingBalance = $voucher->amount - $amountUsed;
 
         if ($card->amount > $remainingBalance) {
@@ -55,7 +55,7 @@ class AttachVoucher extends Component
             $this->reset('voucherId');
         }
     }
-    
+
     public function attachVoucherToCard()
     {
         $this->validate();
@@ -66,8 +66,8 @@ class AttachVoucher extends Component
         $card->save();
 
         session()->flash('status', 'Voucher attached!');
-        
-        return redirect()->route('boards.board', $this->boardId);
+
+        return redirect()->route('boards.board', ['board' => $this->boardId, 'card' => $card->id]);
     }
 
     public function mount($boardId, $cardId)
