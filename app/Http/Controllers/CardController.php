@@ -251,7 +251,7 @@ class CardController extends Controller
                 'amount' => $cardItem->amount,
                 'state' => AllotmentReleaseOrderItemTransactionState::SUBTRACT,
             ]);
-    
+
             $allotmentReleaseOrderItemTransaction->save();
         }
 
@@ -394,7 +394,7 @@ class CardController extends Controller
                 'amount' => $cardItem->amount,
                 'state' => AllotmentReleaseOrderItemTransactionState::ADD,
             ]);
-    
+
             $allotmentReleaseOrderItemTransaction->save();
         }
 
@@ -451,17 +451,16 @@ class CardController extends Controller
         if ($allotmentClass) {
             $chartOfAccounts->where('allotment_class_id', $allotmentClass->id);
         }
-
         $chartOfAccounts = $chartOfAccounts->paginate(5);
 
-        if($request->mustSelect) {
-            $results = collect($chartOfAccounts->items())->toArray();
-        } else {
-            $results = collect($chartOfAccounts->items())->prepend(['id' => 'All', 'text' => 'All'])->toArray();
+        $fetched = $chartOfAccounts->items();
+        if ($request->page <= 1) {
+            $fetched = collect($chartOfAccounts->items())
+                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
         }
-        
+
         return response()->json([
-            'results' => $results,
+            'results' => $fetched,
             'hasMorePages' => $chartOfAccounts->hasMorePages()
         ]);
     }
@@ -480,7 +479,7 @@ class CardController extends Controller
             $responsibilityCenters->where('code', 'LIKE', '%' . $request->search . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->search . '%');
         }
-        
+
         $responsibilityCenters = $responsibilityCenters->paginate(5);
 
         return response()->json([
@@ -511,7 +510,7 @@ class CardController extends Controller
                 $query->where('responsibility_center_id', $responsibilityCenter->id);
             });
         }
-        
+
         $functionProgramProjects = $functionProgramProjects->paginate(5);
 
         return response()->json([
@@ -557,7 +556,7 @@ class CardController extends Controller
             'hasMorePages' => $payees->hasMorePages(),
         ]);
     }
-    
+
     public function getEmployees(Request $request)
     {
         $employees = Employee::query();
