@@ -11,9 +11,9 @@
                 Export
             </a>
             @if ($hasPrintableResponsibilityCenter)
-                <a href="{{ route('reports.print.obligations', ['responsibilityCenter' => $responsibilityCenter, 'startDate' => $startDate, 'endDate' => $endDate]) }}"
+                <a href="{{ route('reports.print.obligations', ['responsibilityCenter' => $responsibilityCenter,'startDate' => $startDate,'endDate' => $endDate]) }}"
                     class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
-            transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
+            transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100
             dark:hover:bg-gray-700 focus:outline-none"
                     target="_blank">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -64,7 +64,7 @@
                             <div class="pos__tabs nav-tabs ml-auto sm:flex">
                                 <a data-toggle="tab" data-target="{{ $cardState }}"
                                     wire:click="updateCardState('{{ $cardState }}')"
-                                    class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 cursor-pointer 
+                                    class="block p-2 bg-white hover:bg-gray-200 dark:hover:bg-dark-2 cursor-pointer
                                 @if ($selectedCardState == $cardState) active @endif">
                                     {{ $cardState }}
                                 </a>
@@ -179,33 +179,41 @@
 
         <div class="col-span-12 mt-6 intro-y">
             <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
-                <table class="min-w-full">
-                    <thead>
-                        <tr>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                DATE OF ENTRY
-                            </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                OBR #
-                            </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                PAYEE
-                            </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                AMOUNT
-                            </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                DEPARTMENT
-                            </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                STATE
-                            </th>
-                            <th class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
-                                ACTION
-                            </th>
-                        </tr>
-                    </thead>
-                    @if ($cards->isNotEmpty())
+
+                @if ($cards->isNotEmpty())
+                    <table class="min-w-full">
+                        <thead>
+                            <tr>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    DATE OF ENTRY
+                                </th>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    OBR #
+                                </th>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    PAYEE
+                                </th>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    AMOUNT
+                                </th>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    DEPARTMENT
+                                </th>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    STATE
+                                </th>
+                                <th
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-right text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    ACTION
+                                </th>
+                            </tr>
+                        </thead>
                         <tbody>
                             @foreach ($cards as $card)
                                 <tr class="intro-x">
@@ -214,21 +222,19 @@
                                             {{ Carbon\Carbon::parse($card->created_at)->format('F j, Y') }}
                                         </div>
                                     </td>
-                
+
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         <div class="text-sm leading-5">
                                             {{ $card->obligation_number }}
                                         </div>
                                     </td>
-                
+
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         <div class="text-sm leading-5">
-                                            <a class="text-theme-1 dark:text-theme-10 truncate" 
-                                                @if ($card->payeeable_type == 'App\Models\Employee')
-                                                    href="{{ route('employees.show', $card->payeeable_id) }}"
+                                            <a class="text-theme-1 dark:text-theme-10 truncate"
+                                                @if ($card->payeeable_type == 'App\Models\Employee') href="{{ route('employees.show', $card->payeeable_id) }}"
                                                 @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                                    href="{{ route('creditors.show', $card->payeeable_id) }}"
-                                                @endif>
+                                                    href="{{ route('creditors.show', $card->payeeable_id) }}" @endif>
                                                 {{ $card->payeeable->name }}
                                             </a>
                                         </div>
@@ -239,7 +245,7 @@
                                             @money($card->amount ?? 0, 'PHP')
                                         </div>
                                     </td>
-                
+
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         <div class="text-sm leading-5">
                                             @if ($card->boards->first())
@@ -250,25 +256,31 @@
                                     </td>
 
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
-                                        <div class="text-sm leading-5"> 
-                                            <span class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : ""; echo
-                                                $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled" ? "11" : "";
+                                        <div class="text-sm leading-5">
+                                            <span
+                                                class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "
+                                                Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : "";
+                                                echo
+                                                $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled"
+                                                ? "11" : "";
                                                 @endphp text-white text-xs">
                                                 {{ $card->state }}
                                             </span>
                                         </div>
                                     </td>
-                
+
                                     <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="flex justify-end">
                                             @if ($card->tasks->first())
                                                 <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}"
                                                     class="mr-2">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
-                                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                        class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24"
+                                                        stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1"
                                                             d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                     </svg>
                                                 </a>
@@ -278,12 +290,20 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                    @endif
-                </table>
+                    </table>
+                @else
+                    <section class="hero container max-w-screen-lg mx-auto pb-10 pt-10">
+                        <img class="mx-auto w-1/6" src="{{ asset('dist/images/document.png') }}"
+                            alt="Document logo.">
+                    </section>
+                    <div class="text-center">
+                        <span class="text-3xl font-normal leading-normal">No obligation request found.</span>
+                    </div>
+                @endif
             </div>
 
-            @if(method_exists($cards, 'links'))
-                <div class="flex justify-center mt-3"> 
+            @if (method_exists($cards, 'links') && $cards->hasPages())
+                <div class="flex justify-center mt-3">
                     {{ $cards->links() }}
                 </div>
             @endif
@@ -347,12 +367,12 @@
                     }
                 },
             });
-            console.log('responsibility center', "{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}");
 
-            if("{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}") {
+            if ("{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}") {
                 var $newOption = $("<option selected='selected'></option>")
                     .val("{{ $responsibilityCenter }}")
-                    .text("{{ object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'code', null) }} - ({!! object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'title', null) !!})"
+                    .text(
+                        "{{ object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'code', null) }} - ({!! object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'title', null) !!})"
                     );
                 $("#responsibility_center_id").append($newOption).trigger('change');
             }
@@ -391,10 +411,11 @@
                 },
             });
 
-            if("{{ App\Models\ChartOfAccount::find($chartOfAccount) }}") {
+            if ("{{ App\Models\ChartOfAccount::find($chartOfAccount) }}") {
                 var $newOption = $("<option selected='selected'></option>")
                     .val("{{ $chartOfAccount }}")
-                    .text("{{ object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'code', null) }} - ({!! object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'name', null) !!})"
+                    .text(
+                        "{{ object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'code', null) }} - ({!! object_get(App\Models\ChartOfAccount::find($chartOfAccount), 'name', null) !!})"
                     );
                 $("#chart_of_account_id").append($newOption).trigger('change');
             }
