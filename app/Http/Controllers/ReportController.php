@@ -21,6 +21,7 @@ use App\Models\ResponsibilityCenterType;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
 use PDF;
+use SnappyPDF;
 
 class ReportController extends Controller
 {
@@ -563,12 +564,15 @@ class ReportController extends Controller
             ->where('report', Report::ALLOTMENT_RELEASE_ORDER_REPORT)
             ->first();
 
-        $pdf = PDF::loadView('report.pdf.allotment-release-order', compact(
+        $pdf = SnappyPDF::loadView('report.pdf.allotment-release-order', compact(
             'allotmentClasses',
             'allotmentReleaseOrder',
             'leftSignatory',
             'middleSignatory',
-        ));
+        ))->setOption('margin-bottom', '25mm')
+        ->setOption('footer-font-size', '8')
+        ->setOption('footer-font-name', 'Franklin Gothic Regular')
+        ->setOption('footer-right', 'Page [page] of [topage] pages  ');
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 
