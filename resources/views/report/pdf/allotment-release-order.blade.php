@@ -3,13 +3,13 @@
 
 <head>
     <title>
-        Allotment Release Order Report 
+        Allotment Release Order Report
     </title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <style>
         * {
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: 9px;
+            font-family: 'Franklin Gothic Regular', 'Arial Narrow', Arial, sans-serif;
+            font-size: 13px;
         }
 
         table,
@@ -23,25 +23,21 @@
             border-collapse: collapse;
         }
 
-        body {
-            width: 100%;
-        }
-
         th {
             font-weight: normal;
-            font-size: 10px;
-        }
-
-        .text-lg {
             font-size: 12px;
         }
 
+        .text-lg {
+            font-size: 13px;
+        }
+
         .text-md {
-            font-size: 10px;
+            font-size: 12px;
         }
 
         .text-sm {
-            font-size: 8px;
+            font-size: 10px;
         }
 
         .d-block {
@@ -100,7 +96,6 @@
 
         .bg-yellow-dark {
             background-color: #f1f128;
-            padding: 5px;
         }
 
         .items-center {
@@ -113,12 +108,16 @@
             justify-content: space-between;
         }
 
-        .mt-10 {
+        .line-height {
+            line-height: 1.6;
+        }
+
+            {
             margin-top: 10px;
         }
 
-        .mt-15 {
-            margin-top: 20px;
+        .mt-25 {
+            margin-top: 25px;
         }
 
         .ml-100 {
@@ -149,6 +148,14 @@
             margin-left: 75px;
         }
 
+        .pt-15 {
+            padding-top: 15px;
+        }
+
+        .pt-25 {
+            padding-top: 25px;
+        }
+
         .text-pink {
             color: #db7b8b;
         }
@@ -161,53 +168,84 @@
             text-transform: uppercase;
         }
 
+        .float-left {
+            float: left;
+        }
+
+        .float-right {
+            float: right;
+        }
+
+        .clearfix {
+            clear: both;
+        }
+
+        .pagenum:before {
+            content: counter(page);
+        }
+
+        .no-border {
+            border: 0;
+        }
+
+        .nox-border {
+            border-top: 0;
+            border-bottom: 0;
+        }
+
     </style>
 </head>
 
 <body>
-    <div class="items-center">
-        <div class="text-left">
-            <span class="d-block text-left">LBE FORM NO. 1, 1A & 2</span>
-            <span class="d-block text-left">ARO FOR PS, MOOE & CapEx</span>
+    <div class="text-left float-left">
+        <span class="d-block text-left">LBE FORM NO. 1, 1A & 2</span>
+        <span class="d-block text-left">ARO FOR PS, MOOE & CapEx</span>
+    </div>
+    <div class="text-left float-right">
+        <span class="d-block">|Annual Budget</span>
+        <span class="d-block">|Supplemental Budget</span>
+        <span class="d-block">|Reenacted Budget</span>
+    </div>
+    <div class="clearfix">
+        <div class="text-center pt-25">
+            <span class="d-block font-bold text-lg">ALLOTMENT RELEASE ORDER</span>
+            <span class="d-block font-bold text-lg">FY {{ date('Y') }}</span>
         </div>
-        <div class="text-right">
-            <span class="d-block text-right">|Annual Budget</span>
-            <span class="d-block text-right">|Supplemental Budget</span>
-            <span class="d-block text-right">|Reenacted Budget</span>
+        <div class="text-left line-height pt-25">
+            <span class="d-block text-md">LGU: Municipality of Rizal, Palawan</span>
+            <span class="d-block text-md">
+                Dept / Office:
+                <span class="bg-yellow-dark font-bold">
+                    {{ $allotmentReleaseOrder->responsibilityCenter->title .' - ' .$allotmentReleaseOrder->responsibilityCenter->code }}
+                </span>
+            </span>
+            <span class="text-md">
+                Purpose: {{ $allotmentReleaseOrder->purpose }}
+            </span>
         </div>
-    </div>
-    <div class="text-center">
-        <span class="d-block font-bold text-lg">ALLOTMENT RELEASE ORDER</span>
-        <span class="d-block font-bold text-lg">FY {{ date('Y') }}</span>
-    </div>
-    <div class="text-left">
-        <span class="d-block text-md">LGU: Municipality of Rizal, Palawan</span>
-        <span class="d-block text-md">Dept/<span class="bg-yellow-dark font-bold text-lg">{{ $allotmentReleaseOrder->responsibilityCenter->title . ' - ' . $allotmentReleaseOrder->responsibilityCenter->code }}</span></span>
-        <span class="text-md">Purpose: {{ $allotmentReleaseOrder->purpose }}</span>
-    </div>
-    {{-- @if ($responsibilityCenter) --}}
+
         <table class="table table-report sm:mt-2">
             <thead>
                 <tr class="bg-yellow">
-                    <th class="text-center">
+                    <th class="text-center" style="width: 5%">
                         PPA CODE
                     </th>
-                    <th class="text-center">
+                    <th class="text-center" style="width: 30%">
                         PPA DESCRIPTION
                     </th>
-                    <th class="text-center">
+                    <th class="text-center" style="width: 13%">
                         OBJECT OF EXP. / ACCOUNT CODE
                     </th>
-                    <th class="text-center">
+                    <th class="text-center" style="width: 13%">
                         APPROPRIATION (PS, MOOE & CapEx)
                     </th>
-                    <th class="text-center">
+                    <th class="text-center" style="width: 13%">
                         FOR LATER RELEASE
                     </th>
-                    <th class="text-center">
+                    <th class="text-center" style="width: 13%">
                         PREVIOUSLY RELEASE AMOUNT
                     </th>
-                    <th class="text-center">
+                    <th class="text-center" style="width: 13%">
                         THIS RELEASE
                     </th>
                 </tr>
@@ -229,7 +267,7 @@
                     <td class="text-center">(7)</td>
                 </tr>
                 @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
-                    @php 
+                    @php
                         $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey);
                         $allotmentClassAppropriation = [];
                         $allotmentClassForRelease = [];
@@ -237,7 +275,7 @@
                         $allotmentClassThisRelease = [];
                     @endphp
                     <tr>
-                        <td class="text-left">{{ $allotmentClass->code }}</td>
+                        <td class="text-center">{{ $allotmentClass->code }}</td>
                         <td class="text-left uppercase">{{ $allotmentClass->class }}</td>
                         <td class="text-left"></td>
                         <td class="text-left"></td>
@@ -250,21 +288,29 @@
                             $allotmentReleaseOrderItems = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
                                 ->whereHas('allotmentReleaseOrder', function ($query) use ($allotmentReleaseOrder) {
                                     $query->where('responsibility_center_id', $allotmentReleaseOrder->responsibilityCenter->id);
-                                })->where('state', App\Enums\AroState::APPROVED);
-                                
+                                })
+                                ->where('state', App\Enums\AroState::APPROVED);
+                            
                             $aroItemIds = $allotmentReleaseOrderItems->pluck('id');
-                
-                            if ($allotmentReleaseOrder->allotmentReleaseOrderItems()->whereIn('id', $aroItemIds)->count() > 0) {
+                            
+                            if (
+                                $allotmentReleaseOrder
+                                    ->allotmentReleaseOrderItems()
+                                    ->whereIn('id', $aroItemIds)
+                                    ->count() > 0
+                            ) {
                                 $allotmentReleaseOrderItems->where('allotment_release_order_id', $allotmentReleaseOrder->id);
                             }
-
+                            
                             $allotmentReleaseOrderItem = $allotmentReleaseOrderItems->latest()->first();
-
+                            
                             if ($allotmentReleaseOrderItem) {
                                 array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
                                 array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
                                 array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
-                                if ($allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id) array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
+                                if ($allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id) {
+                                    array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
+                                }
                             }
                         @endphp
                         <tr>
@@ -295,7 +341,7 @@
                             </td>
                         </tr>
                     @endforeach
-                    @php 
+                    @php
                         array_push($totalAppropriation, array_sum($allotmentClassAppropriation));
                         array_push($totalForRelease, array_sum($allotmentClassForRelease));
                         array_push($totalPreviousRelease, array_sum($allotmentClassPreviousRelease));
@@ -305,133 +351,119 @@
                         <tr class="bg-yellow">
                             <td colspan="2" class="font-bold text-md text-right">Sub-total</td>
                             <td class="text-right font-bold text-md"></td>
-                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassAppropriation), 2) }}</td>
-                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassForRelease), 2) }}</td>
-                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassPreviousRelease), 2) }}</td>
-                            <td class="text-right font-bold text-md">{{ number_format(array_sum($allotmentClassThisRelease), 2) }}</td>
+                            <td class="text-right font-bold text-md">
+                                {{ number_format(array_sum($allotmentClassAppropriation), 2) }}</td>
+                            <td class="text-right font-bold text-md">
+                                {{ number_format(array_sum($allotmentClassForRelease), 2) }}</td>
+                            <td class="text-right font-bold text-md">
+                                {{ number_format(array_sum($allotmentClassPreviousRelease), 2) }}</td>
+                            <td class="text-right font-bold text-md">
+                                {{ number_format(array_sum($allotmentClassThisRelease), 2) }}</td>
                         </tr>
                     @endif
                 @endforeach
                 <tr class="bg-yellow">
                     <td colspan="2" class="text-md font-bold text-right">TOTAL APPROPRIATION</td>
                     <td class="text-md font-bold text-right"></td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalAppropriation), 2) }}</td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalAppropriation), 2) }}
+                    </td>
                     <td class="text-md font-bold text-right">{{ number_format(array_sum($totalForRelease), 2) }}</td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalPreviousRelease), 2) }}</td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalThisRelease), 2) }}</td>
-                </tr>
-                @php
-                    function convertNumber($num = false)
-                    {
-                        // $num = str_replace(array(',', ''), '' , trim($num));
-                        if(! $num) {
-                            return false;
-                        }
-                        $num = (int) $num;
-                        $words = array();
-                        $list1 = array('', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
-                            'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'
-                        );
-                        $list2 = array('', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred');
-                        $list3 = array('', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion', 'septillion',
-                            'octillion', 'nonillion', 'decillion', 'undecillion', 'duodecillion', 'tredecillion', 'quattuordecillion',
-                            'quindecillion', 'sexdecillion', 'septendecillion', 'octodecillion', 'novemdecillion', 'vigintillion'
-                        );
-                        $num_length = strlen($num);
-                        $levels = (int) (($num_length + 2) / 3);
-                        $max_length = $levels * 3;
-                        $num = substr('00' . $num, -$max_length);
-                        $num_levels = str_split($num, 3);
-                        for ($i = 0; $i < count($num_levels); $i++) {
-                            $levels--;
-                            $hundreds = (int) ($num_levels[$i] / 100);
-                            $hundreds = ($hundreds ? ' ' . $list1[$hundreds] . ' hundred' . ( $hundreds == 1 ? '' : '' ) . ' ' : '');
-                            $tens = (int) ($num_levels[$i] % 100);
-                            $singles = '';
-                            if ( $tens < 20 ) {
-                                $tens = ($tens ? ' and ' . $list1[$tens] . ' ' : '' );
-                            } elseif ($tens >= 20) {
-                                $tens = (int)($tens / 10);
-                                $tens = ' and ' . $list2[$tens] . ' ';
-                                $singles = (int) ($num_levels[$i] % 10);
-                                $singles = ' ' . $list1[$singles] . ' ';
-                            }
-                            $words[] = $hundreds . $tens . $singles . ( ( $levels && ( int ) ( $num_levels[$i] ) ) ? ' ' . $list3[$levels] . ' ' : '' );
-                        } //end for loop
-                        $commas = count($words);
-                        if ($commas > 1) {
-                            $commas = $commas - 1;
-                        }
-                        $words = implode(' ',  $words);
-                        $words = preg_replace('/^\s\b(and)/', '', $words );
-                        $words = trim($words);
-                        $words = ucfirst($words);
-                        $words = $words . "s" . " " . "Pesos Only";
-                        return $words;
-                    }
-
-                    $words = array_sum($totalThisRelease);
-                    $amnt = convertNumber($words);
-                @endphp
-                <tr>
-                    <td colspan="7">Amount in words: {{ $amnt }}</td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalPreviousRelease), 2) }}
+                    </td>
+                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalThisRelease), 2) }}
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="7">For the month of {{ date('F Y') }}</td>
+                    <td colspan="7">
+                        Amount in words: {{ convertNumberToWords(array_sum($totalThisRelease)) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="7">
+                        For the month of {{ date('F Y') }}
+                    </td>
                 </tr>
             </tbody>
         </table>
-        <div class="mt-10 text-center">
+
+        <div class="text-center pt-15">
             <span class="text-sm">
-                The allotment herein released shall be used solely for the purpose indicated and disbursements thereto shall 
-                be made in accordance with existing budgeting, accounting and auditing rules and regulations. It is the primary
-                responsibility of the head of the Department/Office or Unit concerned to keep the expenditures within the limits
+                The allotment herein released shall be used solely for the purpose indicated and disbursements thereto
+                shall
+                be made in accordance with existing budgeting, accounting and auditing rules and regulations. It is the
+                primary
+                responsibility of the head of the Department/Office or Unit concerned to keep the expenditures within
+                the
+                limits
                 of the amount alloted.
             </span>
         </div>
-        <div class="items-center mt-15">
-            @if ($leftSignatory)
-                <div class="text-left">
-                    <span class="d-block font-bold">
-                        {{ strtoupper($leftSignatory->label) }}:
-                    </span>
 
-                    <div class="mt-10 ml-75" style="margin-top: 30px">
-                        <span class="d-block text-md font-bold">
-                            {{ strtoupper($leftSignatory->name) }}
-                        </span>
+        <table class="no-border mt-25">
+            <tbody class="no-border">
+                <tr class="no-border">
+                    <td class="text-right no-border whitespace-no-wrap" style="width: 16.67%">
+                        @if ($leftSignatory)
+                            <span class="d-block font-bold">
+                                {{ strtoupper($leftSignatory->label) }}:
+                            </span>
+                        @endif
+                    </td>
+                    <td class="no-border" style="width: 16.67%">&nbsp;</td>
+                    <td class="text-right no-border whitespace-no-wrap" style="width: 16.66%">
+                        @if ($middleSignatory)
+                            <span class="d-block font-bold">
+                                {{ strtoupper($middleSignatory->label) }}:
+                            </span>
+                        @endif
+                    </td>
+                    <td class="no-border" style="width: 16.66%">&nbsp;</td>
+                    <td class="text-right no-border whitespace-no-wrap" style="width: 16.67%">
+                    </td>
+                    <td class="no-border" style="width: 16.67%"></td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="no-border">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td colspan="6" class="no-border">&nbsp;</td>
+                </tr>
+                <tr class="no-border">
+                    <td class="no-border" style="width: 16.67%">&nbsp;</td>
+                    <td class="text-left no-border" style="width: 16.67%">
+                        @if ($leftSignatory)
+                            <span class="d-block text-md font-bold">
+                                {{ strtoupper($leftSignatory->name) }}
+                            </span>
 
-                        <span class="d-block ml-5">
-                            {{ $leftSignatory->position }}
-                        </span>
-                    </div>
-                </div> 
-            @endif
-            
-            @if ($middleSignatory)
-                <div class="text-center">
-                    <span class="d-block font-bold">
-                        {{ strtoupper($middleSignatory->label) }}:
-                    </span>
+                            <span class="d-block ml-5">
+                                {{ $leftSignatory->position }}
+                            </span>
+                        @endif
+                    </td>
+                    <td class="no-border" style="width: 16.67%">&nbsp;</td>
+                    <td class="text-left no-border" style="width: 16.67%">
+                        @if ($middleSignatory)
+                            <span class="d-block text-md font-bold">
+                                {{ strtoupper($middleSignatory->name) }}
+                            </span>
 
-                    <div class="mt-10 ml-100" style="margin-top: 30px">
-                        <span class="d-block text-md font-bold">
-                            {{ strtoupper($middleSignatory->name) }}
+                            <span class="d-block ml-5">
+                                {{ $middleSignatory->position }}
+                            </span>
+                        @endif
+                    </td>
+                    <td class="no-border" width="16.67%"></td>
+                    <td class="text-left no-border" width="16.67%">
+                        <span class="d-block text-pink text-lg font-bold font-italic">
+                            ARO NO. {{ date('Y-') . $allotmentReleaseOrder->id }}
                         </span>
-                        <span class="d-block">
-                            {{ $middleSignatory->position }}
-                        </span>
-                    </div>
-                </div>
-            @endif
-
-            <div class="text-right">
-                <span class="d-block mt-10 text-pink text-lg font-bold font-italic">ARO NO. {{ date('Y-') . $allotmentReleaseOrder->id }}</span>
-                <span class="d-block mt-10">Date of Issue: {{ date('F, j Y') }}</span>
-                <span class="d-block">Page 1 of 1 pages</span>
-            </div>
-        </div>
-    {{-- @endif --}}
+                        <span class="d-block">Date of Issue: {{ date('F, j Y') }}</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 
 </html>
