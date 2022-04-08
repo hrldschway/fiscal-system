@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cookie;
+use Riskihajar\Terbilang\Facades\Terbilang;
 
 if (!function_exists('getSelectedYear')) {
     function getSelectedYear()
@@ -41,5 +42,27 @@ if (!function_exists('checkIfValidDate')) {
     {
         $tempDate = explode('-', $date);
         return checkdate(intval(Arr::get($tempDate, 1, 0)), intval(Arr::get($tempDate, 2, 0)), intval(Arr::get($tempDate, 0, 0)));
+    }
+}
+
+if (!function_exists('convertNumberToWords')) {
+    function convertNumberToWords($number)
+    {
+        $wholeNumber = strstr($number, '.') ? strstr($number, '.') : $number;
+        $wholeNumberToWords = Terbilang::make($number);
+        $decimalNumberToWords = Terbilang::make(substr(strrchr($number, '.'), 1));
+
+        if ((int) $wholeNumber <= 1) {
+            $wholeNumberToWords .= ' peso ';
+        } else {
+            $wholeNumberToWords .= ' pesos ';
+        }
+
+        if ($decimalNumberToWords) {
+            $decimalAmount = (int) substr(strrchr($number, '.'), 1);
+            $decimalNumberToWords = 'and ' . $decimalNumberToWords;
+            $decimalNumberToWords .= $decimalAmount > 1 ? ' centavos ' : ' centavo ';
+        }
+        return ucfirst($wholeNumberToWords . $decimalNumberToWords . 'only');
     }
 }
