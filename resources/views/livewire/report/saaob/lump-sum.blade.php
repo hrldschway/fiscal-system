@@ -11,6 +11,15 @@
                             Responsibility Center Type
                         </span>
                     </div>
+
+                    <div wire:ignore class="flex justify-end items-center w-full">
+                        <select id="fund_account_id" class="input rounded-l-md w-full box border h-10"
+                            name="fund_account_id"></select>
+                        <span class="rounded-r-md text-gray bg-theme-8 shadow-md mr-6 whitespace-no-wrap"
+                            style="padding: 9px">
+                            Fund Account
+                        </span>
+                    </div>
                 </div>
 
                 <div class="dropdown ml-2">
@@ -126,7 +135,17 @@
                                     $totalAppropriationBalance = 0;
                                     $totalAllotmentBalance = 0;
                                 @endphp
-                                @foreach ($responsibilityCenterType->responsibilityCenters as $responsibilityCenter)
+
+                                @php
+                                    $responsibilityCenters = $responsibilityCenterType
+                                        ->responsibilityCenters()
+                                        ->when($fundAccountResponsibilityCenterIds !== false, function ($query) use ($fundAccountResponsibilityCenterIds) {
+                                            $query->whereIn('id', $fundAccountResponsibilityCenterIds);
+                                        })
+                                        ->get();
+                                @endphp
+
+                                @foreach ($responsibilityCenters as $responsibilityCenter)
                                     <tr>
                                         <td class="text-left whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
@@ -322,9 +341,14 @@
     <script>
         $(document).ready(function() {
             renderResponsibilityCenterTypeSelect();
+            renderFundAccountSelect();
 
             $('#responsibility_center_type_id').on('change', function(e) {
                 @this.set('responsibilityCenterTypeId', e.target.value);
+            });
+
+            $('#fund_account_id').on('change', function(e) {
+                @this.set('fundAccountId', e.target.value);
             });
 
             window.addEventListener('show-created-document', event => {
@@ -364,6 +388,36 @@
                 .val("{{ $responsibilityCenterTypeId }}")
                 .text(@this.responsibilityCenterTypeText);
             $("#responsibility_center_type_id").append($newOption).trigger('change');
+        }
+
+        function renderFundAccountSelect() {
+            $('#fund_account_id').select2({
+                placeholder: 'Select a fund account.',
+                width: '200px',
+                ajax: {
+                    url: "{{ route('reports.accounting.fundAccounts') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                }
+            });
+
+            var $newOption = $("<option selected='selected'></option>")
+                .val(@this.fundAccountId)
+                .text(@this.fundAccountText);
+            $("#fund_account_id").append($newOption).trigger('change');
         }
     </script>
 @endpush
