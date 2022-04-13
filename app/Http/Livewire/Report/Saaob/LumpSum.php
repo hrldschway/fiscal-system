@@ -7,6 +7,7 @@ use App\Enums\Report;
 use App\Enums\SignatoryLocation;
 use App\Models\ChartOfAccount;
 use App\Models\DocumentHistory;
+use App\Models\FundAccount;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
 use App\Models\SaaobReport;
@@ -25,14 +26,15 @@ class LumpSum extends Component
     use WithPagination;
 
     public $reportType;
-    public $responsibilityCenterTypeId;
-    public $responsibilityCenterTypeText;
+    public $responsibilityCenterTypeId, $responsibilityCenterTypeText;
+    public $fundAccountId, $fundAccountText;
     public $hasQueuedReport = false;
     public $createdDocumentId;
 
     protected $queryString = [
         'page' => ['except' => ''],
-        'responsibilityCenterTypeId' => ['except' => '']
+        'responsibilityCenterTypeId' => ['except' => ''],
+        'fundAccountId' => ['except' => '']
     ];
 
     protected function getListeners()
@@ -44,6 +46,12 @@ class LumpSum extends Component
 
     public function updatedResponsibilityCenterTypeId()
     {
+        $this->resetPage();
+    }
+
+    public function updatedFundAccountId()
+    {
+        $this->fundAccountText = object_get($this->getSelectedFundAccount(), 'full_title', 'All');
         $this->resetPage();
     }
 
@@ -68,11 +76,31 @@ class LumpSum extends Component
         return ResponsibilityCenterType::find($this->responsibilityCenterTypeId);
     }
 
+    public function getSelectedFundAccount()
+    {
+        return FundAccount::find($this->fundAccountId);
+    }
+
+    public function getFundAccountResponsibilityCenterIds()
+    {
+        if ($this->getSelectedFundAccount()) {
+            return $this->getSelectedFundAccount()->fundAccountItems()
+                ->pluck('responsibility_center_id');
+        }
+        return false;
+    }
+
     public function getResponsibilityCenterTypeQuery()
     {
         $responsibilityCenterTypes = ResponsibilityCenterType::query();
         if ($this->responsibilityCenterTypeId && $this->responsibilityCenterTypeId != 'all') {
             $responsibilityCenterTypes = $responsibilityCenterTypes->where('id', $this->responsibilityCenterTypeId);
+        }
+        if ($this->getSelectedFundAccount()) {
+            $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
+            $responsibilityCenterTypeIds = ResponsibilityCenter::select('responsibility_center_type_id')
+                ->whereIn('id', $fundAccountResponsibilityCenterIds)->pluck('responsibility_center_type_id');
+            $responsibilityCenterTypes = $responsibilityCenterTypes->whereIn('id', $responsibilityCenterTypeIds);
         }
         return $responsibilityCenterTypes;
     }
@@ -123,10 +151,13 @@ class LumpSum extends Component
                 ->where('report', Report::SAAOB_LUMP_SUM_REPORT)
                 ->first();
 
+            $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
+
             $batchHTML = '';
             foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
                 $html = view('report.pdf.saaob-lump-sum.content', [
                     'responsibilityCenterType' => $responsibilityCenterType,
+                    'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds
                 ])->render();
 
                 $batchHTML .= removeSpacesInHTML($html);
@@ -148,6 +179,7 @@ class LumpSum extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
+            dump($th);
             $this->printErrorMessage();
         }
     }
@@ -220,11 +252,19 @@ class LumpSum extends Component
         $this->reportType = DocumentHistoryType::SAAOB_LUMP_SUM;
         $this->responsibilityCenterTypeId = object_get($selectedResponsibilityCenterType, 'id', 'all');
         $this->responsibilityCenterTypeText = object_get($selectedResponsibilityCenterType, 'name', 'All');
+        $this->fundAccountId = request()->fundAccountId ?? 'All';
+        $this->fundAccountText = object_get($this->getSelectedFundAccount(), 'full_title', 'All');
     }
 
     public function render()
     {
         $responsibilityCenterTypes = $this->getPaginatedResponsibilityCenterTypes();
-        return view('livewire.report.saaob.lump-sum', compact('responsibilityCenterTypes'));
+        $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
+        $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
+        $selectedFundAccount = $this->getSelectedFundAccount();
+        return view('livewire.report.saaob.lump-sum', compact(
+            'responsibilityCenterTypes', 'fundAccountResponsibilityCenterIds',
+            'selectedResponsibilityCenterType', 'selectedFundAccount'
+        ));
     }
 }
