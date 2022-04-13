@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Cards;
 use App\Enums\CardState;
 use App\Models\AllotmentClass;
 use App\Models\Card;
+use App\Models\ChartOfAccount;
 use App\Models\Creditor;
 use App\Models\Employee;
 use App\Models\ResponsibilityCenter;
@@ -220,6 +221,23 @@ class Index extends Component
     {
         $cards = $this->getCardQuery();
         return $cards->where('state', CardState::APPROVED)->sum('amount');
+    }
+
+    public function getCardAmount(Card $card)
+    {
+        $cardItems = $card->cardItems();
+        if (AllotmentClass::find($this->allotmentClass)) {
+            $cardItems = $cardItems->whereHas('chartOfAccount', function ($query) {
+                $query->where('allotment_class_id', $this->allotmentClass);
+            });
+        }
+
+        if (ChartOfAccount::find($this->chartOfAccount)) {
+            $cardItems = $cardItems->whereHas('chartOfAccount', function ($query) {
+                $query->where('chart_of_account_id', $this->chartOfAccount);
+            });
+        }
+        return $cardItems->sum('amount');
     }
 
     public function mount($selectedCardState = null)
