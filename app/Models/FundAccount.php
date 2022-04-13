@@ -15,10 +15,15 @@ class FundAccount extends Model
         'name'
     ];
 
+    protected function getFullTitleAttribute()
+    {
+        return $this->code . ($this->name ? ' (' . $this->name . ')' : null);
+    }
+
     public function scopeSearchFundAccounts($query, $search = '')
     {
         return $query->where('code', 'LIKE', '%' . $search . '%')
-                ->orWhere('name', 'LIKE', '%' . $search . '%');
+            ->orWhere('name', 'LIKE', '%' . $search . '%');
     }
 
     public function fundAccountItems()
@@ -30,7 +35,7 @@ class FundAccount extends Model
     {
         return $this->hasMany(AllotmentReleaseOrder::class);
     }
-    
+
     public function parent()
     {
         return $this->belongsTo(FundAccount::class, 'parent_id');
