@@ -242,7 +242,10 @@
 
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         <div class="text-sm leading-5">
-                                            @money($card->amount ?? 0, 'PHP')
+                                            @php
+                                                $amount = App\Http\Livewire\Cards\Index::getCardAmount($card);
+                                            @endphp
+                                            @money($amount, 'PHP')
                                         </div>
                                     </td>
 
@@ -250,7 +253,9 @@
                                         <div class="text-sm leading-5">
                                             @if ($card->boards->first())
                                                 <a class="text-theme-1 dark:text-theme-10 truncate"
-                                                    href="{{ route('boards.board', $card->boards->first()->id) }}">{{ $card->boards->first()->department }}</a>
+                                                    href="{{ route('boards.board', $card->boards->first()->id) }}">
+                                                    {{ $card->boards->first()->department }}
+                                                </a>
                                             @endif
                                         </div>
                                     </td>
