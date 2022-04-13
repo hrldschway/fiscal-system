@@ -260,6 +260,11 @@ class LumpSum extends Component
     {
         $responsibilityCenterTypes = $this->getPaginatedResponsibilityCenterTypes();
         $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
-        return view('livewire.report.saaob.lump-sum', compact('responsibilityCenterTypes', 'fundAccountResponsibilityCenterIds'));
+        $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
+        $selectedFundAccount = $this->getSelectedFundAccount();
+        return view('livewire.report.saaob.lump-sum', compact(
+            'responsibilityCenterTypes', 'fundAccountResponsibilityCenterIds',
+            'selectedResponsibilityCenterType', 'selectedFundAccount'
+        ));
     }
 }
