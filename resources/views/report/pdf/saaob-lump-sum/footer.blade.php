@@ -1,3 +1,37 @@
+<tr>
+    <td class="border-top">
+        <div class="font-bold italic uppercase">
+            Total {{ object_get($selectedFundAccount, 'full_title', 'All Fund Accounts') }}
+        </div>
+    </td>
+    <td class="border-top"></td>
+    <td class="border-top text-right">
+        <div class="font-small">
+            {{ number_format($totalAppropriation, 2) }}
+        </div>
+    </td>
+    <td class="border-top text-right">
+        <div class="font-small">
+            {{ number_format($totalAllotment, 2) }}
+        </div>
+    </td>
+    <td class="border-top text-right">
+        <div class="font-small">
+            {{ number_format($totalObligation, 2) }}
+        </div>
+    </td>
+    <td class="border-top text-right">
+        <div class="font-small">
+            {{ number_format($appropriationBalance, 2) }}
+        </div>
+    </td>
+    <td class="border-top text-right">
+        <div class="font-small">
+            {{ number_format($allotmentBalance, 2) }}
+        </div>
+    </td>
+</tr>
+
 </tbody>
 </table>
 
