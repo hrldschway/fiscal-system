@@ -157,7 +157,6 @@ class LumpSum extends Component
             $responsibilityCenterTypeBalanceAppropriation = 0;
             $responsibilityCenterTypeBalanceAllotment = 0;
 
-
             $responsibilityCenters = $responsibilityCenterType
                 ->responsibilityCenters()
                 ->select('id', 'responsibility_center_type_id', 'code', 'title')
@@ -266,10 +265,28 @@ class LumpSum extends Component
             $middleSignatory = Signatory::find($documentData['middleSignatory']);
             $rightSignatory = Signatory::find($documentData['rightSignatory']);
 
+            $selectedFundAccount = $this->getSelectedFundAccount();
+            $this->getFundAccountAmount();
+            $totalAppropriation = $this->totalAppropriation;
+            $totalAllotment = $this->totalAllotment;
+            $totalObligation = $this->totalObligation;
+            $appropriationBalance = $this->appropriationBalance;
+            $allotmentBalance = $this->allotmentBalance;
+
             $html = '';
             $html .= view('report.pdf.saaob-lump-sum.header')->render();
             $html .= $unprocessedDocument->html;
-            $html .= view('report.pdf.saaob-lump-sum.footer', compact('leftSignatory', 'middleSignatory', 'rightSignatory'))->render();
+            $html .= view('report.pdf.saaob-lump-sum.footer', compact(
+                'leftSignatory',
+                'middleSignatory',
+                'rightSignatory',
+                'selectedFundAccount',
+                'totalAppropriation',
+                'totalAllotment',
+                'totalObligation',
+                'appropriationBalance',
+                'allotmentBalance'
+            ))->render();
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setTimeout(10000);
             $pdf->setOption('lowquality', true);
