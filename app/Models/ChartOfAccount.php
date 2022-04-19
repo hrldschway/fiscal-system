@@ -101,7 +101,8 @@ class ChartOfAccount extends Model
 
     public function getPriorReleaseAttribute()
     {
-        return $this->allotmentReleaseOrderItems()->sum('present_release');
+        return $this->allotmentReleaseOrderItems()
+            ->select('SUM(present_release)')->sum('present_release');
     }
 
     public function allotmentClass()
