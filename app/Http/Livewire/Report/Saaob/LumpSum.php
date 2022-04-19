@@ -10,11 +10,9 @@ use App\Models\DocumentHistory;
 use App\Models\FundAccount;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
-use App\Models\SaaobReport;
 use App\Models\Signatory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
@@ -30,9 +28,13 @@ class LumpSum extends Component
     public $fundAccountId, $fundAccountText;
     public $hasQueuedReport = false;
     public $createdDocumentId;
+    public $totalAppropriation = 0;
+    public $totalAllotment = 0;
+    public $totalObligation = 0;
+    public $appropriationBalance = 0;
+    public $allotmentBalance = 0;
 
     protected $queryString = [
-        'page' => ['except' => ''],
         'responsibilityCenterTypeId' => ['except' => ''],
         'fundAccountId' => ['except' => '']
     ];
@@ -55,11 +57,25 @@ class LumpSum extends Component
         $this->resetPage();
     }
 
+    public function getResponsibilityCenterChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
+    {
+        $chartOfAccounts = ChartOfAccount::select('id', 'allotment_class_id', 'name', 'code')
+            ->withResponsibilityCenter($responsibilityCenter->id)->get();
+
+        return $chartOfAccounts->each(function ($chartOfAccount) use ($responsibilityCenter) {
+            $chartOfAccount['total_appropriation'] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id);
+            $chartOfAccount['total_allotment'] = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id);
+            $chartOfAccount['total_obligation'] = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id);
+            $chartOfAccount['balance_appropriation'] = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id);
+            $chartOfAccount['balance_allotment'] = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id);
+            return $chartOfAccount;
+        });
+    }
+
     public static function getAllotmentClasses(ResponsibilityCenter $responsibilityCenter)
     {
-        DB::select('CALL prepareSaaobCoaSP(?, ?)', [$responsibilityCenter->id, getSelectedYear()]);
-        $chartOfAccountIds = SaaobReport::pluck('chart_of_account_id');
-        return ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
+        return LumpSum::getResponsibilityCenterChartOfAccounts($responsibilityCenter)
+            ->groupBy('allotment_class_id');
     }
 
     public function getAllotmentClassesWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
@@ -92,16 +108,23 @@ class LumpSum extends Component
 
     public function getResponsibilityCenterTypeQuery()
     {
-        $responsibilityCenterTypes = ResponsibilityCenterType::query();
-        if ($this->responsibilityCenterTypeId && $this->responsibilityCenterTypeId != 'all') {
+        $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
+        $responsibilityCenterTypes = ResponsibilityCenterType::select('id', 'name');
+        if (ResponsibilityCenterType::where('id', $this->responsibilityCenterTypeId)->exists()) {
             $responsibilityCenterTypes = $responsibilityCenterTypes->where('id', $this->responsibilityCenterTypeId);
         }
-        if ($this->getSelectedFundAccount()) {
-            $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
+        if (FundAccount::where('id', $this->fundAccountId)->exists()) {
             $responsibilityCenterTypeIds = ResponsibilityCenter::select('responsibility_center_type_id')
                 ->whereIn('id', $fundAccountResponsibilityCenterIds)->pluck('responsibility_center_type_id');
             $responsibilityCenterTypes = $responsibilityCenterTypes->whereIn('id', $responsibilityCenterTypeIds);
         }
+        $responsibilityCenterTypes = $responsibilityCenterTypes->with(['responsibilityCenters' => function ($query) use ($fundAccountResponsibilityCenterIds) {
+            $query->select('id', 'responsibility_center_type_id', 'code', 'title');
+            if ($fundAccountResponsibilityCenterIds) {
+                $query = $query->whereIn('id', $fundAccountResponsibilityCenterIds);
+            }
+            return $query;
+        }]);
         return $responsibilityCenterTypes;
     }
 
@@ -117,6 +140,54 @@ class LumpSum extends Component
         $responsibilityCenterTypes = $this->getResponsibilityCenterTypeQuery();
         $responsibilityCenterTypes = $responsibilityCenterTypes->get();
         return $responsibilityCenterTypes;
+    }
+
+    public function getFundAccountAmount()
+    {
+        $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
+        $totalAppropriation = 0;
+        $totalAllotment = 0;
+        $totalObligation = 0;
+        $appropriationBalance = 0;
+        $allotmentBalance = 0;
+        foreach ($this->getResponsibilityCenterTypeQuery()->cursor() as $responsibilityCenterType) {
+            $responsibilityCenterTypeTotalAppropriation = 0;
+            $responsibilityCenterTypeTotalAllotment = 0;
+            $responsibilityCenterTypeTotalObligation = 0;
+            $responsibilityCenterTypeBalanceAppropriation = 0;
+            $responsibilityCenterTypeBalanceAllotment = 0;
+
+            $responsibilityCenters = $responsibilityCenterType
+                ->responsibilityCenters()
+                ->select('id', 'responsibility_center_type_id', 'code', 'title')
+                ->when($fundAccountResponsibilityCenterIds !== false, function ($query) use ($fundAccountResponsibilityCenterIds) {
+                    $query->select('id', 'responsibility_center_type_id', 'code', 'title');
+                    if ($fundAccountResponsibilityCenterIds) {
+                        $query = $query->whereIn('id', $fundAccountResponsibilityCenterIds);
+                    }
+                    return $query;
+                })
+                ->cursor();
+
+            foreach ($responsibilityCenters as $responsibilityCenter) {
+                $chartOfAccounts = $this->getResponsibilityCenterChartOfAccounts($responsibilityCenter);
+                $responsibilityCenterTypeTotalAppropriation += $chartOfAccounts->sum('total_appropriation');
+                $responsibilityCenterTypeTotalAllotment += $chartOfAccounts->sum('total_allotment');
+                $responsibilityCenterTypeTotalObligation += $chartOfAccounts->sum('total_obligation');
+                $responsibilityCenterTypeBalanceAppropriation += $chartOfAccounts->sum('balance_appropriation');
+                $responsibilityCenterTypeBalanceAllotment += $chartOfAccounts->sum('balance_allotment');
+            }
+            $totalAppropriation += $responsibilityCenterTypeTotalAppropriation;
+            $totalAllotment += $responsibilityCenterTypeTotalAllotment;
+            $totalObligation += $responsibilityCenterTypeTotalObligation;
+            $appropriationBalance += $responsibilityCenterTypeBalanceAppropriation;
+            $allotmentBalance += $responsibilityCenterTypeBalanceAllotment;
+        }
+        $this->totalAppropriation = $totalAppropriation;
+        $this->totalAllotment = $totalAllotment;
+        $this->totalObligation = $totalObligation;
+        $this->appropriationBalance = $appropriationBalance;
+        $this->allotmentBalance = $allotmentBalance;
     }
 
     public function checkIfHasRecentlyCreatedDocument()
@@ -179,7 +250,6 @@ class LumpSum extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
-            dump($th);
             $this->printErrorMessage();
         }
     }
@@ -195,10 +265,28 @@ class LumpSum extends Component
             $middleSignatory = Signatory::find($documentData['middleSignatory']);
             $rightSignatory = Signatory::find($documentData['rightSignatory']);
 
+            $selectedFundAccount = $this->getSelectedFundAccount();
+            $this->getFundAccountAmount();
+            $totalAppropriation = $this->totalAppropriation;
+            $totalAllotment = $this->totalAllotment;
+            $totalObligation = $this->totalObligation;
+            $appropriationBalance = $this->appropriationBalance;
+            $allotmentBalance = $this->allotmentBalance;
+
             $html = '';
             $html .= view('report.pdf.saaob-lump-sum.header')->render();
             $html .= $unprocessedDocument->html;
-            $html .= view('report.pdf.saaob-lump-sum.footer', compact('leftSignatory', 'middleSignatory', 'rightSignatory'))->render();
+            $html .= view('report.pdf.saaob-lump-sum.footer', compact(
+                'leftSignatory',
+                'middleSignatory',
+                'rightSignatory',
+                'selectedFundAccount',
+                'totalAppropriation',
+                'totalAllotment',
+                'totalObligation',
+                'appropriationBalance',
+                'allotmentBalance'
+            ))->render();
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setTimeout(10000);
             $pdf->setOption('lowquality', true);
@@ -262,9 +350,12 @@ class LumpSum extends Component
         $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
         $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
         $selectedFundAccount = $this->getSelectedFundAccount();
+        $this->getFundAccountAmount();
         return view('livewire.report.saaob.lump-sum', compact(
-            'responsibilityCenterTypes', 'fundAccountResponsibilityCenterIds',
-            'selectedResponsibilityCenterType', 'selectedFundAccount'
+            'responsibilityCenterTypes',
+            'fundAccountResponsibilityCenterIds',
+            'selectedResponsibilityCenterType',
+            'selectedFundAccount'
         ));
     }
 }

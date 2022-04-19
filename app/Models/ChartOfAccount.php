@@ -47,7 +47,7 @@ class ChartOfAccount extends Model
 
     public function getResponsibilityCenterTotalAppropriationAmount($responsibilityCenterId, $dateRange = [])
     {
-        return $this->appropriationAdjustments()
+        return $this->appropriationAdjustments()->selectRaw('SUM(amount) as amount')
             ->where('responsibility_center_id', $responsibilityCenterId)
             ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                 $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
@@ -56,28 +56,25 @@ class ChartOfAccount extends Model
 
     public function getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId, $dateRange = [])
     {
-        $latestAllotment = $this->allotmentReleaseOrderItems()
+        return $this->allotmentReleaseOrderItems()->select('total_release')
             ->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId, $dateRange) {
                 $query->where('responsibility_center_id', $responsibilityCenterId)
                     ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                         $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
                     });
-            })->latest()->first();
-        return object_get($latestAllotment, 'total_release', 0);
+            })->latest()->limit(1)->sum('total_release');
     }
 
     public function getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange = [])
     {
-        $cardItems = CardItem::where('chart_of_account_id', $this->id)
+        return CardItem::selectRaw('SUM(amount) as amount')->where('chart_of_account_id', $this->id)
             ->whereHas('card', function ($query) use ($responsibilityCenterId, $dateRange) {
                 $query->where('responsibility_center_id', $responsibilityCenterId)
                     ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                         $query->whereDate('created_at', '>=', $dateRange['startDate'])
                             ->whereDate('created_at', '<=', $dateRange['endDate']);
                     });
-            })->get();
-
-        return $cardItems->sum('amount');
+            })->sum('amount');
     }
 
     public function getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenterId, $dateRange = [])
