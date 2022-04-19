@@ -4,15 +4,18 @@ $totalAllotment = 0;
 $totalObligation = 0;
 $totalAppropriationBalance = 0;
 $totalAllotmentBalance = 0;
-@endphp
 
-@php
 $responsibilityCenters = $responsibilityCenterType
     ->responsibilityCenters()
+    ->select('id', 'responsibility_center_type_id', 'code', 'title')
     ->when($fundAccountResponsibilityCenterIds !== false, function ($query) use ($fundAccountResponsibilityCenterIds) {
-        $query->whereIn('id', $fundAccountResponsibilityCenterIds);
+        $query->select('id', 'responsibility_center_type_id', 'code', 'title');
+        if ($fundAccountResponsibilityCenterIds) {
+            $query = $query->whereIn('id', $fundAccountResponsibilityCenterIds);
+        }
+        return $query;
     })
-    ->get();
+    ->cursor();
 @endphp
 @foreach ($responsibilityCenters as $responsibilityCenter)
     <tr>
@@ -40,7 +43,11 @@ $responsibilityCenters = $responsibilityCenterType
         $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter);
     @endphp
     @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
-        @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
+        @php
+            $allotmentClass = App\Models\AllotmentClass::select('id', 'class')
+                ->where('id', $allotmentClassKey)
+                ->first();
+        @endphp
         <tr>
             <td class="border-bottom">
                 <div class=" font-bold italic uppercase">
@@ -48,131 +55,87 @@ $responsibilityCenters = $responsibilityCenterType
                 </div>
             </td>
             <td colspan="6" class="border-bottom"></td>
-            @foreach ($chartOfAccounts as $chartOfAccount)
-        <tr class="border-right border-left">
-            <td class="border-bottom border-right text-left w-1/2">
-                <div class="font-small">{{ object_get($chartOfAccount, 'name', null) }}</div>
-            </td>
-            <td class="border-bottom border-right text-center">
-                <div class="font-small">{{ object_get($chartOfAccount, 'code', null) }}</div>
-            </td>
-            <td class="border-bottom border-right text-right">
-                @php $totalAllotmentClassAppropriation = 0; @endphp
-                @php
-                    $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
-                @endphp
-                <div class="font-small">
-                    {{ number_format(object_get($chartOfAccount->saaobReport, 'appropriation', 0), 2) }}
+        </tr>
+
+        @foreach ($chartOfAccounts as $chartOfAccount)
+            <tr class="border-right border-left">
+                <td class="border-bottom border-right text-left w-1/2">
+                    <div class="font-small">
+                        {{ object_get($chartOfAccount, 'name', null) }}
+                    </div>
+                </td>
+                <td class="border-bottom border-right text-center">
+                    <div class="font-small">
+                        {{ object_get($chartOfAccount, 'code', null) }}
+                    </div>
+                </td>
+                <td class="border-bottom border-right text-right">
+                    <div class="font-small">
+                        {{ number_format($chartOfAccount->total_appropriation, 2) }}
+                    </div>
+                </td>
+                <td class="border-bottom border-right text-right">
+                    <div class="font-small">
+                        {{ number_format($chartOfAccount->total_allotment, 2) }}
+                    </div>
+                </td>
+                <td class="border-bottom border-right text-right">
+                    <div class="font-small">
+                        {{ number_format($chartOfAccount->total_obligation, 2) }}
+                    </div>
+                </td>
+                <td class="border-bottom border-right text-right">
+                    <div class="font-small">
+                        {{ number_format($chartOfAccount->balance_appropriation, 2) }}
+                    </div>
+                </td>
+                <td class="border-bottom border-right text-right">
+                    <div class="font-small">
+                        {{ number_format($chartOfAccount->balance_allotment, 2) }}
+                    </div>
+                </td>
+            </tr>
+        @endforeach
+        <tr>
+            <td>
+                <div class="font-bold italic uppercase">
+                    Total {{ object_get($allotmentClass, 'class', null) }}
                 </div>
             </td>
-            <td class="border-bottom border-right text-right">
-                @php $totalAllotmentClassAllotment = 0; @endphp
-                @php
-                    $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
-                @endphp
+            <td></td>
+            <td class="text-right">
                 <div class="font-small">
-                    {{ number_format(object_get($chartOfAccount->saaobReport, 'allotment', 0), 2) }}
+                    {{ number_format($chartOfAccounts->sum('total_appropriation'), 2) }}
+                    @php $totalAppropriation += $chartOfAccounts->sum('total_appropriation'); @endphp
                 </div>
             </td>
-            <td class="border-bottom border-right text-right">
-                @php $totalAllotmentClassObligation = 0; @endphp
-                @php
-                    $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
-                @endphp
+            <td class="text-right">
                 <div class="font-small">
-                    {{ number_format(object_get($chartOfAccount->saaobReport, 'obligations', 0), 2) }}
+                    {{ number_format($chartOfAccounts->sum('total_allotment'), 2) }}
+                    @php $totalAllotment += $chartOfAccounts->sum('total_allotment'); @endphp
                 </div>
             </td>
-            <td class="border-bottom border-right text-right">
-                @php $totalAllotmentClassAppropriationBalance = 0; @endphp
-                @php
-                    $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
-                @endphp
+            <td class="text-right">
                 <div class="font-small">
-                    {{ number_format(object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0), 2) }}
+                    {{ number_format($chartOfAccounts->sum('total_obligation'), 2) }}
+                    @php $totalObligation += $chartOfAccounts->sum('total_obligation'); @endphp
                 </div>
             </td>
-            <td class="border-bottom border-right text-right">
-                @php $totalAllotmentClassAllotmentBalance = 0; @endphp
-                @php
-                    $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
-                @endphp
+            <td class="text-right">
                 <div class="font-small">
-                    {{ number_format(object_get($chartOfAccount->saaobReport, 'allotment_balance', 0), 2) }}
+                    {{ number_format($chartOfAccounts->sum('balance_appropriation'), 2) }}
+                    @php $totalAppropriationBalance += $chartOfAccounts->sum('balance_appropriation'); @endphp
+                </div>
+            </td>
+            <td class="text-right">
+                <div class="font-small">
+                    {{ number_format($chartOfAccounts->sum('balance_allotment'), 2) }}
+                    @php $totalAllotmentBalance += $chartOfAccounts->sum('balance_allotment'); @endphp
                 </div>
             </td>
         </tr>
+        </tr>
     @endforeach
-    <tr>
-        <td>
-            <div class="font-bold italic uppercase">
-                Total {{ object_get($allotmentClass, 'class', null) }}
-            </div>
-        </td>
-        <td></td>
-        <td class="text-right">
-            @php $totalAllotmentClassAppropriation = 0; @endphp
-            @foreach ($chartOfAccounts as $chartOfAccount)
-                @php
-                    $totalAllotmentClassAppropriation += object_get($chartOfAccount->saaobReport, 'appropriation', 0);
-                @endphp
-            @endforeach
-            <div class="font-small">
-                {{ number_format($totalAllotmentClassAppropriation, 2) }}
-                @php $totalAppropriation += $totalAllotmentClassAppropriation; @endphp
-            </div>
-        </td>
-        <td class="text-right">
-            @php $totalAllotmentClassAllotment = 0; @endphp
-            @foreach ($chartOfAccounts as $chartOfAccount)
-                @php
-                    $totalAllotmentClassAllotment += object_get($chartOfAccount->saaobReport, 'allotment', 0);
-                @endphp
-            @endforeach
-            <div class="font-small">
-                {{ number_format($totalAllotmentClassAllotment, 2) }}
-                @php $totalAllotment += $totalAllotmentClassAllotment; @endphp
-            </div>
-        </td>
-        <td class="text-right">
-            @php $totalAllotmentClassObligation = 0; @endphp
-            @foreach ($chartOfAccounts as $chartOfAccount)
-                @php
-                    $totalAllotmentClassObligation += object_get($chartOfAccount->saaobReport, 'obligations', 0);
-                @endphp
-            @endforeach
-            <div class="font-small">
-                {{ number_format($totalAllotmentClassObligation, 2) }}
-                @php $totalObligation += $totalAllotmentClassObligation; @endphp
-            </div>
-        </td>
-        <td class="text-right">
-            @php $totalAllotmentClassAppropriationBalance = 0; @endphp
-            @foreach ($chartOfAccounts as $chartOfAccount)
-                @php
-                    $totalAllotmentClassAppropriationBalance += object_get($chartOfAccount->saaobReport, 'appropriation_balance', 0);
-                @endphp
-            @endforeach
-            <div class="font-small">
-                {{ number_format($totalAllotmentClassAppropriationBalance, 2) }}
-                @php $totalAppropriationBalance += $totalAllotmentClassAppropriationBalance; @endphp
-            </div>
-        </td>
-        <td class="text-right">
-            @php $totalAllotmentClassAllotmentBalance = 0; @endphp
-            @foreach ($chartOfAccounts as $chartOfAccount)
-                @php
-                    $totalAllotmentClassAllotmentBalance += object_get($chartOfAccount->saaobReport, 'allotment_balance', 0);
-                @endphp
-            @endforeach
-            <div class="font-small">
-                {{ number_format($totalAllotmentClassAllotmentBalance, 2) }}
-                @php $totalAllotmentBalance += $totalAllotmentClassAllotmentBalance; @endphp
-            </div>
-        </td>
-    </tr>
-    </tr>
-@endforeach
 @endforeach
 <tr>
     <td class="border-top">

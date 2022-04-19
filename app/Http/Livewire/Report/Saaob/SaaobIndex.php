@@ -102,7 +102,6 @@ class SaaobIndex extends Component
         if ($selectedResponsibilityCenter) {
             $responsibilityCenters = $responsibilityCenters->where('id', $selectedResponsibilityCenter->id);
         }
-        $responsibilityCenters = $responsibilityCenters->orderBy('code');
         return $responsibilityCenters;
     }
 
