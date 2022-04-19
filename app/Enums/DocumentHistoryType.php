@@ -13,6 +13,7 @@ use BenSampo\Enum\Enum;
  * @method static static APPROPRIATION_ADJUSTMENT()
  * @method static static TRANSACTION()
  * @method static static ACCOUNTING()
+ * @method static static OBLIGATION()
  */
 final class DocumentHistoryType extends Enum
 {
@@ -25,4 +26,5 @@ final class DocumentHistoryType extends Enum
     const APPROPRIATION_ADJUSTMENT = 'Appropriation Adjustment Report';
     const TRANSACTION = 'Summary of Transactions';
     const ACCOUNTING = 'Accounting Report';
+    const OBLIGATION = 'Obligation';
 }
