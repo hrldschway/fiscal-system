@@ -2,7 +2,7 @@
     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center mt-5">
         <div class="flex items-center sm:ml-auto sm:mt-0">
             <a href="{{ route('cards.export', ['sort' => $sort, 'state' => $selectedCardState]) }}"
-                class="button box flex items-center text-gray-700 dark:text-gray-300">
+                class="pr-2 button box flex items-center text-gray-700 dark:text-gray-300 mr-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -10,11 +10,26 @@
                 </svg>
                 Export
             </a>
+
+            <a href="{{ route('documentHistories.index', $reportType) }}" target="_blank"
+                class="button box flex items-center text-gray-700 dark:text-gray-300 mr-2">
+                <svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" fill="none" class="h-6 w-6 pt-1"
+                    viewBox="0 0 24 24" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z">
+                    </path>
+                </svg>
+                View Requested Reports
+            </a>
+
             @if ($hasPrintableResponsibilityCenter)
-                <a href="{{ route('reports.print.obligations', ['responsibilityCenter' => $responsibilityCenter,'startDate' => $startDate,'endDate' => $endDate]) }}"
-                    class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
+                <a wire:click="checkIfCanGeneratePrintableReport()"
+                    class="items-center hidden px-2 py-2 space-x-3 text-gray-600 transition-colors duration-200 ml-6
             transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100
-            dark:hover:bg-gray-700 focus:outline-none"
+            dark:hover:bg-gray-700 focus:outline-none cursor-pointer"
                     target="_blank">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
@@ -24,7 +39,7 @@
                         </path>
                         <rect x="6" y="14" width="12" height="8"></rect>
                     </svg>
-                    Print
+                    Print Report
                 </a>
             @endif
         </div>
@@ -138,7 +153,7 @@
             <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                 <select wire:model.lazy="allotmentClass" name="allotmentClass" id="allotment_class_id"
                     class="input rounded-l-md w-full box border h-10">
-                    <option value="All">All</option>
+                    <option value="all">All</option>
                     @foreach ($allotmentClasses as $allotmentClass)
                         <option value="{{ $allotmentClass->id }}">{{ $allotmentClass->code }} -
                             {{ $allotmentClass->class }}</option>
@@ -150,7 +165,7 @@
             <div wire:ignore class="flex justify-start items-center" style="width: 330px; max-width: 330px">
                 <select name="chartOfAccount" id="chart_of_account_id"
                     class="truncate rounded-l-md w-full box border h-10">
-                    <option value="All">All</option>
+                    <option value="all">All</option>
                 </select>
                 <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2 whitespace-no-wrap"
                     style=" padding: 9px">Chart of Account</button>
@@ -177,6 +192,19 @@
             </div>
         </div>
 
+        <div id="process-printable-indicator" class="col-span-12 hidden">
+            <div class="intro-y mt-8 sm:mt-0 flex justify-center">
+                <div class="flex items-center justify-center space-x-2 animate-pulse">
+                    <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+
         <div class="col-span-12 mt-6 intro-y">
             <div class="bg-white rounded-md overflow-x-auto box pb-3" style="border: 12px solid white">
 
@@ -197,15 +225,15 @@
                                     PAYEE
                                 </th>
                                 <th
-                                    class="px-3 py-2 border-b-2 border-gray-300 text-left leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-center leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                     AMOUNT
                                 </th>
                                 <th
-                                    class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-center text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                     DEPARTMENT
                                 </th>
                                 <th
-                                    class="px-3 py-2 border-b-2 border-gray-300 text-left text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
+                                    class="px-3 py-2 border-b-2 border-gray-300 text-center text-sm leading-4 text-gray-600 uppercase whitespace-no-wrap tracking-wider">
                                     STATE
                                 </th>
                                 <th
@@ -232,16 +260,14 @@
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
                                         <div class="text-sm leading-5">
                                             <a class="text-theme-1 dark:text-theme-10 truncate"
-                                                @if ($card->payeeable_type == 'App\Models\Employee') href="{{ route('employees.show', $card->payeeable_id) }}"
-                                                @elseif ($card->payeeable_type == 'App\Models\Creditor')
-                                                    href="{{ route('creditors.show', $card->payeeable_id) }}" @endif>
-                                                {{ $card->payeeable->name }}
+                                                href="{{ $card->payeeable_link }}">
+                                                {{ $card->payeeable_name }}
                                             </a>
                                         </div>
                                     </td>
 
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
-                                        <div class="text-sm leading-5">
+                                        <div class="text-sm leading-5 text-right">
                                             @php
                                                 $amount = App\Http\Livewire\Cards\Index::getCardAmount($card);
                                             @endphp
@@ -250,7 +276,7 @@
                                     </td>
 
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
-                                        <div class="text-sm leading-5">
+                                        <div class="text-sm leading-5 text-center">
                                             @if ($card->boards->first())
                                                 <a class="text-theme-1 dark:text-theme-10 truncate"
                                                     href="{{ route('boards.board', $card->boards->first()->id) }}">
@@ -261,7 +287,7 @@
                                     </td>
 
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
-                                        <div class="text-sm leading-5">
+                                        <div class="text-sm leading-5 text-center">
                                             <span
                                                 class="px-2 py-1 rounded-full whitespace-no-wrap bg-theme-@php echo $card->state == "
                                                 Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : "";
@@ -335,23 +361,41 @@
 
             $('#allotment_class_id').on('change', function(e) {
                 @this.set('allotmentClass', e.target.value);
-                @this.set('chartOfAccount', 'All');
-                $('#chart_of_account_id').val('All');
+                @this.set('chartOfAccount', 'all');
+                $('#chart_of_account_id').val('all');
                 renderChartOfAccountsSelect(e.target.value);
             });
 
             window.addEventListener('set-date-range', event => {
                 @this.set('dateRange', $('#dateRange').val());
                 @this.getDateRange();
-                console.log($('#dateRange').val());
-            })
+            });
+
+            window.addEventListener('show-created-document', event => {
+                const documentURL = event.detail.documentURL;
+                if (documentURL) {
+                    window.open(documentURL, "_blank");
+                }
+            });
+
+            Livewire.hook('message.sent', (message, component) => {
+                if (message.updateQueue[0].payload.event == 'printReport' ||
+                    message.updateQueue[0].payload.method == 'printReport') {
+                    $('#process-printable-indicator').removeClass('hidden');
+                    $('#print-report-button').removeClass('cursor-pointer');
+                    $('#print-report-button').addClass('pointer-events-none');
+                } else {
+                    $('#process-printable-indicator').addClass('hidden');
+                    $('#print-report-button').addClass('cursor-pointer');
+                    $('#print-report-button').removeClass('pointer-events-none');
+                }
+            });
         });
 
         function renderResponsibilityCentersSelect() {
             $('#responsibility_center_id').select2({
                 placeholder: 'Select a responsibility center.',
                 width: "200px",
-                allowClear: true,
                 ajax: {
                     url: "{{ route('reports.responsibilityCenters') }}",
                     data: function(params) {
@@ -373,14 +417,10 @@
                 },
             });
 
-            if ("{{ App\Models\ResponsibilityCenter::find($responsibilityCenter) }}") {
-                var $newOption = $("<option selected='selected'></option>")
-                    .val("{{ $responsibilityCenter }}")
-                    .text(
-                        "{{ object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'code', null) }} - ({!! object_get(App\Models\ResponsibilityCenter::find($responsibilityCenter), 'title', null) !!})"
-                    );
-                $("#responsibility_center_id").append($newOption).trigger('change');
-            }
+            var $newOption = $("<option selected='selected'></option>")
+                .val(@this.responsibilityCenter)
+                .text(@this.responsibilityCenterText);
+            $("#responsibility_center_id").append($newOption).trigger('change');
         }
 
         function renderAllotmentClassesSelect() {
