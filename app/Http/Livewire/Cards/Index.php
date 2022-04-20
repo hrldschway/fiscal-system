@@ -105,7 +105,10 @@ class Index extends Component
 
     protected function getResponsibilityCenterWithCards()
     {
-        return ResponsibilityCenter::whereHas('cards')->get();
+        return ResponsibilityCenter::whereHas('cards')
+            ->when(ResponsibilityCenter::where('id', $this->responsibilityCenter)->exists(), function ($query) {
+                $query->where('id', $this->responsibilityCenter);
+            })->get();
     }
 
     protected function getCardQuery()
@@ -293,6 +296,12 @@ class Index extends Component
                         $query->where('responsibility_center_id', $responsibilityCenter->id);
                     })->distinct()->pluck('chart_of_account_id');
                 $allotmentClasses = ChartOfAccount::whereIn('id', $cardItems)
+                    ->when(AllotmentClass::where('id', $this->allotmentClass)->exists(), function ($query) {
+                        $query->where('allotment_class_id', $this->allotmentClass);
+                    })
+                    ->when(ChartOfAccount::where('id', $this->chartOfAccount)->exists(), function ($query) {
+                        $query->where('id', $this->chartOfAccount);
+                    })
                     ->get()->groupBy('allotment_class_id');
 
                 $html = view('report.pdf.obligation.content', [
