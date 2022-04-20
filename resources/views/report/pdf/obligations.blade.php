@@ -25,6 +25,7 @@
             border-top: 1px solid black;
             border-bottom: 1px solid black;
         }
+
         .d-block {
             display: block;
         }
@@ -142,7 +143,9 @@
                     </tr>
                     @php
                         $cards = App\Models\Card::where('responsibility_center_id', $responsibilityCenter->id)
-                            ->where('chart_of_account_id', $chartOfAccount->id)
+                            ->whereHas('cardItems', function ($query) use($chartOfAccount) {
+                                $query->where('chart_of_account_id', $chartOfAccount->id);
+                            })
                             ->get();
                     @endphp
                     @foreach ($cards as $card)

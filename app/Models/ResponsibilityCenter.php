@@ -35,9 +35,9 @@ class ResponsibilityCenter extends Model
         return $this->hasOne(Employee::class);
     }
 
-    public function card()
+    public function cards()
     {
-        return $this->hasOne(Card::class);
+        return $this->hasMany(Card::class);
     }
 
     public function scopeSearchResponsibilityCenters($query, $searchQuery = '')

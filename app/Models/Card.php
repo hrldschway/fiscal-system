@@ -34,7 +34,7 @@ class Card extends Model
         'fund_account',
         'accounting_forwarded_date',
     ];
-    
+
     protected static function booted()
     {
         static::addGlobalScope(new YearRecordScope);
@@ -87,8 +87,8 @@ class Card extends Model
             ->where('card_id', $this->id)
             ->where(function ($query) use ($task) {
                 $query
-                ->where('task_id', $task->id)
-                ->orWhere('task_id', '!=', $task->id);
+                    ->where('task_id', $task->id)
+                    ->orWhere('task_id', '!=', $task->id);
             })->get();
     }
 
@@ -101,7 +101,7 @@ class Card extends Model
     {
         return $this->hasOne(ModeOfPayment::class);
     }
-    
+
     public function comments()
     {
         return $this->morphMany(Comment::class, 'commentable')->orderByDesc('id');
@@ -146,7 +146,7 @@ class Card extends Model
         if ($numberofDays == 1) {
             $text = "day";
         }
-        
+
 
         return [
             "days" => $numberofDays,
@@ -203,7 +203,7 @@ class Card extends Model
                 $approver = $user->name;
             }
         }
-        
+
         if ($board->department == Department::ACCOUNTING) {
             $accountingBoard = Board::where('department', Department::ACCOUNTING)->first();
 
@@ -211,7 +211,7 @@ class Card extends Model
 
             if ($task->users->isNotEmpty()) {
                 $user = $task->users()->first();
-                
+
                 $approver = $user->name;
             }
         }
@@ -250,6 +250,23 @@ class Card extends Model
         }
 
         return $forwardedDate;
+    }
+
+    public function getPayeeableLinkAttribute()
+    {
+        switch ($this->payeeable_type) {
+            case Creditor::class:
+                return route('creditors.show', $this->payeeable_id);
+                break;
+            case Employee::class:
+                return route('employees.show', $this->payeeable_id);
+                break;
+        }
+    }
+
+    public function getPayeeableNameAttribute()
+    {
+        return object_get($this->payeeable, 'name', null);
     }
 
     public function accountingUser()

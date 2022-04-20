@@ -13,6 +13,7 @@ use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\Card;
+use App\Models\CardItem;
 use App\Models\ChartOfAccount;
 use App\Models\DocumentHistory;
 use App\Models\FundAccount;
@@ -530,8 +531,10 @@ class ReportController extends Controller
 
     public function printObligations(Request $request, ResponsibilityCenter $responsibilityCenter)
     {
-        $chartOfAccountIds = Card::where('responsibility_center_id', $responsibilityCenter->id)
-            ->distinct('chart_of_account_id')->pluck('chart_of_account_id');
+        $chartOfAccountIds = CardItem::select('chart_of_account_id')->whereHas('card', function ($query) use ($responsibilityCenter) {
+            $query->where('responsibility_center_id', $responsibilityCenter->id);
+        })->distinct('chart_of_account_id')->pluck('chart_of_account_id');
+
         $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->get()->groupBy('allotment_class_id');
         $startDate = $request->startDate;
         $endDate = $request->endDate;
@@ -570,9 +573,9 @@ class ReportController extends Controller
             'leftSignatory',
             'middleSignatory',
         ))->setOption('margin-bottom', '25mm')
-        ->setOption('footer-font-size', '8')
-        ->setOption('footer-font-name', 'Franklin Gothic Regular')
-        ->setOption('footer-right', 'Page [page] of [topage] pages  ');
+            ->setOption('footer-font-size', '8')
+            ->setOption('footer-font-name', 'Franklin Gothic Regular')
+            ->setOption('footer-right', 'Page [page] of [topage] pages  ');
 
         $fileName = 'allotment-release-order-report' . '.pdf';
 
