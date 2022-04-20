@@ -209,7 +209,9 @@
     <div class="clearfix">
         <div class="text-center pt-25">
             <span class="d-block font-bold text-lg">ALLOTMENT RELEASE ORDER</span>
-            <span class="d-block font-bold text-lg">FY {{ date('Y') }}</span>
+            <span class="d-block font-bold text-lg">
+                FY {{ $allotmentReleaseOrder->created_at->format('Y') }}
+            </span>
         </div>
         <div class="text-left line-height pt-25">
             <span class="d-block text-md">LGU: Municipality of Rizal, Palawan</span>
@@ -458,7 +460,8 @@
                         <span class="d-block text-pink text-lg font-bold font-italic">
                             ARO NO. {{ date('Y-') . $allotmentReleaseOrder->id }}
                         </span>
-                        <span class="d-block">Date of Issue: {{ date('F, j Y') }}</span>
+                        <span class="d-block">Date of Issue:
+                            {{ $allotmentReleaseOrder->created_at->format('F j, Y') }}</span>
                     </td>
                 </tr>
             </tbody>
