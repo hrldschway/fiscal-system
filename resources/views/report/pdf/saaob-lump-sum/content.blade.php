@@ -134,39 +134,39 @@ $responsibilityCenters = $responsibilityCenterType
                 </div>
             </td>
         </tr>
-        </tr>
     @endforeach
+
+    <tr>
+        <td>
+            <div class="font-bold italic uppercase">
+                Total {{ object_get($responsibilityCenter, 'title', null) }}
+            </div>
+        </td>
+        <td class="border-top"></td>
+        <td class="border-top text-right">
+            <div class="font-small">
+                {{ number_format($totalAppropriation, 2) }}
+            </div>
+        </td>
+        <td class="border-top text-right">
+            <div class="font-small">
+                {{ number_format($totalAllotment, 2) }}
+            </div>
+        </td>
+        <td class="border-top text-right">
+            <div class="font-small">
+                {{ number_format($totalObligation, 2) }}
+            </div>
+        </td>
+        <td class="border-top text-right">
+            <div class="font-small">
+                {{ number_format($totalAppropriationBalance, 2) }}
+            </div>
+        </td>
+        <td class="border-top text-right">
+            <div class="font-small">
+                {{ number_format($totalAllotmentBalance, 2) }}
+            </div>
+        </td>
+    </tr>
 @endforeach
-<tr>
-    <td class="border-top">
-        <div class="font-bold italic uppercase">
-            Total {{ object_get($responsibilityCenterType, 'name', null) }}
-        </div>
-    </td>
-    <td class="border-top"></td>
-    <td class="border-top text-right">
-        <div class="font-small">
-            {{ number_format($totalAppropriation, 2) }}
-        </div>
-    </td>
-    <td class="border-top text-right">
-        <div class="font-small">
-            {{ number_format($totalAllotment, 2) }}
-        </div>
-    </td>
-    <td class="border-top text-right">
-        <div class="font-small">
-            {{ number_format($totalObligation, 2) }}
-        </div>
-    </td>
-    <td class="border-top text-right">
-        <div class="font-small">
-            {{ number_format($totalAppropriationBalance, 2) }}
-        </div>
-    </td>
-    <td class="border-top text-right">
-        <div class="font-small">
-            {{ number_format($totalAllotmentBalance, 2) }}
-        </div>
-    </td>
-</tr>
