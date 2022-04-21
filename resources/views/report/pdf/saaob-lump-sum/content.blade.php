@@ -1,10 +1,4 @@
 @php
-$totalAppropriation = 0;
-$totalAllotment = 0;
-$totalObligation = 0;
-$totalAppropriationBalance = 0;
-$totalAllotmentBalance = 0;
-
 $responsibilityCenters = $responsibilityCenterType
     ->responsibilityCenters()
     ->select('id', 'responsibility_center_type_id', 'code', 'title')
@@ -18,6 +12,13 @@ $responsibilityCenters = $responsibilityCenterType
     ->cursor();
 @endphp
 @foreach ($responsibilityCenters as $responsibilityCenter)
+    @php
+        $totalAppropriation = 0;
+        $totalAllotment = 0;
+        $totalObligation = 0;
+        $totalAppropriationBalance = 0;
+        $totalAllotmentBalance = 0;
+    @endphp
     <tr>
         <td>
             <div class="font-bold uppercase">
