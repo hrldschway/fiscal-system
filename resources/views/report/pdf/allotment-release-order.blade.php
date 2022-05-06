@@ -218,7 +218,7 @@
             <span class="d-block text-md">
                 Dept / Office:
                 <span class="bg-yellow-dark font-bold">
-                    {{ $allotmentReleaseOrder->responsibilityCenter->title .' - ' .$allotmentReleaseOrder->responsibilityCenter->code }}
+                    {{ $allotmentReleaseOrder->responsibilityCenter->title . ' - ' . $allotmentReleaseOrder->responsibilityCenter->code }}
                 </span>
             </span>
             <span class="text-md">
@@ -322,6 +322,15 @@
                             <td class="text-right">
                                 @if ($allotmentReleaseOrderItem)
                                     {{ number_format($allotmentReleaseOrderItem->total_appropriation, 2) }}
+                                @else
+                                    @php
+                                        $chartOfAccountAppropriationAmount = $chartOfAccount
+                                            ->appropriationAdjustments()
+                                            ->select('amount')
+                                            ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                                            ->sum('amount');
+                                    @endphp
+                                    {{ number_format($chartOfAccountAppropriationAmount, 2) }}
                                 @endif
                             </td>
                             <td class="text-right">
