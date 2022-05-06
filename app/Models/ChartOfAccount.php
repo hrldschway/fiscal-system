@@ -56,13 +56,13 @@ class ChartOfAccount extends Model
 
     public function getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId, $dateRange = [])
     {
-        return $this->allotmentReleaseOrderItems()->select('total_release')
+        return object_get($this->allotmentReleaseOrderItems()->select('total_release')
             ->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenterId, $dateRange) {
                 $query->where('responsibility_center_id', $responsibilityCenterId)
                     ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                         $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
                     });
-            })->latest()->limit(1)->sum('total_release');
+            })->latest()->first(), 'total_release', 0);
     }
 
     public function getResponsibilityCenterTotalObligationAmount($responsibilityCenterId, $dateRange = [])
