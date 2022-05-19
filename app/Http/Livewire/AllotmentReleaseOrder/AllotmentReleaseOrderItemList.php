@@ -59,6 +59,13 @@ class AllotmentReleaseOrderItemList extends Component
         $this->clearSelect();
     }
 
+    protected function getAllotmentReleaseOrderItems()
+    {
+        return $this->allotmentReleaseOrder->allotmentReleaseOrderItems()
+            ->where('present_release', '>', 0)
+            ->paginate(100);
+    }
+
     public function generateAroItemTransaction($allotmentReleaseOrderItem)
     {
         $allotmentReleaseOrderItemTransaction = new AllotmentReleaseOrderItemTransaction();
@@ -69,7 +76,7 @@ class AllotmentReleaseOrderItemList extends Component
         $allotmentReleaseOrderItemTransaction->save();
     }
 
-    public function approved($allotmentReleaseOrderItemId) 
+    public function approved($allotmentReleaseOrderItemId)
     {
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
         $allotmentReleaseOrderItem->state = AroState::APPROVED;
@@ -85,7 +92,7 @@ class AllotmentReleaseOrderItemList extends Component
         foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem) {
             $allotmentReleaseOrderItem->state = AroState::APPROVED;
             $allotmentReleaseOrderItem->save();
-            
+
             $this->generateAroItemTransaction($allotmentReleaseOrderItem);
         }
 
@@ -101,12 +108,12 @@ class AllotmentReleaseOrderItemList extends Component
         foreach ($allotmentReleaseOrderItems as $allotmentReleaseOrderItem) {
             $allotmentReleaseOrderItem->state = AroState::APPROVED;
             $allotmentReleaseOrderItem->save();
-            
+
             $this->generateAroItemTransaction($allotmentReleaseOrderItem);
         }
     }
 
-    public function rejected($allotmentReleaseOrderItemId) 
+    public function rejected($allotmentReleaseOrderItemId)
     {
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
         $allotmentReleaseOrderItem->state = AroState::REJECTED;
@@ -120,11 +127,8 @@ class AllotmentReleaseOrderItemList extends Component
 
     public function render()
     {
-        $allotmentReleaseOrderItems = $this->allotmentReleaseOrder
-            ->allotmentReleaseOrderItems()->paginate(100);
-
+        $allotmentReleaseOrderItems = $this->getAllotmentReleaseOrderItems();
         $toApproveAroItemsCount = $allotmentReleaseOrderItems->where('state', AroState::FOR_APPROVAL)->count();
-        
         $totalAppropriation = $allotmentReleaseOrderItems->sum('total_appropriation');
         $reserved = $allotmentReleaseOrderItems->sum('reserved');
         $netProgram = $allotmentReleaseOrderItems->sum('net_program');

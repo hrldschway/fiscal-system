@@ -11,6 +11,7 @@ use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
 use BenSampo\Enum\Rules\EnumValue;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Livewire\Component;
 
 class AllotmentReleaseOrderForm extends Component
@@ -298,6 +299,35 @@ class AllotmentReleaseOrderForm extends Component
             ]);
 
             $allotmentReleaseOrderItem->save();
+        }
+
+        $allotmentReleaseOrderItemIds = $this->allotmentReleaseOrder->allotmentReleaseOrderItems()->pluck('chart_of_account_id');
+
+        $previousAllotmentReleaseOrderDateOfIssue = Carbon::parse($this->allotmentReleaseOrder->date_of_issue);
+
+        $previousAllotmentReleaseOrder = AllotmentReleaseOrder::where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id)
+            ->whereMonth('date_of_issue', $previousAllotmentReleaseOrderDateOfIssue->subMonth()->month)
+            ->whereYear('date_of_issue',  $previousAllotmentReleaseOrderDateOfIssue->year)->first();
+
+        if ($previousAllotmentReleaseOrder) {
+            $previousAllotmentReleaseOrderItems = $previousAllotmentReleaseOrder->allotmentReleaseOrderItems()
+                ->whereNotIn('chart_of_account_id', $allotmentReleaseOrderItemIds)->get();
+
+            foreach ($previousAllotmentReleaseOrderItems as $previousAllotmentReleaseOrderItem) {
+                $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
+                    'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
+                    'chart_of_account_id' => $previousAllotmentReleaseOrderItem->chart_of_account_id,
+                    'total_appropriation' => $previousAllotmentReleaseOrderItem->total_appropriation,
+                    'reserved' => 0,
+                    'net_program' => $previousAllotmentReleaseOrderItem->total_appropriation,
+                    'prior_release' => $previousAllotmentReleaseOrderItem->total_release,
+                    'present_release' => 0,
+                    'total_release' => $previousAllotmentReleaseOrderItem->total_release,
+                    'balance_appropriation' => $previousAllotmentReleaseOrderItem->balance_appropriation,
+                ]);
+
+                $allotmentReleaseOrderItem->save();
+            }
         }
 
         session()->flash('status', $message);

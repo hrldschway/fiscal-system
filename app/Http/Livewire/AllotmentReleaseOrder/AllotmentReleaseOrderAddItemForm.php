@@ -196,6 +196,9 @@ class AllotmentReleaseOrderAddItemForm extends Component
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
             'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
             'chart_of_account_id' => $this->chartOfAccountId[0],
+        ]);
+
+        $allotmentReleaseOrderItem->fill([
             'total_appropriation' => $this->totalAppropriation[0],
             'reserved' => $this->reserved[0],
             'net_program' => $this->netProgram[0],
@@ -204,12 +207,16 @@ class AllotmentReleaseOrderAddItemForm extends Component
             'total_release' => $this->totalRelease[0],
             'balance_appropriation' => $this->balanceAppropriation[0],
         ]);
+
         $allotmentReleaseOrderItem->save();
 
         foreach ($this->inputs as $input) {
             $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
                 'allotment_release_order_id' => $this->allotmentReleaseOrder->id,
                 'chart_of_account_id' => $this->chartOfAccountId[$input],
+            ]);
+
+            $allotmentReleaseOrderItem->fill([
                 'total_appropriation' => $this->totalAppropriation[$input],
                 'reserved' => $this->reserved[$input],
                 'net_program' => $this->netProgram[$input],
@@ -218,6 +225,7 @@ class AllotmentReleaseOrderAddItemForm extends Component
                 'total_release' => $this->totalRelease[$input],
                 'balance_appropriation' => $this->balanceAppropriation[$input],
             ]);
+
             $allotmentReleaseOrderItem->save();
         }
 

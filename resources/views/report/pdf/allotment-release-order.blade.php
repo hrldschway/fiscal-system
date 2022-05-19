@@ -313,6 +313,13 @@
                                 if ($allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id) {
                                     array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
                                 }
+                            } else {
+                                $chartOfAccountAppropriationAmount = $chartOfAccount
+                                    ->appropriationAdjustments()
+                                    ->select('amount')
+                                    ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                                    ->sum('amount');
+                                array_push($allotmentClassAppropriation, $chartOfAccountAppropriationAmount);
                             }
                         @endphp
                         <tr>
