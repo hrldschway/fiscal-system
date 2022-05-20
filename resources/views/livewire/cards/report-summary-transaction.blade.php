@@ -21,6 +21,7 @@
                         <option value="all">All</option>
                         <option value="paid">Paid</option>
                         <option value="unpaid">Unpaid</option>
+                        <option value="Canceled">Canceled</option>
                     </select>
                     <button class="rounded-r-md text-gray bg-theme-8 shadow-md mr-2"
                         style=" padding: 9px">Paid/Unpaid</button>
@@ -188,8 +189,7 @@
                                             @if ($card->voucher)
                                                 <a href="{{ route('vouchers.show', $card->voucher->id) }}">
                                                     {{ $card->voucher->reference_number }} -
-                                                    @money($card->voucher->amount ?? 0, 'PHP') <span
-                                                        class="text-red-400">|</span>
+                                                    @money($card->voucher->amount ?? 0, 'PHP') <span class="text-red-400">|</span>
                                                     {{ $card->accounting_received_date }}
                                                 </a>
                                             @endif
