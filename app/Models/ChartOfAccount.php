@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CardState;
 use App\ModelFilters\ChartOfAccountFilter;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -70,6 +71,7 @@ class ChartOfAccount extends Model
         return CardItem::selectRaw('SUM(amount) as amount')->where('chart_of_account_id', $this->id)
             ->whereHas('card', function ($query) use ($responsibilityCenterId, $dateRange) {
                 $query->where('responsibility_center_id', $responsibilityCenterId)
+                    ->whereIn('state', [CardState::INPROGRESS, CardState::APPROVED])
                     ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
                         $query->whereDate('created_at', '>=', $dateRange['startDate'])
                             ->whereDate('created_at', '<=', $dateRange['endDate']);
