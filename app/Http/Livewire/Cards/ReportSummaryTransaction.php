@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Cards;
 
+use App\Enums\CardState;
 use App\Enums\DocumentHistoryType;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
@@ -48,29 +49,45 @@ class ReportSummaryTransaction extends Component
 
     protected function getCardQuery()
     {
-        return Card::when($this->search, function ($query) {
-            $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query, $type) {
-                if ($type == Creditor::class) {
-                    $query->where('name', 'LIKE', '%' . $this->search . '%');
-                }
-                if ($type == Employee::class) {
-                    $query->where('first_name', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('middle_name', 'LIKE', '%' . $this->search . '%')
-                        ->orWhere('last_name', 'LIKE', '%' . $this->search . '%');
-                }
-            })->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%')
-                ->orWhere('remarks', 'LIKE', '%' . $this->search . '%')
-                ->orWhere('amount', 'LIKE', '%' . $this->search . '%')
-                ->orWhereHas('voucher', function ($query) {
-                    $query->where('reference_number', 'LIKE', '%' . $this->search . '%');
-                });
-        })->whereDate('created_at', '>=', $this->startDate)
-            ->whereDate('created_at', '<=', $this->endDate)
-            ->when($this->paymentStatus == 'paid', function ($query) {
-                $query->whereHas('modeOfPayment');
-            })->when($this->paymentStatus == 'unpaid', function ($query) {
-                $query->whereDoesntHave('modeOfPayment');
+        $cards = Card::whereBetween('created_at', [$this->startDate, $this->endDate]);
+
+        switch ($this->paymentStatus) {
+            case 'all':
+                $cards = $cards->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS]);
+                break;
+            case 'paid':
+                $cards = $cards->whereHas('modeOfPayment')
+                    ->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS]);
+                break;
+            case 'unpaid':
+                $cards = $cards->whereDoesntHave('modeOfPayment')
+                    ->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS]);
+                break;
+            case CardState::CANCELED:
+                $cards = $cards->where('cards.state', CardState::CANCELED);
+        }
+
+        if ($this->search) {
+            $cards = $cards->where(function ($query) {
+                $query->whereHasMorph('payeeable', [Creditor::class, Employee::class], function ($query, $type) {
+                    if ($type == Creditor::class) {
+                        $query->where('name', 'LIKE', '%' . $this->search . '%');
+                    }
+                    if ($type == Employee::class) {
+                        $query->where('first_name', 'LIKE', '%' . $this->search . '%')
+                            ->orWhere('middle_name', 'LIKE', '%' . $this->search . '%')
+                            ->orWhere('last_name', 'LIKE', '%' . $this->search . '%');
+                    }
+                })->orWhere('obligation_number', 'LIKE', '%' . $this->search . '%')
+                    ->orWhere('remarks', 'LIKE', '%' . $this->search . '%')
+                    ->orWhere('amount', 'LIKE', '%' . $this->search . '%')
+                    ->orWhereHas('voucher', function ($query) {
+                        $query->where('reference_number', 'LIKE', '%' . $this->search . '%');
+                    });
             });
+        }
+
+        return $cards;
     }
 
     protected function checkIfHasCard()
@@ -90,22 +107,31 @@ class ReportSummaryTransaction extends Component
 
     protected function getTotalAmount()
     {
-        return Card::whereDate('created_at', '>=', $this->startDate)
-            ->whereDate('created_at', '<=', $this->endDate)->sum('amount');
+        return Card::selectRaw('SUM(amount) as amount')
+            ->whereDate('created_at', '>=', $this->startDate)
+            ->whereDate('created_at', '<=', $this->endDate)
+            ->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS])
+            ->sum('amount');
     }
 
     protected function getTotalPaid()
     {
-        return Card::whereHas('modeOfPayment')
+        return Card::selectRaw('SUM(amount) as amount')
+            ->whereHas('modeOfPayment')
             ->whereDate('created_at', '>=', $this->startDate)
-            ->whereDate('created_at', '<=', $this->endDate)->sum('amount');
+            ->whereDate('created_at', '<=', $this->endDate)
+            ->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS])
+            ->sum('amount');
     }
 
     protected function getTotalUnpaid()
     {
-        return Card::whereDoesntHave('modeOfPayment')
+        return Card::selectRaw('SUM(amount) as amount')
+            ->whereDoesntHave('modeOfPayment')
             ->whereDate('created_at', '>=', $this->startDate)
-            ->whereDate('created_at', '<=', $this->endDate)->sum('amount');
+            ->whereDate('created_at', '<=', $this->endDate)
+            ->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS])
+            ->sum('amount');
     }
 
     public function setDateRange()
