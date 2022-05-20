@@ -4,7 +4,7 @@
 <head>
     <title>
         SAAOB LUMP Sum for year {{ Carbon\Carbon::today()->startOfYear()->format('F j, Y') }} to
-        {{ Carbon\Carbon::today()->format('F j, Y') }}
+        {{ Carbon\Carbon::parse($dateOfIssue)->format('F j, Y') }}
     </title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <style>
@@ -154,7 +154,7 @@
             STATEMENT OF APPROPRIATION, ALLOTMENTS, OBLIGATIONS, AND BALANCES
         </span>
         <span class="text-center">
-            As of {{ Carbon\Carbon::today()->format('F j, Y') }}
+            As of {{ Carbon\Carbon::parse($dateOfIssue)->format('F j, Y') }}
         </span>
     </div>
     <table>
