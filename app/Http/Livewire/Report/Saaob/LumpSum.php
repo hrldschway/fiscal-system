@@ -33,6 +33,7 @@ class LumpSum extends Component
     public $totalObligation = 0;
     public $appropriationBalance = 0;
     public $allotmentBalance = 0;
+    public $dateOfIssue;
 
     protected $queryString = [
         'responsibilityCenterTypeId' => ['except' => ''],
@@ -274,7 +275,7 @@ class LumpSum extends Component
             $allotmentBalance = $this->allotmentBalance;
 
             $html = '';
-            $html .= view('report.pdf.saaob-lump-sum.header')->render();
+            $html .= view('report.pdf.saaob-lump-sum.header', ['dateOfIssue' => $this->dateOfIssue])->render();
             $html .= $unprocessedDocument->html;
             $html .= view('report.pdf.saaob-lump-sum.footer', compact(
                 'leftSignatory',
@@ -342,6 +343,7 @@ class LumpSum extends Component
         $this->responsibilityCenterTypeText = object_get($selectedResponsibilityCenterType, 'name', 'All');
         $this->fundAccountId = request()->fundAccountId ?? 'All';
         $this->fundAccountText = object_get($this->getSelectedFundAccount(), 'full_title', 'All');
+        $this->dateOfIssue = date('Y-m-d');
     }
 
     public function render()
