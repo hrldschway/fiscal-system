@@ -371,8 +371,7 @@ class SaaobIndex extends Component
             : collect();
         $this->getSelectedResponsibilityText();
 
-        return view(
-            'livewire.report.saaob.saaob-index',
+        return view('livewire.report.saaob.saaob-index',
             compact(
                 'allotmentClasses',
                 'selectedAllotmentClass',
