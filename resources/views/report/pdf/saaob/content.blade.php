@@ -1,4 +1,4 @@
-@if($showResponsibilityCenterType)
+@if ($showResponsibilityCenterType)
     <tr>
         <td>
             <div class="font-bold">
@@ -23,18 +23,11 @@
 </tr>
 
 @php
-    $totalAppropriation = 0;
-    $totalAllotment = 0;
-    $totalObligation = 0;
-    $totalAppropriationBalance = 0;
-    $totalAllotmentBalance = 0;
-@endphp
-
-@php
-    $selectedAllotmentClass = App\Models\AllotmentClass::find(request()->allotmentClassId);
-    $dateRange = $startDate && $endDate ? ['startDate' => $startDate, 'endDate' => $endDate] : [];
-    $allotmentClasses = App\Models\ChartOfAccount::withResponsibilityCenter($responsibilityCenter->id, object_get($selectedAllotmentClass, 'id', null), $dateRange)
-        ->get()->groupBy('allotment_class_id');
+$totalAppropriation = 0;
+$totalAllotment = 0;
+$totalObligation = 0;
+$totalAppropriationBalance = 0;
+$totalAllotmentBalance = 0;
 @endphp
 
 @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
