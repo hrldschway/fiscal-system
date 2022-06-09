@@ -19,9 +19,10 @@ class AppropriationAdjustmentService
             })->first();
 
         $allotmentReleaseOrderItem = $chartOfAccount->allotmentReleaseOrderItems()
-            ->whereHas('allotmentReleaseOrder', function($query) use($responsibilityCenter) {
+            ->whereHas('allotmentReleaseOrder', function ($query) use ($responsibilityCenter) {
                 $query->where('responsibility_center_id', $responsibilityCenter->id);
-            })->where('state', AroState::APPROVED)->latest()->first();
+            })->where('state', AroState::APPROVED)->where('present_release', '>', 0)
+            ->latest()->first();
 
         if ($allotmentReleaseOrderItem) {
             $total_appropriation = $allotmentReleaseOrderItem->total_appropriation;
