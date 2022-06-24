@@ -86,7 +86,7 @@
                             <div class="flex justify-start items-center w-full">
                                 <input wire:ignore id="dateRange" type="text"
                                     class="input w-full h-10 form-control w-56 block mx-auto">
-                                <button wire:click="setDateRange"
+                                <button wire:click="setDateRange" wire:loading.attr="disabled" wire:loading.class="cursor-not-allowed"
                                     class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
                                     style=" padding: 9px">
                                     Apply Date Range
