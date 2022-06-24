@@ -21,8 +21,8 @@
                         </span>
                     </div>
                 </div>
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
 
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                     <div class="flex items-center">
                         <label class="text-small text-gray-800 pt-1">Date of Issue</label>
                         <input wire:model="dateOfIssue" id="date_of_issue" type="date"
@@ -31,8 +31,8 @@
 
                     <div class="dropdown ml-2">
                         <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
@@ -80,6 +80,24 @@
             </div>
 
             <div class="col-span-12">
+                <div class="intro-y mt-8 sm:mt-0 flex justify-end">
+                    <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end mr-3">
+                        <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
+                            <div class="flex justify-start items-center w-full">
+                                <input wire:ignore id="dateRange" type="text"
+                                    class="input w-full h-10 form-control w-56 block mx-auto">
+                                <button wire:click="setDateRange"
+                                    class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                                    style=" padding: 9px">
+                                    Apply Date Range
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12">
                 <div class="intro-y mt-8 sm:mt-0 flex justify-center">
                     <div wire:loading wire:target="printReport">
                         <div class="col-span-12">
@@ -97,7 +115,7 @@
             </div>
 
             <div class="col-span-12 overflow-x-auto">
-                <div class="intro-y mt-8 sm:mt-0">
+                <div class="intro-y mt-8 sm:mt-0" wire:loading.remove>
                     <table class="table table-report sm:mt-2">
                         <thead>
                             <tr>
@@ -172,113 +190,128 @@
                                             <td colspan="6"></td>
                                         </tr>
                                         @php
-                                            $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter);
+                                            $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter, ['startDate' => $startDate, 'endDate' => $endDate]);
                                         @endphp
-                                        @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
-                                            @php
-                                                $allotmentClass = App\Models\AllotmentClass::select('id', 'class')
-                                                    ->where('id', $allotmentClassKey)
-                                                    ->first();
-                                            @endphp
-                                            <tr>
-                                                <td class="text-left w-1/2 whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div class="font-bold italic uppercase">
-                                                            {{ object_get($allotmentClass, 'class', null) }}
-                                                        </div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div>{{ object_get($chartOfAccount, 'name', null) }}</div>
-                                                        @endforeach
-                                                        <div class="italic uppercase font-bold">
-                                                            Total {{ object_get($allotmentClass, 'class', null) }}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="text-center whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div>&nbsp;</div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div class="whitespace-no-wrap">
-                                                                {{ object_get($chartOfAccount, 'code', null) }}
-                                                            </div>
-                                                        @endforeach
+
+                                        @if ($allotmentClasses->isNotEmpty())
+                                            @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
+                                                @php
+                                                    $allotmentClass = App\Models\AllotmentClass::select('id', 'class')
+                                                        ->where('id', $allotmentClassKey)
+                                                        ->first();
+                                                @endphp
+                                                <tr>
+                                                    <td class="text-left w-1/2 whitespace-no-wrap">
                                                         <div class="grid grid-flow-row auto-rows-max">
-                                                            &nbsp;
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="text-right whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div>&nbsp;</div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div>
-                                                                @money($chartOfAccount->total_appropriation, 'PHP')
+                                                            <div class="font-bold italic uppercase">
+                                                                {{ object_get($allotmentClass, 'class', null) }}
                                                             </div>
-                                                        @endforeach
-                                                        <div class="grid grid-flow-row auto-rows-max font-bold">
-                                                            @php $totalResponsibilityCenterTypeAppropriation += $chartOfAccounts->sum('total_appropriation') @endphp
-                                                            @money($chartOfAccounts->sum('total_appropriation'), 'PHP')
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="text-right whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div>&nbsp;</div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div>
-                                                                @money($chartOfAccount->total_allotment, 'PHP')
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div>{{ object_get($chartOfAccount, 'name', null) }}
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="italic uppercase font-bold">
+                                                                Total {{ object_get($allotmentClass, 'class', null) }}
                                                             </div>
-                                                        @endforeach
-                                                        <div class="grid grid-flow-row auto-rows-max font-bold">
-                                                            @php $totalResponsibilityCenterTypeAllotment += $chartOfAccounts->sum('total_allotment') @endphp
-                                                            @money($chartOfAccounts->sum('total_allotment'), 'PHP')
                                                         </div>
-                                                    </div>
-                                                </td>
-                                                <td class="text-right whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div>&nbsp;</div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div>
-                                                                @money($chartOfAccount->total_obligation, 'PHP')
+                                                    </td>
+                                                    <td class="text-center whitespace-no-wrap">
+                                                        <div class="grid grid-flow-row auto-rows-max">
+                                                            <div>&nbsp;</div>
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div class="whitespace-no-wrap">
+                                                                    {{ object_get($chartOfAccount, 'code', null) }}
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="grid grid-flow-row auto-rows-max">
+                                                                &nbsp;
                                                             </div>
-                                                        @endforeach
-                                                        <div class="grid grid-flow-row auto-rows-max font-bold">
-                                                            @php $totalResponsibilityCenterTypeObligation += $chartOfAccounts->sum('total_obligation') @endphp
-                                                            @money($chartOfAccounts->sum('total_obligation'), 'PHP')
                                                         </div>
-                                                    </div>
-                                                </td>
-                                                <td class="text-right whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div>&nbsp;</div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div>
-                                                                @money($chartOfAccount->balance_appropriation, 'PHP')
+                                                    </td>
+                                                    <td class="text-right whitespace-no-wrap">
+                                                        <div class="grid grid-flow-row auto-rows-max">
+                                                            <div>&nbsp;</div>
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div>
+                                                                    @money($chartOfAccount->total_appropriation, 'PHP')
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="grid grid-flow-row auto-rows-max font-bold">
+                                                                @php $totalResponsibilityCenterTypeAppropriation += $chartOfAccounts->sum('total_appropriation') @endphp
+                                                                @money($chartOfAccounts->sum('total_appropriation'), 'PHP')
                                                             </div>
-                                                        @endforeach
-                                                        <div class="grid grid-flow-row auto-rows-max font-bold">
-                                                            @php $totalResponsibilityCenterTypeAppropriationBalance += $chartOfAccounts->sum('balance_appropriation') @endphp
-                                                            @money($chartOfAccounts->sum('balance_appropriation'), 'PHP')
                                                         </div>
-                                                    </div>
-                                                </td>
-                                                <td class="text-right whitespace-no-wrap">
-                                                    <div class="grid grid-flow-row auto-rows-max">
-                                                        <div>&nbsp;</div>
-                                                        @foreach ($chartOfAccounts as $chartOfAccount)
-                                                            <div>
-                                                                @money($chartOfAccount->balance_allotment, 'PHP')
+                                                    </td>
+                                                    <td class="text-right whitespace-no-wrap">
+                                                        <div class="grid grid-flow-row auto-rows-max">
+                                                            <div>&nbsp;</div>
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div>
+                                                                    @money($chartOfAccount->total_allotment, 'PHP')
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="grid grid-flow-row auto-rows-max font-bold">
+                                                                @php $totalResponsibilityCenterTypeAllotment += $chartOfAccounts->sum('total_allotment') @endphp
+                                                                @money($chartOfAccounts->sum('total_allotment'), 'PHP')
                                                             </div>
-                                                        @endforeach
-                                                        <div class="grid grid-flow-row auto-rows-max font-bold">
-                                                            @php $totalResponsibilityCenterTypeAllotmentBalance += $chartOfAccounts->sum('balance_allotment') @endphp
-                                                            @money($chartOfAccounts->sum('balance_allotment'), 'PHP')
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-right whitespace-no-wrap">
+                                                        <div class="grid grid-flow-row auto-rows-max">
+                                                            <div>&nbsp;</div>
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div>
+                                                                    @money($chartOfAccount->total_obligation, 'PHP')
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="grid grid-flow-row auto-rows-max font-bold">
+                                                                @php $totalResponsibilityCenterTypeObligation += $chartOfAccounts->sum('total_obligation') @endphp
+                                                                @money($chartOfAccounts->sum('total_obligation'), 'PHP')
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-right whitespace-no-wrap">
+                                                        <div class="grid grid-flow-row auto-rows-max">
+                                                            <div>&nbsp;</div>
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div>
+                                                                    @money($chartOfAccount->balance_appropriation, 'PHP')
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="grid grid-flow-row auto-rows-max font-bold">
+                                                                @php $totalResponsibilityCenterTypeAppropriationBalance += $chartOfAccounts->sum('balance_appropriation') @endphp
+                                                                @money($chartOfAccounts->sum('balance_appropriation'), 'PHP')
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-right whitespace-no-wrap">
+                                                        <div class="grid grid-flow-row auto-rows-max">
+                                                            <div>&nbsp;</div>
+                                                            @foreach ($chartOfAccounts as $chartOfAccount)
+                                                                <div>
+                                                                    @money($chartOfAccount->balance_allotment, 'PHP')
+                                                                </div>
+                                                            @endforeach
+                                                            <div class="grid grid-flow-row auto-rows-max font-bold">
+                                                                @php $totalResponsibilityCenterTypeAllotmentBalance += $chartOfAccounts->sum('balance_allotment') @endphp
+                                                                @money($chartOfAccounts->sum('balance_allotment'), 'PHP')
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @else
+                                            <tr>
+                                                <td colspan="7" class="text-center whitespace-no-wrap">
+                                                    <div class="grid grid-flow-row auto-rows-max">
+                                                        <div class="font-bold text-center">
+                                                            No Allotment Class Found for
+                                                            {{ $responsibilityCenter->title }}
                                                         </div>
                                                     </div>
                                                 </td>
                                             </tr>
-                                        @endforeach
+                                        @endif
                                     @endforeach
                                     <tr>
                                         <td class="text-left w-1/2">
@@ -396,6 +429,19 @@
                         </tbody>
                     </table>
                 </div>
+
+                <div wire:loading
+                    class="w-full block p-6 bg-white rounded-lg border border-gray-200 shadow-md hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
+                    <div class="overflow-x-auto">
+                        <img class="mx-auto w-1/6"
+                            src="{{ asset('dist/images/empty-states/chart-of-account.png') }}">
+                        <div class="mx-auto">
+                            <div class="block text-3xl text-center truncate mt-3">
+                                Loading SAAOB Lump Sum
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -406,6 +452,7 @@
         $(document).ready(function() {
             renderResponsibilityCenterTypeSelect();
             renderFundAccountSelect();
+            renderDateRangeInput();
 
             $('#responsibility_center_type_id').on('change', function(e) {
                 @this.set('responsibilityCenterTypeId', e.target.value);
@@ -413,6 +460,11 @@
 
             $('#fund_account_id').on('change', function(e) {
                 @this.set('fundAccountId', e.target.value);
+            });
+
+            window.addEventListener('set-date-range', event => {
+                @this.set('dateRange', $('#dateRange').val());
+                @this.getDateRange();
             });
 
             window.addEventListener('show-created-document', event => {
@@ -482,6 +534,32 @@
                 .val(@this.fundAccountId)
                 .text(@this.fundAccountText);
             $("#fund_account_id").append($newOption).trigger('change');
+        }
+
+        function renderDateRangeInput() {
+            const dateRange = $('#dateRange');
+            let options = {
+                autoApply: true,
+                startDate: new Date(@this.selectedYear, 0, 1),
+                endDate: new Date(@this.selectedYear, 11, 31),
+                minDate: new Date(@this.selectedYear, 0, 1),
+                maxDate: new Date(@this.selectedYear, 11, 31),
+                singleMode: false,
+                numberOfColumns: 2,
+                numberOfMonths: 2,
+                showWeekNumbers: true,
+                format: 'D MMM, YYYY',
+                dropdowns: {
+                    minYear: @this.selectedYear,
+                    maxYear: @this.selectedYear,
+                    months: true,
+                },
+            }
+
+            const dateRangePicker = new Litepicker({
+                element: document.getElementById('dateRange'),
+                ...options,
+            });
         }
     </script>
 @endpush
