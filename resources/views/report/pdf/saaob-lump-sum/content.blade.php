@@ -41,7 +41,7 @@ $responsibilityCenters = $responsibilityCenterType
         <td colspan="6"></td>
     </tr>
     @php
-        $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter);
+        $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter, ['startDate' => $startDate, 'endDate' => $endDate]);
     @endphp
     @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
         @php

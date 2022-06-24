@@ -35,6 +35,11 @@ class LumpSum extends Component
     public $allotmentBalance = 0;
     public $dateOfIssue;
 
+    public $dateRange;
+    public $startDate;
+    public $endDate;
+    public $selectedYear;
+
     protected $queryString = [
         'responsibilityCenterTypeId' => ['except' => ''],
         'fundAccountId' => ['except' => '']
@@ -45,6 +50,19 @@ class LumpSum extends Component
         return [
             'viewDocument'
         ];
+    }
+
+    public function setDateRange()
+    {
+        $this->dispatchBrowserEvent('set-date-range');
+    }
+
+    public function getDateRange()
+    {
+        $startDate = trim(strtok($this->dateRange, '-'));
+        $this->startDate = date('Y-m-d', strtotime($startDate));
+        $endDate = trim(substr(strrchr($this->dateRange, "-"), 1));
+        $this->endDate = date('Y-m-d', strtotime($endDate));
     }
 
     public function updatedResponsibilityCenterTypeId()
@@ -58,31 +76,38 @@ class LumpSum extends Component
         $this->resetPage();
     }
 
-    public function getResponsibilityCenterChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
+    public function getResponsibilityCenterChartOfAccounts(ResponsibilityCenter $responsibilityCenter, $dateRange = [])
     {
         $chartOfAccounts = ChartOfAccount::select('id', 'allotment_class_id', 'name', 'code')
-            ->withResponsibilityCenter($responsibilityCenter->id)->get();
+            ->withResponsibilityCenter($responsibilityCenter->id, null, $dateRange)->get();
 
-        return $chartOfAccounts->each(function ($chartOfAccount) use ($responsibilityCenter) {
-            $chartOfAccount['total_appropriation'] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id);
-            $chartOfAccount['total_allotment'] = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id);
-            $chartOfAccount['total_obligation'] = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id);
-            $chartOfAccount['balance_appropriation'] = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id);
-            $chartOfAccount['balance_allotment'] = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id);
+        return $chartOfAccounts->each(function ($chartOfAccount) use ($responsibilityCenter, $dateRange) {
+            $chartOfAccount['total_appropriation'] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, $dateRange);
+            $chartOfAccount['total_allotment'] = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, $dateRange);
+            $chartOfAccount['total_obligation'] = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, $dateRange);
+            $chartOfAccount['balance_appropriation'] = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, $dateRange);
+            $chartOfAccount['balance_allotment'] = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, $dateRange);
             return $chartOfAccount;
         });
     }
 
-    public static function getAllotmentClasses(ResponsibilityCenter $responsibilityCenter)
+    public static function getAllotmentClasses(ResponsibilityCenter $responsibilityCenter, $dateRange = [])
     {
-        return LumpSum::getResponsibilityCenterChartOfAccounts($responsibilityCenter)
+        return LumpSum::getResponsibilityCenterChartOfAccounts($responsibilityCenter, $dateRange)
             ->groupBy('allotment_class_id');
     }
 
     public function getAllotmentClassesWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
     {
+        $allotmentClassId = $this->allotmentClassId != 'all' ? $this->allotmentClassId : null;
+
+        $dateRange = $this->startDate && $this->endDate
+            ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
+
         $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
             $responsibilityCenter->id,
+            $allotmentClassId,
+            $dateRange
         )->get()->groupBy('allotment_class_id');
 
         return $allotmentClasses;
@@ -151,6 +176,10 @@ class LumpSum extends Component
         $totalObligation = 0;
         $appropriationBalance = 0;
         $allotmentBalance = 0;
+
+        $dateRange = $this->startDate && $this->endDate
+            ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
+
         foreach ($this->getResponsibilityCenterTypeQuery()->cursor() as $responsibilityCenterType) {
             $responsibilityCenterTypeTotalAppropriation = 0;
             $responsibilityCenterTypeTotalAllotment = 0;
@@ -171,7 +200,7 @@ class LumpSum extends Component
                 ->cursor();
 
             foreach ($responsibilityCenters as $responsibilityCenter) {
-                $chartOfAccounts = $this->getResponsibilityCenterChartOfAccounts($responsibilityCenter);
+                $chartOfAccounts = $this->getResponsibilityCenterChartOfAccounts($responsibilityCenter, $dateRange);
                 $responsibilityCenterTypeTotalAppropriation += $chartOfAccounts->sum('total_appropriation');
                 $responsibilityCenterTypeTotalAllotment += $chartOfAccounts->sum('total_allotment');
                 $responsibilityCenterTypeTotalObligation += $chartOfAccounts->sum('total_obligation');
@@ -229,7 +258,9 @@ class LumpSum extends Component
             foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
                 $html = view('report.pdf.saaob-lump-sum.content', [
                     'responsibilityCenterType' => $responsibilityCenterType,
-                    'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds
+                    'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds,
+                    'startDate' => $this->startDate,
+                    'endDate' => $this->endDate
                 ])->render();
 
                 $batchHTML .= removeSpacesInHTML($html);
@@ -251,6 +282,7 @@ class LumpSum extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
+            dump($th);
             $this->printErrorMessage();
         }
     }
@@ -337,6 +369,10 @@ class LumpSum extends Component
 
     public function mount()
     {
+        $this->selectedYear = getSelectedYear();
+        $this->startDate = $this->selectedYear . '-01-01';
+        $this->endDate = $this->selectedYear . '-12-31';
+
         $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
         $this->reportType = DocumentHistoryType::SAAOB_LUMP_SUM;
         $this->responsibilityCenterTypeId = object_get($selectedResponsibilityCenterType, 'id', 'all');
