@@ -61,56 +61,63 @@
                     @if ($appropriationDetails)
                         <h3 class="text-lg font-medium text-gray-800 whitespace-no-wrap mt-2">
                             Appropriation
-                        </h2>
-                
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Total Appropriation
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_appropriation'] }}" readonly>
-                        </div>
+                            </h2>
 
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Reserved
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['reserved'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Net Program
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['net_program'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Prior Release
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['prior_release'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Present Release
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['present_release'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Total Release
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['total_release'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Balance Appropriation
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $appropriationDetails['balance_appropriation'] }}" readonly>
-                        </div>
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Total Appropriation
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'total_appropriation', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Reserved
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'reserved', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Net Program
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'net_program', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Prior Release
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'prior_release', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Present Release
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'present_release', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Total Release
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'total_release', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Balance Appropriation
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($appropriationDetails, 'balance_appropriation', 0), 'PHP')" readonly>
+                            </div>
                     @endif
                 </div>
             </div>
@@ -157,56 +164,63 @@
                     @if ($destinationAppropriationDetails)
                         <h3 class="text-lg font-medium text-gray-800 whitespace-no-wrap mt-2">
                             Appropriation
-                        </h2>
-                
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Total Appropriation
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['total_appropriation'] }}" readonly>
-                        </div>
+                            </h2>
 
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Reserved
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['reserved'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Net Program
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['net_program'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Prior Release
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['prior_release'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Present Release
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['present_release'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Total Release
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['total_release'] }}" readonly>
-                        </div>
-                        
-                        <div class="mt-3">
-                            <label class="text-small text-gray-800">
-                                Balance Appropriation
-                            </label>
-                            <input class="input w-full border mt-1" name="amount" value="{{ $destinationAppropriationDetails['balance_appropriation'] }}" readonly>
-                        </div>
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Total Appropriation
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'total_appropriation', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Reserved
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'reserved', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Net Program
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'net_program', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Prior Release
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'prior_release', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Present Release
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'present_release', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Total Release
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'total_release', 0), 'PHP')" readonly>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="text-small text-gray-800">
+                                    Balance Appropriation
+                                </label>
+                                <input class="input w-full border mt-1 text-right" name="amount"
+                                    value="@money(Arr::get($destinationAppropriationDetails, 'balance_appropriation', 0), 'PHP')" readonly>
+                            </div>
                     @endif
                 </div>
             </div>
@@ -221,7 +235,8 @@
                             Date Entry
                         </label>
                         <input wire:model="augmentation.date_entry" id="date_entry" type="date"
-                            class="input w-full border mt-1 @error('date_entry') is-invalid @enderror" name="date_entry"
+                            class="input w-full border mt-1 @error('date_entry') is-invalid @enderror"
+                            name="date_entry"
                             value="{{ old('date_entry', $augmentation->date_entry ?? date('Y-m-d')) }}" required
                             autofocus>
                         @error('date_entry')
@@ -406,7 +421,8 @@
             });
         }
 
-        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null, responsibilityCenterId = null) {
+        function renderDestinationChartOfAccountsSelect(sourceDestinationChartOfAccountId = null, responsibilityCenterId =
+            null) {
             $('#destination_chart_of_account_id').select2({
                 placeholder: 'Select a chart of account.',
                 width: "100%",
