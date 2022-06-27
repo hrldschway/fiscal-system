@@ -20,6 +20,23 @@ class AugmentationObserver
      */
     public function created(Augmentation $augmentation)
     {
+        $sourceAppropriationAdjustment = AppropriationAdjustment::where('appropriation_source_id', $augmentation->appropriation_source_id)
+            ->where('chart_of_account_id', $augmentation->source_chart_of_account_id)
+            ->where('responsibility_center_id', $augmentation->source_responsibility_center_id)
+            ->first();
+        $sourceAppropriationAdjustment->amount -= $augmentation->amount;
+        $sourceAppropriationAdjustment->saveQuietly();
+
+        $sourceAppropriationAdjustmentTransaction = new AppropriationAdjustmentTransaction([
+            'user_id' => auth()->user()->id,
+            'appropriation_adjustment_id' => $sourceAppropriationAdjustment->id,
+            'augmentation_id' => $augmentation->id,
+            'date_of_entry' => $augmentation->date_entry,
+            'amount' => $augmentation->amount,
+            'state' => AppropriateAdjustmentTransactionState::SUBTRACT
+        ]);
+        $sourceAppropriationAdjustmentTransaction->save();
+
         if ($augmentation->appropriation_source_id && $augmentation->allotment_release_order_item_id) {
             $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($augmentation->allotment_release_order_item_id);
             $allotmentReleaseOrderItem->present_release -= $augmentation->amount;
@@ -33,23 +50,6 @@ class AugmentationObserver
             ]);
 
             $allotmentReleaseOrderItemTransaction->save();
-        } else {
-            $sourceAppropriationAdjustment = AppropriationAdjustment::where('appropriation_source_id', $augmentation->appropriation_source_id)
-                ->where('chart_of_account_id', $augmentation->source_chart_of_account_id)
-                ->where('responsibility_center_id', $augmentation->source_responsibility_center_id)
-                ->first();
-            $sourceAppropriationAdjustment->amount -= $augmentation->amount;
-            $sourceAppropriationAdjustment->saveQuietly();
-
-            $sourceAppropriationAdjustmentTransaction = new AppropriationAdjustmentTransaction([
-                'user_id' => auth()->user()->id,
-                'appropriation_adjustment_id' => $sourceAppropriationAdjustment->id,
-                'augmentation_id' => $augmentation->id,
-                'date_of_entry' => $augmentation->date_entry,
-                'amount' => $augmentation->amount,
-                'state' => AppropriateAdjustmentTransactionState::SUBTRACT
-            ]);
-            $sourceAppropriationAdjustmentTransaction->save();
         }
 
         $destinationAppropriationAdjustment = AppropriationAdjustment::firstOrNew([
