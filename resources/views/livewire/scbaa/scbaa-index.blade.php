@@ -15,119 +15,56 @@
             Print
         </a>
     </div>
-    <div class="grid grid-cols-16 gap-6">
-        <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-6">
-            <!-- BEGIN: Weekly Top Products -->
-            <div class="col-span-12 overflow-x-auto">
-                <table class="table border-collapse border-2 bg-white mt-5">
-                    <thead>
-                        <tr>
-                            <th class="border-b-2 border-r-2 text-center">
-                                Particulars
-                            </th>
-                            <th class="border-b-2 border-r-2 text-center">
-                                Annual Budget
-                            </th>
-                            @foreach ($scbaaSupplementals as $scbaaSupplemental)
-                                <th class="border-b-2 border-r-2 text-center" colspan="2">
-                                    {{ $scbaaSupplemental->name }}
-                                </th>
-                            @endforeach
-                            <th class="border-b-2 border-r-2 text-center">
-                                Final
-                            </th>
-                            <th class="border-b-2 border-r-2 text-center">
-                                Difference Original and Final
-                            </th>
-                            <th class="border-b-2 border-r-2 text-center">
-                                Actual Amount
-                            </th>
-                            <th class="border-b text-center">
-                                Difference Final Budget and Actual
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($scbaaParticulars as $scbaaParticular)
-                            <tr class="intro-x h-auto">
-                                <td class="border-b-2 border-r-2 text-left font-bold">
-                                    {{ $scbaaParticular->name }}
-                                </td>
-                                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                                    @if ($scbaaParticular->scbaaAmount)
-                                        <span>
-                                            @money(object_get($scbaaParticular->scbaaAmount, 'original', 0), 'PHP')
-                                        </span>
-                                    @else
-                                        <input id="amount" type="text"
-                                            class="input w-full border text-right @error('amount') is-invalid @enderror"
-                                            name="amount" placeholder="Enter original amount" required autofocus>
-                                    @endif
-                                </td>
 
-                                @foreach ($scbaaSupplementals as $scbaaSupplemental)
-                                    @php
-                                        $scbaaSupplementalAmounts = App\Http\Livewire\Scbaa\ScbaaIndex::getScbaaSupplementalAmounts($scbaaParticular->id, $scbaaSupplemental->id);
-                                    @endphp
-
-                                    @foreach ($scbaaSupplementalAmounts as $scbaaSupplementalAmount)
-                                        <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                                            @if (object_get($scbaaSupplementalAmount, 'amount', false))
-                                                <span>
-                                                    @money($scbaaSupplementalAmount->amount ?? 0, 'PHP')
-                                                </span>
-                                            @else
-                                                <input id="amount" type="text"
-                                                    class="input w-full border text-right @error('amount') is-invalid @enderror"
-                                                    name="amount" placeholder="Enter supplemental amount" required
-                                                    autofocus>
-                                            @endif
-                                        </td>
-                                    @endforeach
-                                @endforeach
-
-                                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                                    @if (object_get($scbaaParticular->scbaaAmount, 'final', false))
-                                        <span>
-                                            @money($scbaaParticular->scbaaAmount->final ?? 0, 'PHP')
-                                        </span>
-                                    @else
-                                        <input id="amount" type="text"
-                                            class="input w-full border text-right @error('amount') is-invalid @enderror"
-                                            name="amount" placeholder="Enter final amount" required autofocus>
-                                    @endif
-                                </td>
-
-                                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                                    @money(object_get($scbaaParticular->scbaaAmount, 'original_final_difference', 0), 'PHP')
-                                </td>
-
-                                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                                    @if (object_get($scbaaParticular->scbaaAmount, 'actual_amount', false))
-                                        <span>
-                                            @money($scbaaParticular->scbaaAmount->actual_amount, 'PHP')
-                                        </span>
-                                    @else
-                                        <input id="amount" type="text"
-                                            class="input w-full border text-right @error('amount') is-invalid @enderror"
-                                            name="amount" placeholder="Enter actual amount" required autofocus>
-                                    @endif
-                                </td>
-                                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                                    <span>
-                                        @money(object_get($scbaaParticular->scbaaAmount, 'amount', 0), 'PHP')
-                                    </span>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-                {{-- @if (method_exists($employees, 'links'))
-                    <div class="flex  flex-start">
-                        {{ $employees->links() }}
-                    </div>
-                    @endif --}}
+    <div class="col-span-12 xxl:col-span-12 grid grid-cols-12 gap-3 mt-5">
+        <div class="col-span-12 overflow-x-auto">
+            <div class="flex justify-end mx-2">
+                @livewire('scbaa.scbaa-supplemental-form', key('scbaa-supplemental-form-create'))
             </div>
+        </div>
+
+        <div class="col-span-12 overflow-x-auto">
+            <table class="table border-collapse border-2 bg-white">
+                <thead>
+                    <tr>
+                        <th class="border-b-2 border-r-2 text-center">
+                            Particulars
+                        </th>
+
+                        <th class="border-b-2 border-r-2 text-center">
+                            Annual Budget
+                        </th>
+
+                        @foreach ($scbaaSupplementals as $scbaaSupplemental)
+                            <th class="border-b-2 border-r-2 text-center" colspan="2">
+                                @livewire('scbaa.scbaa-supplemental-form', ['scbaaSupplementalId' => $scbaaSupplemental->id], key('scbaa-supplemental-form-' . $scbaaSupplemental->id))
+                            </th>
+                        @endforeach
+
+                        <th class="border-b-2 border-r-2 text-center">
+                            Final
+                        </th>
+                        <th class="border-b-2 border-r-2 text-center">
+                            Difference Original and Final
+                        </th>
+                        <th class="border-b-2 border-r-2 text-center">
+                            Actual Amount
+                        </th>
+                        <th class="border-b border-r-2 text-center">
+                            Difference Final Budget and Actual
+                        </th>
+                        <th class="border-b text-center">
+                            &nbsp;
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($scbaaParticulars as $scbaaParticular)
+                        @livewire('scbaa.scbaa-edit-form', ['scbaaParticularId' => $scbaaParticular->id, 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-' . $scbaaParticular->id))
+                    @endforeach
+                    @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => object_get($scbaaParticular, 'id', null), 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-form'))
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
