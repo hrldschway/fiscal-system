@@ -10,7 +10,27 @@ use Livewire\Component;
 
 class ScbaaIndex extends Component
 {
-    public $search;
+    public $search, $isCreateScbaaSupplemental;
+
+    protected function getListeners()
+    {
+        return [
+            'refreshScbaa',
+            'closeSupplementalForm'
+        ];
+    }
+
+    public function refreshScbaa()
+    {
+        $refresh;
+        $this->emitTo('scbaa.scbaa-form', 'refresh');
+        $this->emitTo('scbaa.scbaa-edit-form', 'refresh');
+    }
+
+    public function closeSupplementalForm()
+    {
+        $this->isCreateScbaaSupplemental = false;
+    }
 
     public function getScbaaParticulars()
     {
@@ -33,6 +53,16 @@ class ScbaaIndex extends Component
             ->orderByDesc('type')->get();
 
         return $supplementalAmounts->isNotEmpty() ? $supplementalAmounts : collect([['amount' => 0], ['amount' => 0]]);
+    }
+
+    public function createScbaaSupplemental()
+    {
+        $this->isCreateScbaaSupplemental = true;
+    }
+
+    public function mount()
+    {
+        $this->isCreateScbaaSupplemental = false;
     }
 
     public function render()
