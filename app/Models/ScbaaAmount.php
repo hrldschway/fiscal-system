@@ -9,6 +9,14 @@ class ScbaaAmount extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'original',
+        'final',
+        'actual_amount',
+        'original_final_difference',
+        'final_actual_amount_difference'
+    ];
+
     public function scbaa()
     {
         return $this->belongsTo(Scbaa::class);
