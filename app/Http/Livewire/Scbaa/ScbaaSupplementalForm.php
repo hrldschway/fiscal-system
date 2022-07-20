@@ -1,0 +1,128 @@
+<?php
+
+namespace App\Http\Livewire\Scbaa;
+
+use App\Models\ScbaaSupplemental;
+use Illuminate\Support\Facades\DB;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
+use Livewire\Component;
+
+class ScbaaSupplementalForm extends Component
+{
+    use LivewireAlert;
+
+    public $scbaaSupplementalId, $editMode, $name;
+
+    protected function rules()
+    {
+        return [
+            'name' => ['bail', 'required', function ($attr, $value, $fail) {
+                $isExists = ScbaaSupplemental::where('name', $value)->where('year', getSelectedYear())
+                    ->where('id', '!=', $this->scbaaSupplementalId)->exists();
+                if ($isExists) {
+                    $fail('The supplemental budget name is already in use. Try another.');
+                }
+            }]
+        ];
+    }
+
+    protected function getListeners()
+    {
+        return [
+            'deleteSupplemental',
+        ];
+    }
+
+    protected function getScbaaSupplemental()
+    {
+        return ScbaaSupplemental::find($this->scbaaSupplementalId);
+    }
+
+    public function editSupplemental()
+    {
+        $this->editMode = true;
+        $this->name = object_get($this->getScbaaSupplemental(), 'name');
+        $this->resetValidation();
+    }
+
+    public function save()
+    {
+        $this->validate();
+        $scbaaSupplemental = $this->getScbaaSupplemental();
+        DB::transaction(function () use ($scbaaSupplemental) {
+            if ($scbaaSupplemental) {
+                $scbaaSupplemental->name = $this->name;
+                $scbaaSupplemental->save();
+            } else {
+                $scbaaSupplemental = new ScbaaSupplemental([
+                    'name' => $this->name,
+                    'year' => getSelectedYear()
+                ]);
+                $scbaaSupplemental->save();
+            }
+        });
+
+        $this->editMode = false;
+        $this->reset('name', 'editMode');
+
+        if (!$scbaaSupplemental) {
+            $this->emitUp('refreshScbaa');
+            $this->alert('success', 'Supplemental Budget', [
+                'position' => 'center',
+                'timer' => '1500',
+                'toast' => false,
+                'text' => 'The supplemental budget has been created.',
+                'timerProgressBar' => true,
+            ]);
+        }
+    }
+
+    public function confirmDeleteSupplemental()
+    {
+        $this->alert('warning', 'Are you sure?', [
+            'position' => 'center',
+            'toast' => false,
+            'timer' => '',
+            'text' => 'Delete the supplemental budget?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteSupplemental',
+            'showCancelButton' => true,
+            'confirmButtonText' => 'Delete',
+        ]);
+    }
+
+    public function deleteSupplemental()
+    {
+        $scbaaSupplemental = $this->getScbaaSupplemental();
+        if ($scbaaSupplemental) {
+            DB::transaction(function () use ($scbaaSupplemental) {
+                $scbaaSupplementalAmounts = $scbaaSupplemental->scbaaSupplementalAmounts;
+                foreach ($scbaaSupplementalAmounts as $scbaaSupplementalAmount) {
+                    $scbaa = $scbaaSupplementalAmount->scbaa;
+                    $scbaa->final -= $scbaaSupplementalAmount->amount;
+                    $scbaa->save();
+                    $scbaaSupplementalAmount->delete();
+                }
+            });
+        }
+    }
+
+    public function cancel()
+    {
+        $this->editMode = false;
+    }
+
+    public function mount($scbaaSupplementalId = null, $editMode = false)
+    {
+        $this->scbaaSupplementalId = $scbaaSupplementalId;
+        $scbaaSupplemental = $this->getScbaaSupplemental();
+        $this->name = object_get($scbaaSupplemental, 'name');
+        $this->editMode = $editMode;
+    }
+
+    public function render()
+    {
+        $scbaaSupplemental = $this->getScbaaSupplemental();
+        return view('livewire.scbaa.scbaa-supplemental-form', compact('scbaaSupplemental'));
+    }
+}
