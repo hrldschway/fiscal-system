@@ -20,27 +20,24 @@
         @enderror
     </td>
 
-    @foreach ($scbaaSupplementals as $scbaaSupplemental)
+    @foreach ($supplementalBudgets as $key => $supplementalBudget)
         <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-            <input type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
+            <input
+                wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::DEDUCT }}"
+                type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
                 name="amount" placeholder="Enter supplemental amount" required>
         </td>
 
         <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-            <input type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
+            <input
+                wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::ADD }}"
+                type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
                 name="amount" placeholder="Enter supplemental amount" required>
         </td>
     @endforeach
 
     <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-        <input wire:model="final" type="text" name="final"
-            class="input w-full border text-right @error('amount') is-invalid @enderror"
-            placeholder="Enter final amount" required>
-        @error('final')
-            <span class="mr-2 mt-2 text-theme-6">
-                {{ $message }}
-            </span>
-        @enderror
+        @money($final ?? 0, 'PHP')
     </td>
 
     <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
