@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Scbaa;
 
+use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\ScbaaSupplemental;
 use Illuminate\Support\Facades\DB;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
@@ -98,13 +99,40 @@ class ScbaaSupplementalForm extends Component
             DB::transaction(function () use ($scbaaSupplemental) {
                 $scbaaSupplementalAmounts = $scbaaSupplemental->scbaaSupplementalAmounts;
                 foreach ($scbaaSupplementalAmounts as $scbaaSupplementalAmount) {
+                    if ($scbaaSupplementalAmount->amount == 0) {
+                        continue;
+                    }
                     $scbaa = $scbaaSupplementalAmount->scbaa;
-                    $scbaa->final -= $scbaaSupplementalAmount->amount;
-                    $scbaa->save();
-                    $scbaaSupplementalAmount->delete();
+                    if ($scbaa->scbaaAmount()->exists()) {
+                        $scbaaAmount = $scbaa->scbaaAmount;
+                        switch ($scbaaSupplementalAmount->type) {
+                            case ScbaaSupplementalAmountType::ADD:
+                                $scbaaAmount->final -= $scbaaSupplementalAmount->amount;
+                                $scbaaAmount->save();
+                                break;
+                            case ScbaaSupplementalAmountType::DEDUCT:
+                                $scbaaAmount->final += $scbaaSupplementalAmount->amount;
+                                $scbaaAmount->save();
+                                break;
+                        }
+                        $scbaaAmount->original_final_difference = $scbaaAmount->original - $scbaaAmount->final;
+                        $scbaaAmount->final_actual_amount_difference = $scbaaAmount->final - $scbaaAmount->actual_amount;
+                        $scbaaAmount->save();
+                        $scbaaSupplementalAmount->delete();
+                    }
                 }
+                $scbaaSupplemental->delete();
             });
         }
+
+        $this->emitUp('refreshScbaa');
+
+        $this->alert('success', 'Supplemental Budget', [
+            'position' => 'center',
+            'timer' => 3000,
+            'toast' => false,
+            'text' => 'The supplemental budget was deleted.',
+        ]);
     }
 
     public function cancel()
