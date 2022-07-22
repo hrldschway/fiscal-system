@@ -62,7 +62,7 @@
                     @foreach ($scbaaParticulars as $scbaaParticular)
                         @livewire('scbaa.scbaa-edit-form', ['scbaaParticularId' => $scbaaParticular->id, 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-' . $scbaaParticular->id))
                     @endforeach
-                    @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => object_get($scbaaParticular, 'id', null), 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-form'))
+                    @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => null, 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-form'))
                 </tbody>
             </table>
         </div>
