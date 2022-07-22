@@ -2,9 +2,11 @@
 
 namespace App\Http\Livewire\Scbaa;
 
+use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\Scbaa;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class ScbaaEditForm extends Component
@@ -12,6 +14,8 @@ class ScbaaEditForm extends Component
     public $scbaaParticularId, $isUpdate;
 
     public $name, $original, $final, $actualAmount, $originalFinalDifference, $finalActualAmountDifference;
+
+    public $supplementalBudgets = [];
 
     protected function rules()
     {
@@ -30,14 +34,36 @@ class ScbaaEditForm extends Component
         ];
     }
 
+    protected function getScbaaSupplementalBudgets()
+    {
+        $scbaaSupplementalIds = $this->getScbaaSupplementalIds();
+        $supplementalBudgets = [];
+        foreach ($scbaaSupplementalIds as $scbaaSupplementalId) {
+            $scbaaSupplementalDeductionAmount = ScbaaSupplementalAmount::select('amount')
+                ->where('type', ScbaaSupplementalAmountType::DEDUCT)
+                ->where('scbaa_id', $this->scbaaParticularId)
+                ->where('scbaa_supplemental_id', $scbaaSupplementalId)
+                ->pluck('amount')->first() ?? 0;
+            $scbaaSupplementalAddAmount = ScbaaSupplementalAmount::select('amount')
+                ->where('type', ScbaaSupplementalAmountType::ADD)
+                ->where('scbaa_id', $this->scbaaParticularId)
+                ->where('scbaa_supplemental_id', $scbaaSupplementalId)
+                ->pluck('amount')->first() ?? 0;
+            $supplementalBudgets[$scbaaSupplementalId][ScbaaSupplementalAmountType::DEDUCT] = $scbaaSupplementalDeductionAmount;
+            $supplementalBudgets[$scbaaSupplementalId][ScbaaSupplementalAmountType::ADD] = $scbaaSupplementalAddAmount;
+        }
+        $this->supplementalBudgets = $supplementalBudgets;
+    }
+
     protected function getScbaaParticular()
     {
         return Scbaa::find($this->scbaaParticularId);
     }
 
-    protected function getScbaaSupplementals()
+    protected function getScbaaSupplementalIds()
     {
-        return ScbaaSupplemental::where('year', getSelectedYear())->get();
+        return ScbaaSupplemental::select('id')
+            ->where('year', getSelectedYear())->pluck('id');
     }
 
     protected function updated($propertyName)
@@ -50,8 +76,11 @@ class ScbaaEditForm extends Component
         $this->originalFinalDifference = $this->final - $this->original;
     }
 
-    protected function updatedFinal()
+    protected function updatedSupplementalBudgets()
     {
+        $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
+        $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
+        $this->final = $this->original + ($add - $deducted);
         $this->originalFinalDifference = $this->final - $this->original;
         $this->finalActualAmountDifference = $this->final - $this->actualAmount;
     }
@@ -64,6 +93,7 @@ class ScbaaEditForm extends Component
     public function refresh()
     {
         $refresh;
+        $this->getScbaaSupplementalBudgets();
     }
 
     public function getScbaaSupplementalAmounts(int $scbaaId, int $scbaaSupplementalId)
@@ -83,17 +113,31 @@ class ScbaaEditForm extends Component
     {
         $this->validate();
 
-        $scbaaParticular = $this->getScbaaParticular();
-        $scbaaParticular->name = $this->name;
-        $scbaaParticular->save();
+        DB::transaction(function () {
+            $scbaaParticular = $this->getScbaaParticular();
+            $scbaaParticular->name = $this->name;
+            $scbaaParticular->save();
 
-        $scbaaParticularAmount = $scbaaParticular->scbaaAmount;
-        $scbaaParticularAmount->original = $this->original;
-        $scbaaParticularAmount->final = $this->final;
-        $scbaaParticularAmount->original_final_difference = $this->originalFinalDifference;
-        $scbaaParticularAmount->actual_amount = $this->actualAmount;
-        $scbaaParticularAmount->final_actual_amount_difference = $this->finalActualAmountDifference;
-        $scbaaParticularAmount->save();
+            $scbaaParticularAmount = $scbaaParticular->scbaaAmount;
+            $scbaaParticularAmount->original = $this->original;
+            $scbaaParticularAmount->final = $this->final;
+            $scbaaParticularAmount->original_final_difference = $this->originalFinalDifference;
+            $scbaaParticularAmount->actual_amount = $this->actualAmount;
+            $scbaaParticularAmount->final_actual_amount_difference = $this->finalActualAmountDifference;
+            $scbaaParticularAmount->save();
+
+            foreach ($this->supplementalBudgets as $scbaaSupplementalId => $supplementalBudget) {
+                foreach ($supplementalBudget as $type => $amount) {
+                    $scbaaSupplementalAmount = ScbaaSupplementalAmount::firstOrCreate([
+                        'scbaa_id' => $scbaaParticular->id,
+                        'scbaa_supplemental_id' => $scbaaSupplementalId,
+                        'type' => $type,
+                    ]);
+                    $scbaaSupplementalAmount->amount = $amount;
+                    $scbaaSupplementalAmount->save();
+                }
+            }
+        });
 
         $this->isUpdate = false;
     }
@@ -109,12 +153,12 @@ class ScbaaEditForm extends Component
         $this->originalFinalDifference = $this->final - $this->original;
         $this->actualAmount = object_get($scbaaParticular->scbaaAmount, 'actual_amount');
         $this->finalActualAmountDifference = $this->final - $this->actualAmount;
+        $this->getScbaaSupplementalBudgets();
     }
 
     public function render()
     {
         $scbaaParticular = $this->getScbaaParticular();
-        $scbaaSupplementals = $this->getScbaaSupplementals();
-        return view('livewire.scbaa.scbaa-edit-form', compact('scbaaParticular', 'scbaaSupplementals'));
+        return view('livewire.scbaa.scbaa-edit-form', compact('scbaaParticular'));
     }
 }
