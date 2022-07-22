@@ -2,8 +2,11 @@
 
 namespace App\Http\Livewire\Scbaa;
 
+use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\Scbaa;
 use App\Models\ScbaaSupplemental;
+use App\Models\ScbaaSupplementalAmount;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
@@ -15,6 +18,8 @@ class ScbaaForm extends Component
     public $parentScbaaParticularId;
 
     public $name, $original, $final, $originalFinalDifference, $actualAmount, $finalActualAmountDifference;
+
+    public $supplementalBudgetAmount, $supplementalBudgets = [];
 
     protected function rules()
     {
@@ -33,6 +38,17 @@ class ScbaaForm extends Component
         ];
     }
 
+    protected function getInitialSupplementalBudgets()
+    {
+        $scbaaSupplementalIds = $this->getScbaaSupplementalIds();
+        $supplementalBudgets = [];
+        foreach ($scbaaSupplementalIds as $scbaaSupplementalId) {
+            $supplementalBudgets[$scbaaSupplementalId][ScbaaSupplementalAmountType::DEDUCT] = 0;
+            $supplementalBudgets[$scbaaSupplementalId][ScbaaSupplementalAmountType::ADD] = 0;
+        }
+        $this->supplementalBudgets = $supplementalBudgets;
+    }
+
     protected function updated($propertyName)
     {
         $this->validateOnly($propertyName);
@@ -40,11 +56,17 @@ class ScbaaForm extends Component
 
     protected function updatedOriginal()
     {
+        $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
+        $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
+        $this->final = $this->original + ($add - $deducted);
         $this->originalFinalDifference = $this->final - $this->original;
     }
 
-    protected function updatedFinal()
+    protected function updatedSupplementalBudgets()
     {
+        $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
+        $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
+        $this->final = $this->original + ($add - $deducted);
         $this->originalFinalDifference = $this->final - $this->original;
         $this->finalActualAmountDifference = $this->final - $this->actualAmount;
     }
@@ -57,11 +79,13 @@ class ScbaaForm extends Component
     public function refresh()
     {
         $refresh;
+        $this->getInitialSupplementalBudgets();
     }
 
-    public function getScbaaSupplementals()
+    public function getScbaaSupplementalIds()
     {
-        return ScbaaSupplemental::where('year', getSelectedYear())->get();
+        return ScbaaSupplemental::select('id')
+            ->where('year', getSelectedYear())->pluck('id');
     }
 
     public function save()
@@ -83,6 +107,18 @@ class ScbaaForm extends Component
                 'final_actual_amount_difference' => $this->finalActualAmountDifference
             ]);
             $scbaaAmount->save();
+
+            foreach ($this->supplementalBudgets as $scbaaSupplementalId => $supplementalBudget) {
+                foreach ($supplementalBudget as $type => $amount) {
+                    $scbaaSupplementalAmount = new ScbaaSupplementalAmount([
+                        'scbaa_id' => $scbaaParticular->id,
+                        'scbaa_supplemental_id' => $scbaaSupplementalId,
+                        'type' => $type,
+                        'amount' => $amount,
+                    ]);
+                    $scbaaSupplementalAmount->save();
+                }
+            }
         });
 
         $this->emitUp('refreshScbaa');
@@ -100,11 +136,11 @@ class ScbaaForm extends Component
     public function mount($parentScbaaParticularId)
     {
         $this->parentScbaaParticularId = $parentScbaaParticularId;
+        $this->getInitialSupplementalBudgets();
     }
 
     public function render()
     {
-        $scbaaSupplementals = $this->getScbaaSupplementals();
-        return view('livewire.scbaa.scbaa-form', compact('scbaaSupplementals'));
+        return view('livewire.scbaa.scbaa-form');
     }
 }
