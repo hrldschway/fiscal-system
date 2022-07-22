@@ -23,8 +23,8 @@ class ScbaaIndex extends Component
     public function refreshScbaa()
     {
         $refresh;
-        $this->emitTo('scbaa.scbaa-form', 'refresh');
         $this->emitTo('scbaa.scbaa-edit-form', 'refresh');
+        $this->emitTo('scbaa.scbaa-form', 'refresh');
     }
 
     public function closeSupplementalForm()
