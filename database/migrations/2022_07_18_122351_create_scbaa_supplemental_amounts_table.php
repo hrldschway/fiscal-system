@@ -18,7 +18,7 @@ class CreateScbaaSupplementalAmountsTable extends Migration
             $table->foreignId('scbaa_id');
             $table->foreignId('scbaa_supplemental_id');
             $table->string('type');
-            $table->decimal('amount', 16, 2);
+            $table->decimal('amount', 16, 2)->nullable();
             $table->timestamps();
 
             $table->foreign('scbaa_id')->references('id')->on('scbaa');
