@@ -22,23 +22,20 @@
             @enderror
         </td>
 
-        @foreach ($scbaaSupplementals as $scbaaSupplemental)
-            @php
-                $scbaaSupplementalAmounts = App\Http\Livewire\Scbaa\ScbaaEditForm::getScbaaSupplementalAmounts($scbaaParticular->id, $scbaaSupplemental->id);
-            @endphp
+        @foreach ($supplementalBudgets as $key => $supplementalBudget)
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+                <input
+                    wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::DEDUCT }}"
+                    type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
+                    name="amount" placeholder="Enter supplemental amount" required>
+            </td>
 
-            @foreach ($scbaaSupplementalAmounts as $scbaaSupplementalAmount)
-                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                    <input type="text" name="amount"
-                        class="input w-full border text-right @error('amount') is-invalid @enderror"
-                        placeholder="Enter supplemental amount" required autofocus>
-                    @error('final')
-                        <span class="mr-2 mt-2 text-theme-6">
-                            {{ $message }}
-                        </span>
-                    @enderror
-                </td>
-            @endforeach
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+                <input
+                    wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::ADD }}"
+                    type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
+                    name="amount" placeholder="Enter supplemental amount" required>
+            </td>
         @endforeach
 
         <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
@@ -95,16 +92,14 @@
             @money(object_get($scbaaParticular->scbaaAmount, 'original', 0), 'PHP')
         </td>
 
-        @foreach ($scbaaSupplementals as $scbaaSupplemental)
-            @php
-                $scbaaSupplementalAmounts = App\Http\Livewire\Scbaa\ScbaaEditForm::getScbaaSupplementalAmounts($scbaaParticular->id, $scbaaSupplemental->id);
-            @endphp
+        @foreach ($supplementalBudgets as $key => $supplementalBudget)
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+                @money($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::DEDUCT] ?? 0, 'PHP')
+            </td>
 
-            @foreach ($scbaaSupplementalAmounts as $scbaaSupplementalAmount)
-                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                    @money($scbaaSupplementalAmount->amount ?? 0, 'PHP')
-                </td>
-            @endforeach
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+                @money($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::ADD] ?? 0, 'PHP')
+            </td>
         @endforeach
 
         <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
