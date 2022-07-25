@@ -1,5 +1,5 @@
 <tr class="intro-x h-auto">
-    <td class="border-b-2 border-r-2" style="padding: 5px !important">
+    <td class="border-b-2 border-r-2">
         <input wire:model="name" type="text" name="name" placeholder="Enter particular name."
             class="input w-full border @error('name') is-invalid @enderror" required autofocus>
         @error('name')
@@ -9,7 +9,7 @@
         @enderror
     </td>
 
-    <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+    <td class="border-b-2 border-r-2" style="padding: 5px !important">
         <input wire:model="original" type="text" name="original"
             class="input w-full border text-right @error('original') is-invalid @enderror"
             placeholder="Enter original amount" required>
