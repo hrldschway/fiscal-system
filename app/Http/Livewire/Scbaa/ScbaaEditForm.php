@@ -11,7 +11,7 @@ use Livewire\Component;
 
 class ScbaaEditForm extends Component
 {
-    public $scbaaParticularId, $isUpdate;
+    public $scbaaParticularId, $isUpdate, $isChild;
 
     public $name, $original, $final, $actualAmount, $originalFinalDifference, $finalActualAmountDifference;
 
@@ -102,17 +102,14 @@ class ScbaaEditForm extends Component
         $this->getScbaaSupplementalBudgets();
     }
 
-    public function getScbaaSupplementalAmounts(int $scbaaId, int $scbaaSupplementalId)
-    {
-        $supplementalAmounts = ScbaaSupplementalAmount::select('amount')->where('scbaa_id', $scbaaId)
-            ->where('scbaa_supplemental_id', $scbaaSupplementalId)
-            ->orderByDesc('type')->get();
-        return $supplementalAmounts->isNotEmpty() ? $supplementalAmounts : collect([['amount' => 0], ['amount' => 0]]);
-    }
-
     public function editParticular()
     {
         $this->isUpdate = true;
+    }
+
+    public function addChildParticular()
+    {
+        $this->emitTo('scbaa.scbaa-index', 'addChildParticular', ['parentScbaaParticularId' => $this->scbaaParticularId]);
     }
 
     public function cancel()
@@ -154,10 +151,11 @@ class ScbaaEditForm extends Component
         $this->isUpdate = false;
     }
 
-    public function mount($scbaaParticularId)
+    public function mount($scbaaParticularId, $isChild = false)
     {
         $this->scbaaParticularId = $scbaaParticularId;
         $this->isUpdate = false;
+        $this->isChild = $isChild;
         $scbaaParticular = $this->getScbaaParticular();
         $this->name = object_get($scbaaParticular, 'name');
         $this->original = object_get($scbaaParticular->scbaaAmount, 'original');
