@@ -100,6 +100,7 @@ class ScbaaSupplementalForm extends Component
                 $scbaaSupplementalAmounts = $scbaaSupplemental->scbaaSupplementalAmounts;
                 foreach ($scbaaSupplementalAmounts as $scbaaSupplementalAmount) {
                     if ($scbaaSupplementalAmount->amount == 0) {
+                        $scbaaSupplementalAmount->delete();
                         continue;
                     }
                     $scbaa = $scbaaSupplementalAmount->scbaa;
