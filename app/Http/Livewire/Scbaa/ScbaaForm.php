@@ -38,6 +38,12 @@ class ScbaaForm extends Component
         ];
     }
 
+    protected function resetFields()
+    {
+        $this->reset('name', 'original', 'final', 'actualAmount', 'originalFinalDifference', 'finalActualAmountDifference', 'parentScbaaParticularId');
+        $this->getInitialSupplementalBudgets();
+    }
+
     protected function getInitialSupplementalBudgets()
     {
         $scbaaSupplementalIds = $this->getScbaaSupplementalIds();
@@ -97,6 +103,7 @@ class ScbaaForm extends Component
                 'name' => $this->name,
                 'year' => getSelectedYear()
             ]);
+            $scbaaParticular->parent_id = $this->parentScbaaParticularId;
             $scbaaParticular->save();
 
             $scbaaAmount = $scbaaParticular->scbaaAmount()->create([
@@ -123,7 +130,7 @@ class ScbaaForm extends Component
 
         $this->emitUp('refreshScbaa');
 
-        $this->reset();
+        $this->resetFields();
 
         $this->alert('success', 'SCBAA Particular', [
             'position' => 'center',
