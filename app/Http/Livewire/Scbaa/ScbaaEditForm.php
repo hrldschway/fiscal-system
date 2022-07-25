@@ -92,7 +92,13 @@ class ScbaaEditForm extends Component
 
     public function refresh()
     {
-        $refresh;
+        $scbaaParticular = $this->getScbaaParticular();
+        $this->name = object_get($scbaaParticular, 'name');
+        $this->original = object_get($scbaaParticular->scbaaAmount, 'original');
+        $this->final = object_get($scbaaParticular->scbaaAmount, 'final');
+        $this->originalFinalDifference = $this->final - $this->original;
+        $this->actualAmount = object_get($scbaaParticular->scbaaAmount, 'actual_amount');
+        $this->finalActualAmountDifference = $this->final - $this->actualAmount;
         $this->getScbaaSupplementalBudgets();
     }
 
@@ -107,6 +113,12 @@ class ScbaaEditForm extends Component
     public function editParticular()
     {
         $this->isUpdate = true;
+    }
+
+    public function cancel()
+    {
+        $this->refresh();
+        $this->isUpdate = false;
     }
 
     public function save()
