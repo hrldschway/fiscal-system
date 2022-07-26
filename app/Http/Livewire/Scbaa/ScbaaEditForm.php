@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Scbaa;
 
 use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\Scbaa;
+use App\Models\ScbaaAmount;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +12,7 @@ use Livewire\Component;
 
 class ScbaaEditForm extends Component
 {
-    public $scbaaParticularId, $isUpdate, $isChild;
+    public $scbaaParticularId, $isUpdate;
 
     public $name, $original, $final, $actualAmount, $originalFinalDifference, $finalActualAmountDifference;
 
@@ -57,7 +58,9 @@ class ScbaaEditForm extends Component
 
     protected function getScbaaParticular()
     {
-        return Scbaa::find($this->scbaaParticularId);
+        return Scbaa::select('id', 'parent_id', 'name')
+            ->selectRaw('getDepth(`id`) as depth')
+            ->where('id', $this->scbaaParticularId)->first();
     }
 
     protected function getScbaaSupplementalIds()
@@ -109,7 +112,7 @@ class ScbaaEditForm extends Component
 
     public function addChildParticular()
     {
-        $this->emitTo('scbaa.scbaa-index', 'addChildParticular', ['parentScbaaParticularId' => $this->scbaaParticularId]);
+        $this->emitTo('scbaa.scbaa-particular-children', 'addChildParticular', ['parentScbaaParticularId' => $this->scbaaParticularId]);
     }
 
     public function cancel()
@@ -127,7 +130,9 @@ class ScbaaEditForm extends Component
             $scbaaParticular->name = $this->name;
             $scbaaParticular->save();
 
-            $scbaaParticularAmount = $scbaaParticular->scbaaAmount;
+            $scbaaParticularAmount = ScbaaAmount::firstOrCreate([
+                'scbaa_id' => $scbaaParticular->id
+            ]);
             $scbaaParticularAmount->original = $this->original;
             $scbaaParticularAmount->final = $this->final;
             $scbaaParticularAmount->original_final_difference = $this->originalFinalDifference;
@@ -151,11 +156,10 @@ class ScbaaEditForm extends Component
         $this->isUpdate = false;
     }
 
-    public function mount($scbaaParticularId, $isChild = false)
+    public function mount($scbaaParticularId)
     {
         $this->scbaaParticularId = $scbaaParticularId;
         $this->isUpdate = false;
-        $this->isChild = $isChild;
         $scbaaParticular = $this->getScbaaParticular();
         $this->name = object_get($scbaaParticular, 'name');
         $this->original = object_get($scbaaParticular->scbaaAmount, 'original');
