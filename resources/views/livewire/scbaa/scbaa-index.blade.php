@@ -61,10 +61,19 @@
                 <tbody>
                     @foreach ($scbaaParticulars as $scbaaParticular)
                         @livewire('scbaa.scbaa-edit-form', ['scbaaParticularId' => $scbaaParticular->id], key('scbaa-particular-' . $scbaaParticular->id))
+                        @if ($scbaaParticular->id == $parentScbaaParticularId)
+                            @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => $parentScbaaParticularId], key('scbaa-particular-add-child-form-' . $parentScbaaParticularId))
+                        @endif
                     @endforeach
                     @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => null], key('scbaa-particular-form'))
                 </tbody>
             </table>
+
+            @if (method_exists($scbaaParticulars, 'links'))
+                <div class="grid justify-items-stretch">
+                    {{ $scbaaParticulars->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </div>
