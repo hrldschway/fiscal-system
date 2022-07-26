@@ -8,6 +8,7 @@ use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 
@@ -25,9 +26,9 @@ class ScbaaForm extends Component
     {
         return [
             'name' => ['required'],
-            'original' => ['required', 'numeric', 'gt:0'],
-            'final' => ['required', 'numeric', 'gt:0'],
-            'actualAmount' => ['required', 'numeric', 'gt:0']
+            'original' => ['nullable', 'numeric', 'gt:0'],
+            'final' => ['nullable', 'numeric', 'gt:0'],
+            'actualAmount' => ['nullable', 'numeric', 'gt:0']
         ];
     }
 
@@ -64,8 +65,8 @@ class ScbaaForm extends Component
     {
         $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
         $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
-        $this->final = $this->original + ($add - $deducted);
-        $this->originalFinalDifference = $this->final - $this->original;
+        $this->final = floatval($this->original) + ($add - $deducted);
+        $this->originalFinalDifference = floatval($this->final) - floatval($this->original);
     }
 
     protected function updatedSupplementalBudgets()
@@ -73,13 +74,13 @@ class ScbaaForm extends Component
         $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
         $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
         $this->final = $this->original + ($add - $deducted);
-        $this->originalFinalDifference = $this->final - $this->original;
-        $this->finalActualAmountDifference = $this->final - $this->actualAmount;
+        $this->originalFinalDifference = floatval($this->final) - floatval($this->original);
+        $this->finalActualAmountDifference = floatval($this->final) - floatval($this->actualAmount);
     }
 
     protected function updatedActualAmount()
     {
-        $this->finalActualAmountDifference = $this->final - $this->actualAmount;
+        $this->finalActualAmountDifference = floatval($this->final) - floatval($this->actualAmount);
     }
 
     public function refresh()
