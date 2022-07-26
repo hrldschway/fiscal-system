@@ -9,7 +9,7 @@
                 <button wire:click="save" type="submit"
                     class="button bg-theme-1 text-white w-13 border col-span-4 tooltip ml-2"
                     title="Save Supplemental Budget" wire:target="save" wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="save" data-lucide="save"
                         class="lucide lucide-save block mx-auto">
@@ -23,7 +23,7 @@
                 <button wire:click="confirmDeleteSupplemental" type="submit" title="Delete Supplemental Budget"
                     class="button bg-theme-6 text-white w-13 border col-span-4 tooltip" wire:target="save"
                     wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="trash-2" data-lucide="trash-2"
                         class="lucide lucide-trash-2 block mx-auto">
@@ -37,7 +37,7 @@
                 <button wire:click="cancel" type="submit"
                     class="button bg-theme-1 text-white w-13 border col-span-4 tooltip"
                     title="Close Supplemental Budget Form" wire:target="cancel" wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="x-circle" data-lucide="x-circle"
                         class="lucide lucide-x-circle block mx-auto">
@@ -67,7 +67,7 @@
                 <button wire:click="save" type="submit"
                     class="button bg-theme-1 text-white w-13 border col-span-4 tooltip ml-2"
                     title="Save Supplemental Budget" wire:target="save" wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="save" data-lucide="save"
                         class="lucide lucide-save block mx-auto">
@@ -81,7 +81,7 @@
                 <button wire:click="confirmDeleteSupplemental" type="submit" title="Delete Supplemental Budget"
                     class="button bg-theme-6 text-white w-13 border col-span-4 tooltip" wire:target="save"
                     wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="trash-2" data-lucide="trash-2"
                         class="lucide lucide-trash-2 block mx-auto">
@@ -95,7 +95,7 @@
                 <button wire:click="cancel" type="submit"
                     class="button bg-theme-1 text-white w-13 border col-span-4 tooltip"
                     title="Close Supplemental Budget Form" wire:target="cancel" wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="x-circle" data-lucide="x-circle"
                         class="lucide lucide-x-circle block mx-auto">
@@ -113,7 +113,7 @@
                 <button wire:click="editSupplemental" wire:target="cancel" wire:loading.attr="disabled"
                     type="submit" title="Save Supplemental Budget"
                     class="button bg-theme-1 text-white w-13 border col-span-4 tooltip ml-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" icon-name="edit" data-lucide="edit"
                         class="lucide lucide-edit block mx-auto">
@@ -125,7 +125,7 @@
         @else
             <a wire:click="editSupplemental" title="Add Supplemental Budget"
                 class="tooltip button bg-theme-1 text-white w-13 border col-span-4 flex justify-end items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" icon-name="plus-circle" data-lucide="plus-circle"
                     class="lucide lucide-plus-circle block mx-auto mr-2">
