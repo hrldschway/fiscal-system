@@ -88,6 +88,13 @@ class ScbaaForm extends Component
         $this->getInitialSupplementalBudgets();
     }
 
+    public function cancel()
+    {
+        $this->reset('parentScbaaParticularId');
+        $this->resetFields();
+        $this->emitTo('scbaa.scbaa-index', 'showAddChildParticularForm', ['parentScbaaParticularId' => null]);
+    }
+
     public function getScbaaSupplementalIds()
     {
         return ScbaaSupplemental::select('id')
@@ -128,9 +135,9 @@ class ScbaaForm extends Component
             }
         });
 
-        $this->emitUp('refreshScbaa');
-
+        $this->reset('parentScbaaParticularId');
         $this->resetFields();
+        $this->emitUp('refreshScbaaList');
 
         $this->alert('success', 'SCBAA Particular', [
             'position' => 'center',
