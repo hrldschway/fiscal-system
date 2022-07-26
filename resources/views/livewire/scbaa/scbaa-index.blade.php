@@ -27,7 +27,7 @@
             <table class="table border-collapse border-2 bg-white">
                 <thead>
                     <tr>
-                        <th class="border-b-2 border-r-2 text-center">
+                        <th class="border-b-2 border-r-2 text-center" style="width: 30%">
                             Particulars
                         </th>
 
@@ -35,9 +35,9 @@
                             Annual Budget
                         </th>
 
-                        @foreach ($scbaaSupplementals as $scbaaSupplemental)
+                        @foreach ($scbaaSupplementalIds as $scbaaSupplementalId)
                             <th class="border-b-2 border-r-2 text-center" colspan="2">
-                                @livewire('scbaa.scbaa-supplemental-form', ['scbaaSupplementalId' => $scbaaSupplemental->id], key('scbaa-supplemental-form-' . $scbaaSupplemental->id))
+                                @livewire('scbaa.scbaa-supplemental-form', ['scbaaSupplementalId' => $scbaaSupplementalId], key('scbaa-supplemental-form-' . $scbaaSupplementalId))
                             </th>
                         @endforeach
 
@@ -60,9 +60,9 @@
                 </thead>
                 <tbody>
                     @foreach ($scbaaParticulars as $scbaaParticular)
-                        @livewire('scbaa.scbaa-edit-form', ['scbaaParticularId' => $scbaaParticular->id, 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-' . $scbaaParticular->id))
+                        @livewire('scbaa.scbaa-edit-form', ['scbaaParticularId' => $scbaaParticular->id], key('scbaa-particular-' . $scbaaParticular->id))
                     @endforeach
-                    @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => null, 'isCreateSupplemental' => $isCreateScbaaSupplemental], key('scbaa-particular-form'))
+                    @livewire('scbaa.scbaa-form', ['parentScbaaParticularId' => null], key('scbaa-particular-form'))
                 </tbody>
             </table>
         </div>
