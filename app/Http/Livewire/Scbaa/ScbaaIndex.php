@@ -8,10 +8,12 @@ use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Support\Arr;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ScbaaIndex extends Component
 {
     use LivewireAlert;
+    use WithPagination;
 
     public $search, $parentScbaaParticularId;
 
@@ -19,13 +21,27 @@ class ScbaaIndex extends Component
     {
         return [
             'refreshScbaa',
+            'refreshScbaaList',
             'closeSupplementalForm',
+            'showAddChildParticularForm'
         ];
     }
 
     public function refreshScbaa()
     {
+        $this->refreshScbaaList();
+        $this->emitTo('scbaa.scbaa-edit-form', 'refresh');
+        $this->emitTo('scbaa.scbaa-form', 'refresh');
+    }
+
+    public function refreshScbaaList()
+    {
         $refresh;
+    }
+
+    public function showAddChildParticularForm($params)
+    {
+        $this->parentScbaaParticularId = Arr::get($params, 'parentScbaaParticularId');
     }
 
     public function getScbaaParticulars()
