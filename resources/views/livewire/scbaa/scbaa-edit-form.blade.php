@@ -69,8 +69,8 @@
             </span>
         </td>
 
-        <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-            <div class="flex inline-flex justify-between">
+        <td class="border-b-2 border-r-2">
+            <div class="flex justify-between">
                 <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="submit"
                     class="button bg-theme-1 text-white w-13 border tooltip" title="Update Particular">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -104,21 +104,6 @@
                     <span class="flex items-center @php echo 'ml-' . ($scbaaParticular->depth * 5) @endphp">
                         {{ $scbaaParticular->name }}
                     </span>
-
-                    <div class="flex items-center">
-                        <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
-                            class="button bg-theme-1 text-white tooltip ml-2" wire:target="addChildParticular"
-                            wire:loading.attr="disabled">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" icon-name="plus-circle"
-                                data-lucide="plus-circle" class="lucide lucide-plus-circle block mx-auto">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="8" x2="12" y2="16"></line>
-                                <line x1="8" y1="12" x2="16" y2="12"></line>
-                            </svg>
-                        </button>
-                    </div>
                 </div>
             </td>
 
@@ -153,16 +138,31 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <button wire:click="editParticular" type="submit"
-                    class="flex items-center button bg-theme-1 text-white tooltip" title="Edit Particular">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="edit" data-lucide="edit"
-                        class="lucide lucide-edit block mx-auto">
-                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
-                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                    </svg>
-                </button>
+                <div class="flex justify-between">
+                    <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
+                        class="button bg-theme-1 text-white tooltip mr-2" wire:target="addChildParticular"
+                        wire:loading.attr="disabled">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="plus-circle" data-lucide="plus-circle"
+                            class="lucide lucide-plus-circle block mx-auto">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <button wire:click="editParticular" type="submit"
+                        class="flex items-center button bg-theme-1 text-white tooltip" title="Edit Particular">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="edit" data-lucide="edit"
+                            class="lucide lucide-edit block mx-auto">
+                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+                </div>
             </td>
         @else
             <td class="border-b-2" colspan="@php echo (count($supplementalBudgets) * 2) + 6 @endphp">
@@ -173,18 +173,31 @@
                 </div>
             </td>
             <td class="border-b-2 border-r-2">
-                <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
-                    class="flex items-center button bg-theme-1 text-white tooltip" wire:target="addChildParticular"
-                    wire:loading.attr="disabled">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" icon-name="plus-circle" data-lucide="plus-circle"
-                        class="lucide lucide-plus-circle block mx-auto">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="16"></line>
-                        <line x1="8" y1="12" x2="16" y2="12"></line>
-                    </svg>
-                </button>
+                <div class="flex justify-between">
+                    <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
+                        class="button bg-theme-1 text-white tooltip mr-2" wire:target="addChildParticular"
+                        wire:loading.attr="disabled">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="plus-circle" data-lucide="plus-circle"
+                            class="lucide lucide-plus-circle block mx-auto">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <button wire:click="editParticular" type="submit"
+                        class="flex items-center button bg-theme-1 text-white tooltip" title="Edit Particular">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="edit" data-lucide="edit"
+                            class="lucide lucide-edit block mx-auto">
+                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+                </div>
             </td>
         @endif
     @endif
