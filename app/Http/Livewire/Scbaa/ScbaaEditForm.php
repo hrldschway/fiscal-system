@@ -112,7 +112,7 @@ class ScbaaEditForm extends Component
 
     public function addChildParticular()
     {
-        $this->emitTo('scbaa.scbaa-particular-children', 'addChildParticular', ['parentScbaaParticularId' => $this->scbaaParticularId]);
+        $this->emitTo('scbaa.scbaa-index', 'showAddChildParticularForm', ['parentScbaaParticularId' => $this->scbaaParticularId]);
     }
 
     public function cancel()
