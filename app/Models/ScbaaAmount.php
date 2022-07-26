@@ -10,6 +10,7 @@ class ScbaaAmount extends Model
     use HasFactory;
 
     protected $fillable = [
+        'scbaa_id',
         'original',
         'final',
         'actual_amount',
