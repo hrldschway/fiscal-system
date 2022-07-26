@@ -22,7 +22,7 @@ class Scbaa extends Model
         return $this->belongsTo(Scbaa::class, 'parent_id');
     }
 
-    public function childrens()
+    public function children()
     {
         return $this->hasMany(Scbaa::class, 'parent_id', 'id');
     }
