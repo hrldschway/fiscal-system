@@ -3,47 +3,40 @@
 namespace App\Http\Livewire\Scbaa;
 
 use App\Models\Scbaa;
-use App\Models\ScbaaAmount;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
+use Illuminate\Support\Arr;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 
 class ScbaaIndex extends Component
 {
-    public $search, $isCreateScbaaSupplemental;
+    use LivewireAlert;
+
+    public $search, $parentScbaaParticularId;
 
     protected function getListeners()
     {
         return [
             'refreshScbaa',
-            'closeSupplementalForm'
+            'closeSupplementalForm',
         ];
     }
 
     public function refreshScbaa()
     {
         $refresh;
-        $this->emitTo('scbaa.scbaa-edit-form', 'refresh');
-        $this->emitTo('scbaa.scbaa-form', 'refresh');
-    }
-
-    public function closeSupplementalForm()
-    {
-        $this->isCreateScbaaSupplemental = false;
     }
 
     public function getScbaaParticulars()
     {
-        $scbaas = Scbaa::with('scbaaAmount');
-        if ($this->search) {
-            $scbaas = $scbaas->where('name', 'LIKE', '%' . $this->search . '%');
-        }
-        return $scbaas->where('year', getSelectedYear())->paginate();
+        return Scbaa::select('id')->orderByRaw('getPath(`id`)')->paginate();
     }
 
-    public function getScbaaSupplementals()
+    public function getScbaaSupplementalIds()
     {
-        return ScbaaSupplemental::where('year', getSelectedYear())->get();
+        return ScbaaSupplemental::select('id')
+            ->where('year', getSelectedYear())->pluck('id');
     }
 
     public function getScbaaSupplementalAmounts(int $scbaaId, int $scbaaSupplementalId)
@@ -55,23 +48,13 @@ class ScbaaIndex extends Component
         return $supplementalAmounts->isNotEmpty() ? $supplementalAmounts : collect([['amount' => 0], ['amount' => 0]]);
     }
 
-    public function createScbaaSupplemental()
-    {
-        $this->isCreateScbaaSupplemental = true;
-    }
-
-    public function mount()
-    {
-        $this->isCreateScbaaSupplemental = false;
-    }
-
     public function render()
     {
         $scbaaParticulars = $this->getScbaaParticulars();
-        $scbaaSupplementals = $this->getScbaaSupplementals();
+        $scbaaSupplementalIds = $this->getScbaaSupplementalIds();
         return view('livewire.scbaa.scbaa-index', compact(
             'scbaaParticulars',
-            'scbaaSupplementals'
+            'scbaaSupplementalIds'
         ));
     }
 }
