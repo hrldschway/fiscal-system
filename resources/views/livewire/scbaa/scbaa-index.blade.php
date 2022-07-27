@@ -36,7 +36,7 @@
                         </th>
 
                         @foreach ($scbaaSupplementalIds as $scbaaSupplementalId)
-                            <th class="border-b-2 border-r-2 text-center" colspan="2">
+                            <th class="border-b-2 border-r-2 text-center" colspan="2" style="width: 16%">
                                 @livewire('scbaa.scbaa-supplemental-form', ['scbaaSupplementalId' => $scbaaSupplementalId], key('scbaa-supplemental-form-' . $scbaaSupplementalId))
                             </th>
                         @endforeach
