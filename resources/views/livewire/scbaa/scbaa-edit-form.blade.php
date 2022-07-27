@@ -68,9 +68,9 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-end">
+                <div class="flex justify-evenly">
                     <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="submit"
-                        class="button bg-theme-1 text-white w-13 border tooltip" title="Update Particular">
+                        class="button bg-theme-1 text-white w-13 border tooltip mr-2" title="Update Particular">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="save" data-lucide="save"
@@ -82,9 +82,22 @@
                         </svg>
                     </button>
 
-                    <button wire:click="cancel" type="submit"
-                        class="button bg-theme-1 text-white w-13 border tooltip ml-1" title="Cancel Editing Particular"
-                        wire:target="cancel" wire:loading.attr="disabled">
+                    <button wire:click="confirmDeleteParticular" type="submit" title="Delete Particular"
+                        class="button bg-theme-6 text-white w-13 border tooltip mr-2"
+                        wire:target="confirmDeleteParticular" wire:loading.attr="disabled">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="trash-2" data-lucide="trash-2"
+                            class="lucide lucide-trash-2 block mx-auto">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+
+                    <button wire:click="cancel" type="submit" class="button bg-theme-1 text-white w-13 border tooltip"
+                        title="Cancel Editing Particular" wire:target="cancel" wire:loading.attr="disabled">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="x-circle" data-lucide="x-circle"
@@ -108,9 +121,9 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-end">
+                <div class="flex justify-evenly">
                     <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="submit"
-                        class="button bg-theme-1 text-white w-13 border tooltip" title="Update Particular">
+                        class="button bg-theme-1 text-white w-13 border tooltip mr-2" title="Update Particular">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="save" data-lucide="save"
@@ -122,9 +135,23 @@
                         </svg>
                     </button>
 
+                    <button wire:click="confirmDeleteParticular" type="submit" title="Delete Particular"
+                        class="button bg-theme-6 text-white w-13 border tooltip mr-2"
+                        wire:target="confirmDeleteParticular" wire:loading.attr="disabled">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="trash-2" data-lucide="trash-2"
+                            class="lucide lucide-trash-2 block mx-auto">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+
                     <button wire:click="cancel" type="submit"
-                        class="button bg-theme-1 text-white w-13 border tooltip ml-1"
-                        title="Cancel Editing Particular" wire:target="cancel" wire:loading.attr="disabled">
+                        class="button bg-theme-1 text-white w-13 border tooltip" title="Cancel Editing Particular"
+                        wire:target="cancel" wire:loading.attr="disabled">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="x-circle" data-lucide="x-circle"
@@ -148,8 +175,7 @@
                 </div>
             </td>
 
-            <td class="border-b-2
-                        border-r-2 text-right" style="padding: 5px !important">
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
                 @if (object_get($scbaaParticular->scbaaAmount, 'original', 0) != 0)
                     @money($scbaaParticular->scbaaAmount->original, 'PHP')
                 @endif
@@ -194,7 +220,7 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-end">
+                <div class="flex justify-evenly">
                     <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
                         class="button bg-theme-1 text-white tooltip mr-2" wire:target="addChildParticular"
                         wire:loading.attr="disabled">
@@ -208,14 +234,28 @@
                         </svg>
                     </button>
 
-                    <button wire:click="editParticular" type="submit"
-                        class="flex items-center button bg-theme-1 text-white tooltip" title="Edit Particular">
+                    <button wire:click="editParticular" type="submit" title="Edit Particular"
+                        class="button bg-theme-1 text-white tooltip mr-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="edit" data-lucide="edit"
                             class="lucide lucide-edit block mx-auto">
                             <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
                             <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+
+                    <button wire:click="confirmDeleteParticular" type="submit" title="Delete Particular"
+                        class="button bg-theme-6 text-white border tooltip" wire:target="confirmDeleteParticular"
+                        wire:loading.attr="disabled">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="trash-2" data-lucide="trash-2"
+                            class="lucide lucide-trash-2 block mx-auto">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
                         </svg>
                     </button>
                 </div>
@@ -230,7 +270,7 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-end">
+                <div class="flex justify-evenly">
                     <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
                         class="button bg-theme-1 text-white tooltip mr-2" wire:target="addChildParticular"
                         wire:loading.attr="disabled">
@@ -244,14 +284,28 @@
                         </svg>
                     </button>
 
-                    <button wire:click="editParticular" type="submit"
-                        class="flex items-center button bg-theme-1 text-white tooltip" title="Edit Particular">
+                    <button wire:click="editParticular" type="submit" title="Edit Particular"
+                        class="button bg-theme-1 text-white tooltip mr-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" icon-name="edit" data-lucide="edit"
                             class="lucide lucide-edit block mx-auto">
                             <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path>
                             <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+
+                    <button wire:click="confirmDeleteParticular" type="submit" title="Delete Particular"
+                        class="button bg-theme-6 text-white w-13 border tooltip" wire:target="confirmDeleteParticular"
+                        wire:loading.attr="disabled">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" icon-name="trash-2" data-lucide="trash-2"
+                            class="lucide lucide-trash-2 block mx-auto">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
                         </svg>
                     </button>
                 </div>
