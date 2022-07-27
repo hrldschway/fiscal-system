@@ -23,14 +23,14 @@
             </td>
 
             @foreach ($supplementalBudgets as $key => $supplementalBudget)
-                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important; width: 8%">
                     <input
                         wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::DEDUCT }}"
                         type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
                         name="amount" placeholder="Enter supplemental amount" required>
                 </td>
 
-                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important; width: 8%">
                     <input
                         wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::ADD }}"
                         type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
@@ -39,18 +39,15 @@
             @endforeach
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                <input wire:model="final" type="text" name="final"
-                    class="input w-full border text-right @error('final') is-invalid @enderror"
-                    placeholder="Enter final amount" required autofocus>
-                @error('final')
-                    <span class="mr-2 mt-2 text-theme-6">
-                        {{ $message }}
-                    </span>
-                @enderror
+                @if ($final)
+                    @money($final, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                @money($originalFinalDifference ?? 0, 'PHP')
+                @if ($originalFinalDifference)
+                    @money($originalFinalDifference, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
@@ -65,13 +62,13 @@
             </td>
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                <span>
-                    @money($finalActualAmountDifference ?? 0, 'PHP')
-                </span>
+                @if ($finalActualAmountDifference)
+                    @money($finalActualAmountDifference, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-between">
+                <div class="flex justify-end">
                     <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="submit"
                         class="button bg-theme-1 text-white w-13 border tooltip" title="Update Particular">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -111,7 +108,7 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-between">
+                <div class="flex justify-end">
                     <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="submit"
                         class="button bg-theme-1 text-white w-13 border tooltip" title="Update Particular">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -144,44 +141,60 @@
         @if ($scbaaParticular->depth)
             <td class="border-b-2 border-r-2">
                 <div class="flex justify-between">
-                    <span class="flex items-center @php echo 'ml-' . ($scbaaParticular->depth * 5) @endphp">
+                    <span class="flex items-center"
+                        style="@php echo 'margin-left: ' . ($scbaaParticular->depth * 20) . 'px' @endphp">
                         {{ $scbaaParticular->name }}
                     </span>
                 </div>
             </td>
 
-            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                @money(object_get($scbaaParticular->scbaaAmount, 'original', 0), 'PHP')
+            <td class="border-b-2
+                        border-r-2 text-right" style="padding: 5px !important">
+                @if (object_get($scbaaParticular->scbaaAmount, 'original', 0) != 0)
+                    @money($scbaaParticular->scbaaAmount->original, 'PHP')
+                @endif
             </td>
 
             @foreach ($supplementalBudgets as $key => $supplementalBudget)
-                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                    @money($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::DEDUCT] ?? 0, 'PHP')
+                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important; width: 8%">
+                    @if ($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::DEDUCT] != 0)
+                        @money($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::DEDUCT], 'PHP')
+                    @endif
                 </td>
 
-                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                    @money($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::ADD] ?? 0, 'PHP')
+                <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important; width: 8%">
+                    @if ($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::ADD] != 0)
+                        @money($supplementalBudget[App\Enums\ScbaaSupplementalAmountType::ADD], 'PHP')
+                    @endif
                 </td>
             @endforeach
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                @money($scbaaParticular->scbaaAmount->final ?? 0, 'PHP')
+                @if (object_get($scbaaParticular->scbaaAmount, 'final', 0) != 0)
+                    @money($scbaaParticular->scbaaAmount->final, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                @money(object_get($scbaaParticular->scbaaAmount, 'original_final_difference', 0), 'PHP')
+                @if (object_get($scbaaParticular->scbaaAmount, 'original_final_difference', 0) != 0)
+                    @money($scbaaParticular->scbaaAmount->original_final_difference, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                @money(object_get($scbaaParticular->scbaaAmount, 'actual_amount', 0), 'PHP')
+                @if (object_get($scbaaParticular->scbaaAmount, 'actual_amount', 0) != 0)
+                    @money($scbaaParticular->scbaaAmount->actual_amount, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-                @money(object_get($scbaaParticular->scbaaAmount, 'final_actual_amount_difference', 0), 'PHP')
+                @if (object_get($scbaaParticular->scbaaAmount, 'final_actual_amount_difference', 0) != 0)
+                    @money($scbaaParticular->scbaaAmount->final_actual_amount_difference, 'PHP')
+                @endif
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-between">
+                <div class="flex justify-end">
                     <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
                         class="button bg-theme-1 text-white tooltip mr-2" wire:target="addChildParticular"
                         wire:loading.attr="disabled">
@@ -217,7 +230,7 @@
             </td>
 
             <td class="border-b-2 border-r-2">
-                <div class="flex justify-between">
+                <div class="flex justify-end">
                     <button wire:click="addChildParticular" type="submit" title="Add Child Particular"
                         class="button bg-theme-1 text-white tooltip mr-2" wire:target="addChildParticular"
                         wire:loading.attr="disabled">
