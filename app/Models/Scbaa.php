@@ -13,18 +13,19 @@ class Scbaa extends Model
 
     protected $fillable = [
         'parent_id',
+        'root_id',
         'name',
         'year',
     ];
 
-    public function parent()
+    public function root()
     {
-        return $this->belongsTo(Scbaa::class, 'parent_id');
+        return $this->belongsTo(Scbaa::class, 'root_id');
     }
 
-    public function children()
+    public function branches()
     {
-        return $this->hasMany(Scbaa::class, 'parent_id', 'id');
+        return $this->hasMany(Scbaa::class, 'root_id', 'id');
     }
 
     public function scbaaAmount()
