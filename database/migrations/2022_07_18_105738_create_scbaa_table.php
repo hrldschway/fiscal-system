@@ -15,7 +15,8 @@ class CreateScbaaTable extends Migration
     {
         Schema::create('scbaa', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('parent_id')->nullable()->default(null);
+            $table->foreignId('parent_id')->nullable();
+            $table->foreignId('root_id')->nullable();
             $table->text('name');
             $table->year('year');
             $table->timestamps();
