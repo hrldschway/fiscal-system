@@ -8,10 +8,13 @@ use App\Models\ScbaaAmount;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Support\Facades\DB;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 
 class ScbaaEditForm extends Component
 {
+    use LivewireAlert;
+
     public $scbaaParticularId, $isUpdate;
 
     public $name, $original, $final, $actualAmount, $originalFinalDifference, $finalActualAmountDifference;
@@ -31,7 +34,8 @@ class ScbaaEditForm extends Component
     protected function getListeners()
     {
         return [
-            'refresh'
+            'refresh',
+            'deleteParticular'
         ];
     }
 
@@ -154,6 +158,24 @@ class ScbaaEditForm extends Component
         });
 
         $this->isUpdate = false;
+    }
+
+    public function confirmDeleteParticular()
+    {
+        $this->alert('warning', 'Are you sure?', [
+            'position' => 'center',
+            'toast' => false,
+            'timer' => '',
+            'text' => 'Delete the scbaa particular?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteParticular',
+            'showCancelButton' => true,
+            'confirmButtonText' => 'Delete',
+        ]);
+    }
+
+    public function deleteParticular()
+    {
     }
 
     public function mount($scbaaParticularId)
