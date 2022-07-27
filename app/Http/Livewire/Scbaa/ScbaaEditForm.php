@@ -162,11 +162,11 @@ class ScbaaEditForm extends Component
 
     public function confirmDeleteParticular()
     {
-        $this->alert('warning', 'Are you sure?', [
+        $this->alert('warning', 'Delete SCBAA Particular', [
             'position' => 'center',
             'toast' => false,
             'timer' => '',
-            'text' => 'Delete the scbaa particular?',
+            'text' => 'Deleting this scbaa particular will also remove its sub-particulars. Continue?',
             'showConfirmButton' => true,
             'onConfirmed' => 'deleteParticular',
             'showCancelButton' => true,
@@ -176,6 +176,29 @@ class ScbaaEditForm extends Component
 
     public function deleteParticular()
     {
+        DB::transaction(function () {
+            $scbaaParticular = $this->getScbaaParticular();
+
+            foreach ($scbaaParticular->branches as $scbaaParticularBranch) {
+                $scbaaParticularAmount = $scbaaParticularBranch->scbaaAmount;
+                $scbaaParticularAmount->delete();
+
+                foreach ($scbaaParticularBranch->scbaaSupplementalAmounts as $supplementalAmount) {
+                    $supplementalAmount->delete();
+                }
+
+                $scbaaParticularBranch->delete();
+            }
+        });
+
+        $this->emitUp('refreshScbaa');
+
+        $this->alert('success', 'SCBAA Particular', [
+            'position' => 'center',
+            'timer' => 3000,
+            'toast' => false,
+            'text' => 'The particular and its sub-particulars were deleted.',
+        ]);
     }
 
     public function mount($scbaaParticularId)
