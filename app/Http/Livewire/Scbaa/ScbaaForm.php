@@ -6,9 +6,7 @@ use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\Scbaa;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 
@@ -56,6 +54,24 @@ class ScbaaForm extends Component
         $this->supplementalBudgets = $supplementalBudgets;
     }
 
+    protected function calculateSupplementalBudgets(string $supplementalBudgetType)
+    {
+        $totalAmount = 0;
+        switch ($supplementalBudgetType) {
+            case ScbaaSupplementalAmountType::DEDUCT:
+                $totalAmount = collect($this->supplementalBudgets)->sum(function ($supplementalBudget) {
+                    return floatval($supplementalBudget[ScbaaSupplementalAmountType::DEDUCT]);
+                });
+                break;
+            case ScbaaSupplementalAmountType::ADD:
+                $totalAmount = collect($this->supplementalBudgets)->sum(function ($supplementalBudget) {
+                    return floatval($supplementalBudget[ScbaaSupplementalAmountType::ADD]);
+                });
+                break;
+        }
+        return $totalAmount;
+    }
+
     protected function updated($propertyName)
     {
         $this->validateOnly($propertyName);
@@ -63,18 +79,18 @@ class ScbaaForm extends Component
 
     protected function updatedOriginal()
     {
-        $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
-        $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
+        $add = $this->calculateSupplementalBudgets(ScbaaSupplementalAmountType::ADD);
+        $deducted = $this->calculateSupplementalBudgets(ScbaaSupplementalAmountType::DEDUCT);
         $this->final = floatval($this->original) + ($add - $deducted);
-        $this->originalFinalDifference = floatval($this->final) - floatval($this->original);
+        $this->originalFinalDifference = floatval($this->original) - floatval($this->final);
     }
 
     protected function updatedSupplementalBudgets()
     {
-        $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
-        $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
-        $this->final = $this->original + ($add - $deducted);
-        $this->originalFinalDifference = floatval($this->final) - floatval($this->original);
+        $add = $this->calculateSupplementalBudgets(ScbaaSupplementalAmountType::ADD);
+        $deducted = $this->calculateSupplementalBudgets(ScbaaSupplementalAmountType::DEDUCT);
+        $this->final = floatval($this->original) + ($add - $deducted);
+        $this->originalFinalDifference = floatval($this->original) - floatval($this->final);
         $this->finalActualAmountDifference = floatval($this->final) - floatval($this->actualAmount);
     }
 
@@ -115,11 +131,11 @@ class ScbaaForm extends Component
             $scbaaParticular->save();
 
             $scbaaAmount = $scbaaParticular->scbaaAmount()->create([
-                'original' => $this->original,
-                'original_final_difference' => $this->originalFinalDifference,
-                'final' => $this->final,
-                'actual_amount' => $this->actualAmount,
-                'final_actual_amount_difference' => $this->finalActualAmountDifference
+                'original' => $this->original ? $this->original : null,
+                'original_final_difference' => $this->originalFinalDifference ? $this->originalFinalDifference : null,
+                'final' => $this->final ? $this->final : null,
+                'actual_amount' => $this->actualAmount ? $this->actualAmount : null,
+                'final_actual_amount_difference' => $this->finalActualAmountDifference ? $this->finalActualAmountDifference : null
             ]);
             $scbaaAmount->save();
 
@@ -129,17 +145,14 @@ class ScbaaForm extends Component
                         'scbaa_id' => $scbaaParticular->id,
                         'scbaa_supplemental_id' => $scbaaSupplementalId,
                         'type' => $type,
-                        'amount' => $amount,
+                        'amount' => $amount ? $amount : null,
                     ]);
                     $scbaaSupplementalAmount->save();
                 }
             }
         });
 
-        $this->reset('parentScbaaParticularId');
-        $this->resetFields();
-        $this->emitUp('refreshScbaaList');
-
+        $this->cancel();
         $this->alert('success', 'SCBAA Particular', [
             'position' => 'center',
             'timer' => 3000,
