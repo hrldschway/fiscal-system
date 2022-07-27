@@ -1,5 +1,6 @@
 <tr class="intro-x h-auto">
-    <td class="border-b-2 border-r-2">
+    <td class="border-b-2 @if ($parentScbaaParticularId) border-r-2 @endif"
+        @if (!$parentScbaaParticularId) colspan="@php echo (count($supplementalBudgets) * 2) + 6 @endphp" @endif>
         <input wire:model="name" type="text" name="name" placeholder="Enter particular name."
             class="input w-full border @error('name') is-invalid @enderror" required autofocus>
         @error('name')
@@ -9,58 +10,66 @@
         @enderror
     </td>
 
-    <td class="border-b-2 border-r-2" style="padding: 5px !important">
-        <input wire:model="original" type="text" name="original"
-            class="input w-full border text-right @error('original') is-invalid @enderror"
-            placeholder="Enter original amount" required>
-        @error('original')
-            <span class="mr-2 mt-2 text-theme-6">
-                {{ $message }}
-            </span>
-        @enderror
-    </td>
+    @if ($parentScbaaParticularId)
+        <td class="border-b-2 border-r-2" style="padding: 5px !important">
+            <input wire:model="original" type="text" name="original"
+                class="input w-full border text-right @error('original') is-invalid @enderror"
+                placeholder="Enter original amount" required>
+            @error('original')
+                <span class="mr-2 mt-2 text-theme-6">
+                    {{ $message }}
+                </span>
+            @enderror
+        </td>
 
-    @foreach ($supplementalBudgets as $key => $supplementalBudget)
+        @foreach ($supplementalBudgets as $key => $supplementalBudget)
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important; width: 8%">
+                <input
+                    wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::DEDUCT }}"
+                    type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
+                    name="amount" placeholder="Enter supplemental amount" required>
+            </td>
+
+            <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important; width: 8%">
+                <input
+                    wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::ADD }}"
+                    type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
+                    name="amount" placeholder="Enter supplemental amount" required>
+            </td>
+        @endforeach
+
         <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-            <input
-                wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::DEDUCT }}"
-                type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
-                name="amount" placeholder="Enter supplemental amount" required>
+            @if ($final)
+                @money($final, 'PHP')
+            @endif
         </td>
 
         <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-            <input
-                wire:model.lazy="supplementalBudgets.{{ $key }}.{{ App\Enums\ScbaaSupplementalAmountType::ADD }}"
-                type="text" class="input w-full border text-right @error('amount') is-invalid @enderror"
-                name="amount" placeholder="Enter supplemental amount" required>
+            @if ($originalFinalDifference)
+                @money($originalFinalDifference, 'PHP')
+            @endif
         </td>
-    @endforeach
 
-    <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-        @money($final ?? 0, 'PHP')
-    </td>
+        <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+            <input wire:model="actualAmount" type="text" name="actualAmount"
+                class="input w-full border text-right @error('actualAmount') is-invalid @enderror"
+                placeholder="Enter actual amount" required>
+            @error('actualAmount')
+                <span class="mr-2 mt-2 text-theme-6">
+                    {{ $message }}
+                </span>
+            @enderror
+        </td>
 
-    <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-        @money($originalFinalDifference ?? 0, 'PHP')
-    </td>
-
-    <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-        <input wire:model="actualAmount" type="text" name="actualAmount"
-            class="input w-full border text-right @error('actualAmount') is-invalid @enderror"
-            placeholder="Enter actual amount" required>
-        @error('actualAmount')
-            <span class="mr-2 mt-2 text-theme-6">
-                {{ $message }}
-            </span>
-        @enderror
-    </td>
-
-    <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
-        @money($finalActualAmountDifference ?? 0, 'PHP')
-    </td>
+        <td class="border-b-2 border-r-2 text-right" style="padding: 5px !important">
+            @if ($finalActualAmountDifference)
+                @money($finalActualAmountDifference, 'PHP')
+            @endif
+        </td>
+    @endif
 
     <td class="border-b-2 border-r-2">
-        <div class="flex justify-between">
+        <div class="flex justify-end">
             <button wire:click="save" type="submit" title="Create Particular"
                 class="flex items-center button bg-theme-1 text-white tooltip">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
