@@ -189,6 +189,8 @@ class ScbaaEditForm extends Component
 
                 $scbaaParticularBranch->delete();
             }
+
+            $scbaaParticular->delete();
         });
 
         $this->emitUp('refreshScbaa');
