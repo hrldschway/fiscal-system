@@ -130,6 +130,13 @@ class ScbaaForm extends Component
             $scbaaParticular->parent_id = $this->parentScbaaParticularId;
             $scbaaParticular->save();
 
+            $fetchedRootId = Scbaa::selectRaw('getRoot(`id`) as root_id')
+                ->where('id', $scbaaParticular->id)->pluck('root_id')
+                ->first();
+            $rootId = $fetchedRootId != $scbaaParticular->id ? intval($fetchedRootId) : null;
+            $scbaaParticular->root_id = $rootId;
+            $scbaaParticular->save();
+
             $scbaaAmount = $scbaaParticular->scbaaAmount()->create([
                 'original' => $this->original ? $this->original : null,
                 'original_final_difference' => $this->originalFinalDifference ? $this->originalFinalDifference : null,
