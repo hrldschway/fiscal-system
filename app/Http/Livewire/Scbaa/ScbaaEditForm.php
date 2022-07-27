@@ -22,9 +22,9 @@ class ScbaaEditForm extends Component
     {
         return [
             'name' => ['required'],
-            'original' => ['required', 'numeric', 'gt:0'],
-            'final' => ['required', 'numeric', 'gt:0'],
-            'actualAmount' => ['required', 'numeric', 'gt:0']
+            'original' => ['nullable', 'numeric'],
+            'final' => ['nullable', 'numeric'],
+            'actualAmount' => ['nullable', 'numeric']
         ];
     }
 
@@ -44,12 +44,12 @@ class ScbaaEditForm extends Component
                 ->where('type', ScbaaSupplementalAmountType::DEDUCT)
                 ->where('scbaa_id', $this->scbaaParticularId)
                 ->where('scbaa_supplemental_id', $scbaaSupplementalId)
-                ->pluck('amount')->first() ?? 0;
+                ->pluck('amount')->first() ?? null;
             $scbaaSupplementalAddAmount = ScbaaSupplementalAmount::select('amount')
                 ->where('type', ScbaaSupplementalAmountType::ADD)
                 ->where('scbaa_id', $this->scbaaParticularId)
                 ->where('scbaa_supplemental_id', $scbaaSupplementalId)
-                ->pluck('amount')->first() ?? 0;
+                ->pluck('amount')->first() ?? null;
             $supplementalBudgets[$scbaaSupplementalId][ScbaaSupplementalAmountType::DEDUCT] = $scbaaSupplementalDeductionAmount;
             $supplementalBudgets[$scbaaSupplementalId][ScbaaSupplementalAmountType::ADD] = $scbaaSupplementalAddAmount;
         }
@@ -74,23 +74,23 @@ class ScbaaEditForm extends Component
         $this->validateOnly($propertyName);
     }
 
-    protected function updatedOriginal()
+    protected function updatedOriginal($value)
     {
-        $this->originalFinalDifference = $this->final - $this->original;
+        $this->originalFinalDifference = floatval($value) - floatval($this->final);
     }
 
     protected function updatedSupplementalBudgets()
     {
         $deducted = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::DEDUCT)->sum();
         $add = collect($this->supplementalBudgets)->pluck(ScbaaSupplementalAmountType::ADD)->sum();
-        $this->final = $this->original + ($add - $deducted);
-        $this->originalFinalDifference = $this->final - $this->original;
-        $this->finalActualAmountDifference = $this->final - $this->actualAmount;
+        $this->final = floatval($this->original) + ($add - $deducted);
+        $this->originalFinalDifference = floatval($this->original) - floatval($this->final);
+        $this->finalActualAmountDifference = floatval($this->final) - floatval($this->actualAmount);
     }
 
-    protected function updatedActualAmount()
+    protected function updatedActualAmount($value)
     {
-        $this->finalActualAmountDifference = $this->final - $this->actualAmount;
+        $this->finalActualAmountDifference = floatval($this->final) - floatval($value);
     }
 
     public function refresh()
@@ -133,11 +133,11 @@ class ScbaaEditForm extends Component
             $scbaaParticularAmount = ScbaaAmount::firstOrCreate([
                 'scbaa_id' => $scbaaParticular->id
             ]);
-            $scbaaParticularAmount->original = $this->original;
-            $scbaaParticularAmount->final = $this->final;
-            $scbaaParticularAmount->original_final_difference = $this->originalFinalDifference;
-            $scbaaParticularAmount->actual_amount = $this->actualAmount;
-            $scbaaParticularAmount->final_actual_amount_difference = $this->finalActualAmountDifference;
+            $scbaaParticularAmount->original = $this->original ? $this->original : null;
+            $scbaaParticularAmount->final = $this->final ? $this->final : null;
+            $scbaaParticularAmount->original_final_difference = $this->originalFinalDifference ? $this->originalFinalDifference : null;
+            $scbaaParticularAmount->actual_amount = $this->actualAmount ? $this->actualAmount : null;
+            $scbaaParticularAmount->final_actual_amount_difference = $this->finalActualAmountDifference ? $this->finalActualAmountDifference : null;
             $scbaaParticularAmount->save();
 
             foreach ($this->supplementalBudgets as $scbaaSupplementalId => $supplementalBudget) {
