@@ -53,7 +53,7 @@
                         <th class="border-b border-r-2 text-center">
                             Difference Final Budget and Actual
                         </th>
-                        <th class="border-b text-center">
+                        <th class="border-b text-center" style="width: 5%">
                             &nbsp;
                         </th>
                     </tr>
