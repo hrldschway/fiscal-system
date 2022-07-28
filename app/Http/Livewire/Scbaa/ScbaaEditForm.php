@@ -180,8 +180,7 @@ class ScbaaEditForm extends Component
             $scbaaParticular = $this->getScbaaParticular();
 
             foreach ($scbaaParticular->branches as $scbaaParticularBranch) {
-                $scbaaParticularAmount = $scbaaParticularBranch->scbaaAmount;
-                $scbaaParticularAmount->delete();
+                $scbaaParticularBranch->scbaaAmount()->delete();
 
                 foreach ($scbaaParticularBranch->scbaaSupplementalAmounts as $supplementalAmount) {
                     $supplementalAmount->delete();
@@ -190,10 +189,16 @@ class ScbaaEditForm extends Component
                 $scbaaParticularBranch->delete();
             }
 
+            $scbaaParticular->scbaaAmount()->delete();
+
+            foreach ($scbaaParticular->scbaaSupplementalAmounts as $supplementalAmount) {
+                $supplementalAmount->delete();
+            }
+
             $scbaaParticular->delete();
         });
 
-        $this->emitUp('refreshScbaa');
+        $this->emitUp('refreshScbaaList');
 
         $this->alert('success', 'SCBAA Particular', [
             'position' => 'center',
