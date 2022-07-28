@@ -71,7 +71,7 @@
     <td class="border-b-2 border-r-2">
         <div class="flex justify-end">
             <button wire:click="save" type="submit" title="Create Particular"
-                class="flex items-center button bg-theme-1 text-white tooltip">
+                class="flex items-center button bg-theme-1 text-white tooltip @if ($parentScbaaParticularId) mr-1 @endif">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     icon-name="save" data-lucide="save" class="lucide lucide-save block mx-auto">
