@@ -179,14 +179,14 @@ class ScbaaEditForm extends Component
         DB::transaction(function () {
             $scbaaParticular = $this->getScbaaParticular();
 
-            foreach ($scbaaParticular->branches as $scbaaParticularBranch) {
-                $scbaaParticularBranch->scbaaAmount()->delete();
+            foreach ($scbaaParticular->children as $scbaaParticularChild) {
+                $scbaaParticularChild->scbaaAmount()->delete();
 
-                foreach ($scbaaParticularBranch->scbaaSupplementalAmounts as $supplementalAmount) {
+                foreach ($scbaaParticularChild->scbaaSupplementalAmounts as $supplementalAmount) {
                     $supplementalAmount->delete();
                 }
 
-                $scbaaParticularBranch->delete();
+                $scbaaParticularChild->delete();
             }
 
             $scbaaParticular->scbaaAmount()->delete();
