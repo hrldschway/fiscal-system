@@ -555,5 +555,6 @@ Route::middleware('auth')->group(function () {
 
     Route::name('scbaa.')->group(function () {
         Route::get('statement-of-comparison-of-budget-and-actual-amounts', [ScbaaController::class, 'index'])->name('index');
+        Route::get('root-particulars', [ScbaaController::class, 'getRootParticulars'])->name('rootParticulars');
     });
 });
