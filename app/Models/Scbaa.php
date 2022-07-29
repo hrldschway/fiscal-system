@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\QueryBuilders\ScbaaQueryBuilder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -17,6 +18,21 @@ class Scbaa extends Model
         'name',
         'year',
     ];
+
+    public function newEloquentBuilder($query): ScbaaQueryBuilder
+    {
+        return new ScbaaQueryBuilder($query);
+    }
+
+    protected function getPathAttribute()
+    {
+        return $this->selectPath($this->id)->pluck('path_id')->first();
+    }
+
+    public function getChildrenAttribute()
+    {
+        return $this->selectChildren($this->id, $this->path)->get();
+    }
 
     public function root()
     {
