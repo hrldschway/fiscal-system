@@ -11,4 +11,18 @@ class ScbaaController extends Controller
     {
         return view('scbaa.index');
     }
+
+    public function getRootParticulars(Request $request)
+    {
+        $scbaas = Scbaa::whereNull('root_id');
+        if ($request->search) {
+            $scbaas = $scbaas->where('name', 'LIKE', '%' . $request->search . '%');
+        }
+        $scbaas = $scbaas->paginate(5);
+
+        return response()->json([
+            'results' => $scbaas->items(),
+            'hasMorePages' => $scbaas->hasMorePages()
+        ]);
+    }
 }
