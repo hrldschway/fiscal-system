@@ -20,6 +20,7 @@
         <div class="col-span-12 overflow-x-auto">
             <div class="flex justify-end mx-2">
                 @livewire('scbaa.scbaa-supplemental-form', key('scbaa-supplemental-form-create'))
+                @livewire('scbaa.scbaa-import-saaob', key('scbaa-import-saaob'))
             </div>
         </div>
 
