@@ -29,6 +29,7 @@ use App\Http\Controllers\ObligationRequestController;
 use App\Http\Controllers\ObligationRequestItemsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResponsibilityCenterTypeController;
+use App\Http\Controllers\ScbaaController;
 use App\Http\Controllers\SignatoryController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\VoucherController;
@@ -550,5 +551,9 @@ Route::middleware('auth')->group(function () {
 
     Route::name('documentHistories.')->prefix('document-histories')->group(function () {
         Route::get('{reportType}', [DocumentHistoryController::class, 'index'])->name('index');
+    });
+
+    Route::name('scbaa.')->group(function () {
+        Route::get('statement-of-comparison-of-budget-and-actual-amounts', [ScbaaController::class, 'index'])->name('index');
     });
 });
