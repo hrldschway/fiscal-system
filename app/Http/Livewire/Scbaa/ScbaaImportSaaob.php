@@ -2,11 +2,50 @@
 
 namespace App\Http\Livewire\Scbaa;
 
+use App\Models\AllotmentClass;
+use App\Models\ResponsibilityCenterType;
+use App\Models\Scbaa;
+use App\Models\ScbaaAmount;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class ScbaaImportSaaob extends Component
 {
-    public $showImportSaaobForm;
+    public $showImportSaaobForm, $rootScbaaParticularId;
+
+    protected function generateScbaaParticular(Model $model, $parentScbaaParticularId, $responsibilityCenterId = null): int
+    {
+        $scbaaParticular = Scbaa::firstOrCreate([
+            'parent_id' => $parentScbaaParticularId,
+            'name' => $model->name,
+            'year' => getSelectedYear()
+        ]);
+        $scbaaParticular->save();
+
+        $fetchedRootId = Scbaa::selectRaw('getRoot(`id`) as root_id')
+            ->where('id', $scbaaParticular->id)->pluck('root_id')
+            ->first();
+        $rootId = $fetchedRootId != $scbaaParticular->id ? intval($fetchedRootId) : null;
+        $scbaaParticular->root_id = $rootId;
+        $scbaaParticular->save();
+
+        $this->generateScbaaAmount($model, $scbaaParticular, $responsibilityCenterId);
+
+        return $scbaaParticular->id;
+    }
+
+    protected function generateScbaaAmount(Model $sourceScbaaParticular, Scbaa $scbaaParticular, $responsibilityCenterId = null)
+    {
+        $scbaaAmount = ScbaaAmount::firstOrCreate([
+            'scbaa_id' => $scbaaParticular->id,
+        ]);
+
+        if (method_exists($sourceScbaaParticular, 'getResponsibilityCenterScbaaAllotmentAmount')) {
+            $scbaaAmount->original = $sourceScbaaParticular->getResponsibilityCenterScbaaAllotmentAmount($sourceScbaaParticular->id, $responsibilityCenterId);
+            $scbaaAmount->save();
+        }
+    }
 
     public function mount()
     {
@@ -16,6 +55,32 @@ class ScbaaImportSaaob extends Component
     public function showImportForm()
     {
         $this->showImportSaaobForm = true;
+        $this->dispatchBrowserEvent('render-scbaa-select');
+    }
+
+    public function import()
+    {
+        DB::transaction(function () {
+            $responsibilityCenterTypes = ResponsibilityCenterType::select('id', 'name')->get();
+            foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
+                $responsibilityCenterTypeScbaaParticularId = $this->generateScbaaParticular($responsibilityCenterType, $this->rootScbaaParticularId);
+                $responsibilityCenters = $responsibilityCenterType->responsibilityCenters()->select('id', 'title as name')->get();
+                foreach ($responsibilityCenters as $responsibilityCenter) {
+                    $responsibilityCenterScbaaParticularId = $this->generateScbaaParticular($responsibilityCenter, $responsibilityCenterTypeScbaaParticularId);
+                    $allotmentClasses = AllotmentClass::select('id', 'class as name')->whereIn('id', $responsibilityCenter->allotment_class_ids)->get();
+                    foreach ($allotmentClasses as $allotmentClass) {
+                        $this->generateScbaaParticular($allotmentClass, $responsibilityCenterScbaaParticularId, $responsibilityCenter->id);
+                    }
+                }
+            }
+        });
+
+        $this->emitUp('refreshScbaaList');
+    }
+
+    public function cancel()
+    {
+        $this->showImportSaaobForm = false;
     }
 
     public function render()
