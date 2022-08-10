@@ -14,7 +14,7 @@ class ScbaaController extends Controller
 
     public function getRootParticulars(Request $request)
     {
-        $scbaas = Scbaa::whereNull('root_id');
+        $scbaas = Scbaa::select('id', 'name as text')->whereNull('root_id');
         if ($request->search) {
             $scbaas = $scbaas->where('name', 'LIKE', '%' . $request->search . '%');
         }
