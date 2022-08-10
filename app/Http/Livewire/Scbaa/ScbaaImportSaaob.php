@@ -41,8 +41,9 @@ class ScbaaImportSaaob extends Component
             'scbaa_id' => $scbaaParticular->id,
         ]);
 
-        if (method_exists($sourceScbaaParticular, 'getResponsibilityCenterScbaaAllotmentAmount')) {
-            $scbaaAmount->original = $sourceScbaaParticular->getResponsibilityCenterScbaaAllotmentAmount($sourceScbaaParticular->id, $responsibilityCenterId);
+        if (get_class($sourceScbaaParticular) === AllotmentClass::class) {
+            $scbaaAmount->original = $sourceScbaaParticular->getResponsibilityCenterScbaaOriginalAmount($sourceScbaaParticular->id, $responsibilityCenterId);
+            $scbaaAmount->final = $sourceScbaaParticular->getResponsibilityCenterScbaaFinalAmount($responsibilityCenterId);
             $scbaaAmount->save();
         }
     }
