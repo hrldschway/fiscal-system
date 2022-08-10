@@ -46,7 +46,8 @@ class ScbaaIndex extends Component
 
     public function getScbaaParticulars()
     {
-        return Scbaa::select('id')->orderByRaw('getPath(`id`)')->paginate();
+        return Scbaa::select('id')->orderByRaw('getPath(`id`)')
+            ->where('year', getSelectedYear())->paginate();
     }
 
     public function getScbaaSupplementalIds()
