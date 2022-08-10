@@ -18,7 +18,7 @@ class ScbaaController extends Controller
         if ($request->search) {
             $scbaas = $scbaas->where('name', 'LIKE', '%' . $request->search . '%');
         }
-        $scbaas = $scbaas->paginate(5);
+        $scbaas = $scbaas->where('year', getSelectedYear())->paginate(5);
 
         return response()->json([
             'results' => $scbaas->items(),
