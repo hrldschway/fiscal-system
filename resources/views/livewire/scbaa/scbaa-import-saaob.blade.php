@@ -2,11 +2,11 @@
     @if ($showImportSaaobForm)
         <div wire:ignore class="flex justify-end items-center w-full ml-2">
             <select wire:model="selectedScbaaParticularId" id="root-scbaa-particular-id"
-                class="input rounded-l-md w-full box border mr-1" name="scbaa_particular_id">
+                class="input rounded-l-md w-full box border" name="scbaa_particular_id">
             </select>
 
-            <button wire:click="save" type="submit" class="button bg-theme-1 text-white border tooltip"
-                title="Save Supplemental Budget" wire:target="save" wire:loading.attr="disabled">
+            <button wire:click="import" type="submit" class="button bg-theme-1 text-white border tooltip"
+                title="Import SAAOB" wire:target="import" wire:loading.attr="disabled">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     icon-name="save" data-lucide="save" class="lucide lucide-save block mx-auto">
@@ -14,6 +14,17 @@
                     </path>
                     <polyline points="17 21 17 13 7 13 7 21"></polyline>
                     <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+            </button>
+
+            <button wire:click="cancel" type="submit" class="button bg-theme-1 text-white border tooltip"
+                title="Cancel Import SAAOB" wire:target="cancel" wire:loading.attr="disabled">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    icon-name="x-circle" data-lucide="x-circle" class="lucide lucide-x-circle block mx-auto">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
                 </svg>
             </button>
         </div>
@@ -36,6 +47,10 @@
     <script>
         $(document).ready(function() {
             renderScbaaParticularsSelect();
+
+            window.addEventListener('render-scbaa-select', event => {
+                renderScbaaParticularsSelect();
+            })
         });
 
         function renderScbaaParticularsSelect() {
@@ -61,6 +76,10 @@
                         };
                     }
                 },
+            });
+
+            $('#root-scbaa-particular-id').on('change', function(e) {
+                @this.set('rootScbaaParticularId', e.target.value);
             });
         }
     </script>
