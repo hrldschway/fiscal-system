@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\AttributeAccessors\AllotmentClassAttributeAccessor;
+use App\QueryBuilders\AllotmentClassQueryBuilder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AllotmentClass extends Model
 {
     use HasFactory;
+    use AllotmentClassAttributeAccessor;
 
     protected $fillable = [
         'code',
@@ -15,18 +18,9 @@ class AllotmentClass extends Model
         'class'
     ];
 
-    protected function getFullTitleAttribute()
+    public function newEloquentBuilder($query): AllotmentClassQueryBuilder
     {
-        return $this->code . ($this->class ? ' (' . $this->class . ')' : null);
-    }
-
-    public function scopeSearchAllotmentClasses($query, $searchQuery = '')
-    {
-        return $query->where(function ($query) use ($searchQuery) {
-            $query->where('code', 'LIKE', '%' . $searchQuery . '%');
-            $query->orWhere('acronym', 'LIKE', '%' . $searchQuery . '%');
-            $query->orWhere('class', 'LIKE', '%' . $searchQuery . '%');
-        });
+        return new AllotmentClassQueryBuilder($query);
     }
 
     public function chartOfAccounts()
