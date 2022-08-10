@@ -44,6 +44,7 @@ class ScbaaImportSaaob extends Component
         if (get_class($sourceScbaaParticular) === AllotmentClass::class) {
             $scbaaAmount->original = $sourceScbaaParticular->getResponsibilityCenterScbaaOriginalAmount($sourceScbaaParticular->id, $responsibilityCenterId);
             $scbaaAmount->final = $sourceScbaaParticular->getResponsibilityCenterScbaaFinalAmount($responsibilityCenterId);
+            $scbaaAmount->original_final_difference = $scbaaAmount->original - $scbaaAmount->final;
             $scbaaAmount->save();
         }
     }
