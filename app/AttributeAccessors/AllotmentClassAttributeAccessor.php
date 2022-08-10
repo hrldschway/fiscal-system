@@ -1,0 +1,43 @@
+<?php
+
+namespace App\AttributeAccessors;
+
+use App\Models\AppropriationSource;
+use App\Models\ChartOfAccount;
+
+trait AllotmentClassAttributeAccessor
+{
+    protected function getFullTitleAttribute()
+    {
+        return $this->code . ($this->class ? ' (' . $this->class . ')' : null);
+    }
+
+    public function scopeSearchAllotmentClasses($query, $searchQuery = '')
+    {
+        return $query->selectAllotmentClasses($searchQuery);
+    }
+
+    public function getResponsibilityCenterScbaaAllotmentAmount(int $allotmentClassId, int $responsibilityCenterId): float
+    {
+        $originalAppropriationSource = AppropriationSource::select('id')
+            ->whereYear('created_at', getSelectedYear())->first();
+
+        if ($originalAppropriationSource) {
+            $chartOfAccountIds = $originalAppropriationSource->appropriationAdjustments()
+                ->select('chart_of_account_id')->distinct('chart_of_account_id')
+                ->pluck('chart_of_account_id');
+
+            $allotmentClassChartOfAccounts = ChartOfAccount::where('allotment_class_id', $allotmentClassId)
+                ->whereIn('id', $chartOfAccountIds)->get();
+
+            $totalAmount = 0;
+            foreach ($allotmentClassChartOfAccounts as $allotmentClassChartOfAccount) {
+                $totalAmount += $allotmentClassChartOfAccount->getResponsibilityCenterScbaaOriginalAmount($responsibilityCenterId);
+            }
+
+            return $totalAmount;
+        }
+
+        return 0;
+    }
+}
