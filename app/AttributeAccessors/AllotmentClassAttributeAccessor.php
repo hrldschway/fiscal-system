@@ -2,6 +2,7 @@
 
 namespace App\AttributeAccessors;
 
+use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\ChartOfAccount;
 
@@ -17,7 +18,7 @@ trait AllotmentClassAttributeAccessor
         return $query->selectAllotmentClasses($searchQuery);
     }
 
-    public function getResponsibilityCenterScbaaAllotmentAmount(int $allotmentClassId, int $responsibilityCenterId): float
+    public function getResponsibilityCenterScbaaOriginalAmount(int $allotmentClassId, int $responsibilityCenterId): float
     {
         $originalAppropriationSource = AppropriationSource::select('id')
             ->whereYear('created_at', getSelectedYear())->first();
@@ -39,5 +40,14 @@ trait AllotmentClassAttributeAccessor
         }
 
         return 0;
+    }
+
+    public function getResponsibilityCenterScbaaFinalAmount(int $responsibilityCenterId): float
+    {
+        return AppropriationAdjustment::selectRaw('sum(amount) as amount)')
+            ->where('responsibility_center_id', $responsibilityCenterId)
+            ->whereHas('chartOfAccount', function ($query) {
+                $query->where('allotment_class_id', $this->id);
+            })->where('year', getSelectedYear())->sum('amount');
     }
 }
