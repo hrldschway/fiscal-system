@@ -49,7 +49,9 @@ trait ChartOfAccountAttributeAccessor
             $appropriationAdjustmentId = object_get(AppropriationAdjustment::select('id')
                 ->where('appropriation_source_id', $originalAppropriationSourceId)
                 ->where('responsibility_center_id', $responsibilityCenterId)
-                ->where('chart_of_account_id', $this->id)->first(), 'id', null);
+                ->where('chart_of_account_id', $this->id)
+                ->where('year', getSelectedYear())
+                ->first(), 'id', null);
 
             $appropriationAdjustmentTransaction = AppropriationAdjustmentTransaction::where('appropriation_adjustment_id', $appropriationAdjustmentId)
                 ->where('amount', '>', 0)->where('state', AppropriateAdjustmentTransactionState::ADD)->first();
@@ -57,5 +59,11 @@ trait ChartOfAccountAttributeAccessor
             return object_get($appropriationAdjustmentTransaction, 'amount', 0);
         }
         return 0;
+    }
+
+    public function getResponsibilityCenterScbaaFinalAmount($responsibilityCenterId): float
+    {
+        return object_get(AppropriationAdjustment::where('responsibility_center_id', $responsibilityCenterId)
+            ->where('chart_of_account_id', $this->id)->where('year', getSelectedYear())->first(), 'amount', 0);
     }
 }
