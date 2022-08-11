@@ -6,6 +6,7 @@ use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\AppropriationSource;
+use App\Models\ResponsibilityCenter;
 
 trait ChartOfAccountAttributeAccessor
 {
@@ -65,5 +66,16 @@ trait ChartOfAccountAttributeAccessor
     {
         return object_get(AppropriationAdjustment::where('responsibility_center_id', $responsibilityCenterId)
             ->where('chart_of_account_id', $this->id)->where('year', getSelectedYear())->first(), 'amount', 0);
+    }
+
+    public function getResponsibilityCenterSupplementalAmount(int $responsibilityCenterId, int $appropriationSourceId): float
+    {
+        $appropriationSource = AppropriationSource::find($appropriationSourceId);
+        if ($appropriationSource) {
+            return object_get($appropriationSource->appropriationAdjustments()
+                ->select('amount')->where('chart_of_account_id', $this->id)
+                ->where('responsibility_center_id', $responsibilityCenterId)->first(), 'amount', 0);
+        }
+        return 0;
     }
 }
