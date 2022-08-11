@@ -50,4 +50,18 @@ trait AllotmentClassAttributeAccessor
                 $query->where('allotment_class_id', $this->id);
             })->where('year', getSelectedYear())->sum('amount');
     }
+
+    public function getResponsibilityCenterSupplementalAmount(int $responsibilityCenterId, int $appropriationSourceId): float
+    {
+        $appropriationSource = AppropriationSource::find($appropriationSourceId);
+        if ($appropriationSource) {
+            return $appropriationSource->appropriationAdjustments()
+                ->select('amount')->whereHas('chartOfAccount', function ($query) {
+                    $query->where('allotment_class_id', $this->id);
+                })->where('year', getSelectedYear())
+                ->where('responsibility_center_id', $responsibilityCenterId)
+                ->sum('amount');
+        }
+        return 0;
+    }
 }
