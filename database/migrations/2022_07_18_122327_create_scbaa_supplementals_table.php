@@ -15,9 +15,12 @@ class CreateScbaaSupplementalsTable extends Migration
     {
         Schema::create('scbaa_supplementals', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('scbaa_root_id');
             $table->text('name');
             $table->year('year');
             $table->timestamps();
+
+            $table->foreign('scbaa_root_id')->references('id')->on('scbaa');
         });
     }
 
