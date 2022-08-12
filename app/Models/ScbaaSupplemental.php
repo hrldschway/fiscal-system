@@ -10,6 +10,7 @@ class ScbaaSupplemental extends Model
     use HasFactory;
 
     protected $fillable = [
+        'scbaa_root_id',
         'name',
         'year'
     ];
