@@ -2,10 +2,14 @@
 
 namespace App\Http\Livewire\Scbaa;
 
+use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\AllotmentClass;
+use App\Models\AppropriationSource;
 use App\Models\ResponsibilityCenterType;
 use App\Models\Scbaa;
 use App\Models\ScbaaAmount;
+use App\Models\ScbaaSupplemental;
+use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
@@ -46,6 +50,31 @@ class ScbaaImportSaaob extends Component
             $scbaaAmount->final = $sourceScbaaParticular->getResponsibilityCenterScbaaFinalAmount($responsibilityCenterId);
             $scbaaAmount->original_final_difference = $scbaaAmount->original - $scbaaAmount->final;
             $scbaaAmount->save();
+
+            $supplementalAppropriationSources = AppropriationSource::whereYear('created_at', getSelectedYear())->get()->except(1);
+
+            foreach ($supplementalAppropriationSources as $supplementalAppropriationSource) {
+                $scbaaSupplemental = ScbaaSupplemental::firstOrCreate([
+                    'scbaa_root_id' => $scbaaParticular->root_id,
+                    'name' => $supplementalAppropriationSource->title,
+                    'year' => getSelectedYear()
+                ]);
+
+                $scbaaSupplemental->save();
+
+                $appropriationSupplementalAmount = $sourceScbaaParticular->getResponsibilityCenterSupplementalAmount($responsibilityCenterId, $supplementalAppropriationSource->id);
+
+                if ($appropriationSupplementalAmount) {
+                    $scbaaSupplementalAmount = ScbaaSupplementalAmount::firstOrCreate([
+                        'scbaa_id' => $scbaaParticular->id,
+                        'scbaa_supplemental_id' => $scbaaSupplemental->id,
+                        'type' => ScbaaSupplementalAmountType::ADD,
+                        'amount' => $appropriationSupplementalAmount,
+                    ]);
+
+                    $scbaaSupplementalAmount->save();
+                }
+            }
         }
     }
 
