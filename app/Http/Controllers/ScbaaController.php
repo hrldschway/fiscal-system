@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Scbaa;
+use App\Models\ScbaaRoot;
 use Illuminate\Http\Request;
 
 class ScbaaController extends Controller
@@ -14,15 +14,16 @@ class ScbaaController extends Controller
 
     public function getRootParticulars(Request $request)
     {
-        $scbaas = Scbaa::select('id', 'name as text')->whereNull('root_id');
+        $scbaaRoots = ScbaaRoot::select('id', 'name as text')
+            ->whereNull('precedent_root_id')->whereYear('year', getSelectedYear());
         if ($request->search) {
-            $scbaas = $scbaas->where('name', 'LIKE', '%' . $request->search . '%');
+            $scbaaRoots = $scbaaRoots->where('name', 'LIKE', '%' . $request->search . '%');
         }
-        $scbaas = $scbaas->where('year', getSelectedYear())->paginate(5);
+        $scbaaRoots = $scbaaRoots->paginate(5);
 
         return response()->json([
-            'results' => $scbaas->items(),
-            'hasMorePages' => $scbaas->hasMorePages()
+            'results' => $scbaaRoots->items(),
+            'hasMorePages' => $scbaaRoots->hasMorePages()
         ]);
     }
 }
