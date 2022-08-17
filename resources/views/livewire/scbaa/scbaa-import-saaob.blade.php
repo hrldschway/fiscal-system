@@ -1,7 +1,7 @@
 <div>
     @if ($showImportSaaobForm)
         <div wire:ignore class="flex justify-end items-center w-full ml-2">
-            <select wire:model="selectedScbaaParticularId" id="root-scbaa-particular-id"
+            <select wire:model="selectedScbaaParticularId" id="import-saaob-root-scbaa-particular-id"
                 class="input rounded-l-md w-full box border" name="scbaa_particular_id">
             </select>
 
@@ -46,15 +46,15 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            renderScbaaParticularsSelect();
+            renderImportSaaobScbaaRootSelect();
 
-            window.addEventListener('render-scbaa-select', event => {
-                renderScbaaParticularsSelect();
+            window.addEventListener('render-import-saaob-scbaa-root-select', event => {
+                renderImportSaaobScbaaRootSelect();
             })
         });
 
-        function renderScbaaParticularsSelect() {
-            $('#root-scbaa-particular-id').html('').select2({
+        function renderImportSaaobScbaaRootSelect() {
+            $('#import-saaob-root-scbaa-particular-id').html('').select2({
                 placeholder: 'Select the scbaa particular.',
                 width: "200px",
                 ajax: {
@@ -78,7 +78,7 @@
                 },
             });
 
-            $('#root-scbaa-particular-id').on('change', function(e) {
+            $('#import-saaob-root-scbaa-particular-id').on('change', function(e) {
                 @this.set('rootScbaaParticularId', e.target.value);
             });
         }
