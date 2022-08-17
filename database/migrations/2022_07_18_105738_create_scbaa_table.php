@@ -17,6 +17,8 @@ class CreateScbaaTable extends Migration
             $table->id();
             $table->foreignId('parent_id')->nullable();
             $table->foreignId('root_id')->nullable();
+            $table->string('depth')->nullable();
+            $table->string('path')->nullable();
             $table->text('name');
             $table->year('year');
             $table->timestamps();
