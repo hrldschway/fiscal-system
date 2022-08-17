@@ -20,7 +20,7 @@ class CreateScbaaSupplementalsTable extends Migration
             $table->year('year');
             $table->timestamps();
 
-            $table->foreign('scbaa_root_id')->references('id')->on('scbaa');
+            $table->foreign('scbaa_root_id')->references('id')->on('scbaa_roots');
         });
     }
 
