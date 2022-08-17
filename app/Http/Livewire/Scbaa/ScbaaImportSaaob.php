@@ -12,26 +12,54 @@ use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 class ScbaaImportSaaob extends Component
 {
     public $showImportSaaobForm, $rootScbaaParticularId;
 
-    protected function generateScbaaParticular(Model $model, $parentScbaaParticularId, $responsibilityCenterId = null): int
+    protected function getListeners()
+    {
+        return [
+            'renderImportSaaobScbaaSelect'
+        ];
+    }
+
+    protected function generateRootScbaaParticular(Model $model, $rootScbaaParticularId, $responsibilityCenterId = null): int
     {
         $scbaaParticular = Scbaa::firstOrCreate([
-            'parent_id' => $parentScbaaParticularId,
+            'parent_id' => null,
+            'root_id' => $rootScbaaParticularId,
+            'depth' => 1,
             'name' => $model->name,
             'year' => getSelectedYear()
         ]);
         $scbaaParticular->save();
 
-        $fetchedRootId = Scbaa::selectRaw('getRoot(`id`) as root_id')
-            ->where('id', $scbaaParticular->id)->pluck('root_id')
-            ->first();
-        $rootId = $fetchedRootId != $scbaaParticular->id ? intval($fetchedRootId) : null;
-        $scbaaParticular->root_id = $rootId;
+        $scbaaParticular->path = Str::padLeft($rootScbaaParticularId, 3, 0) . '-' . Str::padLeft($scbaaParticular->id, 3, 0);
+        $scbaaParticular->save();
+
+        $this->generateScbaaAmount($model, $scbaaParticular, $responsibilityCenterId);
+
+        return $scbaaParticular->id;
+    }
+
+    protected function generateScbaaParticular(Model $model, $parentScbaaParticularId, $responsibilityCenterId = null): int
+    {
+        $parentScbaaParticular = Scbaa::find($parentScbaaParticularId);
+        $scbaaParticular = Scbaa::firstOrCreate([
+            'parent_id' => $parentScbaaParticularId,
+            'root_id' => $this->rootScbaaParticularId,
+            'depth' => object_get($parentScbaaParticular, 'depth', 0) + 1,
+            'name' => $model->name,
+            'year' => getSelectedYear()
+        ]);
+        $scbaaParticular->save();
+
+        $scbaaParticular->path = object_get($parentScbaaParticular, 'path', false)
+            ? $parentScbaaParticular->path . '-' . Str::padLeft($scbaaParticular->id, 3, 0)
+            : Str::padLeft($scbaaParticular->id, 3, 0);
         $scbaaParticular->save();
 
         $this->generateScbaaAmount($model, $scbaaParticular, $responsibilityCenterId);
@@ -78,6 +106,11 @@ class ScbaaImportSaaob extends Component
         }
     }
 
+    public function renderImportSaaobScbaaSelect()
+    {
+        $this->dispatchBrowserEvent('render-import-saaob-scbaa-root-select');
+    }
+
     public function mount()
     {
         $this->showImportSaaobForm = false;
@@ -86,7 +119,7 @@ class ScbaaImportSaaob extends Component
     public function showImportForm()
     {
         $this->showImportSaaobForm = true;
-        $this->dispatchBrowserEvent('render-scbaa-select');
+        $this->dispatchBrowserEvent('render-import-saaob-scbaa-root-select');
     }
 
     public function import()
@@ -94,7 +127,7 @@ class ScbaaImportSaaob extends Component
         DB::transaction(function () {
             $responsibilityCenterTypes = ResponsibilityCenterType::select('id', 'name')->get();
             foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
-                $responsibilityCenterTypeScbaaParticularId = $this->generateScbaaParticular($responsibilityCenterType, $this->rootScbaaParticularId);
+                $responsibilityCenterTypeScbaaParticularId = $this->generateRootScbaaParticular($responsibilityCenterType, $this->rootScbaaParticularId);
                 $responsibilityCenters = $responsibilityCenterType->responsibilityCenters()->select('id', 'title as name')->get();
                 foreach ($responsibilityCenters as $responsibilityCenter) {
                     $responsibilityCenterScbaaParticularId = $this->generateScbaaParticular($responsibilityCenter, $responsibilityCenterTypeScbaaParticularId);
@@ -106,7 +139,7 @@ class ScbaaImportSaaob extends Component
             }
         });
 
-        $this->emitUp('refreshScbaaList');
+        $this->emitUp('refreshScbaa');
     }
 
     public function cancel()
