@@ -61,6 +61,11 @@ class ScbaaIndex extends Component
         $refresh;
     }
 
+    public function updateScbaaRootImportId(int $scbaaRootId)
+    {
+        $this->emitTo('scbaa.scbaa-import-saaob', 'updateScbaaRootId', compact('scbaaRootId'));
+    }
+
     public function refreshScbaaRoot($params)
     {
         $this->scbaaRootId = Arr::get($params, 'scbaaRootId');
