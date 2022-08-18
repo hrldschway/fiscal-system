@@ -144,6 +144,7 @@
     <script>
         $(document).ready(function() {
             renderScbaaParticularsSelect();
+            renderImportSaaobScbaaRootSelect();
 
             window.addEventListener('new-sub-scbaa-focus-input', event => {
                 $('#sub-scbaa-' + event.detail.newSubScbaaKey).focus();
@@ -151,6 +152,10 @@
 
             window.addEventListener('rerender-scbaa-roots-select', event => {
                 renderScbaaParticularsSelect();
+            });
+
+            window.addEventListener('render-import-saaob-scbaa-root-select', event => {
+                renderImportSaaobScbaaRootSelect();
             });
         });
 
@@ -187,6 +192,36 @@
                 .val(@this.scbaaRootId)
                 .text(@this.scbaaRootText);
             $('#scbaa-root-id').append($newOption).trigger('change');
+        }
+
+        function renderImportSaaobScbaaRootSelect() {
+            $('#import-saaob-root-scbaa-particular-id').html('').select2({
+                placeholder: 'Select the scbaa particular.',
+                width: "200px",
+                ajax: {
+                    url: "{{ route('scbaa.rootParticulars') }}",
+                    data: function(params) {
+                        var query = {
+                            search: params.term,
+                            page: params.page || 1
+                        }
+
+                        return query;
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.results,
+                            pagination: {
+                                more: data.hasMorePages,
+                            },
+                        };
+                    }
+                },
+            });
+
+            $('#import-saaob-root-scbaa-particular-id').on('change', function(e) {
+                @this.updateScbaaRootImportId(e.target.value);
+            });
         }
     </script>
 @endpush
