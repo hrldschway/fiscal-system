@@ -206,7 +206,6 @@
                     </button>
                 </div>
             </td>
-
         @endif
     </tr>
 @endif
