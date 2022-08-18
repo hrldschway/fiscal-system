@@ -11,18 +11,23 @@ use App\Models\ScbaaAmount;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 
 class ScbaaImportSaaob extends Component
 {
+    use LivewireAlert;
+
     public $showImportSaaobForm, $rootScbaaParticularId;
 
     protected function getListeners()
     {
         return [
-            'renderImportSaaobScbaaSelect'
+            'renderImportSaaobScbaaSelect',
+            'updateScbaaRootId'
         ];
     }
 
@@ -67,6 +72,16 @@ class ScbaaImportSaaob extends Component
         return $scbaaParticular->id;
     }
 
+    protected function showNoScbaaRootSelectedAlert()
+    {
+        return $this->alert('error', 'No Scbaa Root Selected', [
+            'position' => 'center',
+            'timer' => '2000',
+            'toast' => false,
+            'text' => 'Please select a scbaa root to import saaob.',
+        ]);
+    }
+
     protected function generateScbaaAmount(Model $sourceScbaaParticular, Scbaa $scbaaParticular, $responsibilityCenterId = null)
     {
         $scbaaAmount = ScbaaAmount::firstOrCreate([
@@ -106,6 +121,11 @@ class ScbaaImportSaaob extends Component
         }
     }
 
+    public function updateScbaaRootId($params)
+    {
+        $this->rootScbaaParticularId = Arr::get($params, 'scbaaRootId');
+    }
+
     public function renderImportSaaobScbaaSelect()
     {
         $this->dispatchBrowserEvent('render-import-saaob-scbaa-root-select');
@@ -124,6 +144,10 @@ class ScbaaImportSaaob extends Component
 
     public function import()
     {
+        if (!$this->rootScbaaParticularId) {
+            return $this->showNoScbaaRootSelectedAlert();
+        }
+
         DB::transaction(function () {
             $responsibilityCenterTypes = ResponsibilityCenterType::select('id', 'name')->get();
             foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
