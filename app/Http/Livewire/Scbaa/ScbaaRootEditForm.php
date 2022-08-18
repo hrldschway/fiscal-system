@@ -9,6 +9,13 @@ class ScbaaRootEditForm extends Component
 {
     public $scbaaRootId, $isUpdate, $scbaaSupplementalCount, $isSubScbaaRoot;
 
+    protected function getListeners()
+    {
+        return [
+            'refresh'
+        ];
+    }
+
     protected function getScbaaRoot()
     {
         return ScbaaRoot::find($this->scbaaRootId);
@@ -26,6 +33,11 @@ class ScbaaRootEditForm extends Component
     public function addChildParticular()
     {
         $this->emitTo('scbaa.scbaa-index', 'addScbaaRootChildParticular', ['addScbaaRootChildParticular' => true]);
+    }
+
+    public function refresh()
+    {
+        $this->scbaaSupplementalCount = $this->getScbaaRootSupplementalCount();
     }
 
     public function cancel()
