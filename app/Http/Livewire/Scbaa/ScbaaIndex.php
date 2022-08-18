@@ -27,7 +27,8 @@ class ScbaaIndex extends Component
             'refreshScbaaRoot',
             'refreshScbaaList',
             'closeSupplementalForm',
-            'showAddChildParticularForm'
+            'showAddChildParticularForm',
+            'addScbaaRootChildParticular'
         ];
     }
 
@@ -65,6 +66,11 @@ class ScbaaIndex extends Component
         $this->scbaaRootId = Arr::get($params, 'scbaaRootId');
         $this->scbaaRootText = Arr::get($params, 'scbaaRootText');
         $this->dispatchBrowserEvent('rerender-scbaa-roots-select');
+    }
+
+    public function addScbaaRootChildParticular($params)
+    {
+        $this->addScbaaRootChildParticular = Arr::get($params, 'addScbaaRootChildParticular', false);
     }
 
     public function showAddChildParticularForm($params)
