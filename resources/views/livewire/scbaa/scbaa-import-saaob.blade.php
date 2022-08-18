@@ -1,9 +1,11 @@
 <div>
     @if ($showImportSaaobForm)
-        <div wire:ignore class="flex justify-end items-center w-full ml-2">
-            <select wire:model="selectedScbaaParticularId" id="import-saaob-root-scbaa-particular-id"
-                class="input rounded-l-md w-full box border" name="scbaa_particular_id">
-            </select>
+        <div class="flex justify-end items-center w-full ml-2">
+            <div wire:ignore>
+                <select wire:model="selectedScbaaParticularId" id="import-saaob-root-scbaa-particular-id"
+                    class="input rounded-l-md w-full box border" name="scbaa_particular_id">
+                </select>
+            </div>
 
             <button wire:click="import" type="submit" class="button bg-theme-1 text-white border tooltip"
                 title="Import SAAOB" wire:target="import" wire:loading.attr="disabled">
