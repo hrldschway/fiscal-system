@@ -9,6 +9,15 @@ class ScbaaRootEditForm extends Component
 {
     public $scbaaRootId, $isUpdate, $scbaaSupplementalCount, $isSubScbaaRoot;
 
+    public $name;
+
+    protected function rules()
+    {
+        return [
+            'name' => ['required', 'unique:scbaa_roots,name,' . $this->scbaaRootId]
+        ];
+    }
+
     protected function getListeners()
     {
         return [
@@ -16,7 +25,7 @@ class ScbaaRootEditForm extends Component
         ];
     }
 
-    protected function getScbaaRoot()
+    protected function getScbaaRoot(): ScbaaRoot
     {
         return ScbaaRoot::find($this->scbaaRootId);
     }
@@ -28,6 +37,25 @@ class ScbaaRootEditForm extends Component
             return $scbaaRoot->scbaaSupplementals()->selectRaw('count(*) as count')->pluck('count')->first();
         }
         return 0;
+    }
+
+    public function editParticular()
+    {
+        $this->isUpdate = true;
+        $this->resetErrorBag();
+    }
+
+    public function save()
+    {
+        $this->validate();
+
+        $scbaaRoot = $this->getScbaaRoot();
+        $scbaaRoot->name = $this->name;
+        $scbaaRoot->save();
+        $refresh;
+
+        $this->isUpdate = false;
+        $this->emitUp('refreshScbaaList');
     }
 
     public function addChildParticular()
@@ -51,6 +79,7 @@ class ScbaaRootEditForm extends Component
         $this->scbaaRootId = $scbaaRootId;
         $this->isSubScbaaRoot = $isSubScbaaRoot;
         $this->isUpdate = false;
+        $this->name = object_get($this->getScbaaRoot(), 'name');
     }
 
     public function render()
