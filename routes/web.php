@@ -176,7 +176,7 @@ Route::middleware('auth')->group(function () {
             Route::get('lump-sum-overview', [ReportController::class, 'lumpSumIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('lumpSumIndex');
         });
         Route::name('scbaa.')->prefix('scbaa')->group(function () {
-            Route::get('scbaa-overview', [ReportController::class, 'scbaaIndex'])->middleware('can:viewScbaaReport,' . Card::class)->name('index');
+            Route::get('overview', [ScbaaController::class, 'index'])->middleware('can:viewScbaaReport,' . Card::class)->name('index');
         });
 
         Route::get('accounting', [ReportController::class, 'accounting'])->middleware('can:viewAccountingReport,' . Card::class)->name('accounting');
@@ -555,5 +555,6 @@ Route::middleware('auth')->group(function () {
 
     Route::name('scbaa.')->group(function () {
         Route::get('statement-of-comparison-of-budget-and-actual-amounts', [ScbaaController::class, 'index'])->name('index');
+        Route::get('root-particulars', [ScbaaController::class, 'getRootParticulars'])->name('rootParticulars');
     });
 });

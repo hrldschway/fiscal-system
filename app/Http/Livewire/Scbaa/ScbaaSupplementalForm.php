@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Scbaa;
 
 use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\ScbaaSupplemental;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
@@ -12,7 +13,7 @@ class ScbaaSupplementalForm extends Component
 {
     use LivewireAlert;
 
-    public $scbaaSupplementalId, $editMode, $name;
+    public $scbaaRootId, $scbaaSupplementalId, $editMode, $name;
 
     protected function rules()
     {
@@ -31,12 +32,18 @@ class ScbaaSupplementalForm extends Component
     {
         return [
             'deleteSupplemental',
+            'updateScbaaRootId',
         ];
     }
 
     protected function getScbaaSupplemental()
     {
         return ScbaaSupplemental::find($this->scbaaSupplementalId);
+    }
+
+    public function updateScbaaRootId($params)
+    {
+        $this->scbaaRootId = Arr::get($params, 'scbaaRootId');
     }
 
     public function editSupplemental()
@@ -56,6 +63,7 @@ class ScbaaSupplementalForm extends Component
                 $scbaaSupplemental->save();
             } else {
                 $scbaaSupplemental = new ScbaaSupplemental([
+                    'scbaa_root_id' => $this->scbaaRootId,
                     'name' => $this->name,
                     'year' => getSelectedYear()
                 ]);
@@ -141,12 +149,13 @@ class ScbaaSupplementalForm extends Component
         $this->editMode = false;
     }
 
-    public function mount($scbaaSupplementalId = null, $editMode = false)
+    public function mount($scbaaSupplementalId = null, $editMode = false, $scbaaRootId = null)
     {
         $this->scbaaSupplementalId = $scbaaSupplementalId;
         $scbaaSupplemental = $this->getScbaaSupplemental();
         $this->name = object_get($scbaaSupplemental, 'name');
         $this->editMode = $editMode;
+        $this->scbaaRootId = $scbaaRootId;
     }
 
     public function render()

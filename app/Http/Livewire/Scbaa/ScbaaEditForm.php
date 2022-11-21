@@ -62,14 +62,15 @@ class ScbaaEditForm extends Component
 
     protected function getScbaaParticular()
     {
-        return Scbaa::select('id', 'parent_id', 'name')
-            ->selectRaw('getDepth(`id`) as depth')
+        return Scbaa::select('id', 'root_id', 'parent_id', 'name', 'depth', 'path')
             ->where('id', $this->scbaaParticularId)->first();
     }
 
     protected function getScbaaSupplementalIds()
     {
+        $scbaaParticular = $this->getScbaaParticular();
         return ScbaaSupplemental::select('id')
+            ->where('scbaa_root_id', object_get($scbaaParticular, 'root_id'))
             ->where('year', getSelectedYear())->pluck('id');
     }
 

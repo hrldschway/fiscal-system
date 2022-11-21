@@ -15,6 +15,8 @@ class Scbaa extends Model
     protected $fillable = [
         'parent_id',
         'root_id',
+        'depth',
+        'path',
         'name',
         'year',
     ];

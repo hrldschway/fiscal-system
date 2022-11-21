@@ -6,6 +6,7 @@ use App\Enums\ScbaaSupplementalAmountType;
 use App\Models\Scbaa;
 use App\Models\ScbaaSupplemental;
 use App\Models\ScbaaSupplementalAmount;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
@@ -14,7 +15,7 @@ class ScbaaForm extends Component
 {
     use LivewireAlert;
 
-    public $parentScbaaParticularId;
+    public $scbaaRootId, $parentScbaaParticularId;
 
     public $name, $original, $final, $originalFinalDifference, $actualAmount, $finalActualAmountDifference;
 
@@ -99,6 +100,43 @@ class ScbaaForm extends Component
         $this->finalActualAmountDifference = floatval($this->final) - floatval($this->actualAmount);
     }
 
+    protected function generateRootScbaaParticular(): Scbaa
+    {
+        $scbaaParticular = Scbaa::firstOrCreate([
+            'parent_id' => null,
+            'root_id' => $this->scbaaRootId,
+            'depth' => 1,
+            'name' => $this->name,
+            'year' => getSelectedYear()
+        ]);
+        $scbaaParticular->save();
+
+        $scbaaParticular->path = Str::padLeft($this->scbaaRootId, 3, 0) . '-' . Str::padLeft($scbaaParticular->id, 3, 0);
+        $scbaaParticular->save();
+
+        return $scbaaParticular;
+    }
+
+    protected function generateScbaaParticular(): Scbaa
+    {
+        $parentScbaaParticular = Scbaa::find($this->parentScbaaParticularId);
+        $scbaaParticular = Scbaa::firstOrCreate([
+            'parent_id' => $this->parentScbaaParticularId,
+            'root_id' => $this->scbaaRootId,
+            'depth' => object_get($parentScbaaParticular, 'depth', 0) + 1,
+            'name' => $this->name,
+            'year' => getSelectedYear()
+        ]);
+        $scbaaParticular->save();
+
+        $scbaaParticular->path = object_get($parentScbaaParticular, 'path', false)
+            ? $parentScbaaParticular->path . '-' . Str::padLeft($scbaaParticular->id, 3, 0)
+            : Str::padLeft($scbaaParticular->id, 3, 0);
+        $scbaaParticular->save();
+
+        return $scbaaParticular;
+    }
+
     public function refresh()
     {
         $refresh;
@@ -123,19 +161,11 @@ class ScbaaForm extends Component
         $this->validate();
 
         DB::transaction(function () {
-            $scbaaParticular = new Scbaa([
-                'name' => $this->name,
-                'year' => getSelectedYear()
-            ]);
-            $scbaaParticular->parent_id = $this->parentScbaaParticularId;
-            $scbaaParticular->save();
-
-            $fetchedRootId = Scbaa::selectRaw('getRoot(`id`) as root_id')
-                ->where('id', $scbaaParticular->id)->pluck('root_id')
-                ->first();
-            $rootId = $fetchedRootId != $scbaaParticular->id ? intval($fetchedRootId) : null;
-            $scbaaParticular->root_id = $rootId;
-            $scbaaParticular->save();
+            if ($this->parentScbaaParticularId) {
+                $scbaaParticular = $this->generateScbaaParticular();
+            } elseif ($this->scbaaRootId) {
+                $scbaaParticular = $this->generateRootScbaaParticular();
+            }
 
             $scbaaAmount = $scbaaParticular->scbaaAmount()->create([
                 'original' => $this->original ? $this->original : null,
@@ -168,9 +198,10 @@ class ScbaaForm extends Component
         ]);
     }
 
-    public function mount($parentScbaaParticularId)
+    public function mount($parentScbaaParticularId = null, $scbaaRootId = null)
     {
         $this->parentScbaaParticularId = $parentScbaaParticularId;
+        $this->scbaaRootId = $scbaaRootId;
         $this->getInitialSupplementalBudgets();
     }
 
