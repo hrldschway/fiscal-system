@@ -5,7 +5,7 @@
         </div>
 
         <div class="w-full flex justify-end mt-3" style="width: 100%">
-            <a href="{{ route('reports.print.scbaa') }}" target="_blank"
+            <a href="{{ route('reports.print.scbaa', $scbaaRoot->id) }}" target="_blank"
                 class="items-center hidden px-4 py-2 space-x-3 text-gray-600 transition-colors duration-200 
             transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100 
             dark:hover:bg-gray-700 focus:outline-none">
