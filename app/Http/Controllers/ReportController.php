@@ -8,7 +8,6 @@ use App\Enums\Report;
 use App\Enums\SignatoryLocation;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
-use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
@@ -19,6 +18,8 @@ use App\Models\DocumentHistory;
 use App\Models\FundAccount;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
+use App\Models\Scbaa;
+use App\Models\ScbaaRoot;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
 use PDF;
@@ -582,9 +583,16 @@ class ReportController extends Controller
         return $pdf->stream($fileName);
     }
 
-    public function printScbaa()
+    public function printScbaa(ScbaaRoot $scbaaRoot)
     {
-        $pdf = PDF::loadView('report.pdf.scbaa')->setPaper('a4', 'landscape');
+        $subScbaas = ScbaaRoot::where('precedent_root_id', $scbaaRoot->id)
+            ->whereYear('year', getSelectedYear())->get();
+        $scbaaParticulars = Scbaa::with('scbaaAmount')
+            ->select('id', 'parent_id', 'depth', 'path', 'name')
+            ->where('root_id', $scbaaRoot->id)->where('year', getSelectedYear())
+            ->orderBy('path')->get();
+        $pdf = PDF::loadView('report.pdf.scbaa', compact('scbaaRoot', 'subScbaas', 'scbaaParticulars'))
+            ->setPaper('a4', 'landscape');
         $fileName = 'scbaa-report' . '.pdf';
 
         return $pdf->stream($fileName);
