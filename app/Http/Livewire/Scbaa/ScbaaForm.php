@@ -153,6 +153,7 @@ class ScbaaForm extends Component
     public function getScbaaSupplementalIds()
     {
         return ScbaaSupplemental::select('id')
+            ->where('scbaa_root_id', $this->scbaaRootId)
             ->where('year', getSelectedYear())->pluck('id');
     }
 
