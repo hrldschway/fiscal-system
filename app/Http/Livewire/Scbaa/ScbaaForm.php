@@ -130,8 +130,9 @@ class ScbaaForm extends Component
         $scbaaParticular->save();
 
         $scbaaParticular->path = object_get($parentScbaaParticular, 'path', false)
-            ? $parentScbaaParticular->path . '-' . Str::padLeft($scbaaParticular->id, 3, 0)
-            : Str::padLeft($scbaaParticular->id, 3, 0);
+            ? Str::padLeft($this->scbaaRootId, 3, 0) . '-' . $parentScbaaParticular->path
+            . '-' . Str::padLeft($scbaaParticular->id, 3, 0)
+            : Str::padLeft($this->scbaaRootId, 3, 0) . '-' . Str::padLeft($scbaaParticular->id, 3, 0);
         $scbaaParticular->save();
 
         return $scbaaParticular;
