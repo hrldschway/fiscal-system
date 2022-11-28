@@ -29,22 +29,6 @@
             font-size: 15px;
         }
 
-        .bg-pink {
-            background-color: #f1cde2;
-        }
-
-        .bg-light-blue {
-            background-color: #bddeee;
-        }
-
-        .bg-orange {
-            background-color: #e7c75d;
-        }
-
-        .bg-leight-pink {
-            background-color: #edbbfa;
-        }
-
         .d-block {
             display: block;
         }
@@ -143,23 +127,23 @@
                         @endif
                     </td>
 
-                    <td class="text-right bg-pink" style="width: 15%">
+                    <td class="text-right" style="width: 15%">
                         @if ($scbaaParticular->scbaaAmount->final)
                             @money($scbaaParticular->scbaaAmount->final ?? 0, 'PHP')
                         @endif
 
                     </td>
-                    <td class="text-right bg-light-blue" style="width: 15%">
+                    <td class="text-right" style="width: 15%">
                         @if ($scbaaParticular->scbaaAmount->original_final_difference)
                             @money($scbaaParticular->scbaaAmount->original_final_difference, 'PHP')
                         @endif
                     </td>
-                    <td class="text-right bg-orange" style="width: 15%">
+                    <td class="text-right" style="width: 15%">
                         @if ($scbaaParticular->scbaaAmount->actual_amount)
                             @money($scbaaParticular->scbaaAmount->actual_amount ?? 0, 'PHP')
                         @endif
                     </td>
-                    <td class="text-right bg-orange" style="width: 15%">
+                    <td class="text-right" style="width: 15%">
                         @if ($scbaaParticular->scbaaAmount->final_actual_amount_difference)
                             @money($scbaaParticular->scbaaAmount->final_actual_amount_difference ?? 0, 'PHP')
                         @endif
