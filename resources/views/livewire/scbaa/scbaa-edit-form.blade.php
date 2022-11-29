@@ -1,5 +1,5 @@
 @if ($scbaaParticular)
-    <tr class="intro-x h-auto">
+    <tr class="intro-x h-auto" style="z-index: 0 !important">
         @if ($isUpdate)
             <td class="border-b-2 border-r-2">
                 <input wire:model="name" type="text" name="name" placeholder="Enter original particular"

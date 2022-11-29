@@ -1,4 +1,4 @@
-<tr class="intro-x h-auto">
+<tr class="intro-x h-auto" style="z-index: 0 !important">
     <td class="border-b-2">
         <input wire:model="name" type="text" name="name" placeholder="Enter particular name."
             class="input w-full border @error('name') is-invalid @enderror" required autofocus>

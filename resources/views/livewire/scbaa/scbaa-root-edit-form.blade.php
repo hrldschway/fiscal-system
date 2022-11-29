@@ -1,5 +1,5 @@
 @if ($scbaaRoot)
-    <tr class="intro-x h-auto">
+    <tr class="intro-x h-auto" style="z-index: 0 !important">
         @if ($isUpdate)
             <td class="border-b-2" colspan="@php echo ($scbaaSupplementalCount * 2) + 6 @endphp">
                 <input wire:model="name" type="text" name="name" placeholder="Enter original particular"
