@@ -192,7 +192,6 @@
             border-top: 0;
             border-bottom: 0;
         }
-
     </style>
 </head>
 
@@ -353,7 +352,8 @@
                             </td>
 
                             <td class="text-right">
-                                @if ($allotmentReleaseOrderItem && $allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id)
+                                @if ($allotmentReleaseOrderItem &&
+                                    $allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id)
                                     {{ number_format($allotmentReleaseOrderItem->present_release, 2) }}
                                 @endif
                             </td>
@@ -398,7 +398,7 @@
                 </tr>
                 <tr>
                     <td colspan="7">
-                        For the month of {{ date('F Y') }}
+                        For the month of {{ Carbon\Carbon::parse($allotmentReleaseOrder->date_of_issue)->format('F') }}
                     </td>
                 </tr>
             </tbody>
@@ -407,13 +407,9 @@
         <div class="text-center pt-15">
             <span class="text-sm">
                 The allotment herein released shall be used solely for the purpose indicated and disbursements thereto
-                shall
-                be made in accordance with existing budgeting, accounting and auditing rules and regulations. It is the
-                primary
-                responsibility of the head of the Department/Office or Unit concerned to keep the expenditures within
-                the
-                limits
-                of the amount alloted.
+                shall be made in accordance with existing budgeting, accounting and auditing rules and regulations. It
+                is the primary responsibility of the head of the Department/Office or Unit concerned to keep the
+                expenditures within the limits of the amount alloted.
             </span>
         </div>
 
