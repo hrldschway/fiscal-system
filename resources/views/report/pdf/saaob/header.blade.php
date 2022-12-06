@@ -22,6 +22,7 @@
                 width: 100%;
                 margin-top: 20px;
                 border-collapse: collapse;
+                border: 1px solid black;
             }
 
             th {
