@@ -121,7 +121,7 @@ class SaaobIndex extends Component
 
     public function getResponsibilityCenterGroupByResponsibilityCenterType()
     {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery();
+        $responsibilityCenters = $this->getResponsibilityCenterQuery()->orderBy('code');
         $responsibilityCenters = $responsibilityCenters->get()->groupBy('responsibility_center_type_id');
         return $responsibilityCenters;
     }
@@ -228,8 +228,14 @@ class SaaobIndex extends Component
 
                     $allotmentClasses = $this->getAllotmentWithChartOfAccounts($responsibilityCenter);
 
+                    $showResponsibilityCenterTypeTotal = false;
+                    if ($key === array_key_last($responsibilityCenters->toArray())) {
+                        $showResponsibilityCenterTypeTotal = true;
+                    }
+
                     $html = view('report.pdf.saaob.content', [
                         'showResponsibilityCenterType' => $showResponsibilityCenterType,
+                        'showResponsibilityCenterTypeTotal' => $showResponsibilityCenterTypeTotal,
                         'responsibilityCenter' => $responsibilityCenter,
                         'allotmentClasses' => $allotmentClasses,
                         'startDate' => $this->startDate,
