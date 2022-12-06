@@ -107,7 +107,7 @@ class SaaobIndex extends Component
 
     public function getPaginatedResponsibilityCenters()
     {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery();
+        $responsibilityCenters = $this->getResponsibilityCenterQuery()->orderBy('code');
         $responsibilityCenters = $responsibilityCenters->paginate(5);
         return $responsibilityCenters;
     }
@@ -288,7 +288,9 @@ class SaaobIndex extends Component
             $html .= view('report.pdf.saaob.footer', compact('leftSignatory', 'middleSignatory', 'rightSignatory'))->render();
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setTimeout(10000);
-            $pdf->setOption('lowquality', true);
+            $pdf->setOption('lowquality', true)
+                ->setOption('footer-center', 'Page [page] of [toPage]')
+                ->setOption('footer-font-size', 7);
             $pdf->loadHTML($html);
             $fileName = DocumentHistoryType::SAAOB . '_Report-Batch-#' . $unprocessedBatch . '.pdf';
             Storage::put('public/pdf/' . $fileName, $pdf->output());
