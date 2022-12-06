@@ -8,6 +8,7 @@
         <td colspan="6"></td>
     </tr>
 @endif
+
 <tr>
     <td class="text-left">
         <div>
@@ -23,11 +24,11 @@
 </tr>
 
 @php
-$totalAppropriation = 0;
-$totalAllotment = 0;
-$totalObligation = 0;
-$totalAppropriationBalance = 0;
-$totalAllotmentBalance = 0;
+    $totalAppropriation = 0;
+    $totalAllotment = 0;
+    $totalObligation = 0;
+    $totalAppropriationBalance = 0;
+    $totalAllotmentBalance = 0;
 @endphp
 
 @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
@@ -182,3 +183,14 @@ $totalAllotmentBalance = 0;
         </div>
     </td>
 </tr>
+
+@if ($showResponsibilityCenterTypeTotal)
+    <tr>
+        <td>
+            <div class="font-bold">
+                TOTAL {{ Str::upper(object_get($responsibilityCenter->responsibilityCenterType, 'name', null)) }}
+            </div>
+        </td>
+        <td colspan="6"></td>
+    </tr>
+@endif
