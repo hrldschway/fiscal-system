@@ -128,9 +128,9 @@ class SaaobIndex extends Component
 
     public function getAllotmentWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
     {
-        $allotmentClassId = $this->allotmentClassId != 'all' ? $this->allotmentClassId : null;
+        $allotmentClassId = AllotmentClass::where('id', $this->allotmentClassId)->exists() ? $this->allotmentClassId : null;
 
-        $dateRange = $this->startDate && $this->endDate
+        $dateRange = checkIfValidDate($this->startDate) && checkIfValidDate($this->endDate)
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
         $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
@@ -210,7 +210,7 @@ class SaaobIndex extends Component
         try {
             $this->hasQueuedReport = true;
             $latestBatch = $this->getDocumentLatestBatch();
-            $responsibilityCenterTypes = $this->getResponsibilityCenterGroupByResponsibilityCenterType();
+
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
                 ->where('report', Report::SAAOB_REPORT)->first();
             $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
@@ -218,36 +218,15 @@ class SaaobIndex extends Component
             $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
                 ->where('report', Report::SAAOB_REPORT)->first();
 
-            $batchHTML = '';
-            foreach ($responsibilityCenterTypes as $responsibilityCenters) {
-                foreach ($responsibilityCenters as $key => $responsibilityCenter) {
-                    $showResponsibilityCenterType = false;
-                    if ($key === array_key_first($responsibilityCenters->toArray())) {
-                        $showResponsibilityCenterType = true;
-                    }
-
-                    $allotmentClasses = $this->getAllotmentWithChartOfAccounts($responsibilityCenter);
-
-                    $showResponsibilityCenterTypeTotal = false;
-                    if ($key === array_key_last($responsibilityCenters->toArray())) {
-                        $showResponsibilityCenterTypeTotal = true;
-                    }
-
-                    $html = view('report.pdf.saaob.content', [
-                        'showResponsibilityCenterType' => $showResponsibilityCenterType,
-                        'showResponsibilityCenterTypeTotal' => $showResponsibilityCenterTypeTotal,
-                        'responsibilityCenter' => $responsibilityCenter,
-                        'allotmentClasses' => $allotmentClasses,
-                        'startDate' => $this->startDate,
-                        'endDate' => $this->endDate
-                    ])->render();
-
-                    $batchHTML .= removeSpacesInHTML($html);
-                }
-            }
+            $batchHTML = removeSpacesInHTML(view('report.pdf.saaob.content', [
+                'responsibilityCenterTypes' => $this->getResponsibilityCenterGroupByResponsibilityCenterType(),
+                'allotmentClassId' => $this->allotmentClassId,
+                'startDate' => $this->startDate,
+                'endDate' => $this->endDate,
+            ])->render());
 
             $data = collect([
-                'responsibilityCenterId' => $responsibilityCenter->id,
+                'responsibilityCenterId' => $this->responsibilityCenterId,
                 'startDate' => $this->startDate,
                 'endDate' => $this->endDate,
                 'leftSignatory' => object_get($leftSignatory, 'id'),
