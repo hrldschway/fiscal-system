@@ -107,7 +107,7 @@ class SaaobIndex extends Component
 
     public function getPaginatedResponsibilityCenters()
     {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery();
+        $responsibilityCenters = $this->getResponsibilityCenterQuery()->orderBy('code');
         $responsibilityCenters = $responsibilityCenters->paginate(5);
         return $responsibilityCenters;
     }
@@ -121,16 +121,16 @@ class SaaobIndex extends Component
 
     public function getResponsibilityCenterGroupByResponsibilityCenterType()
     {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery();
+        $responsibilityCenters = $this->getResponsibilityCenterQuery()->orderBy('code');
         $responsibilityCenters = $responsibilityCenters->get()->groupBy('responsibility_center_type_id');
         return $responsibilityCenters;
     }
 
     public function getAllotmentWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
     {
-        $allotmentClassId = $this->allotmentClassId != 'all' ? $this->allotmentClassId : null;
+        $allotmentClassId = AllotmentClass::where('id', $this->allotmentClassId)->exists() ? $this->allotmentClassId : null;
 
-        $dateRange = $this->startDate && $this->endDate
+        $dateRange = checkIfValidDate($this->startDate) && checkIfValidDate($this->endDate)
             ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
 
         $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
@@ -210,7 +210,7 @@ class SaaobIndex extends Component
         try {
             $this->hasQueuedReport = true;
             $latestBatch = $this->getDocumentLatestBatch();
-            $responsibilityCenterTypes = $this->getResponsibilityCenterGroupByResponsibilityCenterType();
+
             $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
                 ->where('report', Report::SAAOB_REPORT)->first();
             $middleSignatory = Signatory::where('location', SignatoryLocation::MIDDLE)
@@ -218,30 +218,15 @@ class SaaobIndex extends Component
             $rightSignatory = Signatory::where('location', SignatoryLocation::RIGHT)
                 ->where('report', Report::SAAOB_REPORT)->first();
 
-            $batchHTML = '';
-            foreach ($responsibilityCenterTypes as $responsibilityCenters) {
-                foreach ($responsibilityCenters as $key => $responsibilityCenter) {
-                    $showResponsibilityCenterType = false;
-                    if ($key === array_key_first($responsibilityCenters->toArray())) {
-                        $showResponsibilityCenterType = true;
-                    }
-
-                    $allotmentClasses = $this->getAllotmentWithChartOfAccounts($responsibilityCenter);
-
-                    $html = view('report.pdf.saaob.content', [
-                        'showResponsibilityCenterType' => $showResponsibilityCenterType,
-                        'responsibilityCenter' => $responsibilityCenter,
-                        'allotmentClasses' => $allotmentClasses,
-                        'startDate' => $this->startDate,
-                        'endDate' => $this->endDate
-                    ])->render();
-
-                    $batchHTML .= removeSpacesInHTML($html);
-                }
-            }
+            $batchHTML = removeSpacesInHTML(view('report.pdf.saaob.content', [
+                'responsibilityCenterTypes' => $this->getResponsibilityCenterGroupByResponsibilityCenterType(),
+                'allotmentClassId' => $this->allotmentClassId,
+                'startDate' => $this->startDate,
+                'endDate' => $this->endDate,
+            ])->render());
 
             $data = collect([
-                'responsibilityCenterId' => $responsibilityCenter->id,
+                'responsibilityCenterId' => $this->responsibilityCenterId,
                 'startDate' => $this->startDate,
                 'endDate' => $this->endDate,
                 'leftSignatory' => object_get($leftSignatory, 'id'),
@@ -288,7 +273,9 @@ class SaaobIndex extends Component
             $html .= view('report.pdf.saaob.footer', compact('leftSignatory', 'middleSignatory', 'rightSignatory'))->render();
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setTimeout(10000);
-            $pdf->setOption('lowquality', true);
+            $pdf->setOption('lowquality', true)
+                ->setOption('footer-center', 'Page [page] of [toPage]')
+                ->setOption('footer-font-size', 7);
             $pdf->loadHTML($html);
             $fileName = DocumentHistoryType::SAAOB . '_Report-Batch-#' . $unprocessedBatch . '.pdf';
             Storage::put('public/pdf/' . $fileName, $pdf->output());

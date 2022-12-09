@@ -81,4 +81,20 @@ class ResponsibilityCenter extends Model
         return $this->selectAllotmentClassIds($this->id)
             ->pluck('allotment_class_id');
     }
+
+    public function getAllotmentClassWithChartOfAccounts($allotmentClassId = null, $dateRange = ['startDate' => null, 'endDate' => null])
+    {
+        $allotmentClassId = AllotmentClass::where('id', $allotmentClassId)->exists() ? $allotmentClassId : null;
+
+        $dateRange = checkIfValidDate($dateRange['startDate']) && checkIfValidDate($dateRange['endDate'])
+            ? ['startDate' => $dateRange['startDate'], 'endDate' => $dateRange['endDate']] : [];
+
+        $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
+            $this->id,
+            $allotmentClassId,
+            $dateRange
+        )->get()->groupBy('allotment_class_id');
+
+        return $allotmentClasses;
+    }
 }
