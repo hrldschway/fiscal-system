@@ -34,11 +34,6 @@ class CompleteChecklists extends Component
 
     public function mount()
     {
-        $tempChecklists = [];
-        foreach ($this->checklists as $checklist) {
-            array_push($tempChecklists, $checklist->id);
-        }
-
         if ($this->isPublic) {
             $previousChecklistIds = CompletedChecklist::where('task_id', '!=', $this->task->id)
                 ->where('card_id', $this->card->id)
@@ -49,13 +44,15 @@ class CompleteChecklists extends Component
             }
         }
 
+        $tempChecklists = collect($this->checklists)->pluck('checklist_id')->toArray();
+
         $this->completedChecklists = $this->card->completedChecklist($tempChecklists, $this->task)->pluck('id', 'id')->toArray();
-        
+
         $this->isReviewer = $this->task->users()->wherePivot('user_id', Auth::user()->id)->exists();
 
         $this->hasPreviousChecklists = CompletedChecklist::where('task_id', '!=', $this->task->id)
             ->where('card_id', $this->card->id)->exists();
-        
+
         if ($this->hasPreviousChecklists) {
             $this->previousChecklists = CompletedChecklist::where('task_id', '!=', $this->task->id)
                 ->where('card_id', $this->card->id)
@@ -68,7 +65,7 @@ class CompleteChecklists extends Component
         $isChecked = CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $id)->where('task_id', $this->task->id)->exists();
         if ($isChecked) {
             CompletedChecklist::where('card_id', $this->card->id)->where('checklist_id', $id)->where('task_id', $this->task->id)->delete();
-            
+
             // Todo: Create history
             $this->createHistories(['checklist-incomplete'], $this->board, $this->task, $this->card, null, $id);
         } else {
@@ -80,7 +77,7 @@ class CompleteChecklists extends Component
             $completedChecklist->task_id = $this->task->id;
             $completedChecklist->user_id = Auth::user()->id;
             $completedChecklist->save();
-            
+
             $this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $id);
         }
     }
