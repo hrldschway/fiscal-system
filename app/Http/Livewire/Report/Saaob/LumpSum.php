@@ -254,17 +254,12 @@ class LumpSum extends Component
 
             $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
 
-            $batchHTML = '';
-            foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
-                $html = view('report.pdf.saaob-lump-sum.content', [
-                    'responsibilityCenterType' => $responsibilityCenterType,
-                    'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds,
-                    'startDate' => $this->startDate,
-                    'endDate' => $this->endDate
-                ])->render();
-
-                $batchHTML .= removeSpacesInHTML($html);
-            }
+            $batchHTML = removeSpacesInHTML(view('report.pdf.saaob-lump-sum.content', [
+                'responsibilityCenterTypes' => $this->getResponsibilityCenterTypes(),
+                'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds,
+                'startDate' => $this->startDate,
+                'endDate' => $this->endDate
+            ])->render());
 
             $data = collect([
                 'leftSignatory' => object_get($leftSignatory, 'id'),
@@ -322,7 +317,9 @@ class LumpSum extends Component
             ))->render();
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setTimeout(10000);
-            $pdf->setOption('lowquality', true);
+            $pdf->setOption('lowquality', true)
+                ->setOption('footer-center', 'Page [page] of [toPage]')
+                ->setOption('footer-font-size', 7);
             $pdf->loadHTML($html);
             $fileName = preg_replace('/\s+/', '_', DocumentHistoryType::SAAOB_LUMP_SUM) . '_Report-Batch-#' . $unprocessedDocument->batch . '.pdf';
             Storage::put('public/pdf/' . $fileName, $pdf->output());

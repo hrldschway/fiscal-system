@@ -13,16 +13,16 @@
             font-size: 15px;
         }
 
-        table,
-        td,
-        th {
-            border: 1px solid black;
-        }
-
         table {
             width: 100%;
             margin-top: 20px;
             border-collapse: collapse;
+            border: 1px solid black;
+        }
+
+        td,
+        th {
+            border: 1px solid black;
         }
 
         th {
@@ -140,7 +140,6 @@
             border-top: 0;
             border-bottom: 0;
         }
-
     </style>
 </head>
 
@@ -158,29 +157,26 @@
         </span>
     </div>
     <table>
-        <thead>
-            <tr>
-                <th class="text-center" style="width: 30%;">
-                    FUNCTION / PROGRAM <br /> PROJECT / ACTIVITY
-                </th>
-                <th class="text-center">
-                    ACCOUNT CODE
-                </th>
-                <th class="text-center">
-                    APPROPRIATION
-                </th>
-                <th class="text-center">
-                    ALLOTMENT
-                </th>
-                <th class="text-center">
-                    OBLIGATIONS
-                </th>
-                <th class="text-center">
-                    APPROPRIATION BALANCE
-                </th>
-                <th class="text-center">
-                    ALLOTMENT BALANCE
-                </th>
-            </tr>
-        </thead>
-        <tbody>
+        <tr>
+            <th class="text-center" style="width: 30%;">
+                FUNCTION / PROGRAM <br /> PROJECT / ACTIVITY
+            </th>
+            <th class="text-center">
+                ACCOUNT CODE
+            </th>
+            <th class="text-center">
+                APPROPRIATION
+            </th>
+            <th class="text-center">
+                ALLOTMENT
+            </th>
+            <th class="text-center">
+                OBLIGATIONS
+            </th>
+            <th class="text-center">
+                APPROPRIATION BALANCE
+            </th>
+            <th class="text-center">
+                ALLOTMENT BALANCE
+            </th>
+        </tr>
