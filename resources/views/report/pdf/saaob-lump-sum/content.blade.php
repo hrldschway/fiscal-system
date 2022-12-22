@@ -50,47 +50,47 @@ $responsibilityCenters = $responsibilityCenterType
                 ->first();
         @endphp
         <tr>
-            <td class="border-bottom">
+            <td>
                 <div class=" font-bold italic uppercase">
                     {{ object_get($allotmentClass, 'class', null) }}
                 </div>
             </td>
-            <td colspan="6" class="border-bottom"></td>
+            <td colspan="6"></td>
         </tr>
 
         @foreach ($chartOfAccounts as $chartOfAccount)
-            <tr class="border-right border-left">
-                <td class="border-bottom border-right text-left w-1/2">
+            <tr>
+                <td class="text-left w-1/2">
                     <div class="font-small">
                         {{ object_get($chartOfAccount, 'name', null) }}
                     </div>
                 </td>
-                <td class="border-bottom border-right text-center">
+                <td class="text-center">
                     <div class="font-small">
                         {{ object_get($chartOfAccount, 'code', null) }}
                     </div>
                 </td>
-                <td class="border-bottom border-right text-right">
+                <td class="text-right">
                     <div class="font-small">
                         {{ number_format($chartOfAccount->total_appropriation, 2) }}
                     </div>
                 </td>
-                <td class="border-bottom border-right text-right">
+                <td class="text-right">
                     <div class="font-small">
                         {{ number_format($chartOfAccount->total_allotment, 2) }}
                     </div>
                 </td>
-                <td class="border-bottom border-right text-right">
+                <td class="text-right">
                     <div class="font-small">
                         {{ number_format($chartOfAccount->total_obligation, 2) }}
                     </div>
                 </td>
-                <td class="border-bottom border-right text-right">
+                <td class="text-right">
                     <div class="font-small">
                         {{ number_format($chartOfAccount->balance_appropriation, 2) }}
                     </div>
                 </td>
-                <td class="border-bottom border-right text-right">
+                <td class="text-right">
                     <div class="font-small">
                         {{ number_format($chartOfAccount->balance_allotment, 2) }}
                     </div>
@@ -143,28 +143,28 @@ $responsibilityCenters = $responsibilityCenterType
                 Total {{ object_get($responsibilityCenter, 'title', null) }}
             </div>
         </td>
-        <td class="border-top"></td>
-        <td class="border-top text-right">
+        <td></td>
+        <td class="text-right">
             <div class="font-small">
                 {{ number_format($totalAppropriation, 2) }}
             </div>
         </td>
-        <td class="border-top text-right">
+        <td class="text-right">
             <div class="font-small">
                 {{ number_format($totalAllotment, 2) }}
             </div>
         </td>
-        <td class="border-top text-right">
+        <td class="text-right">
             <div class="font-small">
                 {{ number_format($totalObligation, 2) }}
             </div>
         </td>
-        <td class="border-top text-right">
+        <td class="text-right">
             <div class="font-small">
                 {{ number_format($totalAppropriationBalance, 2) }}
             </div>
         </td>
-        <td class="border-top text-right">
+        <td class="text-right">
             <div class="font-small">
                 {{ number_format($totalAllotmentBalance, 2) }}
             </div>
