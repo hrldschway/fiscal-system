@@ -254,17 +254,12 @@ class LumpSum extends Component
 
             $fundAccountResponsibilityCenterIds = $this->getFundAccountResponsibilityCenterIds();
 
-            $batchHTML = '';
-            foreach ($responsibilityCenterTypes as $responsibilityCenterType) {
-                $html = view('report.pdf.saaob-lump-sum.content', [
-                    'responsibilityCenterType' => $responsibilityCenterType,
-                    'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds,
-                    'startDate' => $this->startDate,
-                    'endDate' => $this->endDate
-                ])->render();
-
-                $batchHTML .= removeSpacesInHTML($html);
-            }
+            $batchHTML = removeSpacesInHTML(view('report.pdf.saaob-lump-sum.content', [
+                'responsibilityCenterTypes' => $this->getResponsibilityCenterTypes(),
+                'fundAccountResponsibilityCenterIds' => $fundAccountResponsibilityCenterIds,
+                'startDate' => $this->startDate,
+                'endDate' => $this->endDate
+            ])->render());
 
             $data = collect([
                 'leftSignatory' => object_get($leftSignatory, 'id'),
