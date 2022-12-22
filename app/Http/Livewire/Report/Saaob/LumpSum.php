@@ -322,7 +322,9 @@ class LumpSum extends Component
             ))->render();
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setTimeout(10000);
-            $pdf->setOption('lowquality', true);
+            $pdf->setOption('lowquality', true)
+                ->setOption('footer-center', 'Page [page] of [toPage]')
+                ->setOption('footer-font-size', 7);
             $pdf->loadHTML($html);
             $fileName = preg_replace('/\s+/', '_', DocumentHistoryType::SAAOB_LUMP_SUM) . '_Report-Batch-#' . $unprocessedDocument->batch . '.pdf';
             Storage::put('public/pdf/' . $fileName, $pdf->output());
