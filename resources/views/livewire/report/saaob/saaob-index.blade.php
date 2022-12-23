@@ -54,8 +54,8 @@
 
                     <div class="dropdown ml-2">
                         <button class="dropdown-toggle button text-white bg-theme-1 shadow-md" aria-expanded="false">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
@@ -93,6 +93,24 @@
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                                         </svg> Print
+                                    </a>
+                                @endcan
+
+                                @can('print_saaob_report')
+                                    <a href="{{ route('reports.saaob.excel', [
+                                        'responsibilityCenterTypeId' => $responsibilityCenterTypeId,
+                                        'responsibilityCenterId' => $responsibilityCenterId,
+                                        'allotmentClassId' => $allotmentClassId,
+                                        'startDate' => $startDate,
+                                        'endDate' => $endDate,
+                                    ]) }}"
+                                        class="flex items-center block p-2 transition duration-300 ease-in-out bg-white
+                                            dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                                        </svg> Excel Export
                                     </a>
                                 @endcan
                             </div>
