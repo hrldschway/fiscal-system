@@ -6,6 +6,7 @@ use App\Enums\AroState;
 use App\Enums\Department;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
+use App\Exports\SaaobExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AppropriationAdjustment;
@@ -22,6 +23,7 @@ use App\Models\Scbaa;
 use App\Models\ScbaaRoot;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 use SnappyPDF;
 
@@ -364,6 +366,17 @@ class ReportController extends Controller
 
         $fileName = 'saaob-for-' . $startDate . '-to-' . $endDate . '.pdf';
         return $pdf->stream($fileName);
+    }
+
+    public function saaobExcelExport(Request $request)
+    {
+        return Excel::download(
+            (new SaaobExport)->forResponsibilityCenterType($request->responsibilityCenterTypeId)
+                ->forResponsibilityCenter($request->responsiblityCenterId)
+                ->forAllotmentClass($request->allotmentClassId)
+                ->forStartDate($request->startDate)->forEndDate($request->endDate),
+            'saaob-export.xlsx'
+        );
     }
 
     public function printSummaryTransaction(Request $request)
