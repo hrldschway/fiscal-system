@@ -173,6 +173,7 @@ Route::middleware('auth')->group(function () {
         Route::get('appropriation-sources', [ReportController::class, 'appropriationSources'])->middleware('can:viewAppropriationSources,' . Card::class)->name('appropriationSources');
         Route::name('saaob.')->prefix('saaob')->group(function () {
             Route::get('excel', [ReportController::class, 'saaobExcelExport'])->middleware('can:printSaaob,' . Card::class)->name('excel');
+            Route::get('lump-sum-excel', [ReportController::class, 'saaobLumpSumExcelExport'])->middleware('can:printSaaob,' . Card::class)->name('lumpSumExcel');
             Route::get('overview', [ReportController::class, 'saaobIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('index');
             Route::get('lump-sum-overview', [ReportController::class, 'lumpSumIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('lumpSumIndex');
         });
