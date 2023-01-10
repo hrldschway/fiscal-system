@@ -7,6 +7,7 @@ use App\Enums\Department;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
 use App\Exports\SaaobExport;
+use App\Exports\SaaobLumpSumExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AppropriationAdjustment;
@@ -23,6 +24,7 @@ use App\Models\Scbaa;
 use App\Models\ScbaaRoot;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 use SnappyPDF;
@@ -376,6 +378,18 @@ class ReportController extends Controller
                 ->forAllotmentClass($request->allotmentClassId)
                 ->forStartDate($request->startDate)->forEndDate($request->endDate),
             'saaob-export.xlsx'
+        );
+    }
+
+    public function saaobLumpSumExcelExport(Request $request)
+    {
+        return Excel::download(
+            (new SaaobLumpSumExport)
+                ->forResponsibilityCenterType($request->responsibilityCenterTypeId)
+                ->forFundAccount($request->fundAccountId)
+                ->forStartDate($request->startDate)
+                ->forEndDate($request->endDate),
+            Carbon::today()->format('Y-m-d') . '-saaob-lump-sum.xlsx'
         );
     }
 
