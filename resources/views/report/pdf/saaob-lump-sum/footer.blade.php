@@ -1,33 +1,33 @@
 <tr>
     <td class="border-top">
         <div class="font-bold italic uppercase">
-            Total {{ object_get($selectedFundAccount, 'full_title', 'All Fund Accounts') }}
+            Total {{ object_get($selectedFundAccount, 'text', 'All Fund Accounts') }}
         </div>
     </td>
     <td class="border-top"></td>
     <td class="border-top text-right">
         <div class="font-small">
-            {{ number_format($totalAppropriation, 2) }}
+            @money($totalAppropriation ?? 0, 'PHP')
         </div>
     </td>
     <td class="border-top text-right">
         <div class="font-small">
-            {{ number_format($totalAllotment, 2) }}
+            @money($totalAllotment ?? 0, 'PHP')
         </div>
     </td>
     <td class="border-top text-right">
         <div class="font-small">
-            {{ number_format($totalObligation, 2) }}
+            @money($totalObligation ?? 0, 'PHP')
         </div>
     </td>
     <td class="border-top text-right">
         <div class="font-small">
-            {{ number_format($appropriationBalance, 2) }}
+            @money($appropriationBalance ?? 0, 'PHP')
         </div>
     </td>
     <td class="border-top text-right">
         <div class="font-small">
-            {{ number_format($allotmentBalance, 2) }}
+            @money($allotmentBalance ?? 0, 'PHP')
         </div>
     </td>
 </tr>
@@ -40,16 +40,16 @@
         <tr class="no-border">
             <td class="text-right no-border whitespace-no-wrap" style="width: 20%">
                 @if ($leftSignatory)
-                    <span class="d-block font-bold">
-                        {{ strtoupper($leftSignatory->label) }}
+                    <span class="d-block font-bold uppercase">
+                        {{ $leftSignatory->label }}
                     </span>
                 @endif
             </td>
             <td class="no-border" style="width: 30%">&nbsp;</td>
             <td class="text-right no-border whitespace-no-wrap" style="width: 20%">
                 @if ($rightSignatory)
-                    <span class="d-block font-bold">
-                        {{ strtoupper($rightSignatory->label) }}
+                    <span class="d-block font-bold uppercase">
+                        {{ $rightSignatory->label }}
                     </span>
                 @endif
             </td>
@@ -65,8 +65,8 @@
             <td class="no-border" style="width: 20%">&nbsp;</td>
             <td class="text-left no-border" style="width: 30%">
                 @if ($leftSignatory)
-                    <span class="d-block text-md font-bold">
-                        {{ strtoupper($leftSignatory->name) }}
+                    <span class="d-block text-md font-bold uppercase">
+                        {{ $leftSignatory->name }}
                     </span>
 
                     <span class="d-block ml-5 whitespace-no-wrap">
@@ -77,8 +77,8 @@
             <td class="no-border" style="width: 20%"></td>
             <td class="text-left no-border" style="width: 30%">
                 @if ($rightSignatory)
-                    <span class="d-block text-md font-bold">
-                        {{ strtoupper($rightSignatory->name) }}
+                    <span class="d-block text-md font-bold uppercase">
+                        {{ $rightSignatory->name }}
                     </span>
 
                     <span class="d-block whitespace-no-wrap">
