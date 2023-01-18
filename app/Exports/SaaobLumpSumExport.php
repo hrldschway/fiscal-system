@@ -2,14 +2,11 @@
 
 namespace App\Exports;
 
-use App\Models\AllotmentClass;
-use App\Models\ChartOfAccount;
 use App\Models\FundAccount;
 use App\Models\FundAccountItem;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromCollection;
@@ -30,45 +27,56 @@ class SaaobLumpSumExport implements FromCollection, ShouldAutoSize, WithHeadings
     public $responsibilityCenterTypeId, $fundAccountId;
     public $startDate, $endDate;
 
-    protected function getFundAccount(): ?FundAccount
+    protected function getResponsibilityCenterTypes()
     {
-        return FundAccount::find($this->fundAccountId);
-    }
+        $responsibilityCenterTypes = ResponsibilityCenterType::select('id')->selectRaw('UPPER(name) as name')
+            ->when(ResponsibilityCenterType::where('id', $this->responsibilityCenterTypeId)->exists(), function ($query) {
+                $query->where('id', $this->responsibilityCenterTypeId);
+            })->when(FundAccount::where('id', $this->fundAccountId)->exists(), function ($query) {
+                $query->whereIn(
+                    'id',
+                    ResponsibilityCenter::select('responsibility_center_type_id')->distinct()
+                        ->whereIn(
+                            'id',
+                            FundAccountItem::select('responsibility_center_id')->distinct()
+                                ->where('fund_account_id', $this->fundAccountId)->pluck('responsibility_center_id')
+                        )->pluck('responsibility_center_type_id')
+                );
+            })->get();
 
-    protected function getFundAccountResponsibilityCenterIds(): Collection
-    {
-        $responsibilityCenterIds = FundAccountItem::select('responsibility_center_id')->distinct();
-        if (FundAccount::where('id', $this->fundAccountId)->exists()) {
-            $responsibilityCenterIds = $responsibilityCenterIds->where('fund_account_id', $this->fundAccountId);
-        }
-        return $responsibilityCenterIds->pluck('responsibility_center_id');
-    }
-
-    protected function getResponsibilityCenterTypeQuery()
-    {
-        $responsibilityCenterTypeIds = ResponsibilityCenter::select('responsibility_center_type_id')
-            ->distinct()->whereIn('id', $this->getFundAccountResponsibilityCenterIds());
-        if (ResponsibilityCenterType::where('id', $this->responsibilityCenterTypeId)->exists()) {
-            $responsibilityCenterTypeIds = $responsibilityCenterTypeIds->where('id', $this->responsibilityCenterTypeId);
-        }
-        $responsibilityCenterTypeIds = $responsibilityCenterTypeIds->pluck('responsibility_center_type_id');
-        return ResponsibilityCenterType::select('id', 'name')
-            ->whereIn('id', $responsibilityCenterTypeIds)->with('responsibilityCenters');
-    }
-
-    protected function getResponsibilityCenterChartOfAccounts(ResponsibilityCenter $responsibilityCenter, $dateRange = [])
-    {
-        $chartOfAccounts = ChartOfAccount::select('id', 'allotment_class_id', 'name', 'code')
-            ->withResponsibilityCenter($responsibilityCenter->id, null, $dateRange)->get();
-
-        return $chartOfAccounts->each(function ($chartOfAccount) use ($responsibilityCenter, $dateRange) {
-            $chartOfAccount['total_appropriation'] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, $dateRange);
-            $chartOfAccount['total_allotment'] = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, $dateRange);
-            $chartOfAccount['total_obligation'] = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, $dateRange);
-            $chartOfAccount['balance_appropriation'] = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, $dateRange);
-            $chartOfAccount['balance_allotment'] = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, $dateRange);
-            return $chartOfAccount;
+        $responsibilityCenterTypes->each(function ($responsibilityCenterType) {
+            $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenterType
+                ->getResponsibilityCentersByFundAccount($this->fundAccountId);
+            $responsibilityCenterType['responsibilityCenters']->each(function ($responsibilityCenter) {
+                $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
+                    ['startDate' => $this->startDate, 'endDate' => $this->endDate]
+                );
+                $responsibilityCenter['responsibility_center_appropriation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('appropriation');
+                });
+                $responsibilityCenter['responsibility_center_allotment'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('allotment');
+                });
+                $responsibilityCenter['responsibility_center_obligation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('obligation');
+                });
+                $responsibilityCenter['responsibility_center_appropriation_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('appropriation_balance');
+                });
+                $responsibilityCenter['responsibility_center_allotment_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('allotment_balance');
+                });
+                return $responsibilityCenter;
+            });
+            $responsibilityCenterType['responsibility_center_type_appropriation'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_appropriation');
+            $responsibilityCenterType['responsibility_center_type_allotment'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_allotment');
+            $responsibilityCenterType['responsibility_center_type_obligation'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_obligation');
+            $responsibilityCenterType['responsibility_center_type_appropriation_balance'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_appropriation_balance');
+            $responsibilityCenterType['responsibility_center_type_allotment_balance'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_allotment_balance');
+            return $responsibilityCenterType;
         });
+
+        return $responsibilityCenterTypes;
     }
 
     public function forResponsibilityCenterType(?string $responsibilityCenterTypeId)
@@ -153,70 +161,36 @@ class SaaobLumpSumExport implements FromCollection, ShouldAutoSize, WithHeadings
     {
         $data = collect();
 
-        $totalAppropriation = 0;
-        $totalAllotment = 0;
-        $totalObligation = 0;
-        $totalAppropriationBalance = 0;
-        $totalAllotmentBalance = 0;
-
-        foreach ($responsibilityCenterTypes = $this->getResponsibilityCenterTypeQuery()->get() as $responsibilityCenterType) {
-            $data->push([
-                Str::upper(object_get($responsibilityCenterType, 'name', null)),
-                null, null, null, null, null, null
-            ]);
-
-            $responsibilityCenterTypeAppropriation = 0;
-            $responsibilityCenterTypeAllotment = 0;
-            $responsibilityCenterTypeObligation = 0;
-            $responsibilityCenterTypeAppropriationBalance = 0;
-            $responsibilityCenterTypeAllotmentBalance = 0;
-
+        foreach ($responsibilityCenterTypes = $this->getResponsibilityCenterTypes() as $responsibilityCenterType) {
+            $data->push([$responsibilityCenterType->name, null, null, null, null, null, null]);
             foreach ($responsibilityCenterType->responsibilityCenters as $responsibilityCenter) {
-                $data->push([
-                    $responsibilityCenter->code . ' ' . $responsibilityCenter->title,
-                    null, null, null, null, null, null
-                ]);
-
-                foreach ($allotmentClasses = $this->getResponsibilityCenterChartOfAccounts($responsibilityCenter, ['startDate' => $this->startDate, 'endDate' => $this->endDate])
-                    ->groupBy('allotment_class_id') as $allotmentClassKey => $chartOfAccounts) {
-                    $allotmentClass = AllotmentClass::find($allotmentClassKey);
-                    $data->push([
-                        Str::upper($allotmentClass->class),
-                        null, null, null, null, null, null
-                    ]);
-
+                $data->push([$responsibilityCenter->code . ' ' . $responsibilityCenter->title, null, null, null, null, null, null]);
+                foreach ($responsibilityCenter->allotmentClasses as $allotmentClass => $chartOfAccounts) {
+                    $data->push([Str::upper($allotmentClass), null, null, null, null, null, null]);
                     foreach ($chartOfAccounts as $chartOfAccount) {
                         $data->push([
-                            $chartOfAccount->name, $chartOfAccount->code, $chartOfAccount->total_appropriation,
-                            $chartOfAccount->total_allotment, $chartOfAccount->total_obligation,
-                            $chartOfAccount->balance_appropriation, $chartOfAccount->balance_allotment
+                            $chartOfAccount->name, $chartOfAccount->code, $chartOfAccount->appropriation, $chartOfAccount->allotment,
+                            $chartOfAccount->obligation, $chartOfAccount->appropriation_balance, $chartOfAccount->allotment_balance
                         ]);
                     }
-
                     $data->push([
-                        Str::upper('TOTAL ' . $allotmentClass->class), null,
-                        $chartOfAccounts->sum('total_appropriation'),
-                        $chartOfAccounts->sum('total_allotment'),
-                        $chartOfAccounts->sum('total_obligation'),
-                        $chartOfAccounts->sum('balance_appropriation'),
-                        $chartOfAccounts->sum('balance_allotment'),
+                        Str::upper('TOTAL ' . $allotmentClass), null, $chartOfAccounts->sum('appropriation'),
+                        $chartOfAccounts->sum('allotment'), $chartOfAccounts->sum('obligation'),
+                        $chartOfAccounts->sum('appropriation_balance'), $chartOfAccounts->sum('allotment_balance'),
                     ]);
                 }
-
-                $responsibilityCenterTypeAppropriation += $allotmentClasses->sum('total_appropriation');
-                $responsibilityCenterTypeAllotment += $allotmentClasses->sum('total_allotment');
-                $responsibilityCenterTypeObligation += $allotmentClasses->sum('total_obligation');
-                $responsibilityCenterTypeAppropriationBalance += $allotmentClasses->sum('balance_appropriation');
-                $responsibilityCenterTypeAllotmentBalance += $allotmentClasses->sum('balance_allotment');
+                $data->push([
+                    $responsibilityCenter->title, null, $responsibilityCenter->responsibility_center_appropriation,
+                    $responsibilityCenter->responsibility_center_allotment, $responsibilityCenter->responsibility_center_obligation,
+                    $responsibilityCenter->responsibility_center_appropriation_balance, $responsibilityCenter->responsibility_center_allotment_balance,
+                ]);
             }
-
-            $totalAppropriation += $responsibilityCenterTypeAppropriation;
-            $totalAllotment += $responsibilityCenterTypeAllotment;
-            $totalObligation += $responsibilityCenterTypeObligation;
-            $totalAppropriationBalance += $responsibilityCenterTypeAppropriationBalance;
-            $totalAllotmentBalance += $responsibilityCenterTypeAllotmentBalance;
+            $data->push([
+                $responsibilityCenterType->name, null, $responsibilityCenterType->responsibility_center_type_appropriation,
+                $responsibilityCenterType->responsibility_center_type_allotment, $responsibilityCenterType->responsibility_center_type_obligation,
+                $responsibilityCenterType->responsibility_center_type_appropriation_balance, $responsibilityCenterType->responsibility_center_type_allotment_balance,
+            ]);
         }
-
         $this->saaobDataCount = $data->count();
         return $data;
     }
