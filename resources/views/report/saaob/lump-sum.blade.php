@@ -5,7 +5,9 @@
 @endsection
 
 @section('breadcrumbs')
-<a class="breadcrumb text-gray-600">Statement of Appropriation, Allotments, Obligations, and Balances Lump Sum Report</a>
+    <a class="breadcrumb text-gray-600">
+        Statement of Appropriation, Allotments, Obligations, and Balances Lump Sum Report
+    </a>
 @endsection
 
 @section('subcontent')
