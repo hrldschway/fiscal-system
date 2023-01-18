@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CardState;
 use App\Enums\Department;
 use App\Models\Board;
 use App\Models\Card;
@@ -27,7 +28,7 @@ class BoardController extends Controller
             foreach ($board->tasks as $task) {
                 $cardsCount += $task->cards()->where('state', '<>', 'Canceled')->count();
                 $totalChecklists += $task->checklists->count();
-                
+
                 foreach ($task->cards as $card) {
                     $totalCheckedChecklist += $card->cardCompletedChecklists->count();
                 }
@@ -48,10 +49,35 @@ class BoardController extends Controller
     public function board(Board $board)
     {
         $totalChecklist = ChecklistTask::count();
-        $tasks = Task::whereHas('board', function ($query) use ($board) {
-            $query->where('id', $board->id);
-        })->get();
-
+        $tasks = Task::select('id', 'board_id', 'name')
+            ->where('board_id', $board->id)->get();
+        $tasks->each(function ($task) {
+            $task['cards'] = $task->cards()->select(
+                'cards.id',
+                'cards.amount',
+                'cards.obligation_number',
+                'cards.state',
+                'responsibility_centers.title as responsibility_center',
+                'vouchers.reference_number as voucher',
+            )->selectRaw("IFNULL(creditors.name, CONCAT(employees.first_name, ' ', employees.middle_name, ' ', employees.last_name)) as payee",)
+                ->join('responsibility_centers', 'cards.responsibility_center_id', '=', 'responsibility_centers.id')
+                ->leftJoin('vouchers', 'cards.voucher_id', '=', 'vouchers.id')
+                ->leftJoin('creditors', 'cards.payeeable_id', '=', 'creditors.id')
+                ->leftJoin('employees', 'cards.payeeable_id', '=', 'cards.id')
+                ->where('state', '!=', CardState::CANCELED)
+                ->when($task->board->department == Department::ACCOUNTING, function ($query) {
+                    $query->where('accounting_received_date', '!=', null);
+                })->when($task->board->department == Department::TREASURY, function ($query) {
+                    $query->where('treasury_received_date', '!=', null);
+                })->get();
+            $task['total_cards'] = $task['cards']->count();
+            $task['cards']->each(function ($card) {
+                $card['card_items'] = $card->cardItems()->select('chart_of_accounts.name as chart_of_account')
+                    ->join('chart_of_accounts', 'card_items.chart_of_account_id', '=', 'chart_of_accounts.id')
+                    ->pluck('chart_of_account');
+            });
+            return $task;
+        });
         return view('board.board', compact('tasks', 'board', 'totalChecklist'));
     }
 
