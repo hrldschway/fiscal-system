@@ -1,42 +1,14 @@
 @foreach ($responsibilityCenterTypes as $responsibilityCenterType)
-    @php
-        $responsibilityCenterTypeAppropriation = 0;
-        $responsibilityCenterTypeAllotment = 0;
-        $responsibilityCenterTypeObligation = 0;
-        $responsibilityCenterTypeAppropriationBalance = 0;
-        $responsibilityCenterTypeAllotmentBalance = 0;
-    @endphp
-
     <tr>
         <td>
             <div class="font-bold uppercase">
-                {{ object_get($responsibilityCenterType, 'name', null) }}
+                {{ object_get($responsibilityCenterType, 'name') }}
             </div>
         </td>
         <td colspan="6"></td>
     </tr>
 
-    @php
-        $responsibilityCenters = $responsibilityCenterType
-            ->responsibilityCenters()
-            ->select('id', 'responsibility_center_type_id', 'code', 'title')
-            ->when($fundAccountResponsibilityCenterIds !== false, function ($query) use ($fundAccountResponsibilityCenterIds) {
-                $query->select('id', 'responsibility_center_type_id', 'code', 'title');
-                if ($fundAccountResponsibilityCenterIds) {
-                    $query = $query->whereIn('id', $fundAccountResponsibilityCenterIds);
-                }
-                return $query;
-            })
-            ->cursor();
-    @endphp
-    @foreach ($responsibilityCenters as $responsibilityCenter)
-        @php
-            $responsibilityCenterAppropriation = 0;
-            $responsibilityCenterAllotment = 0;
-            $responsibilityCenterObligation = 0;
-            $responsibilityCenterAppropriationBalance = 0;
-            $responsibilityCenterAllotmentBalance = 0;
-        @endphp
+    @foreach ($responsibilityCenterType->responsibilityCenters as $responsibilityCenter)
         <tr>
             <td class="text-left font-bold">
                 <div>
@@ -50,19 +22,12 @@
             </td>
             <td colspan="6"></td>
         </tr>
-        @php
-            $allotmentClasses = App\Http\Livewire\Report\Saaob\LumpSum::getAllotmentClasses($responsibilityCenter, ['startDate' => $startDate, 'endDate' => $endDate]);
-        @endphp
-        @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
-            @php
-                $allotmentClass = App\Models\AllotmentClass::select('id', 'class')
-                    ->where('id', $allotmentClassKey)
-                    ->first();
-            @endphp
+
+        @foreach ($responsibilityCenter->allotmentClasses as $allotmentClass => $chartOfAccounts)
             <tr>
                 <td>
                     <div class=" font-bold italic uppercase">
-                        {{ object_get($allotmentClass, 'class', null) }}
+                        {{ $allotmentClass }}
                     </div>
                 </td>
                 <td colspan="6"></td>
@@ -82,27 +47,27 @@
                     </td>
                     <td class="text-right">
                         <div class="font-small">
-                            {{ number_format($chartOfAccount->total_appropriation, 2) }}
+                            @money($chartOfAccount->appropriation ?? 0, 'PHP')
                         </div>
                     </td>
                     <td class="text-right">
                         <div class="font-small">
-                            {{ number_format($chartOfAccount->total_allotment, 2) }}
+                            @money($chartOfAccount->allotment ?? 0, 'PHP')
                         </div>
                     </td>
                     <td class="text-right">
                         <div class="font-small">
-                            {{ number_format($chartOfAccount->total_obligation, 2) }}
+                            @money($chartOfAccount->obligation ?? 0, 'PHP')
                         </div>
                     </td>
                     <td class="text-right">
                         <div class="font-small">
-                            {{ number_format($chartOfAccount->balance_appropriation, 2) }}
+                            @money($chartOfAccount->appropriation_balance ?? 0, 'PHP')
                         </div>
                     </td>
                     <td class="text-right">
                         <div class="font-small">
-                            {{ number_format($chartOfAccount->balance_allotment, 2) }}
+                            @money($chartOfAccount->allotment_balance ?? 0, 'PHP')
                         </div>
                     </td>
                 </tr>
@@ -110,38 +75,33 @@
             <tr>
                 <td>
                     <div class="font-bold italic uppercase">
-                        Total {{ object_get($allotmentClass, 'class', null) }}
+                        Total {{ $allotmentClass }}
                     </div>
                 </td>
                 <td></td>
                 <td class="text-right">
                     <div class="font-small">
-                        {{ number_format($chartOfAccounts->sum('total_appropriation'), 2) }}
-                        @php $responsibilityCenterAppropriation += $chartOfAccounts->sum('total_appropriation'); @endphp
+                        @money($chartOfAccounts->sum('appropriation') ?? 0, 'PHP')
                     </div>
                 </td>
                 <td class="text-right">
                     <div class="font-small">
-                        {{ number_format($chartOfAccounts->sum('total_allotment'), 2) }}
-                        @php $responsibilityCenterAllotment += $chartOfAccounts->sum('total_allotment'); @endphp
+                        @money($chartOfAccounts->sum('allotment') ?? 0, 'PHP')
                     </div>
                 </td>
                 <td class="text-right">
                     <div class="font-small">
-                        {{ number_format($chartOfAccounts->sum('total_obligation'), 2) }}
-                        @php $responsibilityCenterObligation += $chartOfAccounts->sum('total_obligation'); @endphp
+                        @money($chartOfAccounts->sum('obligation') ?? 0, 'PHP')
                     </div>
                 </td>
                 <td class="text-right">
                     <div class="font-small">
-                        {{ number_format($chartOfAccounts->sum('balance_appropriation'), 2) }}
-                        @php $responsibilityCenterAppropriationBalance += $chartOfAccounts->sum('balance_appropriation'); @endphp
+                        @money($chartOfAccounts->sum('appropriation_balance') ?? 0, 'PHP')
                     </div>
                 </td>
                 <td class="text-right">
                     <div class="font-small">
-                        {{ number_format($chartOfAccounts->sum('balance_allotment'), 2) }}
-                        @php $responsibilityCenterAllotmentBalance += $chartOfAccounts->sum('balance_allotment'); @endphp
+                        @money($chartOfAccounts->sum('allotment_balance') ?? 0, 'PHP')
                     </div>
                 </td>
             </tr>
@@ -156,32 +116,27 @@
             <td></td>
             <td class="text-right">
                 <div class="font-small">
-                    {{ number_format($responsibilityCenterAppropriation, 2) }}
-                    @php $responsibilityCenterTypeAppropriation += $responsibilityCenterAppropriation; @endphp
+                    @money($responsibilityCenter->responsibility_center_appropriation ?? 0, 'PHP')
                 </div>
             </td>
             <td class="text-right">
                 <div class="font-small">
-                    {{ number_format($responsibilityCenterAllotment, 2) }}
-                    @php $responsibilityCenterTypeAllotment += $responsibilityCenterAllotment; @endphp
+                    @money($responsibilityCenter->responsibility_center_allotment ?? 0, 'PHP')
                 </div>
             </td>
             <td class="text-right">
                 <div class="font-small">
-                    {{ number_format($responsibilityCenterObligation, 2) }}
-                    @php $responsibilityCenterTypeObligation += $responsibilityCenterObligation; @endphp
+                    @money($responsibilityCenter->responsibility_center_obligation ?? 0, 'PHP')
                 </div>
             </td>
             <td class="text-right">
                 <div class="font-small">
-                    {{ number_format($responsibilityCenterAppropriationBalance, 2) }}
-                    @php $responsibilityCenterTypeAppropriationBalance += $responsibilityCenterAppropriationBalance; @endphp
+                    @money($responsibilityCenter->responsibility_center_appropriation_balance ?? 0, 'PHP')
                 </div>
             </td>
             <td class="text-right">
                 <div class="font-small">
-                    {{ number_format($responsibilityCenterAllotmentBalance, 2) }}
-                    @php $responsibilityCenterTypeAllotmentBalance += $responsibilityCenterAllotmentBalance; @endphp
+                    @money($responsibilityCenter->responsibility_center_allotment_balance ?? 0, 'PHP')
                 </div>
             </td>
         </tr>
@@ -189,34 +144,34 @@
 
     <tr>
         <td>
-            <div class="font-bold">
-                TOTAL {{ Str::upper(object_get($responsibilityCenterType, 'name', null)) }}
+            <div class="font-bold uppercase">
+                TOTAL {{ object_get($responsibilityCenterType, 'name', null) }}
             </div>
         </td>
         <td></td>
         <td class="text-right">
             <div class="font-small">
-                {{ number_format($responsibilityCenterTypeAppropriation, 2) }}
+                @money($responsibilityCenterType->responsibility_center_type_appropriation ?? 0, 'PHP')
             </div>
         </td>
         <td class="text-right">
             <div class="font-small">
-                {{ number_format($responsibilityCenterTypeAllotment, 2) }}
+                @money($responsibilityCenterType->responsibility_center_type_allotment ?? 0, 'PHP')
             </div>
         </td>
         <td class="text-right">
             <div class="font-small">
-                {{ number_format($responsibilityCenterTypeObligation, 2) }}
+                @money($responsibilityCenterType->responsibility_center_type_obligation ?? 0, 'PHP')
             </div>
         </td>
         <td class="text-right">
             <div class="font-small">
-                {{ number_format($responsibilityCenterTypeAppropriationBalance, 2) }}
+                @money($responsibilityCenterType->responsibility_center_type_appropriation_balance ?? 0, 'PHP')
             </div>
         </td>
         <td class="text-right">
             <div class="font-small">
-                {{ number_format($responsibilityCenterTypeAllotmentBalance, 2) }}
+                @money($responsibilityCenterType->responsibility_center_type_allotment_balance ?? 0, 'PHP')
             </div>
         </td>
     </tr>
