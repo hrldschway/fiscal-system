@@ -124,34 +124,28 @@ class Card extends Model
         return ChecklistTask::whereIn('chart_of_account_id', $this->cardItems->pluck('chart_of_account_id'))->where('task_id', $task->id)->count();
     }
 
-    public function cardBoardRunningDay(Board $board)
+    public function cardRunningDaysInBoard(Board $board)
     {
-        return CardBoardRunningDay::where('board_id', $board->id)->where('card_id', $this->id)->first();
+        return CardBoardRunningDay::selectRaw("
+            IF(DATEDIFF(IFNULL(ends_at, NOW()), starts_at) > 0, 
+                CONCAT( DATEDIFF(IFNULL(ends_at, NOW()), starts_at), ' ', 
+                IF(DATEDIFF(IFNULL(ends_at, NOW()), starts_at ) > 1, 'days', 'day'))
+            , NULL) as running_days
+        ")->where('board_id', $board->id)
+            ->where('card_id', $this->id)
+            ->pluck('running_days')->first();
     }
 
-    public function cardTaskRunningDay(Task $task)
+    public function cardRunningDaysInTask(Task $task)
     {
-        return CardTaskRunningDay::where('task_id', $task->id)->where('card_id', $this->id)->first();
-    }
-
-    public function runningDiffInDays($startsAt, $endsAt)
-    {
-        $startsAt = Carbon::parse($startsAt);
-        $endsAt = Carbon::parse($endsAt);
-
-        $numberofDays = $startsAt->diffInDays($endsAt);
-
-        $text = " days";
-
-        if ($numberofDays == 1) {
-            $text = "day";
-        }
-
-
-        return [
-            "days" => $numberofDays,
-            "text" => $text
-        ];
+        return CardTaskRunningDay::selectRaw("
+            IF(DATEDIFF(IFNULL(ends_at, NOW()), starts_at) > 0, 
+                CONCAT( DATEDIFF(IFNULL(ends_at, NOW()), starts_at), ' ', 
+                IF(DATEDIFF(IFNULL(ends_at, NOW()), starts_at ) > 1, 'days', 'day'))
+            , NULL) as running_days
+        ")->where('task_id', $task->id)
+            ->where('card_id', $this->id)
+            ->pluck('running_days')->first();
     }
 
     /**
