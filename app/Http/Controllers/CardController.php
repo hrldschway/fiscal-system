@@ -104,6 +104,8 @@ class CardController extends Controller
         $checklists = $task->checklistTasks->whereIn('chart_of_account_id', $card->cardItems()->pluck('chart_of_account_id'));
         $totalChecklist = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->count();
         $isPublic = false;
+        $card->board_running_days = $card->cardRunningDaysInBoard($board);
+        $card->task_running_days = $card->cardRunningDaysInTask($task);
 
         return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist', 'isPublic'));
     }
@@ -594,8 +596,7 @@ class CardController extends Controller
         return view('card.edit-amount', compact('board', 'task', 'card'));
     }
 
-
-    public function edit (Board $board, Task $task, Card $card)
+    public function edit(Board $board, Task $task, Card $card)
     {
         return view('card.edit', compact('board', 'task', 'card'));
     }
