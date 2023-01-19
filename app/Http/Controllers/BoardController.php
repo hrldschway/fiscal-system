@@ -6,10 +6,8 @@ use App\Enums\CardState;
 use App\Enums\Department;
 use App\Models\Board;
 use App\Models\Card;
-use App\Models\User;
 use App\Models\Task;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use App\Models\ChecklistTask;
 
 class BoardController extends Controller
@@ -71,7 +69,8 @@ class BoardController extends Controller
                     $query->where('treasury_received_date', '!=', null);
                 })->get();
             $task['total_cards'] = $task['cards']->count();
-            $task['cards']->each(function ($card) {
+            $task['cards']->each(function ($card) use ($task) {
+                $card['running_days'] = $card->cardRunningDaysInTask($task);
                 $card['card_items'] = $card->cardItems()->select('chart_of_accounts.name as chart_of_account')
                     ->join('chart_of_accounts', 'card_items.chart_of_account_id', '=', 'chart_of_accounts.id')
                     ->pluck('chart_of_account');
