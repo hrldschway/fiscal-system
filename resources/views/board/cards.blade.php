@@ -1,7 +1,7 @@
 @foreach ($task->cards as $card)
-    @php
+    {{-- @php
         $totalChecklistOfChartOfAccount = $card->totalChecklistOfCard($task);
-    @endphp
+    @endphp --}}
     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mb-5 card" id="card-{{ $card->id }}"
         data-board-id="{{ $board->id }}" data-card-id="{{ $card->id }}" data-state="{{ $card->state }}"
         data-checklist="{{ $card->isChecklistCompleted($task) ? 'YES' : 'NO' }}">
@@ -17,10 +17,9 @@
                     <span class="text-theme-1 dark:text-theme-10 inline-block truncate">
                         {{ $card->state }}
                     </span>
-                    @if ($card->cardTaskRunningDay($task))
-                        @php $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay($task)->starts_at, (!$card->cardTaskRunningDay($task)->ends_at) ? now() : $card->cardTaskRunningDay($task)->ends_at); @endphp
-                        <span class="mx-1">•</span> {{ $cardNumberOfDays['days'] }}
-                        {{ $cardNumberOfDays['text'] }}
+                    @if ($card->running_days)
+                        <span class="mx-1">•</span>
+                        {{ $card->running_days }}
                     @endif
                 </div>
             </div>
