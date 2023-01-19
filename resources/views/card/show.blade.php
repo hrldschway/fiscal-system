@@ -11,16 +11,16 @@
  @endsection
 
  @section('subcontent')
-
      <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mt-5">
          <div class="flex items-center border-b border-gray-200 dark:border-dark-5 px-5 py-4">
              <div class="w-10 h-10 flex-none image-fit">
-                 <img class="rounded-full" src="{{ asset('dist/images/profile-1.jpg') }}">
+                 <img class="rounded-full" src="{{ asset('dist/images/blank.png') }}">
              </div>
              <div class="ml-3 mr-auto">
                  <a href="" class="font-medium">
                      {{ $card->payeeable->name }}
-                     <span class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == " Approved" ? "1" : "" ; echo
+                     <span
+                         class="px-2 py-1 rounded-full bg-theme-@php echo $card->state == " Approved" ? "1" : "" ; echo
                          $card->state == "In Progress" ? "9" : ""; echo $card->state == "Suspended" ? "6" : ""; @endphp
                          text-white ml-4 text-xs">{{ $card->state }}</span>
                  </a>
@@ -37,7 +37,7 @@
              @can('cards_edit')
                  @if ($card->state !== 'Approved')
                      @if ($board->department == App\Enums\Department::BUDGET || $board->department == App\Enums\Department::ACCOUNTING)
-                        <a href="{{ route('cards.edit', [$board->id, $task->id, $card->id]) }}"
+                         <a href="{{ route('cards.edit', [$board->id, $task->id, $card->id]) }}"
                              class="flex items-center p-2 transition duration-300 ease-in-out bg-green-600 dark:bg-dark-1 hover:bg-green-300 dark:hover:bg-dark-2 rounded-md mr-2 text-white">
                              <i data-feather="edit" class="w-4 h-4 mr-2"></i> Edit
                          </a>
@@ -71,13 +71,13 @@
                                  <i data-feather="mail" class="w-4 h-4 mr-2"></i>
                                  Send to Accounting Board
                              </a>
-                         @elseif ($board->name == "Accounting")
+                         @elseif ($board->name == 'Accounting')
                              <a href="{{ route('cards.nextBoard', [$task->board, $task->id, $card->id]) }}"
                                  class="flex items-center block p-2 transition duration-300 ease-in-out bg-blue-500 dark:bg-dark-1 hover:bg-blue-200 dark:hover:bg-dark-2 rounded-md text-white">
                                  <i data-feather="mail" class="w-4 h-4 mr-2"></i>
                                  Send to Treasury Board
                              </a>
-                         @elseif ($board->name == "Treasury")
+                         @elseif ($board->name == 'Treasury')
                              <a href="{{ route('cards.approved', [$task->board->id, $task->id, $card->id]) }}"
                                  class="flex items-center block p-2 transition duration-300 ease-in-out bg-blue-500 dark:bg-dark-1 hover:bg-blue-200 dark:hover:bg-dark-2 rounded-md text-white">
                                  <i data-feather="thumbs-up" class="w-4 h-4 mr-2"></i> Approve
@@ -161,6 +161,7 @@
                                  </h1>
                              </div>
                          @break
+
                          @case('Transfer')
                              <div class="flex items-center mt-4 text-gray-700 justify-start">
                                  <h1>Batch Number:</h1>
@@ -169,6 +170,7 @@
                                  </h1>
                              </div>
                          @break
+
                          @default
                      @endswitch
 
@@ -193,14 +195,14 @@
              <div class="bg-white dark:bg-dark-3 px-5 -mt-3 text-gray-900"><b>Checklist</b></div>
          </div>
 
-        @if ($card->state != App\Enums\CardState::APPROVED)
-            <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
-                <a href="{{ route('checklists.create', ['cardId' => $card->id, $board->id, $task->id]) }}"
-                    class="button text-white bg-theme-1 shadow-md mr-4">
-                    Add Checklist
-                </a>
-            </div>
-        @endif
+         @if ($card->state != App\Enums\CardState::APPROVED)
+             <div class="intro-y flex justify-end flex-wrap sm:flex-no-wrap items-center">
+                 <a href="{{ route('checklists.create', ['cardId' => $card->id, $board->id, $task->id]) }}"
+                     class="button text-white bg-theme-1 shadow-md mr-4">
+                     Add Checklist
+                 </a>
+             </div>
+         @endif
 
          <div class="clearfix"></div>
          <div class="flex items-center px-5 py-3 border-gray-200 dark:border-dark-5">
@@ -220,13 +222,11 @@
                      </div>
                  </div>
                  <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
-                     <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full" style="width: 
-                              @if ($card->cardCompletedChecklists->count() &&
-                         $totalChecklist)
-                         {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklist) * 100, 2) }}%
+                     <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full"
+                         style="width: 
+                              @if ($card->cardCompletedChecklists->count() && $totalChecklist) {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklist) * 100, 2) }}%
                      @else
-                         0%
-                         @endif">
+                         0% @endif">
                      </div>
                  </div>
              </div>
@@ -274,37 +274,37 @@
 
          <div class="col-span-4 lg:col-span-4 xxl:col-span-4 mt-8">
              <div class="intro-x flex items-center h-10">
-                 <h2 class="text-lg font-medium truncate mr-5">Progress monitoring in days</h2>
+                 <h2 class="text-lg font-medium truncate mr-5">
+                     Progress monitoring in days
+                 </h2>
              </div>
 
              <div class="mt-5">
-                 @if ($card->cardBoardRunningDay($board))
+                 @if ($card->board_running_days)
                      <div class="intro-x">
                          <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
                              <div class="ml-4 mr-auto">
-                                 <div class="font-medium">{{ $card->cardBoardRunningDay($board)->board->name }}'s
-                                     Board</div>
+                                 <div class="font-medium">
+                                     {{ $board->name }}'s Board
+                                 </div>
                              </div>
                              <div class="text-theme-9">
-                                 @php $cardNumberOfDays = $card->runningDiffInDays($card->cardBoardRunningDay($board)->starts_at, (!$card->cardBoardRunningDay($board)->ends_at) ? now() : $card->cardBoardRunningDay($board)->ends_at); @endphp
-                                 {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+                                 {{ $card->board_running_days }}
                              </div>
                          </div>
                      </div>
                  @endif
 
-                 @if ($card->cardTaskRunningDay($task))
-                     @php
-                         $cardNumberOfDays = $card->runningDiffInDays($card->cardTaskRunningDay($task)->starts_at, !$card->cardTaskRunningDay($task)->ends_at ? now() : $card->cardTaskRunningDay($task)->ends_at);
-                     @endphp
-
+                 @if ($card->task_running_days)
                      <div class="intro-x">
                          <div class="box px-5 py-3 mb-3 flex items-center zoom-in">
                              <div class="ml-4 mr-auto">
-                                 <div class="font-medium">{{ $card->cardTaskRunningDay($task)->task->name }}</div>
+                                 <div class="font-medium">
+                                     {{ $task->name }}
+                                 </div>
                              </div>
                              <div class="text-theme-9">
-                                 {{ $cardNumberOfDays['days'] }} {{ $cardNumberOfDays['text'] }}
+                                 {{ $card->task_running_days }}
                              </div>
                          </div>
                      </div>
