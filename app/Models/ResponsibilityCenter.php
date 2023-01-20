@@ -143,29 +143,8 @@ class ResponsibilityCenter extends Model
             ->selectRaw('(SELECT IFNULL(appropriation, 0) - IFNULL(allotment, 0)) as appropriation_balance')
             ->selectRaw('(SELECT IFNULL(allotment, 0) - IFNULL(obligation, 0)) as allotment_balance')
             ->join('allotment_classes', 'chart_of_accounts.allotment_class_id', '=', 'allotment_classes.id')
-            ->where(function ($query) use ($dateRange, $isValidDateRange) {
-                return $query->whereHas('cardItems', function ($query) use ($dateRange, $isValidDateRange) {
-                    $query->whereHas('card', function ($query) use ($dateRange, $isValidDateRange) {
-                        $query->where('responsibility_center_id', $this->id)
-                            ->when($isValidDateRange, function ($query) use ($dateRange) {
-                                $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                                    ->whereDate('created_at', '<=', $dateRange['endDate']);
-                            });
-                    });
-                })->orWhereHas('allotmentReleaseOrderItems', function ($query) use ($dateRange, $isValidDateRange) {
-                    $query->whereHas('allotmentReleaseOrder', function ($query) use ($dateRange, $isValidDateRange) {
-                        $query->where('responsibility_center_id', $this->id)
-                            ->when($isValidDateRange, function ($query) use ($dateRange) {
-                                $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
-                            });
-                    });
-                })->orWhereHas('appropriationAdjustments', function ($query) use ($dateRange, $isValidDateRange) {
-                    $query->where('responsibility_center_id', $this->id)
-                        ->when($isValidDateRange, function ($query) use ($dateRange) {
-                            $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
-                        });
-                });
-            })->orderBy('chart_of_accounts.id')->orderBy('allotment_classes.id');
+            ->havingRaw('appropriation IS NOT NULL OR allotment IS NOT NULL OR obligation IS NOT NULL')
+            ->orderBy('chart_of_accounts.id')->orderBy('allotment_classes.id');
         return $chartOfAccounts->get()->groupBy('allotment_class');
     }
 }
