@@ -252,12 +252,6 @@
                 </tr>
             </thead>
             <tbody>
-                @php
-                    $totalAppropriation = [];
-                    $totalForRelease = [];
-                    $totalPreviousRelease = [];
-                    $totalThisRelease = [];
-                @endphp
                 <tr>
                     <td class="text-center">(1)</td>
                     <td class="text-center">(2)</td>
@@ -267,17 +261,14 @@
                     <td class="text-center">(6)</td>
                     <td class="text-center">(7)</td>
                 </tr>
-                @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
-                    @php
-                        $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey);
-                        $allotmentClassAppropriation = [];
-                        $allotmentClassForRelease = [];
-                        $allotmentClassPreviousRelease = [];
-                        $allotmentClassThisRelease = [];
-                    @endphp
+                @foreach ($allotmentClasses as $allotmentClass => $chartOfAccounts)
                     <tr>
-                        <td class="text-center">{{ $allotmentClass->code }}</td>
-                        <td class="text-left uppercase">{{ $allotmentClass->class }}</td>
+                        <td class="text-center">
+                            {{ $chartOfAccounts->first()->allotment_class_code }}
+                        </td>
+                        <td class="text-left uppercase">
+                            {{ $allotmentClass }}
+                        </td>
                         <td class="text-left"></td>
                         <td class="text-left"></td>
                         <td class="text-left"></td>
@@ -285,115 +276,55 @@
                         <td class="text-left"></td>
                     </tr>
                     @foreach ($chartOfAccounts as $chartOfAccount)
-                        @php
-                            $allotmentReleaseOrderItems = App\Models\AllotmentReleaseOrderItem::where('chart_of_account_id', $chartOfAccount->id)
-                                ->whereHas('allotmentReleaseOrder', function ($query) use ($allotmentReleaseOrder) {
-                                    $query->where('responsibility_center_id', $allotmentReleaseOrder->responsibilityCenter->id);
-                                })
-                                ->where('state', App\Enums\AroState::APPROVED);
-                            
-                            $aroItemIds = $allotmentReleaseOrderItems->pluck('id');
-                            
-                            if (
-                                $allotmentReleaseOrder
-                                    ->allotmentReleaseOrderItems()
-                                    ->whereIn('id', $aroItemIds)
-                                    ->count() > 0
-                            ) {
-                                $allotmentReleaseOrderItems->where('allotment_release_order_id', $allotmentReleaseOrder->id);
-                            }
-                            
-                            $allotmentReleaseOrderItem = $allotmentReleaseOrderItems->latest()->first();
-                            
-                            if ($allotmentReleaseOrderItem) {
-                                array_push($allotmentClassAppropriation, $allotmentReleaseOrderItem->total_appropriation);
-                                array_push($allotmentClassForRelease, $allotmentReleaseOrderItem->reserved);
-                                array_push($allotmentClassPreviousRelease, $allotmentReleaseOrderItem->prior_release);
-                                if ($allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id) {
-                                    array_push($allotmentClassThisRelease, $allotmentReleaseOrderItem->present_release);
-                                }
-                            } else {
-                                $chartOfAccountAppropriationAmount = $chartOfAccount
-                                    ->appropriationAdjustments()
-                                    ->select('amount')
-                                    ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
-                                    ->sum('amount');
-                                array_push($allotmentClassAppropriation, $chartOfAccountAppropriationAmount);
-                            }
-                        @endphp
-                        <tr>
-                            <td class="text-left"></td>
-                            <td class="text-left">{{ $chartOfAccount->name }}</td>
-                            <td class="text-center">{{ $chartOfAccount->code }}</td>
-                            <td class="text-right">
-                                @if ($allotmentReleaseOrderItem)
-                                    {{ number_format($allotmentReleaseOrderItem->total_appropriation, 2) }}
-                                @else
-                                    @php
-                                        $chartOfAccountAppropriationAmount = $chartOfAccount
-                                            ->appropriationAdjustments()
-                                            ->select('amount')
-                                            ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
-                                            ->sum('amount');
-                                    @endphp
-                                    {{ number_format($chartOfAccountAppropriationAmount, 2) }}
-                                @endif
-                            </td>
-                            <td class="text-right">
-                                @if ($allotmentReleaseOrderItem && $allotmentReleaseOrderItem->reserved > 0)
-                                    {{ number_format($allotmentReleaseOrderItem->reserved, 2) }}
-                                @endif
-                            </td>
+                        @if ($chartOfAccount->id)
+                            <tr>
+                                <td class="text-left"></td>
+                                <td class="text-left">
+                                    {{ $chartOfAccount->name }}
+                                </td>
+                                <td class="text-center">
+                                    {{ $chartOfAccount->code }}
+                                </td>
+                                <td class="text-right">
+                                    @money($chartOfAccount->appropriation ?? 0, 'PHP')
+                                </td>
+                                <td class="text-right">
+                                    @money($chartOfAccount->reserved ?? 0, 'PHP')
+                                </td>
 
-                            <td class="text-right">
-                                @if ($allotmentReleaseOrderItem && $allotmentReleaseOrderItem->prior_release > 0)
-                                    {{ number_format($allotmentReleaseOrderItem->prior_release, 2) }}
-                                @endif
-                            </td>
+                                <td class="text-right">
+                                    @money($chartOfAccount->previous ?? 0, 'PHP')
+                                </td>
 
-                            <td class="text-right">
-                                @if ($allotmentReleaseOrderItem &&
-                                    $allotmentReleaseOrderItem->allotmentReleaseOrder->id == $allotmentReleaseOrder->id)
-                                    {{ number_format($allotmentReleaseOrderItem->present_release, 2) }}
-                                @endif
-                            </td>
-                        </tr>
+                                <td class="text-right">
+                                    @money($chartOfAccount->present ?? 0, 'PHP')
+                                </td>
+                            </tr>
+                        @else
+                            <tr class="bg-yellow">
+                                <td colspan="2" class="font-bold text-md text-right">
+                                    {{ $chartOfAccount->name }}
+                                </td>
+                                <td class="text-right font-bold text-md"></td>
+                                <td class="text-right font-bold text-md">
+                                    @money($chartOfAccount->appropriation ?? 0, 'PHP')
+                                </td>
+                                <td class="text-right font-bold text-md">
+                                    @money($chartOfAccount->reserved ?? 0, 'PHP')
+                                </td>
+                                <td class="text-right font-bold text-md">
+                                    @money($chartOfAccount->previous ?? 0, 'PHP')
+                                </td>
+                                <td class="text-right font-bold text-md">
+                                    @money($chartOfAccount->present ?? 0, 'PHP')
+                                </td>
+                            </tr>
+                        @endif
                     @endforeach
-                    @php
-                        array_push($totalAppropriation, array_sum($allotmentClassAppropriation));
-                        array_push($totalForRelease, array_sum($allotmentClassForRelease));
-                        array_push($totalPreviousRelease, array_sum($allotmentClassPreviousRelease));
-                        array_push($totalThisRelease, array_sum($allotmentClassThisRelease));
-                    @endphp
-                    @if ($allotmentClass->chartOfAccounts->isNotEmpty())
-                        <tr class="bg-yellow">
-                            <td colspan="2" class="font-bold text-md text-right">Sub-total</td>
-                            <td class="text-right font-bold text-md"></td>
-                            <td class="text-right font-bold text-md">
-                                {{ number_format(array_sum($allotmentClassAppropriation), 2) }}</td>
-                            <td class="text-right font-bold text-md">
-                                {{ number_format(array_sum($allotmentClassForRelease), 2) }}</td>
-                            <td class="text-right font-bold text-md">
-                                {{ number_format(array_sum($allotmentClassPreviousRelease), 2) }}</td>
-                            <td class="text-right font-bold text-md">
-                                {{ number_format(array_sum($allotmentClassThisRelease), 2) }}</td>
-                        </tr>
-                    @endif
                 @endforeach
-                <tr class="bg-yellow">
-                    <td colspan="2" class="text-md font-bold text-right">TOTAL APPROPRIATION</td>
-                    <td class="text-md font-bold text-right"></td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalAppropriation), 2) }}
-                    </td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalForRelease), 2) }}</td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalPreviousRelease), 2) }}
-                    </td>
-                    <td class="text-md font-bold text-right">{{ number_format(array_sum($totalThisRelease), 2) }}
-                    </td>
-                </tr>
                 <tr>
                     <td colspan="7">
-                        Amount in words: {{ convertNumberToWords(array_sum($totalThisRelease)) }}
+                        Amount in words: {{ convertNumberToWords($totalPresent) }}
                     </td>
                 </tr>
                 <tr>
