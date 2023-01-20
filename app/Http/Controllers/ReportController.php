@@ -10,7 +10,6 @@ use App\Exports\SaaobExport;
 use App\Exports\SaaobLumpSumExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrder;
-use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationSource;
 use App\Models\Augmentation;
 use App\Models\Card;
@@ -25,6 +24,7 @@ use App\Models\ScbaaRoot;
 use App\Models\Signatory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 use SnappyPDF;
@@ -581,11 +581,77 @@ class ReportController extends Controller
 
     public function printAllotmentReleaseOrders(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
-        $responsibilityCenter = $allotmentReleaseOrder->responsibilityCenter;
+        $chartOfAccounts = DB::table('chart_of_accounts')
+            ->select(
+                'chart_of_accounts.id',
+                'chart_of_accounts.code',
+                'chart_of_accounts.name',
+            )->selectRaw('allotment_classes.class as allotment_class')
+            ->selectRaw('allotment_classes.code as allotment_class_code')
+            ->selectRaw('IFNULL(allotment_release_order_items.total_appropriation, SUM(appropriation_adjustments.amount)) as appropriation')
+            ->selectRaw('allotment_release_order_items.reserved as reserved')
+            ->selectRaw('allotment_release_order_items.prior_release as previous')
+            ->selectRaw('allotment_release_order_items.present_release as present')
+            ->join('allotment_classes', 'chart_of_accounts.allotment_class_id', 'allotment_classes.id')
+            ->leftJoin('allotment_release_order_items', function ($leftJoin) use ($allotmentReleaseOrder) {
+                $leftJoin->on('allotment_release_order_items.chart_of_account_id', 'chart_of_accounts.id')
+                    ->where('allotment_release_order_items.allotment_release_order_id', $allotmentReleaseOrder->id);
+            })
+            ->leftJoin('appropriation_adjustments', function ($leftJoin) use ($allotmentReleaseOrder) {
+                $leftJoin->on('appropriation_adjustments.chart_of_account_id', 'chart_of_accounts.id');
+            })
+            ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+            ->groupBy(
+                'chart_of_accounts.id',
+                'chart_of_accounts.code',
+                'chart_of_accounts.name',
+                'allotment_classes.class',
+                'allotment_classes.code',
+                'allotment_release_order_items.total_appropriation',
+                'allotment_release_order_items.reserved',
+                'allotment_release_order_items.prior_release',
+                'allotment_release_order_items.present_release'
+            )->orderBy('allotment_classes.id')->orderBy('chart_of_accounts.code');
 
-        $chartOfAccountIds = AppropriationAdjustment::where('responsibility_center_id', $responsibilityCenter->id)->pluck('chart_of_account_id');
+        $chartOfAccounts = $chartOfAccounts->get();
+        $allotmentClasses = $chartOfAccounts->groupBy('allotment_class');
 
-        $allotmentClasses = ChartOfAccount::whereIn('id', $chartOfAccountIds)->orderBy('allotment_class_id')->get()->groupBy('allotment_class_id');
+        $totalAppropriation = $chartOfAccounts->sum('appropriation');
+        $totalReserved = $chartOfAccounts->sum('reserved');
+        $totalPrevious = $chartOfAccounts->sum('previous');
+        $totalPresent = $chartOfAccounts->sum('present');
+
+        $allotmentClasses->each(function ($allotmentClass, $key) use ($allotmentClasses, $totalAppropriation, $totalReserved, $totalPrevious, $totalPresent) {
+            $allotmentClass->push(
+                json_decode(
+                    json_encode([
+                        'id' => 0,
+                        'code' => null,
+                        'name' => 'Sub-total',
+                        'appropriation' => $allotmentClass->sum('appropriation'),
+                        'reserved' => $allotmentClass->sum('reserved'),
+                        'previous' => $allotmentClass->sum('previous'),
+                        'present' => $allotmentClass->sum('present')
+                    ])
+                )
+            );
+
+            if ($key === $allotmentClasses->keys()->last()) {
+                $allotmentClass->push(
+                    json_decode(
+                        json_encode(([
+                            'id' => 0,
+                            'code' => null,
+                            'name' => 'TOTAL APPROPRIATION',
+                            'appropriation' => $totalAppropriation,
+                            'reserved' => $totalReserved,
+                            'previous' => $totalPrevious,
+                            'present' => $totalPresent
+                        ]))
+                    )
+                );
+            }
+        });
 
         $leftSignatory = Signatory::where('location', SignatoryLocation::LEFT)
             ->where('report', Report::ALLOTMENT_RELEASE_ORDER_REPORT)
@@ -598,6 +664,7 @@ class ReportController extends Controller
         $pdf = SnappyPDF::loadView('report.pdf.allotment-release-order', compact(
             'allotmentClasses',
             'allotmentReleaseOrder',
+            'totalPresent',
             'leftSignatory',
             'middleSignatory',
         ))->setOption('margin-bottom', '25mm')
