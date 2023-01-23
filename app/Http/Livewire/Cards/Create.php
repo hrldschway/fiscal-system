@@ -281,8 +281,9 @@ class Create extends Component
             $fundAccountItem = $fundAccountItem = FundAccountItem::where('responsibility_center_id', $card->responsibility_center_id)->first();
             $fundAccount = $fundAccountItem->fundAccount;
 
-            $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $card->id;
-            $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $card->id;
+            $iterationNo = Card::selectRaw('LPAD(COUNT(id), 4, 0) as iteration')->pluck('iteration')->first();
+            $card->obligation_number = $fundAccount->code . '-' . date('Y') . '-' . date('m') . '-' . $iterationNo;
+            $card->reference_number = date('Ymd') . '-' . $card->payeeable_id . $iterationNo;
             $card->save();
 
             $this->saveCardItems($card, $task);
