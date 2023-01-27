@@ -9,6 +9,8 @@ use App\Models\Card;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use App\Models\ChecklistTask;
+use App\Models\Creditor;
+use App\Models\Employee;
 
 class BoardController extends Controller
 {
@@ -57,12 +59,17 @@ class BoardController extends Controller
                 'cards.state',
                 'responsibility_centers.title as responsibility_center',
                 'vouchers.reference_number as voucher',
-            )->selectRaw("IFNULL(creditors.name, CONCAT(employees.first_name, ' ', employees.middle_name, ' ', employees.last_name)) as payee",)
+            )->selectRaw("IF(employees.id, CONCAT(employees.first_name, ' ', employees.middle_name, 
+                ' ', employees.last_name), creditors.name) as payee")
                 ->join('responsibility_centers', 'cards.responsibility_center_id', '=', 'responsibility_centers.id')
                 ->leftJoin('vouchers', 'cards.voucher_id', '=', 'vouchers.id')
-                ->leftJoin('creditors', 'cards.payeeable_id', '=', 'creditors.id')
-                ->leftJoin('employees', 'cards.payeeable_id', '=', 'cards.id')
-                ->where('state', '!=', CardState::CANCELED)
+                ->leftJoin('employees', function ($leftJoin) {
+                    $leftJoin->on('employees.id', 'cards.payeeable_id')
+                        ->where('cards.payeeable_type', Employee::class);
+                })->leftJoin('creditors', function ($leftJoin) {
+                    $leftJoin->on('creditors.id', 'cards.payeeable_id')
+                        ->where('cards.payeeable_type', Creditor::class);
+                })->where('state', '!=', CardState::CANCELED)
                 ->when($task->board->department == Department::ACCOUNTING, function ($query) {
                     $query->where('accounting_received_date', '!=', null);
                 })->when($task->board->department == Department::TREASURY, function ($query) {
