@@ -78,7 +78,7 @@
                                     style="{{ $allotmentReleaseOrder->allotmentReleaseOrderItemUnapproved->count() > 0 ? 'color: red !important;' : '' }}">
                                     <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="text-sm leading-5">
-                                            {{ $allotmentReleaseOrder->id }}
+                                            {{ $allotmentReleaseOrder->aro_no }}
                                         </div>
                                     </td>
 

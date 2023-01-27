@@ -11,6 +11,7 @@ class AllotmentReleaseOrder extends Model
     use HasFactory;
 
     protected $fillable = [
+        'aro_no',
         'fund_account_id',
         'function_program_project_id',
         'responsibility_center_id',
