@@ -31,9 +31,9 @@
             transform border rounded-lg lg:flex dark:text-gray-200 dark:border-gray-200 hover:bg-gray-100
             dark:hover:bg-gray-700 focus:outline-none cursor-pointer"
                     target="_blank">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        class="feather feather-printer w-4 h-4 mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" class="feather feather-printer w-4 h-4 mr-2">
                         <polyline points="6 9 6 2 18 2 18 9"></polyline>
                         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
                         </path>
@@ -51,8 +51,9 @@
                     <div class="w-56 relative text-gray-700 dark:text-gray-300">
                         <input wire:model="search" type="text" class="input w-56 box pr-10 placeholder-theme-13"
                             placeholder="Search...">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round"
                             class="feather feather-search w-4 h-4 absolute my-auto inset-y-0 mr-3 right-0">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -65,9 +66,9 @@
                         <h2 class="font-medium text-base mr-2">Filter</h2>
                         <div class="dropdown ml-auto sm:hidden">
                             <a class="dropdown-toggle w-5 h-5 block">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round"
                                     class="feather feather-more-horizontal w-5 h-5 text-gray-600 dark:text-gray-300">
                                     <circle cx="12" cy="12" r="1"></circle>
                                     <circle cx="19" cy="12" r="1"></circle>
@@ -255,6 +256,16 @@
                                         <div class="text-sm leading-5">
                                             {{ $card->obligation_number }}
                                         </div>
+                                        @foreach ($card->chart_of_accounts as $chartOfAccount)
+                                            <div class="flex justify-between">
+                                                <span>
+                                                    {{ $chartOfAccount->name }}
+                                                </span>
+                                                <span>
+                                                    @money($chartOfAccount->amount ?? 0, 'PHP')
+                                                </span>
+                                            </div>
+                                        @endforeach
                                     </td>
 
                                     <td class="px-3 py-1 border-b border-gray-500 whitespace-no-wrap">
@@ -293,8 +304,7 @@
                                                 Approved" ? "1" : "" ; echo $card->state == "In Progress" ? "9" : "";
                                                 echo
                                                 $card->state == "Suspended" ? "6" : ""; echo $card->state == "Canceled"
-                                                ? "11" : "";
-                                                @endphp text-white text-xs">
+                                                ? "11" : ""; @endphp text-white text-xs">
                                                 {{ $card->state }}
                                             </span>
                                         </div>
@@ -306,8 +316,8 @@
                                                 <a href="{{ route('cards.show', [$card->boards->first()->id, $card->tasks->first()->id, $card->id]) }}"
                                                     class="mr-2">
                                                     <svg xmlns="http://www.w3.org/2000/svg"
-                                                        class="h-6 w-6 text-theme-11" fill="none" viewBox="0 0 24 24"
-                                                        stroke="currentColor">
+                                                        class="h-6 w-6 text-theme-11" fill="none"
+                                                        viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round"
                                                             stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                         <path stroke-linecap="round" stroke-linejoin="round"
