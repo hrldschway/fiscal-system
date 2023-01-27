@@ -12,9 +12,9 @@ class AllotmentReleaseOrderIndex extends Component
 
     protected $queryString = [
         'search' => ['except' => ''],
-        'page' => ['except' => 1],    
+        'page' => ['except' => 1],
     ];
-    
+
     public $search;
 
     public function updatedSearch()
@@ -25,9 +25,10 @@ class AllotmentReleaseOrderIndex extends Component
     public function getAllotmentReleaseOrders()
     {
         $allotmentReleaseOrders = AllotmentReleaseOrder::query();
-        if($this->search) {
+        if ($this->search) {
             $allotmentReleaseOrders->searchAllotmentReleaseOrders($this->search);
         }
+        $allotmentReleaseOrders = $allotmentReleaseOrders->where('year', getSelectedYear());
         return $allotmentReleaseOrders->paginate();
     }
 
