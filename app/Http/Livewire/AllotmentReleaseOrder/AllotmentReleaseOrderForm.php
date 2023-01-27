@@ -269,6 +269,10 @@ class AllotmentReleaseOrderForm extends Component
         }
 
         $this->allotmentReleaseOrder->year = getSelectedYear();
+        if (!$this->allotmentReleaseOrder->id) {
+            $this->allotmentReleaseOrder->aro_no = AllotmentReleaseOrder::selectRaw('COUNT(1) + 1 as aro_no')
+                ->where('year', getSelectedYear())->pluck('aro_no')->first();
+        }
         $this->allotmentReleaseOrder->save();
 
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
@@ -282,7 +286,6 @@ class AllotmentReleaseOrderForm extends Component
             'total_release' => $this->totalRelease[0],
             'balance_appropriation' => $this->balanceAppropriation[0],
         ]);
-
         $allotmentReleaseOrderItem->save();
 
         foreach ($this->inputs as $input) {
