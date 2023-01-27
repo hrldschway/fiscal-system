@@ -172,8 +172,13 @@ class Index extends Component
 
     protected function getPaginatedCards()
     {
-        $cards = $this->getCardQuery();
-        return $cards->paginate();
+        $cards = $this->getCardQuery()->paginate();
+        $cards->each(function ($card) {
+            $card['chart_of_accounts'] = CardItem::select('chart_of_accounts.name', 'card_items.amount')->where('card_id', $card->id)
+                ->join('chart_of_accounts', 'chart_of_accounts.id', 'card_items.chart_of_account_id')->get();
+            return $card;
+        });
+        return $cards;
     }
 
     protected function getCardTotalAmount()
