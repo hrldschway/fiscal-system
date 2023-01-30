@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Report\Saaob;
 
+use App\Enums\CardState;
 use App\Enums\DocumentHistoryType;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
@@ -11,6 +12,7 @@ use App\Models\DocumentHistory;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
 use App\Models\Signatory;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
@@ -31,6 +33,7 @@ class SaaobIndex extends Component
         'endDate' => ['except' => ''],
     ];
 
+    public $responsibilityCenterIdsWithSaaob;
     public $responsibilityCenterTypeId;
     public $responsibilityCenterId;
     public $responsibilityCenterText;
@@ -54,9 +57,61 @@ class SaaobIndex extends Component
         ];
     }
 
+    protected function getResponsibilityCenterIdsWithSaaob()
+    {
+        return ResponsibilityCenter::select('id')->whereExists(function ($query) {
+            $dateRange = ['startDate' => $this->startDate, 'endDate' => $this->endDate];
+            $isValidDateRange = checkIfValidDate(Arr::get($dateRange, 'startDate')) && checkIfValidDate(Arr::get($dateRange, 'endDate'));
+
+            $query->from('chart_of_accounts')
+                ->when(AllotmentClass::where('id', $this->allotmentClassId)->exists(), function ($query) {
+                    $query->where('chart_of_accounts.allotment_class_id', $this->allotmentClassId);
+                })->where(function ($query) use ($dateRange, $isValidDateRange) {
+                    $query->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                        $query->from('appropriation_adjustments')->select('id')
+                            ->whereRaw('`chart_of_accounts`.`id` = `appropriation_adjustments`.`chart_of_account_id`')
+                            ->whereRaw('`appropriation_adjustments`.`responsibility_center_id` = `responsibility_centers`.`id`')
+                            ->when($isValidDateRange, function ($query) use ($dateRange) {
+                                $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
+                            });
+                    })->orWhereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                        $query->from('allotment_release_order_items')->select('id')
+                            ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
+                            ->where('present_release', '>', 0)
+                            ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                $query->from('allotment_release_orders')
+                                    ->whereRaw('`allotment_release_orders`.`id` = `allotment_release_order_items`.`allotment_release_order_id`')
+                                    ->whereRaw('`allotment_release_orders`.`responsibility_center_id` = `responsibility_centers`.`id`')
+                                    ->when($isValidDateRange, function ($query) use ($dateRange) {
+                                        $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
+                                    });
+                            });
+                    })->orWhereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                        $query->from('card_items')->select('id')
+                            ->whereRaw('`chart_of_accounts`.`id` = `card_items`.`chart_of_account_id`')
+                            ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                $query->from('cards')
+                                    ->whereRaw('`cards`.`id` = `card_items`.`card_id`')
+                                    ->whereIn('state', [CardState::INPROGRESS, CardState::APPROVED])
+                                    ->whereRaw('`cards`.`responsibility_center_id` = `responsibility_centers`.`id`')
+                                    ->when($isValidDateRange, function ($query) use ($dateRange) {
+                                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                                            ->whereDate('created_at', '<=', $dateRange['endDate']);
+                                    });
+                            });
+                    });
+                });
+        })->pluck('id');
+    }
+
     public function updated()
     {
         $this->resetPage();
+    }
+
+    public function updatedAllotmentClassId()
+    {
+        $this->responsibilityCenterIdsWithSaaob = $this->getResponsibilityCenterIdsWithSaaob();
     }
 
     public function setDateRange()
@@ -102,7 +157,7 @@ class SaaobIndex extends Component
         if ($selectedResponsibilityCenter) {
             $responsibilityCenters = $responsibilityCenters->where('id', $selectedResponsibilityCenter->id);
         }
-        return $responsibilityCenters;
+        return $responsibilityCenters->whereIn('responsibility_centers.id', $this->responsibilityCenterIdsWithSaaob);
     }
 
     public function getPaginatedResponsibilityCenters()
@@ -345,6 +400,7 @@ class SaaobIndex extends Component
         $this->allotmentClassId = request()->allotmentClassId ?? 'all';
         $this->hasQueuedReport = false;
         $this->reportType = DocumentHistoryType::SAAOB;
+        $this->responsibilityCenterIdsWithSaaob = $this->getResponsibilityCenterIdsWithSaaob();
     }
 
     public function render()
@@ -358,8 +414,7 @@ class SaaobIndex extends Component
             : collect();
         $this->getSelectedResponsibilityText();
 
-        return view(
-            'livewire.report.saaob.saaob-index',
+        return view('livewire.report.saaob.saaob-index',
             compact(
                 'allotmentClasses',
                 'selectedAllotmentClass',
