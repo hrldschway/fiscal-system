@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CardState;
 use App\Enums\ResponsibilityCenterType;
+use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\ResponsibilityCenterType as ModelsResponsibilityCenterType;
 use App\QueryBuilders\ResponsibilityCenterQueryBuilder;
 use BenSampo\Enum\Traits\CastsEnums;
@@ -106,11 +107,14 @@ class ResponsibilityCenter extends Model
         $chartOfAccounts = ChartOfAccount::select('chart_of_accounts.id', 'chart_of_accounts.name', 'chart_of_accounts.code')
             ->selectRaw('allotment_classes.class as allotment_class')
             ->selectSub(function ($query) use ($dateRange, $isValidDateRange) {
-                $query->from('appropriation_adjustments')->selectRaw('SUM(IFNULL(amount, 0))')
-                    ->whereRaw('`chart_of_accounts`.`id` = `appropriation_adjustments`.`chart_of_account_id`')
+                $query->from('appropriation_adjustments')->selectRaw('SUM(IFNULL(appropriation_adjustment_transactions.amount, 0))')
+                    ->leftJoin('appropriation_adjustment_transactions', function ($leftJoin) {
+                        $leftJoin->on('appropriation_adjustment_transactions.appropriation_adjustment_id', 'appropriation_adjustments.id')
+                            ->where('state', AppropriateAdjustmentTransactionState::ADD);
+                    })->whereRaw('`chart_of_accounts`.`id` = `appropriation_adjustments`.`chart_of_account_id`')
                     ->where('responsibility_center_id', $this->id)
                     ->when($isValidDateRange, function ($query) use ($dateRange) {
-                        $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
+                        $query->whereBetween('appropriation_adjustments.date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
                     });
             }, 'appropriation')
             ->selectSub(function ($query) use ($dateRange, $isValidDateRange) {
