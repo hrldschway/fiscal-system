@@ -35,6 +35,7 @@ class SaaobIndex extends Component
 
     public $responsibilityCenterIdsWithSaaob;
     public $responsibilityCenterTypeId;
+    public $responsibilityCenterTypeText;
     public $responsibilityCenterId;
     public $responsibilityCenterText;
     public $allotmentClassId;
@@ -69,6 +70,7 @@ class SaaobIndex extends Component
                 })->where(function ($query) use ($dateRange, $isValidDateRange) {
                     $query->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
                         $query->from('appropriation_adjustments')->select('id')
+                            ->where('appropriation_adjustments.amount', '>', 0)
                             ->whereRaw('`chart_of_accounts`.`id` = `appropriation_adjustments`.`chart_of_account_id`')
                             ->whereRaw('`appropriation_adjustments`.`responsibility_center_id` = `responsibility_centers`.`id`')
                             ->when($isValidDateRange, function ($query) use ($dateRange) {
@@ -88,6 +90,7 @@ class SaaobIndex extends Component
                             });
                     })->orWhereExists(function ($query) use ($dateRange, $isValidDateRange) {
                         $query->from('card_items')->select('id')
+                            ->where('card_items.amount', '>', 0)
                             ->whereRaw('`chart_of_accounts`.`id` = `card_items`.`chart_of_account_id`')
                             ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
                                 $query->from('cards')
@@ -104,6 +107,51 @@ class SaaobIndex extends Component
         })->pluck('id');
     }
 
+    protected function getResponsibilityCenterTypes()
+    {
+        $responsibilityCenterTypes = $this->getResponsibilityCenterQuery()
+            ->orderBy('responsibility_centers.code')->get()->groupBy('responsibility_center_type');
+        $responsibilityCenterTypes->each(function ($responsibilityCenters, $responsibilityCenterType) {
+            $responsibilityCenters->each(function ($responsibilityCenter) {
+                $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
+                    ['startDate' => $this->startDate, 'endDate' => $this->endDate]
+                );
+                $responsibilityCenter['responsibility_center_appropriation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('appropriation');
+                });
+                $responsibilityCenter['responsibility_center_allotment'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('allotment');
+                });
+                $responsibilityCenter['responsibility_center_obligation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('obligation');
+                });
+                $responsibilityCenter['responsibility_center_appropriation_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('appropriation_balance');
+                });
+                $responsibilityCenter['responsibility_center_allotment_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                    return $chartOfAccounts->sum('allotment_balance');
+                });
+                return $responsibilityCenter;
+            });
+            $responsibilityCenters->push(
+                json_decode(
+                    json_encode([
+                        'id' => 0,
+                        'code' => null,
+                        'name' => 'TOTAL ' . $responsibilityCenterType,
+                        'appropriation' => $responsibilityCenters->sum('responsibility_center_appropriation'),
+                        'allotment' => $responsibilityCenters->sum('responsibility_center_allotment'),
+                        'obligation' => $responsibilityCenters->sum('responsibility_center_obligation'),
+                        'appropriation_balance' => $responsibilityCenters->sum('responsibility_center_appropriation_balance'),
+                        'allotment_balance' => $responsibilityCenters->sum('responsibility_center_allotment_balance')
+                    ])
+                )
+            );
+            return $responsibilityCenters;
+        });
+        return $responsibilityCenterTypes;
+    }
+
     public function updated()
     {
         $this->resetPage();
@@ -114,9 +162,11 @@ class SaaobIndex extends Component
         $this->responsibilityCenterIdsWithSaaob = $this->getResponsibilityCenterIdsWithSaaob();
     }
 
-    public function setDateRange()
+    public function setDateRange($startDate, $endDate)
     {
-        $this->dispatchBrowserEvent('set-date-range');
+        $this->startDate = Carbon::parse($startDate)->setTimezone('Asia/Manila')->format('Y-m-d');
+        $this->endDate = Carbon::parse($endDate)->setTimezone('Asia/Manila')->format('Y-m-d');
+        $this->responsibilityCenterIdsWithSaaob = $this->getResponsibilityCenterIdsWithSaaob();
     }
 
     public function getDateRange()
@@ -129,7 +179,8 @@ class SaaobIndex extends Component
 
     public function getResponsibilityCenterType()
     {
-        return ResponsibilityCenterType::find($this->responsibilityCenterTypeId);
+        return ResponsibilityCenterType::select('id', 'name')
+            ->find($this->responsibilityCenterTypeId);
     }
 
     public function getSelectedResponsibilityCenter()
@@ -150,51 +201,47 @@ class SaaobIndex extends Component
     {
         $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
         $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
-        $responsibilityCenters = ResponsibilityCenter::query();
+        $responsibilityCenters = ResponsibilityCenter::select('responsibility_centers.id', 'responsibility_centers.code', 'responsibility_centers.title')
+            ->selectRaw('responsibility_center_types.id as responsibility_center_type_id')
+            ->selectRaw('UPPER(responsibility_center_types.name) as responsibility_center_type')
+            ->join('responsibility_center_types', 'responsibility_centers.responsibility_center_type_id', 'responsibility_center_types.id');
         if ($selectedResponsibilityCenterType) {
             $responsibilityCenters = $responsibilityCenters->where('responsibility_center_type_id', $selectedResponsibilityCenterType->id);
         }
         if ($selectedResponsibilityCenter) {
             $responsibilityCenters = $responsibilityCenters->where('id', $selectedResponsibilityCenter->id);
         }
-        return $responsibilityCenters->whereIn('responsibility_centers.id', $this->responsibilityCenterIdsWithSaaob);
+        return $responsibilityCenters->whereIn('responsibility_centers.id', $this->responsibilityCenterIdsWithSaaob)
+            ->orderBy('responsibility_center_type_id')->orderBy('responsibility_centers.code');
     }
 
     public function getPaginatedResponsibilityCenters()
     {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery()->orderBy('code');
-        $responsibilityCenters = $responsibilityCenters->paginate(5);
+        $responsibilityCenters = $this->getResponsibilityCenterQuery()
+            ->orderBy('responsibility_center_type_id')
+            ->orderBy('responsibility_centers.code')->paginate(5);
+        collect($responsibilityCenters->items())->each(function ($responsibilityCenter) {
+            $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
+                ['startDate' => $this->startDate, 'endDate' => $this->endDate]
+            );
+            $responsibilityCenter['responsibility_center_appropriation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                return $chartOfAccounts->sum('appropriation');
+            });
+            $responsibilityCenter['responsibility_center_allotment'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                return $chartOfAccounts->sum('allotment');
+            });
+            $responsibilityCenter['responsibility_center_obligation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                return $chartOfAccounts->sum('obligation');
+            });
+            $responsibilityCenter['responsibility_center_appropriation_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                return $chartOfAccounts->sum('appropriation_balance');
+            });
+            $responsibilityCenter['responsibility_center_allotment_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
+                return $chartOfAccounts->sum('allotment_balance');
+            });
+            return $responsibilityCenter;
+        });
         return $responsibilityCenters;
-    }
-
-    public function getResponsibilityCenters()
-    {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery();
-        $responsibilityCenters = $responsibilityCenters->get();
-        return $responsibilityCenters;
-    }
-
-    public function getResponsibilityCenterGroupByResponsibilityCenterType()
-    {
-        $responsibilityCenters = $this->getResponsibilityCenterQuery()->orderBy('code');
-        $responsibilityCenters = $responsibilityCenters->get()->groupBy('responsibility_center_type_id');
-        return $responsibilityCenters;
-    }
-
-    public function getAllotmentWithChartOfAccounts(ResponsibilityCenter $responsibilityCenter)
-    {
-        $allotmentClassId = AllotmentClass::where('id', $this->allotmentClassId)->exists() ? $this->allotmentClassId : null;
-
-        $dateRange = checkIfValidDate($this->startDate) && checkIfValidDate($this->endDate)
-            ? ['startDate' => $this->startDate, 'endDate' => $this->endDate] : [];
-
-        $allotmentClasses = ChartOfAccount::withResponsibilityCenter(
-            $responsibilityCenter->id,
-            $allotmentClassId,
-            $dateRange
-        )->get()->groupBy('allotment_class_id');
-
-        return $allotmentClasses;
     }
 
     public function getDocumentLatestBatch()
@@ -229,6 +276,17 @@ class SaaobIndex extends Component
 
     public function checkIfCanGeneratePrintableReport()
     {
+        if ($this->getResponsibilityCenterQuery()->doesntExist()) {
+            return $this->alert('warning', "Empty SAAOB Report", [
+                'position' => 'center',
+                'timer' => null,
+                'toast' => false,
+                'text' => 'Please select SAAOB Report to print.',
+                'showConfirmButton' => true,
+                'onConfirmed' => '',
+            ]);
+        }
+
         if ($this->hasQueuedReport) {
             return $this->alert('warning', "Can't Generate Report", [
                 'position' => 'center',
@@ -274,10 +332,7 @@ class SaaobIndex extends Component
                 ->where('report', Report::SAAOB_REPORT)->first();
 
             $batchHTML = removeSpacesInHTML(view('report.pdf.saaob.content', [
-                'responsibilityCenterTypes' => $this->getResponsibilityCenterGroupByResponsibilityCenterType(),
-                'allotmentClassId' => $this->allotmentClassId,
-                'startDate' => $this->startDate,
-                'endDate' => $this->endDate,
+                'responsibilityCenterTypes' => $this->getResponsibilityCenterTypes(),
             ])->render());
 
             $data = collect([
@@ -299,6 +354,7 @@ class SaaobIndex extends Component
 
             $this->processDocumentPrintableReport();
         } catch (\Throwable $th) {
+            dump($th);
             $this->printErrorMessage();
         }
     }
@@ -409,14 +465,10 @@ class SaaobIndex extends Component
         $selectedResponsibilityCenter = $this->getSelectedResponsibilityCenter();
         $responsibilityCenters = $this->getPaginatedResponsibilityCenters();
         $selectedAllotmentClass = $this->getSelectedAllotmentClass();
-        $allotmentClasses = $selectedResponsibilityCenter
-            ? $this->getAllotmentWithChartOfAccounts($selectedResponsibilityCenter)
-            : collect();
         $this->getSelectedResponsibilityText();
 
         return view('livewire.report.saaob.saaob-index',
             compact(
-                'allotmentClasses',
                 'selectedAllotmentClass',
                 'selectedResponsibilityCenter',
                 'responsibilityCenters',
