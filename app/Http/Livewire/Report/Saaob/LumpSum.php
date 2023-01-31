@@ -144,7 +144,7 @@ class LumpSum extends Component
         $responsibilityCenterTypes->each(function ($responsibilityCenterType) {
             $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenterType
                 ->getResponsibilityCentersByFundAccount($this->fundAccountId);
-            $responsibilityCenterType['responsibilityCenters']->each(function ($responsibilityCenter, $allotmentClass) {
+            $responsibilityCenterType['responsibilityCenters']->each(function ($responsibilityCenter) {
                 $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
                     ['startDate' => $this->startDate, 'endDate' => $this->endDate]
                 );
