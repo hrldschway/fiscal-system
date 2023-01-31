@@ -36,16 +36,15 @@
 
         <div class="col-span-12">
             <div class="intro-y mt-8 sm:mt-0 flex justify-end">
-                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end mr-3">
+                <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
                     <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center">
                         <div class="flex justify-start items-center w-full">
                             <input wire:ignore id="dateRange" type="text"
                                 class="input w-full h-10 form-control w-56 block mx-auto">
-                            <button wire:click="setDateRange"
-                                class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
+                            <span class="rounded-r-md text-white bg-theme-1 shadow-md whitespace-no-wrap"
                                 style=" padding: 9px">
-                                Apply Date Range
-                            </button>
+                                Date Range
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -132,75 +131,66 @@
 
         <div class="col-span-12 overflow-x-auto" wire:loading.remove>
             <div class="intro-y mt-8 sm:mt-0">
-                <table class="table table-report sm:mt-2">
-                    <thead>
-                        <tr>
-                            <th class="text-left whitespace-no-wrap">
-                                FUNCTION / PROGRAM PROJECT / ACTIVITY
-                            </th>
-                            <th class="text-center whitespace-no-wrap">
-                                ACCOUNT CODE
-                            </th>
-                            <th class="text-center whitespace-no-wrap">
-                                APPROPRIATION
-                            </th>
-                            <th class="text-center whitespace-no-wrap">
-                                ALLOTMENT
-                            </th>
-                            <th class="text-center whitespace-no-wrap">
-                                OBLIGATIONS
-                            </th>
-                            <th class="text-center whitespace-no-wrap">
-                                APPROPRIATION BALANCE
-                            </th>
-                            <th class="text-center whitespace-no-wrap">
-                                ALLOTMENT BALANCE
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($responsibilityCenters as $responsibilityCenter)
+                @if ($responsibilityCenters->isNotEmpty())
+                    <table class="table table-report sm:mt-2">
+                        <thead>
                             <tr>
-                                <td class="text-left whitespace-no-wrap">
-                                    <div class="grid grid-flow-row auto-rows-max">
-                                        <div class="font-bold">
-                                            {{ Str::upper(object_get($responsibilityCenter->responsibilityCenterType, 'name', null)) }}
-                                        </div>
-                                        <div class="font-bold">
-                                            {{ $responsibilityCenter->code }}
-                                        </div>
-                                        <div>
-                                            {{ $responsibilityCenter->title }}
-                                        </div>
-                                    </div>
-                                </td>
-                                <td colspan="6"></td>
+                                <th class="text-left whitespace-no-wrap">
+                                    FUNCTION / PROGRAM PROJECT / ACTIVITY
+                                </th>
+                                <th class="text-center whitespace-no-wrap">
+                                    ACCOUNT CODE
+                                </th>
+                                <th class="text-center whitespace-no-wrap">
+                                    APPROPRIATION
+                                </th>
+                                <th class="text-center whitespace-no-wrap">
+                                    ALLOTMENT
+                                </th>
+                                <th class="text-center whitespace-no-wrap">
+                                    OBLIGATIONS
+                                </th>
+                                <th class="text-center whitespace-no-wrap">
+                                    APPROPRIATION BALANCE
+                                </th>
+                                <th class="text-center whitespace-no-wrap">
+                                    ALLOTMENT BALANCE
+                                </th>
                             </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($responsibilityCenters as $responsibilityCenter)
+                                <tr>
+                                    <td class="text-left whitespace-no-wrap">
+                                        <div class="grid grid-flow-row auto-rows-max">
+                                            <div class="font-bold">
+                                                {{ $responsibilityCenter->responsibility_center_type }}
+                                            </div>
+                                            <div class="font-bold">
+                                                {{ $responsibilityCenter->code }}
+                                            </div>
+                                            <div>
+                                                {{ $responsibilityCenter->title }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td colspan="6"></td>
+                                </tr>
 
-                            @php
-                                $totalAppropriation = 0;
-                                $totalAllotment = 0;
-                                $totalObligation = 0;
-                                $totalAppropriationBalance = 0;
-                                $totalAllotmentBalance = 0;
-                            @endphp
-
-                            @php $allotmentClasses = $this->getAllotmentWithChartOfAccounts($responsibilityCenter) @endphp
-
-                            @if ($allotmentClasses->isNotEmpty())
-                                @foreach ($allotmentClasses as $allotmentClassKey => $chartOfAccounts)
-                                    @php $allotmentClass = App\Models\AllotmentClass::find($allotmentClassKey) @endphp
+                                @foreach ($responsibilityCenter->allotmentClasses as $allotmentClass => $chartOfAccounts)
                                     <tr>
                                         <td class="text-left w-1/2 whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div class="font-bold italic">
-                                                    {{ Str::upper($allotmentClass->class) }}
+                                                    {{ $allotmentClass }}
                                                 </div>
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>{{ $chartOfAccount->name }}</div>
+                                                    <div>
+                                                        {{ $chartOfAccount->name }}
+                                                    </div>
                                                 @endforeach
                                                 <div class="font-bold italic uppercase">
-                                                    Total {{ $allotmentClass->class }}
+                                                    Total {{ $allotmentClass }}
                                                 </div>
                                             </div>
                                         </td>
@@ -208,102 +198,77 @@
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div></div>
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>{{ $chartOfAccount->code }}</div>
+                                                    <div>
+                                                        {{ $chartOfAccount->code }}
+                                                    </div>
                                                 @endforeach
                                             </div>
                                         </td>
+
                                         <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
-                                                @php $responsibilityCenterTotalAppropriationAmount = [] @endphp
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    @php
-                                                        $appropriationAmount = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                                        array_push($responsibilityCenterTotalAppropriationAmount, $appropriationAmount);
-                                                    @endphp
                                                     <div>
-                                                        ₱{{ number_format($appropriationAmount, 2) }}
+                                                        @money($chartOfAccount->appropriation ?? 0, 'PHP')
                                                     </div>
                                                 @endforeach
                                                 <div class="font-bold">
-                                                    @php $totalAppropriation += array_sum($responsibilityCenterTotalAppropriationAmount) @endphp
-                                                    ₱{{ number_format(array_sum($responsibilityCenterTotalAppropriationAmount), 2) }}
+                                                    @money($chartOfAccounts->sum('appropriation') ?? 0, 'PHP')
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right whitespace-no-wrap">
+                                            <div class="grid grid-flow-row auto-rows-max">
+                                                <div>&nbsp;</div>
+                                                @foreach ($chartOfAccounts as $chartOfAccount)
+                                                    <div>
+                                                        @money($chartOfAccount->allotment ?? 0, 'PHP')
+                                                    </div>
+                                                @endforeach
+                                                <div class="font-bold">
+                                                    @money($chartOfAccounts->sum('allotment') ?? 0, 'PHP')
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right whitespace-no-wrap">
+                                            <div class="grid grid-flow-row auto-rows-max">
+                                                <div>&nbsp;</div>
+                                                @foreach ($chartOfAccounts as $chartOfAccount)
+                                                    <div>
+                                                        @money($chartOfAccount->obligation ?? 0, 'PHP')
+                                                    </div>
+                                                @endforeach
+                                                <div class="font-bold">
+                                                    @money($chartOfAccounts->sum('obligation') ?? 0, 'PHP')
                                                 </div>
                                             </div>
                                         </td>
                                         <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
-                                                @php $responsibilityCenterTotalAllotmentAmount = [] @endphp
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    @php
-                                                        $allotmentAmount = $chartOfAccount->getResponsibilityCenterTotalAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                                        array_push($responsibilityCenterTotalAllotmentAmount, $allotmentAmount);
-                                                    @endphp
                                                     <div>
-                                                        ₱{{ number_format($allotmentAmount, 2) }}
+                                                        @money($chartOfAccount->appropriation_balance ?? 0, 'PHP')
                                                     </div>
                                                 @endforeach
                                                 <div class="font-bold">
-                                                    @php $totalAllotment += array_sum($responsibilityCenterTotalAllotmentAmount) @endphp
-                                                    ₱{{ number_format(array_sum($responsibilityCenterTotalAllotmentAmount), 2) }}
+                                                    @money($chartOfAccounts->sum('appropriation_balance') ?? 0, 'PHP')
                                                 </div>
                                             </div>
                                         </td>
                                         <td class="text-right whitespace-no-wrap">
                                             <div class="grid grid-flow-row auto-rows-max">
                                                 <div>&nbsp;</div>
-                                                @php $responsibilityCenterTotalObligationAmount = [] @endphp
                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    @php
-                                                        $obligationAmount = $chartOfAccount->getResponsibilityCenterTotalObligationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                                        array_push($responsibilityCenterTotalObligationAmount, $obligationAmount);
-                                                    @endphp
                                                     <div>
-                                                        ₱{{ number_format($obligationAmount, 2) }}
+                                                        @money($chartOfAccount->allotment_balance ?? 0, 'PHP')
                                                     </div>
                                                 @endforeach
                                                 <div class="font-bold">
-                                                    @php $totalObligation += array_sum($responsibilityCenterTotalObligationAmount) @endphp
-                                                    ₱{{ number_format(array_sum($responsibilityCenterTotalObligationAmount), 2) }}
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @php $responsibilityCenterBalanceAppropriationAmount = [] @endphp
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    @php
-                                                        $balanceAppropriationAmount = $chartOfAccount->getResponsibilityCenterBalanceAppropriationAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                                        array_push($responsibilityCenterBalanceAppropriationAmount, $balanceAppropriationAmount);
-                                                    @endphp
-                                                    <div>
-                                                        ₱{{ number_format($balanceAppropriationAmount, 2) }}
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @php $totalAppropriationBalance += array_sum($responsibilityCenterBalanceAppropriationAmount) @endphp
-                                                    ₱{{ number_format(array_sum($responsibilityCenterBalanceAppropriationAmount), 2) }}
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @php $responsibilityCenterBalanceAllotmentAmount = [] @endphp
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    @php
-                                                        $balanceAllotmentAmount = $chartOfAccount->getResponsibilityCenterBalanceAllotmentAmount($responsibilityCenter->id, ['startDate' => $startDate, 'endDate' => $endDate]);
-                                                        array_push($responsibilityCenterBalanceAllotmentAmount, $balanceAllotmentAmount);
-                                                    @endphp
-                                                    <div>
-                                                        ₱{{ number_format($balanceAllotmentAmount, 2) }}
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @php $totalAllotmentBalance += array_sum($responsibilityCenterBalanceAllotmentAmount) @endphp
-                                                    ₱{{ number_format(array_sum($responsibilityCenterBalanceAllotmentAmount), 2) }}
+                                                    @money($chartOfAccounts->sum('allotment_balance') ?? 0, 'PHP')
                                                 </div>
                                             </div>
                                         </td>
@@ -314,7 +279,7 @@
                                     <td class="text-left w-1/2 whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold italic uppercase">
-                                                Total {{ object_get($responsibilityCenter, 'title', null) }}
+                                                Total {{ $responsibilityCenter->title }}
                                             </div>
                                         </div>
                                     </td>
@@ -322,57 +287,63 @@
                                     <td class="text-right whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold">
-                                                ₱{{ number_format($totalAppropriation, 2) }}
+                                                @money($responsibilityCenter->responsibility_center_appropriation ?? 0, 'PHP')
                                             </div>
                                         </div>
                                     </td>
                                     <td class="text-right whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold">
-                                                ₱{{ number_format($totalAllotment, 2) }}
+                                                @money($responsibilityCenter->responsibility_center_allotment ?? 0, 'PHP')
                                             </div>
                                         </div>
                                     </td>
                                     <td class="text-right whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold">
-                                                ₱{{ number_format($totalObligation, 2) }}
+                                                @money($responsibilityCenter->responsibility_center_obligation ?? 0, 'PHP')
                                             </div>
                                         </div>
                                     </td>
                                     <td class="text-right whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold">
-                                                ₱{{ number_format($totalAppropriationBalance, 2) }}
+                                                @money($responsibilityCenter->responsibility_center_appropriation_balance ?? 0, 'PHP')
                                             </div>
                                         </div>
                                     </td>
                                     <td class="text-right whitespace-no-wrap">
                                         <div class="grid grid-flow-row auto-rows-max">
                                             <div class="font-bold">
-                                                ₱{{ number_format($totalAllotmentBalance, 2) }}
+                                                @money($responsibilityCenter->responsibility_center_allotment_balance ?? 0, 'PHP')
                                             </div>
                                         </div>
                                     </td>
                                 </tr>
-                            @else
-                                <tr>
-                                    <td colspan="7" class="text-center whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold text-center">
-                                                No Allotment Class Found for
-                                                {{ $responsibilityCenter->title }}
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endif
-                        @endforeach
-                    </tbody>
-                </table>
-                @if (method_exists($responsibilityCenters, 'links'))
-                    <div class="content-center">
-                        {{ $responsibilityCenters->links() }}
+                            @endforeach
+
+                        </tbody>
+                    </table>
+
+                    @if (method_exists($responsibilityCenters, 'links'))
+                        <div class="content-center">
+                            {{ $responsibilityCenters->links() }}
+                        </div>
+                    @endif
+                @else
+                    <div class="col-span-12 overflow-x-auto">
+                        <div
+                            class="w-full block p-6 bg-white rounded-lg border border-gray-200 shadow-md hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
+                            <div class="overflow-x-auto">
+                                <img class="mx-auto w-1/6"
+                                    src="{{ asset('dist/images/empty-states/chart-of-account.png') }}">
+                                <div class="mx-auto">
+                                    <div class="block text-3xl text-center truncate mt-3">
+                                        No SAAOB Report Found
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 @endif
             </div>
@@ -414,11 +385,6 @@
 
             $('#allotmentClassId').on('change', function(e) {
                 @this.set('allotmentClassId', e.target.value);
-            });
-
-            window.addEventListener('set-date-range', event => {
-                @this.set('dateRange', $('#dateRange').val());
-                @this.getDateRange();
             });
 
             window.addEventListener('reset-select-options', event => {
@@ -550,22 +516,24 @@
             const dateRange = $('#dateRange');
             let options = {
                 autoApply: true,
-                startDate: new Date(@this.selectedYear, 0, 1),
-                endDate: new Date(@this.selectedYear, 11, 31),
+                startDate: new Date(@this.startDate),
+                endDate: new Date(@this.endDate),
                 minDate: new Date(@this.selectedYear, 0, 1),
                 maxDate: new Date(@this.selectedYear, 11, 31),
                 singleMode: false,
                 numberOfColumns: 2,
                 numberOfMonths: 2,
                 showWeekNumbers: true,
-                format: 'D MMM, YYYY',
+                format: 'MMMM DD, YYYY',
                 dropdowns: {
                     minYear: @this.selectedYear,
                     maxYear: @this.selectedYear,
                     months: true,
                 },
+                onSelect: function(startDate, endDate) {
+                    @this.setDateRange(startDate, endDate);
+                }
             }
-
             const dateRangePicker = new Litepicker({
                 element: document.getElementById('dateRange'),
                 ...options,
