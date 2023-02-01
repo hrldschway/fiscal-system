@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Report\Saaob;
 
+use App\Enums\CardState;
 use App\Enums\DocumentHistoryType;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
@@ -97,7 +98,53 @@ class LumpSum extends Component
                                 ->where('fund_account_id', $this->fundAccountId)->pluck('responsibility_center_id')
                         )->pluck('responsibility_center_type_id')
                 );
-            });
+            })->whereIn(
+                'id',
+                ResponsibilityCenter::select('responsibility_center_type_id')->distinct()
+                    ->whereExists(function ($query) {
+                        $dateRange = ['startDate' => $this->startDate, 'endDate' => $this->endDate];
+                        $isValidDateRange = checkIfValidDate(Arr::get($dateRange, 'startDate')) && checkIfValidDate(Arr::get($dateRange, 'endDate'));
+
+                        $query->from('chart_of_accounts')->selectRaw('1')
+                            ->where(function ($query) use ($dateRange, $isValidDateRange) {
+                                $query->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                    $query->from('appropriation_adjustments')->selectRaw('1')
+                                        ->where('appropriation_adjustments.amount', '>', 0)
+                                        ->whereRaw('`chart_of_accounts`.`id` = `appropriation_adjustments`.`chart_of_account_id`')
+                                        ->whereRaw('`appropriation_adjustments`.`responsibility_center_id` = `responsibility_centers`.`id`')
+                                        ->when($isValidDateRange, function ($query) use ($dateRange) {
+                                            $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
+                                        })->limit(1);
+                                })->orWhereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                    $query->from('allotment_release_order_items')->selectRaw('1')
+                                        ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
+                                        ->where('present_release', '>', 0)
+                                        ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                            $query->from('allotment_release_orders')->selectRaw('1')
+                                                ->whereRaw('`allotment_release_orders`.`id` = `allotment_release_order_items`.`allotment_release_order_id`')
+                                                ->whereRaw('`allotment_release_orders`.`responsibility_center_id` = `responsibility_centers`.`id`')
+                                                ->when($isValidDateRange, function ($query) use ($dateRange) {
+                                                    $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
+                                                })->limit(1);
+                                        })->limit(1);
+                                })->orWhereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                    $query->from('card_items')->selectRaw('1')
+                                        ->where('card_items.amount', '>', 0)
+                                        ->whereRaw('`chart_of_accounts`.`id` = `card_items`.`chart_of_account_id`')
+                                        ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+                                            $query->from('cards')->selectRaw('1')
+                                                ->whereRaw('`cards`.`id` = `card_items`.`card_id`')
+                                                ->whereIn('state', [CardState::INPROGRESS, CardState::APPROVED])
+                                                ->whereRaw('`cards`.`responsibility_center_id` = `responsibility_centers`.`id`')
+                                                ->when($isValidDateRange, function ($query) use ($dateRange) {
+                                                    $query->whereDate('created_at', '>=', $dateRange['startDate'])
+                                                        ->whereDate('created_at', '<=', $dateRange['endDate']);
+                                                })->limit(1);
+                                        })->limit(1);
+                                });
+                            })->limit(1);
+                    })->pluck('responsibility_center_type_id')
+            );
         return $responsibilityCenterTypes;
     }
 
@@ -106,7 +153,7 @@ class LumpSum extends Component
         $responsibilityCenterTypes = $this->getResponsibilityCenterTypeQuery()->get();
         $responsibilityCenterTypes->each(function ($responsibilityCenterType) {
             $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenterType
-                ->getResponsibilityCentersByFundAccount($this->fundAccountId);
+                ->getResponsibilityCentersByFundAccount($this->fundAccountId, ['startDate' => $this->startDate, 'endDate' => $this->endDate]);
             $responsibilityCenterType['responsibilityCenters']->each(function ($responsibilityCenter) {
                 $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
                     ['startDate' => $this->startDate, 'endDate' => $this->endDate]
@@ -143,7 +190,7 @@ class LumpSum extends Component
         $responsibilityCenterTypes = $this->getResponsibilityCenterTypeQuery()->paginate(1);
         $responsibilityCenterTypes->each(function ($responsibilityCenterType) {
             $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenterType
-                ->getResponsibilityCentersByFundAccount($this->fundAccountId);
+                ->getResponsibilityCentersByFundAccount($this->fundAccountId, ['startDate' => $this->startDate, 'endDate' => $this->endDate]);
             $responsibilityCenterType['responsibilityCenters']->each(function ($responsibilityCenter) {
                 $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
                     ['startDate' => $this->startDate, 'endDate' => $this->endDate]
