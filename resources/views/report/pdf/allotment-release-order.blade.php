@@ -326,17 +326,20 @@
                         @endif
                     @endforeach
                 @endforeach
-                <tr>
-                    <td colspan="7">
-                        Amount in words: {{ convertNumberToWords($totalPresent) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="7">
-                        For the month of {{ $allotmentReleaseOrder->month_issued }}
-                    </td>
-                </tr>
             </tbody>
+        </table>
+
+        <table>
+            <tr>
+                <td colspan="7">
+                    Amount in words: {{ convertNumberToWords($totalPresent) }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="7">
+                    For the month of {{ $allotmentReleaseOrder->month_issued }}
+                </td>
+            </tr>
         </table>
 
         <div class="text-center pt-15">
