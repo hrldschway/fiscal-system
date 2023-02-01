@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Enums\AroState;
 use App\Enums\Department;
 use App\Enums\Report;
@@ -581,6 +582,7 @@ class ReportController extends Controller
 
     public function printAllotmentReleaseOrders(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
+        $allotmentReleaseOrder->month_issued = $allotmentReleaseOrder->date_of_issue->format('F');
         $chartOfAccounts = DB::table('chart_of_accounts')
             ->select(
                 'chart_of_accounts.id',
@@ -588,7 +590,8 @@ class ReportController extends Controller
                 'chart_of_accounts.name',
             )->selectRaw('allotment_classes.class as allotment_class')
             ->selectRaw('allotment_classes.code as allotment_class_code')
-            ->selectRaw('IFNULL(allotment_release_order_items.total_appropriation, SUM(appropriation_adjustments.amount)) as appropriation')
+            ->selectRaw('IFNULL(allotment_release_order_items.total_appropriation, 
+                SUM(IFNULL(appropriation_adjustment_transactions.amount, 0))) as appropriation')
             ->selectRaw('allotment_release_order_items.reserved as reserved')
             ->selectRaw('allotment_release_order_items.prior_release as previous')
             ->selectRaw('allotment_release_order_items.present_release as present')
@@ -598,7 +601,13 @@ class ReportController extends Controller
                     ->where('allotment_release_order_items.allotment_release_order_id', $allotmentReleaseOrder->id);
             })
             ->leftJoin('appropriation_adjustments', function ($leftJoin) use ($allotmentReleaseOrder) {
-                $leftJoin->on('appropriation_adjustments.chart_of_account_id', 'chart_of_accounts.id');
+                $leftJoin->on('appropriation_adjustments.chart_of_account_id', 'chart_of_accounts.id')
+                    ->leftJoin('appropriation_adjustment_transactions', function ($leftJoin) {
+                        $leftJoin->on('appropriation_adjustment_transactions.appropriation_adjustment_id', 'appropriation_adjustments.id')
+                            ->where('state', AppropriateAdjustmentTransactionState::ADD);
+                    })->where('appropriation_adjustments.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                    ->whereRaw('MONTH(appropriation_adjustments.date_of_entry) = ' . $allotmentReleaseOrder->date_of_issue->format('m'))
+                    ->where('year', $allotmentReleaseOrder->year);
             })
             ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
             ->groupBy(
@@ -611,7 +620,8 @@ class ReportController extends Controller
                 'allotment_release_order_items.reserved',
                 'allotment_release_order_items.prior_release',
                 'allotment_release_order_items.present_release'
-            )->orderBy('allotment_classes.id')->orderBy('chart_of_accounts.code');
+            )->orderBy('allotment_classes.id')
+            ->orderBy('chart_of_accounts.code');
 
         $chartOfAccounts = $chartOfAccounts->get();
         $allotmentClasses = $chartOfAccounts->groupBy('allotment_class');
@@ -672,7 +682,7 @@ class ReportController extends Controller
             ->setOption('footer-font-name', 'Franklin Gothic Regular')
             ->setOption('footer-right', 'Page [page] of [topage] pages  ');
 
-        $fileName = 'allotment-release-order-report' . '.pdf';
+        $fileName = 'ARO-' . $allotmentReleaseOrder->date_of_issue->format('Y') . '-' . $allotmentReleaseOrder->aro_no . '.pdf';
 
         return $pdf->stream($fileName);
     }
