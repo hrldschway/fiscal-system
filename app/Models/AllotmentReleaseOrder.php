@@ -22,6 +22,10 @@ class AllotmentReleaseOrder extends Model
         'type',
     ];
 
+    protected $casts = [
+        'date_of_issue' => 'date:Y-m-d',
+    ];
+
     public function getApprovedAllotmentReleaseOrderItemAmountAttribute()
     {
         $this->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->sum('present_release');

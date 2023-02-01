@@ -207,13 +207,17 @@
     </div>
     <div class="clearfix">
         <div class="text-center pt-25">
-            <span class="d-block font-bold text-lg">ALLOTMENT RELEASE ORDER</span>
+            <span class="d-block font-bold text-lg">
+                ALLOTMENT RELEASE ORDER
+            </span>
             <span class="d-block font-bold text-lg">
                 FY {{ $allotmentReleaseOrder->created_at->format('Y') }}
             </span>
         </div>
         <div class="text-left line-height pt-25">
-            <span class="d-block text-md">LGU: Municipality of Rizal, Palawan</span>
+            <span class="d-block text-md">
+                LGU: Municipality of Rizal, Palawan
+            </span>
             <span class="d-block text-md">
                 Dept / Office:
                 <span class="bg-yellow-dark font-bold">
@@ -322,17 +326,20 @@
                         @endif
                     @endforeach
                 @endforeach
-                <tr>
-                    <td colspan="7">
-                        Amount in words: {{ convertNumberToWords($totalPresent) }}
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="7">
-                        For the month of {{ Carbon\Carbon::parse($allotmentReleaseOrder->date_of_issue)->format('F') }}
-                    </td>
-                </tr>
             </tbody>
+        </table>
+
+        <table>
+            <tr>
+                <td colspan="7">
+                    Amount in words: {{ convertNumberToWords($totalPresent) }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="7">
+                    For the month of {{ $allotmentReleaseOrder->month_issued }}
+                </td>
+            </tr>
         </table>
 
         <div class="text-center pt-15">
@@ -401,10 +408,12 @@
                     <td class="no-border" width="16.67%"></td>
                     <td class="text-left no-border" width="16.67%">
                         <span class="d-block text-pink text-lg font-bold font-italic">
-                            ARO NO. {{ date('Y-') . $allotmentReleaseOrder->id }}
+                            ARO NO. {{ getSelectedYear() }}-{{ $allotmentReleaseOrder->aro_no }}
                         </span>
-                        <span class="d-block">Date of Issue:
-                            {{ $allotmentReleaseOrder->created_at->format('F j, Y') }}</span>
+                        <span class="d-block">
+                            Date of Issue:
+                            {{ $allotmentReleaseOrder->created_at->format('F j, Y') }}
+                        </span>
                     </td>
                 </tr>
             </tbody>
