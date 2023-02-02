@@ -597,7 +597,7 @@ class ReportController extends Controller
                     ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
                     ->where('allotment_release_orders.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
                     ->where('allotment_release_orders.year', $allotmentReleaseOrder->year)
-                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue)
+                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
                     ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
             }, 'reserved')->selectSub(function ($query) use ($allotmentReleaseOrder) {
                 $query->from('allotment_release_order_items')->select('allotment_release_order_items.total_release')
@@ -605,7 +605,7 @@ class ReportController extends Controller
                     ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
                     ->where('allotment_release_orders.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
                     ->where('allotment_release_orders.year', $allotmentReleaseOrder->year)
-                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue)
+                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
                     ->where('allotment_release_orders.id', '!=', $allotmentReleaseOrder->id)
                     ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
             }, 'previous')->selectSub(function ($query) use ($allotmentReleaseOrder) {
@@ -622,7 +622,7 @@ class ReportController extends Controller
                         $leftJoin->on('appropriation_adjustment_transactions.appropriation_adjustment_id', 'appropriation_adjustments.id')
                             ->where('state', AppropriateAdjustmentTransactionState::ADD);
                     })->where('appropriation_adjustments.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
-                    ->whereRaw('MONTH(appropriation_adjustments.date_of_entry) = ' . $allotmentReleaseOrder->date_of_issue->format('m'))
+                    ->where('appropriation_adjustments.date_of_entry', '<=', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
                     ->where('year', $allotmentReleaseOrder->year);
             })
             ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
