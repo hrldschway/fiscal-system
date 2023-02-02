@@ -7,7 +7,6 @@ use App\Enums\DocumentHistoryType;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
 use App\Models\AllotmentClass;
-use App\Models\ChartOfAccount;
 use App\Models\DocumentHistory;
 use App\Models\ResponsibilityCenter;
 use App\Models\ResponsibilityCenterType;
@@ -98,8 +97,7 @@ class SaaobIndex extends Component
                                     ->whereIn('state', [CardState::INPROGRESS, CardState::APPROVED])
                                     ->whereRaw('`cards`.`responsibility_center_id` = `responsibility_centers`.`id`')
                                     ->when($isValidDateRange, function ($query) use ($dateRange) {
-                                        $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                                            ->whereDate('created_at', '<=', $dateRange['endDate']);
+                                        $query->whereBetween('created_at', [$dateRange['startDate'] . ' 00:00:00', $dateRange['endDate'] . ' 23:59:59']);
                                     })->limit(1);
                             })->limit(1);
                     });

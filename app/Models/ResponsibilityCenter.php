@@ -139,8 +139,7 @@ class ResponsibilityCenter extends Model
                             ->whereIn('state', [CardState::INPROGRESS, CardState::APPROVED])
                             ->where('responsibility_center_id', $this->id)
                             ->when($isValidDateRange, function ($query) use ($dateRange) {
-                                $query->whereDate('created_at', '>=', $dateRange['startDate'])
-                                    ->whereDate('created_at', '<=', $dateRange['endDate']);
+                                $query->whereBetween('created_at', [$dateRange['startDate'] . ' 00:00:00', $dateRange['endDate'] . ' 23:59:59']);
                             });
                     });
             }, 'obligation')
