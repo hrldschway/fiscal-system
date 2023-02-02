@@ -590,16 +590,32 @@ class ReportController extends Controller
                 'chart_of_accounts.name',
             )->selectRaw('allotment_classes.class as allotment_class')
             ->selectRaw('allotment_classes.code as allotment_class_code')
-            ->selectRaw('IFNULL(allotment_release_order_items.total_appropriation, 
-                SUM(IFNULL(appropriation_adjustment_transactions.amount, 0))) as appropriation')
-            ->selectRaw('allotment_release_order_items.reserved as reserved')
-            ->selectRaw('allotment_release_order_items.prior_release as previous')
-            ->selectRaw('allotment_release_order_items.present_release as present')
+            ->selectRaw('SUM(IFNULL(appropriation_adjustment_transactions.amount, 0)) as appropriation')
+            ->selectSub(function ($query) use ($allotmentReleaseOrder) {
+                $query->from('allotment_release_order_items')->select('allotment_release_order_items.reserved')
+                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
+                    ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
+                    ->where('allotment_release_orders.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                    ->where('allotment_release_orders.year', $allotmentReleaseOrder->year)
+                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue)
+                    ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
+            }, 'reserved')->selectSub(function ($query) use ($allotmentReleaseOrder) {
+                $query->from('allotment_release_order_items')->select('allotment_release_order_items.total_release')
+                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
+                    ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
+                    ->where('allotment_release_orders.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                    ->where('allotment_release_orders.year', $allotmentReleaseOrder->year)
+                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue)
+                    ->where('allotment_release_orders.id', '!=', $allotmentReleaseOrder->id)
+                    ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
+            }, 'previous')->selectSub(function ($query) use ($allotmentReleaseOrder) {
+                $query->from('allotment_release_order_items')->select('allotment_release_order_items.present_release')
+                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
+                    ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
+                    ->where('allotment_release_orders.id', $allotmentReleaseOrder->id)
+                    ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
+            }, 'present')
             ->join('allotment_classes', 'chart_of_accounts.allotment_class_id', 'allotment_classes.id')
-            ->leftJoin('allotment_release_order_items', function ($leftJoin) use ($allotmentReleaseOrder) {
-                $leftJoin->on('allotment_release_order_items.chart_of_account_id', 'chart_of_accounts.id')
-                    ->where('allotment_release_order_items.allotment_release_order_id', $allotmentReleaseOrder->id);
-            })
             ->leftJoin('appropriation_adjustments', function ($leftJoin) use ($allotmentReleaseOrder) {
                 $leftJoin->on('appropriation_adjustments.chart_of_account_id', 'chart_of_accounts.id')
                     ->leftJoin('appropriation_adjustment_transactions', function ($leftJoin) {
@@ -616,10 +632,6 @@ class ReportController extends Controller
                 'chart_of_accounts.name',
                 'allotment_classes.class',
                 'allotment_classes.code',
-                'allotment_release_order_items.total_appropriation',
-                'allotment_release_order_items.reserved',
-                'allotment_release_order_items.prior_release',
-                'allotment_release_order_items.present_release'
             )->orderBy('allotment_classes.id')
             ->orderBy('chart_of_accounts.code');
 
