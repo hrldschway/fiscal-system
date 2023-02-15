@@ -106,7 +106,7 @@ class LumpSum extends Component
                     });
             }, 'appropriation')
             ->selectSub(function ($query) use ($dateRange, $isValidDateRange) {
-                $query->from('allotment_release_order_items')->selectRaw('IFNULL(MAX(total_release), 0) as total_release')
+                $query->from('allotment_release_order_items')->selectRaw('IFNULL(MAX(total_release), 0) as allotment')
                     ->whereRaw('`coa`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
                     ->where('present_release', '>', 0)
                     ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
@@ -153,7 +153,8 @@ class LumpSum extends Component
         $responsibilityCenterTypes = ResponsibilityCenterType::select('id', 'name')
             ->when(ResponsibilityCenterType::where('id', $this->responsibilityCenterTypeId)->exists(), function ($query) {
                 $query->where('id', $this->responsibilityCenterTypeId);
-            })->when(FundAccount::where('id', $this->fundAccountId)->exists(), function ($query) {
+            })
+            ->when(FundAccount::where('id', $this->fundAccountId)->exists(), function ($query) {
                 $query->whereIn(
                     'id',
                     ResponsibilityCenter::select('responsibility_center_type_id')->distinct()
@@ -185,34 +186,7 @@ class LumpSum extends Component
         $responsibilityCenterTypes = $this->getResponsibilityCenterTypeQuery()->get();
         $responsibilityCenterTypes->each(function ($responsibilityCenterType) {
             $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenterType
-                ->getResponsibilityCentersByFundAccount($this->fundAccountId, ['startDate' => $this->startDate, 'endDate' => $this->endDate]);
-            $responsibilityCenterType['responsibilityCenters']->each(function ($responsibilityCenter) {
-                $responsibilityCenter['allotmentClasses'] = $responsibilityCenter->getAllotmentClasses(
-                    ['startDate' => $this->startDate, 'endDate' => $this->endDate]
-                );
-                $responsibilityCenter['responsibility_center_appropriation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
-                    return $chartOfAccounts->sum('appropriation');
-                });
-                $responsibilityCenter['responsibility_center_allotment'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
-                    return $chartOfAccounts->sum('allotment');
-                });
-                $responsibilityCenter['responsibility_center_obligation'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
-                    return $chartOfAccounts->sum('obligation');
-                });
-                $responsibilityCenter['responsibility_center_appropriation_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
-                    return $chartOfAccounts->sum('appropriation_balance');
-                });
-                $responsibilityCenter['responsibility_center_allotment_balance'] = $responsibilityCenter['allotmentClasses']->sum(function ($chartOfAccounts) {
-                    return $chartOfAccounts->sum('allotment_balance');
-                });
-                return $responsibilityCenter;
-            });
-            $responsibilityCenterType['responsibility_center_type_appropriation'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_appropriation');
-            $responsibilityCenterType['responsibility_center_type_allotment'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_allotment');
-            $responsibilityCenterType['responsibility_center_type_obligation'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_obligation');
-            $responsibilityCenterType['responsibility_center_type_appropriation_balance'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_appropriation_balance');
-            $responsibilityCenterType['responsibility_center_type_allotment_balance'] = $responsibilityCenterType['responsibilityCenters']->sum('responsibility_center_allotment_balance');
-            return $responsibilityCenterType;
+                ->getResponsibilityCentersWithSaaob([$this->startDate, $this->endDate], $this->fundAccountId);
         });
         return $responsibilityCenterTypes;
     }
@@ -220,44 +194,12 @@ class LumpSum extends Component
     public function getPaginatedResponsibilityCenterTypes()
     {
         $responsibilityCenterTypes = $this->getResponsibilityCenterTypeQuery()->paginate(1);
+
         $responsibilityCenterTypes->each(function ($responsibilityCenterType) {
-            $responsibilityCenters = $this->getResponsibilityCentersWithSaaob($responsibilityCenterType->id);
-            $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenters->groupBy([function ($item) {
-                return $item->responsibility_center_title . ':' . $item->responsibility_center_code;
-            }, 'allotment_class']);
-            $responsibilityCenterType['appropriation'] = $responsibilityCenters->sum('appropriation');
-            $responsibilityCenterType['allotment'] = $responsibilityCenters->sum('allotment');
-            $responsibilityCenterType['obligation'] = $responsibilityCenters->sum('obligation');
-            $responsibilityCenterType['appropriation_balance'] = $responsibilityCenters->sum('appropriation_balance');
-            $responsibilityCenterType['allotment_balance'] = $responsibilityCenters->sum('allotment_balance');
-            $responsibilityCenterType->responsibilityCenters->each(function ($responsibilityCenter, $key) {
-                $responsibilityCenter->put(
-                    Str::upper('TOTAL ' . $key),
-                    collect([
-                        json_decode(json_encode([
-                            'chart_of_account_name' => Str::upper('TOTAL ' . $key),
-                            'appropriation' => $responsibilityCenter->map(function ($allotmentClasses) {
-                                return $allotmentClasses->sum('appropriation');
-                            })->sum(),
-                            'allotment' => $responsibilityCenter->map(function ($allotmentClasses) {
-                                return $allotmentClasses->sum('allotment');
-                            })->sum(),
-                            'obligation' => $responsibilityCenter->map(function ($allotmentClasses) {
-                                return $allotmentClasses->sum('obligation');
-                            })->sum(),
-                            'appropriation_balance' => $responsibilityCenter->map(function ($allotmentClasses) {
-                                return $allotmentClasses->sum('appropriation_balance');
-                            })->sum(),
-                            'allotment_balance' => $responsibilityCenter->map(function ($allotmentClasses) {
-                                return $allotmentClasses->sum('allotment_balance');
-                            })->sum(),
-                        ]))
-                    ])
-                );
-                return $responsibilityCenter;
-            });
-            return $responsibilityCenterType;
+            $responsibilityCenterType['responsibilityCenters'] = $responsibilityCenterType
+                ->getResponsibilityCentersWithSaaob([$this->startDate, $this->endDate], $this->fundAccountId);
         });
+
         return $responsibilityCenterTypes;
     }
 
@@ -293,6 +235,10 @@ class LumpSum extends Component
                 ->first();
 
             $responsibilityCenterTypes = $this->getResponsibilityCenterTypes();
+            $responsibilityCenterTypeTotals = collect();
+            $responsibilityCenterTypes->map(function ($responsibilityCenterType, $key) use ($responsibilityCenterTypeTotals) {
+                $responsibilityCenterTypeTotals->push($responsibilityCenterType->responsibilityCenters->last());
+            });
             $batchHTML = removeSpacesInHTML(view('report.pdf.saaob-lump-sum.content', [
                 'responsibilityCenterTypes' => $responsibilityCenterTypes,
             ])->render());
@@ -311,11 +257,11 @@ class LumpSum extends Component
             $mergedDocumentHistory->is_merge_file = true;
             $mergedDocumentHistory->save();
             $this->processDocumentPrintableReport([
-                'total_appropriation' => $responsibilityCenterTypes->sum('responsibility_center_type_appropriation'),
-                'total_allotment' => $responsibilityCenterTypes->sum('responsibility_center_type_allotment'),
-                'total_obligation' => $responsibilityCenterTypes->sum('responsibility_center_type_obligation'),
-                'total_appropriation_balance' => $responsibilityCenterTypes->sum('responsibility_center_type_appropriation_balance'),
-                'total_allotment_balance' => $responsibilityCenterTypes->sum('responsibility_center_type_allotment_balance')
+                'total_appropriation' => $responsibilityCenterTypeTotals->sum('appropriation'),
+                'total_allotment' => $responsibilityCenterTypeTotals->sum('allotment'),
+                'total_obligation' => $responsibilityCenterTypeTotals->sum('obligation'),
+                'total_appropriation_balance' => $responsibilityCenterTypeTotals->sum('appropriation_balance'),
+                'total_allotment_balance' => $responsibilityCenterTypeTotals->sum('allotment_balance'),
             ]);
         } catch (\Throwable $th) {
             dump($th);
