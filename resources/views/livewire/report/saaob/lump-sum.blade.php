@@ -196,8 +196,7 @@
                                                                     {{ $allotmentClass }}
                                                                 </div>
                                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                                    <div
-                                                                        class="whitespace-no-wrap @if ($loop->last) grid grid-flow-row auto-rows-max font-bold italic @endif">
+                                                                    <div class="whitespace-no-wrap">
                                                                         {{ $chartOfAccount->chart_of_account_name }}
                                                                     </div>
                                                                 @endforeach
@@ -220,8 +219,7 @@
                                                             <div class="grid grid-flow-row auto-rows-max">
                                                                 <div>&nbsp;</div>
                                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                                    <div
-                                                                        class="@if ($loop->last) grid grid-flow-row auto-rows-max font-bold @endif">
+                                                                    <div>
                                                                         @money($chartOfAccount->appropriation ?? 0, 'PHP')
                                                                     </div>
                                                                 @endforeach
@@ -231,8 +229,7 @@
                                                             <div class="grid grid-flow-row auto-rows-max">
                                                                 <div>&nbsp;</div>
                                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                                    <div
-                                                                        class="@if ($loop->last) grid grid-flow-row auto-rows-max font-bold @endif">
+                                                                    <div>
                                                                         @money($chartOfAccount->allotment ?? 0, 'PHP')
                                                                     </div>
                                                                 @endforeach
@@ -242,8 +239,7 @@
                                                             <div class="grid grid-flow-row auto-rows-max">
                                                                 <div>&nbsp;</div>
                                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                                    <div
-                                                                        class="@if ($loop->last) grid grid-flow-row auto-rows-max font-bold @endif">
+                                                                    <div>
                                                                         @money($chartOfAccount->obligation ?? 0, 'PHP')
                                                                     </div>
                                                                 @endforeach
@@ -253,8 +249,7 @@
                                                             <div class="grid grid-flow-row auto-rows-max">
                                                                 <div>&nbsp;</div>
                                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                                    <div
-                                                                        class="@if ($loop->last) grid grid-flow-row auto-rows-max font-bold @endif">
+                                                                    <div>
                                                                         @money($chartOfAccount->appropriation_balance ?? 0, 'PHP')
                                                                     </div>
                                                                 @endforeach
@@ -264,11 +259,46 @@
                                                             <div class="grid grid-flow-row auto-rows-max">
                                                                 <div>&nbsp;</div>
                                                                 @foreach ($chartOfAccounts as $chartOfAccount)
-                                                                    <div
-                                                                        class="@if ($loop->last) grid grid-flow-row auto-rows-max font-bold @endif">
+                                                                    <div>
                                                                         @money($chartOfAccount->allotment_balance ?? 0, 'PHP')
                                                                     </div>
                                                                 @endforeach
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @else
+                                                    <tr>
+                                                        <td class="text-left">
+                                                            <div class="grid grid-flow-row auto-rows-max">
+                                                                <div class="font-bold uppercase">
+                                                                    {{ $chartOfAccounts->chart_of_account_name }}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td></td>
+                                                        <td class="text-right">
+                                                            <div class="font-bold">
+                                                                @money($chartOfAccounts->appropriation ?? 0, 'PHP')
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <div class="font-bold">
+                                                                @money($chartOfAccounts->allotment ?? 0, 'PHP')
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <div class="font-bold">
+                                                                @money($chartOfAccounts->obligation ?? 0, 'PHP')
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <div class="font-bold">
+                                                                @money($chartOfAccounts->appropriation_balance ?? 0, 'PHP')
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <div class="font-bold">
+                                                                @money($chartOfAccounts->allotment_balance ?? 0, 'PHP')
                                                             </div>
                                                         </td>
                                                     </tr>
