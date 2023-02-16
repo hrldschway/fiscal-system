@@ -11,6 +11,8 @@ use BenSampo\Enum\Traits\CastsEnums;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class ResponsibilityCenter extends Model
 {
@@ -101,53 +103,82 @@ class ResponsibilityCenter extends Model
         return $allotmentClasses;
     }
 
-    public function getAllotmentClasses($dateRange)
+    public function getAllotmentClasses($dateRange = [], $allotmentClassId = null)
     {
-        $isValidDateRange = checkIfValidDate(Arr::get($dateRange, 'startDate')) && checkIfValidDate(Arr::get($dateRange, 'endDate'));
-        $chartOfAccounts = ChartOfAccount::select('chart_of_accounts.id', 'chart_of_accounts.name', 'chart_of_accounts.code')
-            ->selectRaw('allotment_classes.class as allotment_class')
-            ->selectSub(function ($query) use ($dateRange, $isValidDateRange) {
-                $query->from('appropriation_adjustments')->selectRaw('SUM(IFNULL(appropriation_adjustment_transactions.amount, 0))')
-                    ->leftJoin('appropriation_adjustment_transactions', function ($leftJoin) {
-                        $leftJoin->on('appropriation_adjustment_transactions.appropriation_adjustment_id', 'appropriation_adjustments.id')
-                            ->where('state', AppropriateAdjustmentTransactionState::ADD);
-                    })->whereRaw('`chart_of_accounts`.`id` = `appropriation_adjustments`.`chart_of_account_id`')
-                    ->where('responsibility_center_id', $this->id)
-                    ->when($isValidDateRange, function ($query) use ($dateRange) {
-                        $query->whereBetween('appropriation_adjustments.date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
-                    });
+        $startDate = checkIfValidDate(Arr::get($dateRange, 0)) ? Arr::get($dateRange, 0) : getSelectedYear() . '-01-01';
+        $endDate = checkIfValidDate(Arr::get($dateRange, 1)) ? Arr::get($dateRange, 1) : getSelectedYear() . '-12-31';
+        $chartOfAccounts = DB::table('chart_of_accounts as coa')
+            ->select('coa.id', 'coa.name', 'coa.code', 'ac.class as allotment_class')
+            ->selectSub(function ($query) use ($startDate, $endDate) {
+                $query->from('appropriation_adjustments as aa')->selectRaw('SUM(IFNULL(aat.amount, 0))')
+                    ->leftJoin('appropriation_adjustment_transactions as aat', function ($leftJoin) {
+                        $leftJoin->on('aat.appropriation_adjustment_id', 'aa.id')
+                            ->where('aat.state', AppropriateAdjustmentTransactionState::ADD);
+                    })
+                    ->whereRaw('`coa`.`id` = `aa`.`chart_of_account_id`')
+                    ->where('aa.responsibility_center_id', $this->id)
+                    ->whereBetween('aa.date_of_entry', [$startDate, $endDate]);
             }, 'appropriation')
-            ->selectSub(function ($query) use ($dateRange, $isValidDateRange) {
-                $query->from('allotment_release_order_items')->selectRaw('IFNULL(total_release, 0) as total_release')
-                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
-                    ->where('present_release', '>', 0)
-                    ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
-                        $query->from('allotment_release_orders')
-                            ->whereRaw('`allotment_release_orders`.`id` = `allotment_release_order_items`.`allotment_release_order_id`')
-                            ->where('responsibility_center_id', $this->id)
-                            ->when($isValidDateRange, function ($query) use ($dateRange) {
-                                $query->whereBetween('date_of_issue', [$dateRange['startDate'], $dateRange['endDate']]);
-                            });
-                    })->orderByDesc('created_at')->limit(1);
+            ->selectSub(function ($query) use ($startDate, $endDate) {
+                $query->from('allotment_release_order_items as aroi')
+                    ->selectRaw('IFNULL(MAX(total_release), 0) as allotment')
+                    ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
+                    ->where('aroi.present_release', '>', 0)
+                    ->whereExists(function ($query) use ($startDate, $endDate) {
+                        $query->from('allotment_release_orders as aro')
+                            ->whereRaw('`aro`.`id` = `aroi`.`allotment_release_order_id`')
+                            ->where('aro.responsibility_center_id', $this->id)
+                            ->whereBetween('aro.date_of_issue', [$startDate, $endDate]);
+                    });
             }, 'allotment')
-            ->selectSub(function ($query) use ($dateRange, $isValidDateRange) {
-                $query->from('card_items')->selectRaw('SUM(IFNULL(amount, 0))')
-                    ->whereRaw('`chart_of_accounts`.`id` = `card_items`.`chart_of_account_id`')
-                    ->whereExists(function ($query) use ($dateRange, $isValidDateRange) {
+            ->selectSub(function ($query) use ($startDate, $endDate) {
+                $query->from('card_items')->selectRaw('COALESCE(SUM(card_items.amount), 0)')
+                    ->whereRaw('`coa`.`id` = `card_items`.`chart_of_account_id`')
+                    ->whereExists(function ($query) use ($startDate, $endDate) {
                         $query->from('cards')
-                            ->whereRaw('`cards`.`id` = `card_items`.`card_id`')
                             ->whereIn('state', [CardState::INPROGRESS, CardState::APPROVED])
-                            ->where('responsibility_center_id', $this->id)
-                            ->when($isValidDateRange, function ($query) use ($dateRange) {
-                                $query->whereBetween('created_at', [$dateRange['startDate'] . ' 00:00:00', $dateRange['endDate'] . ' 23:59:59']);
-                            });
+                            ->whereRaw('`cards`.`id` = `card_items`.`card_id`')
+                            ->where('cards.responsibility_center_id', $this->id)
+                            ->whereBetween('created_at', [$startDate . ' 00:00:00', $endDate . ' 23:59:59']);
                     });
             }, 'obligation')
             ->selectRaw('(SELECT IFNULL(appropriation, 0) - IFNULL(allotment, 0)) as appropriation_balance')
             ->selectRaw('(SELECT IFNULL(allotment, 0) - IFNULL(obligation, 0)) as allotment_balance')
-            ->join('allotment_classes', 'chart_of_accounts.allotment_class_id', '=', 'allotment_classes.id')
-            ->havingRaw('appropriation IS NOT NULL OR allotment IS NOT NULL OR obligation IS NOT NULL')
-            ->orderBy('chart_of_accounts.id')->orderBy('allotment_classes.id');
-        return $chartOfAccounts->get()->groupBy('allotment_class');
+            ->join('allotment_classes as ac', 'ac.id', 'coa.allotment_class_id')
+            ->groupBy('ac.id', 'coa.id', 'coa.name', 'coa.code', 'ac.class')
+            ->having('appropriation', '>', 0)
+            ->when(AllotmentClass::where('id', $allotmentClassId)->exists(), function ($query) use ($allotmentClassId) {
+                $query->where('coa.allotment_class_id', $allotmentClassId);
+            });
+
+        $chartOfAccounts = $chartOfAccounts->get();
+        $groupedByAllotmentClass = $chartOfAccounts->groupBy('allotment_class');
+        $groupedByAllotmentClass->map(function ($chartOfAccounts, $key) {
+            $chartOfAccounts->push(
+                json_decode(
+                    json_encode([
+                        'name' => Str::upper('TOTAL ' . $key),
+                        'appropriation' => $chartOfAccounts->sum('appropriation'),
+                        'allotment' => $chartOfAccounts->sum('allotment'),
+                        'obligation' => $chartOfAccounts->sum('obligation'),
+                        'appropriation_balance' => $chartOfAccounts->sum('appropriation_balance'),
+                        'allotment_balance' => $chartOfAccounts->sum('allotment_balance')
+                    ])
+                )
+            );
+        });
+        $groupedByAllotmentClass->push(
+            json_decode(
+                json_encode([
+                    'name' => Str::upper('TOTAL ' . $this->title),
+                    'appropriation' => $chartOfAccounts->sum('appropriation'),
+                    'allotment' => $chartOfAccounts->sum('allotment'),
+                    'obligation' => $chartOfAccounts->sum('obligation'),
+                    'appropriation_balance' => $chartOfAccounts->sum('appropriation_balance'),
+                    'allotment_balance' => $chartOfAccounts->sum('allotment_balance')
+                ])
+            )
+        );
+        return $groupedByAllotmentClass;
     }
 }
