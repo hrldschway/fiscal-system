@@ -178,150 +178,141 @@
                                 </tr>
 
                                 @foreach ($responsibilityCenter->allotmentClasses as $allotmentClass => $chartOfAccounts)
-                                    <tr>
-                                        <td class="text-left w-1/2 whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div class="font-bold italic">
-                                                    {{ $allotmentClass }}
-                                                </div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        {{ $chartOfAccount->name }}
+                                    @if (!$loop->last)
+                                        <tr>
+                                            <td class="text-left w-1/2 whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold italic uppercase">
+                                                        {{ $allotmentClass }}
                                                     </div>
-                                                @endforeach
-                                                <div class="font-bold italic uppercase">
-                                                    Total {{ $allotmentClass }}
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold italic @endif">
+                                                            {{ $chartOfAccount->name }}
+                                                        </div>
+                                                    @endforeach
                                                 </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-center whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div></div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        {{ $chartOfAccount->code }}
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                        </td>
+                                            </td>
 
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        @money($chartOfAccount->appropriation ?? 0, 'PHP')
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @money($chartOfAccounts->sum('appropriation') ?? 0, 'PHP')
+                                            <td class="text-center whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div></div>
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold @endif">
+                                                            {{ object_get($chartOfAccount, 'code') }}
+                                                        </div>
+                                                    @endforeach
                                                 </div>
-                                            </div>
-                                        </td>
+                                            </td>
 
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        @money($chartOfAccount->allotment ?? 0, 'PHP')
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @money($chartOfAccounts->sum('allotment') ?? 0, 'PHP')
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div>&nbsp;</div>
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold @endif">
+                                                            @money($chartOfAccount->appropriation ?? 0, 'PHP')
+                                                        </div>
+                                                    @endforeach
                                                 </div>
-                                            </div>
-                                        </td>
+                                            </td>
 
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        @money($chartOfAccount->obligation ?? 0, 'PHP')
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @money($chartOfAccounts->sum('obligation') ?? 0, 'PHP')
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div>&nbsp;</div>
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold @endif">
+                                                            @money($chartOfAccount->allotment ?? 0, 'PHP')
+                                                        </div>
+                                                    @endforeach
                                                 </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        @money($chartOfAccount->appropriation_balance ?? 0, 'PHP')
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @money($chartOfAccounts->sum('appropriation_balance') ?? 0, 'PHP')
+                                            </td>
+
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div>&nbsp;</div>
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold @endif">
+                                                            @money($chartOfAccount->obligation ?? 0, 'PHP')
+                                                        </div>
+                                                    @endforeach
                                                 </div>
-                                            </div>
-                                        </td>
-                                        <td class="text-right whitespace-no-wrap">
-                                            <div class="grid grid-flow-row auto-rows-max">
-                                                <div>&nbsp;</div>
-                                                @foreach ($chartOfAccounts as $chartOfAccount)
-                                                    <div>
-                                                        @money($chartOfAccount->allotment_balance ?? 0, 'PHP')
-                                                    </div>
-                                                @endforeach
-                                                <div class="font-bold">
-                                                    @money($chartOfAccounts->sum('allotment_balance') ?? 0, 'PHP')
+                                            </td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div>&nbsp;</div>
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold @endif">
+                                                            @money($chartOfAccount->appropriation_balance ?? 0, 'PHP')
+                                                        </div>
+                                                    @endforeach
                                                 </div>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                            </td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div>&nbsp;</div>
+                                                    @foreach ($chartOfAccounts as $chartOfAccount)
+                                                        <div
+                                                            class="@if ($loop->last) font-bold @endif">
+                                                            @money($chartOfAccount->allotment_balance ?? 0, 'PHP')
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @else
+                                        <tr>
+                                            <td class="text-left w-1/2 whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold italic">
+                                                        {{ $chartOfAccounts->name }}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td></td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold">
+                                                        @money($chartOfAccounts->appropriation ?? 0, 'PHP')
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold">
+                                                        @money($chartOfAccounts->allotment ?? 0, 'PHP')
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold">
+                                                        @money($chartOfAccounts->obligation ?? 0, 'PHP')
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold">
+                                                        @money($chartOfAccounts->appropriation_balance ?? 0, 'PHP')
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-right whitespace-no-wrap">
+                                                <div class="grid grid-flow-row auto-rows-max">
+                                                    <div class="font-bold">
+                                                        @money($chartOfAccounts->allotment_balance ?? 0, 'PHP')
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
                                 @endforeach
-
-                                <tr>
-                                    <td class="text-left w-1/2 whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold italic uppercase">
-                                                Total {{ $responsibilityCenter->title }}
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td></td>
-                                    <td class="text-right whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold">
-                                                @money($responsibilityCenter->responsibility_center_appropriation ?? 0, 'PHP')
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="text-right whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold">
-                                                @money($responsibilityCenter->responsibility_center_allotment ?? 0, 'PHP')
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="text-right whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold">
-                                                @money($responsibilityCenter->responsibility_center_obligation ?? 0, 'PHP')
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="text-right whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold">
-                                                @money($responsibilityCenter->responsibility_center_appropriation_balance ?? 0, 'PHP')
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="text-right whitespace-no-wrap">
-                                        <div class="grid grid-flow-row auto-rows-max">
-                                            <div class="font-bold">
-                                                @money($responsibilityCenter->responsibility_center_allotment_balance ?? 0, 'PHP')
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
                             @endforeach
-
                         </tbody>
                     </table>
 
@@ -508,7 +499,7 @@
             });
 
             const selectedAllotmentClass = $("<option selected='selected'></option>")
-                .val(@this.allotmentClassId).text("{{ object_get($selectedAllotmentClass, 'class', 'All') }}");
+                .val(@this.allotmentClassId).text(@this.allotmentClassText);
             $("#allotmentClassId").append(selectedAllotmentClass).trigger('change');
         }
 
