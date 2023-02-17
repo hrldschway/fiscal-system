@@ -2,11 +2,11 @@
 
 namespace App\Http\Livewire\AllotmentReleaseOrder;
 
-use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class AllotmentReleaseOrderAddItemForm extends Component
@@ -169,13 +169,30 @@ class AllotmentReleaseOrderAddItemForm extends Component
 
     public function getPriorRelease(ChartOfAccount $chartOfAccount)
     {
-        $allotmentReleaseOrderItems = $chartOfAccount->allotmentReleaseOrderItems()
-            ->whereHas('allotmentReleaseOrder', function ($query) {
-                $query->where('responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id);
-            })->where('state', AroState::APPROVED)
-            ->get();
+        $priorRelease = DB::table('allotment_release_order_items as aroi')
+            ->select('aroi.total_release as prior_release')
+            ->join('allotment_release_orders as aro', 'aro.id', 'aroi.allotment_release_order_id')
+            ->where('aroi.chart_of_account_id', $chartOfAccount->id)
+            ->where('aro.date_of_issue', '<', $this->allotmentReleaseOrder->date_of_issue)
+            ->where('aro.responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id)
+            ->where('aro.year', $this->allotmentReleaseOrder->year)
+            ->orderByDesc('aroi.allotment_release_order_id')
+            ->limit(1)->pluck('prior_release')->first();
+        return floatval($priorRelease);
+    }
 
-        return $allotmentReleaseOrderItems->sum('present_release');
+    public function getPresentRelease(ChartOfAccount $chartOfAccount, $priorRelease)
+    {
+        if ($allotmentReleaseOrderItem = AllotmentReleaseOrderItem::select('prior_release', 'present_release', 'total_release')
+            ->where('allotment_release_order_id', $this->allotmentReleaseOrder->id)
+            ->where('chart_of_account_id', $chartOfAccount->id)->first()
+        ) {
+            if (!$priorRelease) {
+                return (float) $allotmentReleaseOrderItem->prior_release + $allotmentReleaseOrderItem->present_release;
+            }
+            return $allotmentReleaseOrderItem->present_release;
+        }
+        return 0;
     }
 
     public function setChartOfAccount($inputIndex, $chartOfAccountId)
@@ -184,6 +201,7 @@ class AllotmentReleaseOrderAddItemForm extends Component
         $this->totalAppropriation[$inputIndex] = $chartOfAccount->getResponsibilityCenterTotalAppropriationAmount($this->allotmentReleaseOrder->responsibility_center_id);
         $this->netProgram[$inputIndex] = floatval($this->totalAppropriation[$inputIndex]) - floatval($this->reserved[$inputIndex]);
         $this->priorRelease[$inputIndex] = $this->getPriorRelease($chartOfAccount);
+        $this->presentRelease[$inputIndex] = $this->getPresentRelease($chartOfAccount, $this->priorRelease[$inputIndex]);
         $this->totalRelease[$inputIndex] = floatval($this->priorRelease[$inputIndex]) + floatval($this->presentRelease[$inputIndex]);
         $this->balanceAppropriation[$inputIndex] = floatval($this->totalAppropriation[$inputIndex]) - floatval($this->totalRelease[$inputIndex]);
     }
