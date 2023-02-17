@@ -5,6 +5,7 @@ namespace App\Http\Livewire\AppropriationAdjustment;
 use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AppropriationAdjustment;
 use App\Models\ChartOfAccount;
+use App\Models\FundAccountItem;
 use App\Services\AppropriationAdjustmentService;
 use Livewire\Component;
 
@@ -20,7 +21,11 @@ class Form extends Component
         return [
             'appropriationAdjustment.appropriation_source_id' => ['required', 'exists:appropriation_sources,id'],
             'appropriationAdjustment.date_of_entry' => ['required', 'date'],
-            'appropriationAdjustment.responsibility_center_id' => ['required', 'exists:responsibility_centers,id'],
+            'appropriationAdjustment.responsibility_center_id' => ['required', 'exists:responsibility_centers,id', function ($attr, $value, $fail) {
+                if (FundAccountItem::where('responsibility_center_id', $value)->doesntExist()) {
+                    $fail('Unable to use this responsibility center because is not attached to any fund account.');
+                }
+            }],
             'appropriationAdjustment.chart_of_account_id' => ['required', 'exists:chart_of_accounts,id'],
             'appropriationAdjustment.amount' => ['required', 'numeric', 'gt:0'],
             'appropriationAdjustment.reference' => ['nullable'],
@@ -28,9 +33,9 @@ class Form extends Component
     }
 
     protected $validationAttributes = [
-        'appropriationAdjustment.appropriation_source_id' => 'Appropriation Source',
-        'appropriationAdjustment.responsibility_center_id' => 'Responsibility Center',
-        'appropriationAdjustment.chart_of_account_id' => 'Chart of Account',
+        'appropriationAdjustment.appropriation_source_id' => 'appropriation',
+        'appropriationAdjustment.responsibility_center_id' => 'responsibility center',
+        'appropriationAdjustment.chart_of_account_id' => 'chart of account',
     ];
 
     public function updated($propertyName)
@@ -49,7 +54,7 @@ class Form extends Component
             ->where('responsibility_center_id', $this->appropriationAdjustment->responsibility_center_id)
             ->where('chart_of_account_id', $this->appropriationAdjustment->chart_of_account_id)
             ->first();
-        
+
         return $appropriation->amount ?? 0;
     }
 
@@ -83,7 +88,7 @@ class Form extends Component
     {
         $this->totalAppropriationAdjustment = AppropriationAdjustment::where('responsibility_center_id', $this->appropriationAdjustment->responsibility_center_id)->sum('amount');
     }
-    
+
     public function updatedAppropriationAdjustmentAppropriationSourceId()
     {
         $this->cleanForm();
@@ -96,7 +101,7 @@ class Form extends Component
         $this->totalAppropriation = $this->getTotalAppropriation();
         $this->getTotalAppropriationAjustment();
     }
-    
+
     public function updatedAppropriationAdjustmentChartOfAccountId()
     {
         $this->cleanForm();
@@ -105,7 +110,7 @@ class Form extends Component
         if ($this->appropriationAdjustment->responsibilityCenter->allotmentReleaseOrders->isEmpty()) {
             $this->getEmptyAppropriationDetails();
         }
-        
+
         $this->totalAppropriation = $this->getTotalAppropriation();
     }
 
@@ -126,13 +131,14 @@ class Form extends Component
         $amount = $appropriationAdjustment->appropriationAdjustmentTransactions()
             ->where('state', AppropriateAdjustmentTransactionState::ADD)
             ->sum('amount') + $this->appropriationAdjustment->amount;
-            
+
         $appropriationAdjustment->amount = $amount;
         $appropriationAdjustment->save();
     }
 
     public function addMore()
     {
+        $this->validate();
         if ($this->isButtonEnabled) {
             $this->saveAppropriationAdjustment();
             $this->isButtonEnabled = false;
@@ -148,6 +154,7 @@ class Form extends Component
 
     public function save()
     {
+        $this->validate();
         if ($this->appropriationAdjustmentId) {
             $this->appropriationAdjustment->save();
 
@@ -179,7 +186,7 @@ class Form extends Component
         if ($appropriationAdjustmentId) {
             $this->getAppropriationDetails();
             $this->totalAppropriation = $this->getTotalAppropriation();
-        } 
+        }
         if (request()->appropriationSourceId && request()->responsibilityCenterId && request()->chartOfAccountId) {
             $this->appropriationAdjustment->appropriation_source_id = request()->appropriationSourceId;
             $this->appropriationAdjustment->responsibility_center_id = request()->responsibilityCenterId;
