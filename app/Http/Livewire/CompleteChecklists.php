@@ -51,14 +51,9 @@ class CompleteChecklists extends Component
                 $this->card->cardItems()
                     ->select('chart_of_account_id')
                     ->pluck('chart_of_account_id')
-            )->get()->groupBy('name');
-    }
-
-    public function mount()
-    {
-        $this->isReviewer = $this->task->users()->wherePivot('user_id', Auth::user()->id)->exists();
-        $this->previousChecklists = CompletedChecklist::where('task_id', '!=', $this->task->id)
-            ->where('card_id', $this->card->id)->get();
+            )->orderBy('coa.id')
+            ->orderBy('ct.checklist_id')
+            ->get()->groupBy('name');
     }
 
     public function updateChecklistCompletion($checklistId, $chartOfAccountId)
@@ -80,6 +75,13 @@ class CompleteChecklists extends Component
             $completedChecklist->save();
             $this->createHistories(['checklist-complete'], $this->board, $this->task, $this->card, null, $checklistId);
         }
+    }
+
+    public function mount()
+    {
+        $this->isReviewer = $this->task->users()->wherePivot('user_id', Auth::user()->id)->exists();
+        $this->previousChecklists = CompletedChecklist::where('task_id', '!=', $this->task->id)
+            ->where('card_id', $this->card->id)->get();
     }
 
     public function render()
