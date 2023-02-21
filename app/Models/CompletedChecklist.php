@@ -11,6 +11,7 @@ class CompletedChecklist extends Model
 
     protected $fillable = [
         'card_id',
+        'chart_of_account_id',
         'checklist_id',
         'task_id',
         'user_id'
