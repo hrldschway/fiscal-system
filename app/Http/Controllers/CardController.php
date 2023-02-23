@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Enums\AllotmentReleaseOrderItemTransactionState;
 use App\Enums\AroState;
 use App\Enums\CardState;
+use App\Enums\Department;
+use App\Enums\SmsNotificationType;
+use App\Exports\CardsExport;
 use App\Http\Requests\CardRequest;
 use App\Models\Board;
 use App\Models\Card;
@@ -16,21 +19,17 @@ use App\Models\FunctionProgramProject;
 use App\Models\SmsNotification;
 use App\Models\Task;
 use App\Models\ResponsibilityCenter;
-use App\Traits\Historable;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use App\Enums\Department;
-use App\Enums\SmsNotificationType;
-use App\Exports\CardsExport;
 use App\Models\AllotmentClass;
 use App\Models\AllotmentReleaseOrderItemTransaction;
 use App\Models\ChartOfAccount;
-use App\Traits\RunningDay;
 use App\Models\ChecklistTask;
-use App\Services\AppropriationAdjustmentService;
-use Illuminate\Support\Facades\Auth;
 use App\Models\MyNotification;
 use App\Models\CompletedChecklist;
+use App\Traits\Historable;
+use App\Traits\RunningDay;
+use App\Services\AppropriationAdjustmentService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class CardController extends Controller
 {
@@ -101,13 +100,11 @@ class CardController extends Controller
 
     public function show(Board $board, Task $task, Card $card)
     {
-        $checklists = $task->checklistTasks->whereIn('chart_of_account_id', $card->cardItems()->pluck('chart_of_account_id'));
-        $totalChecklist = ChecklistTask::where('chart_of_account_id', $card->chart_of_account_id)->count();
         $isPublic = false;
         $card->board_running_days = $card->cardRunningDaysInBoard($board);
         $card->task_running_days = $card->cardRunningDaysInTask($task);
 
-        return view('card.show', compact('card', 'task', 'checklists', 'board', 'totalChecklist', 'isPublic'));
+        return view('card.show', compact('card', 'task', 'board', 'isPublic'));
     }
 
     public function trails(Board $board, Task $task, Card $card)

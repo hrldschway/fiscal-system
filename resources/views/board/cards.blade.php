@@ -4,7 +4,7 @@
     @endphp --}}
     <div class="intro-y col-span-12 md:col-span-6 xl:col-span-4 box mb-5 card" id="card-{{ $card->id }}"
         data-board-id="{{ $board->id }}" data-card-id="{{ $card->id }}" data-state="{{ $card->state }}"
-        data-checklist="{{ $card->isChecklistCompleted($task) ? 'YES' : 'NO' }}">
+        data-checklist="{{ $card->isChecklistCompleted($task) ? 'YES' : 'NO' }}" data-next-task="{{ $card->next_task }}">
         <div class="flex items-center border-b border-gray-300 dark:border-dark-4 px-5 py-4">
             <div class="w-10 h-10 flex-none image-fit">
                 <img class="rounded-full" src="{{ asset('dist/images/profile-1.jpg') }}">

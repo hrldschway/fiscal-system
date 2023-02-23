@@ -10,6 +10,7 @@ use Optix\Media\HasMedia;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use App\Scopes\YearRecordScope;
+use Illuminate\Support\Facades\DB;
 
 class Card extends Model
 {
@@ -114,14 +115,80 @@ class Card extends Model
 
     public function isChecklistCompleted(Task $task)
     {
-        $totalChecklist = CompletedChecklist::where('card_id', $this->id)->where('task_id', $task->id)->count();
-        $totalChartOfAccountChecklist = $this->totalChecklistOfCard($task);
-        return $totalChecklist == $totalChartOfAccountChecklist && $totalChartOfAccountChecklist > 0;
+        return DB::table('checklist_task as ct')
+            ->selectRaw('IF(cc.id IS NOT NULL, true, false) as is_checked')
+            ->leftJoin('completed_checklists as cc', function ($leftJoin) {
+                $leftJoin->on('cc.chart_of_account_id', 'ct.chart_of_account_id')
+                    ->whereRaw('cc.checklist_id = ct.checklist_id')
+                    ->where('cc.card_id', $this->id);
+            })
+            ->where('ct.task_id', $task->id)
+            ->whereIn(
+                'ct.chart_of_account_id',
+                $this->cardItems()
+                    ->select('chart_of_account_id')
+                    ->pluck('chart_of_account_id')
+            )->havingRaw('is_checked = false')
+            ->doesntExist();
+    }
+
+    public function getNextTaskAttribute()
+    {
+        if ($cardTask = DB::table('card_task as ct')
+            ->select('ct.card_id', 'ct.task_id')
+            ->where('ct.card_id', $this->id)
+            ->first()
+        ) {
+            $currentTask = Task::select('id', 'board_id')
+                ->where('id', $cardTask->task_id)
+                ->first();
+
+            return Task::select('id')
+                ->where('board_id', $currentTask->board_id)
+                ->where('id', '>', $currentTask->id)
+                ->pluck('id')->first();
+        }
+        return null;
+    }
+
+    public function getProgressPercentageAttribute(): float
+    {
+        $totalChecklist = DB::table('checklist_task as ct')
+            ->selectRaw('COUNT(*) AS total_checklist')
+            ->whereIn(
+                'ct.chart_of_account_id',
+                DB::table('card_items as ci')
+                    ->select('ci.chart_of_account_id')
+                    ->where('ci.card_id', $this->id)
+                    ->pluck('chart_of_account_id')
+            )->pluck('total_checklist')->first();
+        $progressPercentage = DB::table('checklist_task as ct')
+            ->selectRaw('IF(cc.id IS NOT NULL, true, false) as is_checked')
+            ->selectRaw('((COUNT(*) / ' . $totalChecklist . ') * 100) AS progress_percentage')
+            ->leftJoin('completed_checklists  as cc', function ($leftJoin) {
+                $leftJoin->on('cc.chart_of_account_id', 'ct.chart_of_account_id')
+                    ->whereRaw('cc.checklist_id = ct.checklist_id')
+                    ->whereRaw('cc.task_id = ct.task_id')
+                    ->where('cc.card_id', $this->id);
+            })->whereIn(
+                'ct.chart_of_account_id',
+                CardItem::select('chart_of_account_id')
+                    ->where('card_id', $this->id)->pluck('chart_of_account_id')
+            )->groupBy('is_checked')
+            ->havingRaw('is_checked = true')
+            ->pluck('progress_percentage')
+            ->first();
+        return number_format($progressPercentage ?? 0, 2);
     }
 
     public function totalChecklistOfCard(Task $task)
     {
-        return ChecklistTask::whereIn('chart_of_account_id', $this->cardItems->pluck('chart_of_account_id'))->where('task_id', $task->id)->count();
+        return ChecklistTask::selectRaw('COUNT(id) as total_checklist')
+            ->whereIn(
+                'chart_of_account_id',
+                CardItem::select('chart_of_account_id')
+                    ->where('card_id', $this->id)->pluck('chart_of_account_id')
+            )->where('task_id', $task->id)->pluck('total_checklist')->first();
     }
 
     public function cardRunningDaysInBoard(Board $board)

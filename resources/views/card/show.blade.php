@@ -206,7 +206,7 @@
 
          <div class="clearfix"></div>
          <div class="flex items-center px-5 py-3 border-gray-200 dark:border-dark-5">
-             <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" :checklists="$checklists" />
+             <livewire:complete-checklists :board="$task->board" :task="$task" :card="$card" />
          </div>
 
          <div class="px-5 pt-3 pb-5 border-t border-gray-200 dark:border-dark-5">
@@ -214,19 +214,12 @@
                  <div class="flex">
                      <div class="text-gray-600 text-xs mr-auto">Progress</div>
                      <div class="text-xs font-medium">
-                         @if ($card->cardCompletedChecklists->count() && $totalChecklist)
-                             {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklist) * 100, 2) }}%
-                         @else
-                             0%
-                         @endif
+                         {{ $card->progress_percentage }}%
                      </div>
                  </div>
                  <div class="w-full h-1 mt-2 bg-gray-400 dark:bg-dark-1 rounded-full">
                      <div class="h-full bg-theme-1 dark:bg-theme-10 rounded-full"
-                         style="width: 
-                              @if ($card->cardCompletedChecklists->count() && $totalChecklist) {{ number_format(($card->cardCompletedChecklists->count() / $totalChecklist) * 100, 2) }}%
-                     @else
-                         0% @endif">
+                         style="width: {{ $card->progress_percentage }}%">
                      </div>
                  </div>
              </div>
