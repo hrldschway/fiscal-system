@@ -131,7 +131,9 @@
                 stop: function(event, ui) {
                     var __card = ui.item;
                     if (__card.data('state') === "Suspended" || __card.data('checklist') === "NO" ||
-                        __card.parents('.task-list').data('task-id') !== __card.data('next-task')) {
+                        ((__card.data('next-task') && __card.parents('.task-list').data('task-id') !==
+                            __card.data('next-task')))
+                    ) {
                         alert(
                             "You can't move this card because either this card is suspended or checklist is incomplete."
                         );

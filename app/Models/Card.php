@@ -134,21 +134,24 @@ class Card extends Model
 
     public function getNextTaskAttribute()
     {
-        if ($cardTask = DB::table('card_task as ct')
-            ->select('ct.card_id', 'ct.task_id')
-            ->where('ct.card_id', $this->id)
-            ->first()
-        ) {
-            $currentTask = Task::select('id', 'board_id')
-                ->where('id', $cardTask->task_id)
-                ->first();
+        if ($this->progress_percentage == 100) {
+            return null;
+        } else {
+            if ($cardTask = DB::table('card_task as ct')
+                ->select('ct.card_id', 'ct.task_id')
+                ->where('ct.card_id', $this->id)
+                ->first()
+            ) {
+                $currentTask = Task::select('id', 'board_id')
+                    ->where('id', $cardTask->task_id)
+                    ->first();
 
-            return Task::select('id')
-                ->where('board_id', $currentTask->board_id)
-                ->where('id', '>', $currentTask->id)
-                ->pluck('id')->first();
+                return Task::select('id')
+                    ->where('board_id', $currentTask->board_id)
+                    ->where('id', '>', $currentTask->id)
+                    ->pluck('id')->first();
+            }
         }
-        return null;
     }
 
     public function getProgressPercentageAttribute(): float
