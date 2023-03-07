@@ -583,57 +583,69 @@ class ReportController extends Controller
     public function printAllotmentReleaseOrders(AllotmentReleaseOrder $allotmentReleaseOrder)
     {
         $allotmentReleaseOrder->month_issued = $allotmentReleaseOrder->date_of_issue->format('F');
-        $chartOfAccounts = DB::table('chart_of_accounts')
+
+        $chartOfAccounts = DB::table('chart_of_accounts as coa')
             ->select(
-                'chart_of_accounts.id',
-                'chart_of_accounts.code',
-                'chart_of_accounts.name',
-            )->selectRaw('allotment_classes.class as allotment_class')
-            ->selectRaw('allotment_classes.code as allotment_class_code')
-            ->selectRaw('SUM(IFNULL(appropriation_adjustment_transactions.amount, 0)) as appropriation')
+                'coa.id',
+                'coa.code',
+                'coa.name',
+                'ac.class as allotment_class',
+                'ac.code as allotment_class_code'
+            )
             ->selectSub(function ($query) use ($allotmentReleaseOrder) {
-                $query->from('allotment_release_order_items')->select('allotment_release_order_items.reserved')
-                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
-                    ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
-                    ->where('allotment_release_orders.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
-                    ->where('allotment_release_orders.year', $allotmentReleaseOrder->year)
-                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
-                    ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
-            }, 'reserved')->selectSub(function ($query) use ($allotmentReleaseOrder) {
-                $query->from('allotment_release_order_items')->select('allotment_release_order_items.total_release')
-                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
-                    ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
-                    ->where('allotment_release_orders.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
-                    ->where('allotment_release_orders.year', $allotmentReleaseOrder->year)
-                    ->where('allotment_release_orders.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
-                    ->where('allotment_release_orders.id', '!=', $allotmentReleaseOrder->id)
-                    ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
-            }, 'previous')->selectSub(function ($query) use ($allotmentReleaseOrder) {
-                $query->from('allotment_release_order_items')->select('allotment_release_order_items.present_release')
-                    ->whereRaw('`chart_of_accounts`.`id` = `allotment_release_order_items`.`chart_of_account_id`')
-                    ->leftJoin('allotment_release_orders', 'allotment_release_order_items.allotment_release_order_id', 'allotment_release_orders.id')
-                    ->where('allotment_release_orders.id', $allotmentReleaseOrder->id)
-                    ->orderBy('allotment_release_orders.created_at', 'desc')->limit(1);
+                $query->from('appropriation_adjustments as aa')
+                    ->selectRaw('SUM(IFNULL(aat.amount, 0))')
+                    ->leftJoin('appropriation_adjustment_transactions as aat', function ($leftJoin) {
+                        $leftJoin->on('aat.appropriation_adjustment_id', 'aa.id')
+                            ->where('aat.state', AppropriateAdjustmentTransactionState::ADD);
+                    })
+                    ->whereRaw('`coa`.`id` = `aa`.`chart_of_account_id`')
+                    ->where('aa.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                    ->where('aa.date_of_entry', '<=', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
+                    ->where('aa.year', $allotmentReleaseOrder->year);
+            }, 'appropriation')
+            ->selectSub(function ($query) use ($allotmentReleaseOrder) {
+                $query->from('allotment_release_order_items as aroi')
+                    ->select('aroi.reserved')
+                    ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
+                    ->leftJoin('allotment_release_orders as aro', 'aroi.allotment_release_order_id', 'aro.id')
+                    ->where('aro.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                    ->where('aro.year', $allotmentReleaseOrder->year)
+                    ->where('aro.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
+                    ->whereNotNull('aroi.reserved')
+                    ->orderByDesc('aro.created_at')
+                    ->limit(1);
+            }, 'reserved')
+            ->selectSub(function ($query) use ($allotmentReleaseOrder) {
+                $query->from('allotment_release_order_items as aroi')
+                    ->selectRaw('SUM(aroi.present_release) as previous')
+                    ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
+                    ->leftJoin('allotment_release_orders as aro', 'aroi.allotment_release_order_id', 'aro.id')
+                    ->where('aro.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+                    ->where('aro.year', $allotmentReleaseOrder->year)
+                    ->where('aro.date_of_issue', '<=', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
+                    ->where('aro.id', '!=', $allotmentReleaseOrder->id)
+                    ->where('aro.id', '<', $allotmentReleaseOrder->id)
+                    ->whereNotNull('aroi.prior_release');
+            }, 'previous')
+            ->selectSub(function ($query) use ($allotmentReleaseOrder) {
+                $query->from('allotment_release_order_items as aroi')->select('aroi.present_release')
+                    ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
+                    ->leftJoin('allotment_release_orders as aro', 'aroi.allotment_release_order_id', 'aro.id')
+                    ->where('aro.id', $allotmentReleaseOrder->id)
+                    ->limit(1);
             }, 'present')
-            ->join('allotment_classes', 'chart_of_accounts.allotment_class_id', 'allotment_classes.id')
-            ->leftJoin('appropriation_adjustments', function ($leftJoin) use ($allotmentReleaseOrder) {
-                $leftJoin->on('appropriation_adjustments.chart_of_account_id', 'chart_of_accounts.id')
-                    ->leftJoin('appropriation_adjustment_transactions', function ($leftJoin) {
-                        $leftJoin->on('appropriation_adjustment_transactions.appropriation_adjustment_id', 'appropriation_adjustments.id')
-                            ->where('state', AppropriateAdjustmentTransactionState::ADD);
-                    })->where('appropriation_adjustments.responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
-                    ->where('appropriation_adjustments.date_of_entry', '<=', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
-                    ->where('year', $allotmentReleaseOrder->year);
-            })
-            ->where('responsibility_center_id', $allotmentReleaseOrder->responsibility_center_id)
+            ->join('allotment_classes as ac', 'ac.id', 'coa.allotment_class_id')
             ->groupBy(
-                'chart_of_accounts.id',
-                'chart_of_accounts.code',
-                'chart_of_accounts.name',
-                'allotment_classes.class',
-                'allotment_classes.code',
-            )->orderBy('allotment_classes.id')
-            ->orderBy('chart_of_accounts.code');
+                'coa.id',
+                'coa.code',
+                'coa.name',
+                'ac.class',
+                'ac.code',
+            )
+            ->havingRaw('appropriation IS NOT NULL')
+            ->orderBy('ac.id')
+            ->orderBy('coa.code');
 
         $chartOfAccounts = $chartOfAccounts->get();
         $allotmentClasses = $chartOfAccounts->groupBy('allotment_class');
