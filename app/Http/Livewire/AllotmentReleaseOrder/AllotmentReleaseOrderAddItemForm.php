@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\AllotmentReleaseOrder;
 
+use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
@@ -173,6 +174,7 @@ class AllotmentReleaseOrderAddItemForm extends Component
             ->select('aroi.total_release as prior_release')
             ->join('allotment_release_orders as aro', 'aro.id', 'aroi.allotment_release_order_id')
             ->where('aroi.chart_of_account_id', $chartOfAccount->id)
+            ->where('aroi.state', AroState::APPROVED)
             ->where('aro.date_of_issue', '<', $this->allotmentReleaseOrder->date_of_issue)
             ->where('aro.responsibility_center_id', $this->allotmentReleaseOrder->responsibility_center_id)
             ->where('aro.year', $this->allotmentReleaseOrder->year)
