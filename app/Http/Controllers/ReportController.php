@@ -613,6 +613,7 @@ class ReportController extends Controller
                     ->where('aro.year', $allotmentReleaseOrder->year)
                     ->where('aro.date_of_issue', '<', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
                     ->whereNotNull('aroi.reserved')
+                    ->where('aroi.state', AroState::APPROVED)
                     ->orderByDesc('aro.created_at')
                     ->limit(1);
             }, 'reserved')
@@ -626,13 +627,16 @@ class ReportController extends Controller
                     ->where('aro.date_of_issue', '<=', $allotmentReleaseOrder->date_of_issue->format('Y-m-d'))
                     ->where('aro.id', '!=', $allotmentReleaseOrder->id)
                     ->where('aro.id', '<', $allotmentReleaseOrder->id)
-                    ->whereNotNull('aroi.prior_release');
+                    ->whereNotNull('aroi.prior_release')
+                    ->where('aroi.state', AroState::APPROVED);
             }, 'previous')
             ->selectSub(function ($query) use ($allotmentReleaseOrder) {
-                $query->from('allotment_release_order_items as aroi')->select('aroi.present_release')
+                $query->from('allotment_release_order_items as aroi')
+                    ->select('aroi.present_release')
                     ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
                     ->leftJoin('allotment_release_orders as aro', 'aroi.allotment_release_order_id', 'aro.id')
                     ->where('aro.id', $allotmentReleaseOrder->id)
+                    ->where('aroi.state', AroState::APPROVED)
                     ->limit(1);
             }, 'present')
             ->join('allotment_classes as ac', 'ac.id', 'coa.allotment_class_id')

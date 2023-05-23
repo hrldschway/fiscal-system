@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Enums\AroState;
 use App\Enums\CardState;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -111,6 +112,7 @@ class ResponsibilityCenterType extends Model
                     ->selectRaw('IFNULL(MAX(total_release), 0) as allotment')
                     ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
                     ->where('aroi.present_release', '>', 0)
+                    ->where('aroi.state', AroState::APPROVED)
                     ->whereExists(function ($query) use ($startDate, $endDate) {
                         $query->from('allotment_release_orders as aro')
                             ->whereRaw('`aro`.`id` = `aroi`.`allotment_release_order_id`')
