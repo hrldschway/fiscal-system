@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\CardState;
 use App\Enums\ResponsibilityCenterType;
 use App\Enums\AppropriateAdjustmentTransactionState;
+use App\Enums\AroState;
 use App\Models\ResponsibilityCenterType as ModelsResponsibilityCenterType;
 use App\QueryBuilders\ResponsibilityCenterQueryBuilder;
 use BenSampo\Enum\Traits\CastsEnums;
@@ -110,7 +111,8 @@ class ResponsibilityCenter extends Model
         $chartOfAccounts = DB::table('chart_of_accounts as coa')
             ->select('coa.id', 'coa.name', 'coa.code', 'ac.class as allotment_class')
             ->selectSub(function ($query) use ($startDate, $endDate) {
-                $query->from('appropriation_adjustments as aa')->selectRaw('SUM(IFNULL(aat.amount, 0))')
+                $query->from('appropriation_adjustments as aa')
+                    ->selectRaw('COALESCE(SUM(aat.amount), 0)')
                     ->leftJoin('appropriation_adjustment_transactions as aat', function ($leftJoin) {
                         $leftJoin->on('aat.appropriation_adjustment_id', 'aa.id')
                             ->where('aat.state', AppropriateAdjustmentTransactionState::ADD);
@@ -121,9 +123,10 @@ class ResponsibilityCenter extends Model
             }, 'appropriation')
             ->selectSub(function ($query) use ($startDate, $endDate) {
                 $query->from('allotment_release_order_items as aroi')
-                    ->selectRaw('IFNULL(MAX(total_release), 0) as allotment')
+                    ->selectRaw('COALESCE(MAX(total_release), 0) as allotment')
                     ->whereRaw('`coa`.`id` = `aroi`.`chart_of_account_id`')
                     ->where('aroi.present_release', '>', 0)
+                    ->where('aroi.state', AroState::APPROVED)
                     ->whereExists(function ($query) use ($startDate, $endDate) {
                         $query->from('allotment_release_orders as aro')
                             ->whereRaw('`aro`.`id` = `aroi`.`allotment_release_order_id`')
