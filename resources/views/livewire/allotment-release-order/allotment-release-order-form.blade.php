@@ -27,7 +27,7 @@
                                 value="{{ old('type', $allotmentReleaseOrder->type ?? null) }}">
                                 @foreach ($allotmentReleaseOrderTypes as $allotmentReleaseOrderType)
                                     <option value="{{ $allotmentReleaseOrderType }}"
-                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType? 'selected': null }}>
+                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->type == $allotmentReleaseOrderType ? 'selected' : null }}>
                                         {{ $allotmentReleaseOrderType }}
                                     </option>
                                 @endforeach
@@ -78,9 +78,8 @@
                             </select>
                         </div>
 
-                        <a href="{{ route('functionProgramProjects.create') }}" data-toggle="tab"
-                            title="Add Creditor" class="btn btn-secondary ml-2 rounded-md"
-                            style="background-color: #dfdede">
+                        <a href="{{ route('functionProgramProjects.create') }}" data-toggle="tab" title="Add Creditor"
+                            class="btn btn-secondary ml-2 rounded-md" style="background-color: #dfdede">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none"
                                 viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -132,7 +131,7 @@
                                 value="{{ old('appropriation_source_type', $allotmentReleaseOrder->appropriation_source_type ?? null) }}">
                                 @foreach ($appropriationSourceTypes as $appropriationSourceType)
                                     <option value="{{ $appropriationSourceType }}"
-                                        {{ isset($allotmentReleaseOrder) &&$allotmentReleaseOrder->appropriation_source_type == $appropriationSourceType? 'selected': null }}>
+                                        {{ isset($allotmentReleaseOrder) && $allotmentReleaseOrder->appropriation_source_type == $appropriationSourceType ? 'selected' : null }}>
                                         {{ $appropriationSourceType }}
                                     </option>
                                 @endforeach
@@ -261,7 +260,6 @@
                                 <span>{{ Arr::get($priorRelease, '0', null) ? number_format($priorRelease[0], 2) : null }}</span>
                             </td>
                             <td class="text-center">
-                                Present Release 0
                                 <input wire:model.lazy="presentRelease.0" type="number" min="0"
                                     class="input w-full border text-right" name="presentRelease.0">
                                 @error('presentRelease.0')
@@ -276,8 +274,8 @@
                             </td>
                             <td>
                                 <button wire:click="initializeFirstAllotmentReleaseOrderItem" class="ml-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-theme-11"
+                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                             d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
                                         </path>
@@ -305,8 +303,9 @@
                                     </span>
                                 </td>
                                 <td class="text-center">
-                                    <input wire:model.lazy="reserved.{{ $value }}" type="number" min="0"
-                                        class="input w-full border text-right" name="reserved.{{ $value }}">
+                                    <input wire:model.lazy="reserved.{{ $value }}" type="number"
+                                        min="0" class="input w-full border text-right"
+                                        name="reserved.{{ $value }}">
                                     @error('reserved.' . $value)
                                         <div class="text-red-800">{{ $message }}</div>
                                     @enderror
@@ -322,8 +321,8 @@
                                     </span>
                                 </td>
                                 <td class="text-center">
-                                    <input wire:model.lazy="presentRelease.{{ $value }}" type="number" min="0"
-                                        class="input w-full border text-right"
+                                    <input wire:model.lazy="presentRelease.{{ $value }}" type="number"
+                                        min="0" class="input w-full border text-right"
                                         name="presentRelease.{{ $value }}">
                                     @error('presentRelease.' . $value)
                                         <div class="text-red-800">{{ $message }}</div>
