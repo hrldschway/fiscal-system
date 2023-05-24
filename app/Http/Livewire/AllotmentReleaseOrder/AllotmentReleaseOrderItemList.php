@@ -7,12 +7,18 @@ use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AllotmentReleaseOrderItemTransaction;
+use App\Traits\AllotmentReleaseOrders\AllotmentReleaseOrderItemable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class AllotmentReleaseOrderItemList extends Component
 {
+    use AllotmentReleaseOrderItemable;
+    use LivewireAlert;
     use WithPagination;
 
     public AllotmentReleaseOrder $allotmentReleaseOrder;
@@ -21,6 +27,13 @@ class AllotmentReleaseOrderItemList extends Component
 
     public $isSelectable = false;
     public $selectAll = false;
+
+    public function getListeners()
+    {
+        return [
+            'deleteAroItem'
+        ];
+    }
 
     public function updatedSelectAll($value)
     {
@@ -118,6 +131,40 @@ class AllotmentReleaseOrderItemList extends Component
         $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItemId);
         $allotmentReleaseOrderItem->state = AroState::REJECTED;
         $allotmentReleaseOrderItem->save();
+    }
+
+    public function confirmDeleteAroItem(AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
+    {
+        $this->alert('warning', '', [
+            'position' => 'center',
+            'timer' => 3000,
+            'toast' => false,
+            'text' => 'Delete ARO Item?',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteAroItem',
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'confirmButtonText' => 'Delete',
+            'data' => ['allotmentReleaseOrderItem' => $allotmentReleaseOrderItem->id]
+        ]);
+    }
+
+    public function deleteAroItem(array $data)
+    {
+        if ($allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find(Arr::get($data, 'data.allotmentReleaseOrderItem'))) {
+            try {
+                DB::beginTransaction();
+                $allotmentReleaseOrderItem->delete();
+                $this->updateAroItemAmounts($allotmentReleaseOrderItem);
+                DB::commit();
+            } catch (\Throwable $th) {
+                dump($th);
+                DB::rollBack();
+            } catch (\Exception $e) {
+                dump($e);
+                DB::rollBack();
+            }
+        }
     }
 
     public function mount($allotmentReleaseOrderId)
