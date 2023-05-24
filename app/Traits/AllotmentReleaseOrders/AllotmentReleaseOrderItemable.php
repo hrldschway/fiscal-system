@@ -20,7 +20,21 @@ trait AllotmentReleaseOrderItemable
             $currentTotalRelease = 0;
             switch ($action) {
                 case 'Edit':
-                    $currentTotalRelease = $allotmentReleaseOrderItem->total_release;
+                    $currentTotalRelease = $allotmentReleaseOrderItem->present_release
+                        ? (float) $allotmentReleaseOrderItem->total_release
+                        : (float) AllotmentReleaseOrderItem::selectRaw('COALESCE(total_release, 0) AS current_release')
+                            ->join(
+                                'allotment_release_orders as aro',
+                                'aro.id',
+                                'allotment_release_order_items.allotment_release_order_id'
+                            )
+                            ->where('aro.responsibility_center_id', $responsibilityCenterId)
+                            ->where('aro.year', getSelectedYear())
+                            ->where('allotment_release_order_items.chart_of_account_id', $allotmentReleaseOrderItem->chart_of_account_id)
+                            ->where('allotment_release_order_items.state', AroState::APPROVED)
+                            ->where('allotment_release_order_items.id', '<', $allotmentReleaseOrderItem->id)
+                            ->pluck('current_release')
+                            ->first();
                     break;
                 case 'Delete':
                     $currentTotalRelease = (float) AllotmentReleaseOrderItem::selectRaw('COALESCE(total_release, 0) AS current_release')
