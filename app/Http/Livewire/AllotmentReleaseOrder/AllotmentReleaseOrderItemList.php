@@ -178,7 +178,7 @@ class AllotmentReleaseOrderItemList extends Component
                     2
                 );
                 $allotmentReleaseOrderItem->save();
-                $this->updateAroItemAmounts($allotmentReleaseOrderItem, 'Edit');
+                $this->updateAroItemAmounts($allotmentReleaseOrderItem);
                 DB::commit();
             } catch (\Throwable $th) {
                 DB::rollBack();
@@ -217,13 +217,11 @@ class AllotmentReleaseOrderItemList extends Component
             try {
                 DB::beginTransaction();
                 $allotmentReleaseOrderItem->delete();
-                $this->updateAroItemAmounts($allotmentReleaseOrderItem, 'Delete');
+                $this->updateAroItemAmounts($allotmentReleaseOrderItem);
                 DB::commit();
             } catch (\Throwable $th) {
-                dump($th);
                 DB::rollBack();
             } catch (\Exception $e) {
-                dump($e);
                 DB::rollBack();
             }
 
