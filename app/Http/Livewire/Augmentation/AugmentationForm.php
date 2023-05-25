@@ -97,14 +97,14 @@ class AugmentationForm extends Component
     }
 
     public function updatedAugmentationDestinationChartOfAccountId()
-    {   
+    {
         $this->destinationAppropriationDetails = $this->getEmptyAppropriationDetails();
 
         $chartOfAccount = $this->getChartOfAccount($this->augmentation->destination_chart_of_account_id);
 
         if ($chartOfAccount->appropriationAdjustments->isNotEmpty() && $this->augmentation->destinationResponsibilityCenter) {
             $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
-            
+
             $this->destinationAppropriationDetails = (new AppropriationAdjustmentService())->status($appropriationAdjustment->id, $chartOfAccount->id, $this->augmentation->destinationResponsibilityCenter);
         }
     }
@@ -118,17 +118,19 @@ class AugmentationForm extends Component
 
     public function calculateAllowedAmount()
     {
-        $appropriationAdjusment = AppropriationAdjustment::where('appropriation_source_id', $this->augmentation->appropriation_source_id)
+        if ($appropriationAdjusment = AppropriationAdjustment::where('appropriation_source_id', $this->augmentation->appropriation_source_id)
             ->where('chart_of_account_id', $this->augmentation->source_chart_of_account_id)
             ->where('responsibility_center_id', $this->augmentation->source_responsibility_center_id)
-            ->first();
-
-        if ($appropriationAdjusment) {
-            $addedAmount = AppropriationAdjustmentTransaction::where('state', AppropriateAdjustmentTransactionState::ADD)
-                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)->sum('amount');
-            $subtractedAmount = AppropriationAdjustmentTransaction::where('state', AppropriateAdjustmentTransactionState::SUBTRACT)
-                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)->sum('amount');
-            $this->allowedAmount = $addedAmount - $subtractedAmount;
+            ->first()
+        ) {
+            $this->allowedAmount = (float) AppropriationAdjustmentTransaction::selectRaw(
+                'SUM(CASE WHEN state = ? THEN amount ELSE -amount END) AS difference',
+                [AppropriateAdjustmentTransactionState::ADD]
+            )
+                ->whereIn('state', [AppropriateAdjustmentTransactionState::ADD, AppropriateAdjustmentTransactionState::SUBTRACT])
+                ->where('appropriation_adjustment_id', $appropriationAdjusment->id)
+                ->pluck('difference')
+                ->first();
         }
     }
 
