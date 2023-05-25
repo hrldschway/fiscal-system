@@ -104,27 +104,27 @@
                             <td></td>
                             <td class="text-right">
                                 <div class="font-small">
-                                    {{ $chartOfAccounts->appropriation }}
+                                    @money($chartOfAccounts->appropriation ?? 0, 'PHP')
                                 </div>
                             </td>
                             <td class="text-right">
                                 <div class="font-small">
-                                    {{ $chartOfAccounts->allotment }}
+                                    @money($chartOfAccounts->allotment ?? 0, 'PHP')
                                 </div>
                             </td>
                             <td class="text-right">
                                 <div class="font-small">
-                                    {{ $chartOfAccounts->obligation }}
+                                    @money($chartOfAccounts->obligation ?? 0, 'PHP')
                                 </div>
                             </td>
                             <td class="text-right">
                                 <div class="font-small">
-                                    {{ $chartOfAccounts->appropriation_balance }}
+                                    @money($chartOfAccounts->appropriation_balance ?? 0, 'PHP')
                                 </div>
                             </td>
                             <td class="text-right">
                                 <div class="font-small">
-                                    {{ $chartOfAccounts->allotment_balance }}
+                                    @money($chartOfAccounts->allotment_balance ?? 0, 'PHP')
                                 </div>
                             </td>
                         </tr>
