@@ -6,12 +6,15 @@ use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\ChartOfAccount;
+use App\Traits\AllotmentReleaseOrders\AllotmentReleaseOrderItemable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class AllotmentReleaseOrderAddItemForm extends Component
 {
+    use AllotmentReleaseOrderItemable;
+
     public AllotmentReleaseOrder $allotmentReleaseOrder;
     public $allotmentReleaseOrderItems, $chartOfAccountId, $appropriationAdjustmentId, $totalAppropriation;
     public $reserved, $netProgram, $priorRelease, $presentRelease, $totalRelease, $balanceAppropriation;
@@ -229,6 +232,7 @@ class AllotmentReleaseOrderAddItemForm extends Component
         ]);
 
         $allotmentReleaseOrderItem->save();
+        $this->updateAroItemAmounts($allotmentReleaseOrderItem);
 
         foreach ($this->inputs as $input) {
             $allotmentReleaseOrderItem = AllotmentReleaseOrderItem::firstOrNew([
@@ -247,6 +251,7 @@ class AllotmentReleaseOrderAddItemForm extends Component
             ]);
 
             $allotmentReleaseOrderItem->save();
+            $this->updateAroItemAmounts($allotmentReleaseOrderItem);
         }
 
         session()->flash('status', $message);
