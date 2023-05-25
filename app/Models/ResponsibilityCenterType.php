@@ -98,10 +98,20 @@ class ResponsibilityCenterType extends Model
                 'coa.name as chart_of_account_name'
             )
             ->selectSub(function ($query) use ($startDate, $endDate) {
-                $query->from('appropriation_adjustments as aa')->selectRaw('SUM(IFNULL(aat.amount, 0))')
+                $query->from('appropriation_adjustments as aa')
+                    ->selectRaw(
+                        'COALESCE(SUM(CASE WHEN aat.state = ? THEN aat.amount ELSE -aat.amount END), 0) AS appropriation',
+                        [AppropriateAdjustmentTransactionState::ADD]
+                    )
                     ->leftJoin('appropriation_adjustment_transactions as aat', function ($leftJoin) {
                         $leftJoin->on('aat.appropriation_adjustment_id', 'aa.id')
-                            ->where('aat.state', AppropriateAdjustmentTransactionState::ADD);
+                            ->whereIn(
+                                'aat.state',
+                                [
+                                    AppropriateAdjustmentTransactionState::ADD,
+                                    AppropriateAdjustmentTransactionState::SUBTRACT
+                                ]
+                            );
                     })
                     ->whereRaw('`coa`.`id` = `aa`.`chart_of_account_id`')
                     ->whereRaw('`aa`.`responsibility_center_id` = `rc`.`id`')
