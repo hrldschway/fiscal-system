@@ -304,11 +304,11 @@ class ReportController extends Controller
                 IF(name IS NULL, '',
                 CONCAT(' (', name , ')')))
                 as text"
-            );
-        if ($request->search) {
-            $fundAccounts = $fundAccounts->where('code', 'LIKE', '%' . $request->search . '%')
-                ->where('name', 'LIKE', '%' . $request->search . '%');
-        }
+            )
+            ->when($request->search, function ($query) use ($request) {
+                $query->where('code', 'LIKE', '%' . $request->search . '%')
+                    ->orWhere('name', 'LIKE', '%' . $request->search . '%');
+            });
         $fundAccounts = $fundAccounts->simplePaginate(5);
 
         $fetched = $fundAccounts->items();
