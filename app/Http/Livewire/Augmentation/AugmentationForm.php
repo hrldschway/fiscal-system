@@ -8,11 +8,16 @@ use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\Augmentation;
 use App\Models\ChartOfAccount;
+use App\Scopes\YearRecordScope;
 use App\Services\AppropriationAdjustmentService;
+use App\Traits\AllotmentReleaseOrders\AllotmentReleaseOrderItemable;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class AugmentationForm extends Component
 {
+    use AllotmentReleaseOrderItemable;
+
     public Augmentation $augmentation;
 
     public $sourceResponsibilityCenterId;
@@ -151,12 +156,28 @@ class AugmentationForm extends Component
                 $message = 'The augmentation was updated.';
             }
 
-            $this->augmentation->year = now()->year;
-
-            $this->augmentation->save();
+            try {
+                DB::beginTransaction();
+                $this->augmentation->year = now()->year;
+                $this->augmentation->save();
+                if ($allotmentReleaseOrderItem = AllotmentReleaseOrderItem::withoutGlobalScope(YearRecordScope::class)
+                    ->join('allotment_release_orders', 'allotment_release_orders.id', 'allotment_release_order_items.allotment_release_order_id')
+                    ->where('allotment_release_orders.year', $this->augmentation->year)
+                    ->where('allotment_release_orders.responsibility_center_id', $this->augmentation->source_responsibility_center_id)
+                    ->where('allotment_release_order_items.chart_of_account_id', $this->augmentation->source_chart_of_account_id)
+                    ->orderByDesc('allotment_release_orders.created_at')
+                    ->first()
+                ) {
+                    $this->updateAroItemAmounts($allotmentReleaseOrderItem);
+                }
+                DB::commit();
+            } catch (\Exception $e) {
+                DB::rollBack();
+            } catch (\Throwable $th) {
+                DB::rollBack();
+            }
 
             session()->flash('status', $message);
-
             return redirect()->route('augmentations.index');
         }
     }

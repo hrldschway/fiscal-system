@@ -7,6 +7,7 @@ use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
 use App\Models\AllotmentReleaseOrderItem;
 use App\Models\AllotmentReleaseOrderItemTransaction;
+use App\Models\AppropriationAdjustmentTransaction;
 use App\Traits\AllotmentReleaseOrders\AllotmentReleaseOrderItemable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
@@ -136,6 +137,18 @@ class AllotmentReleaseOrderItemList extends Component
 
     public function showEditAroItemForm(AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
     {
+        $currentTotalAppropriation = AppropriationAdjustmentTransaction::selectRaw(
+            'SUM(CASE WHEN appropriation_adjustment_transactions.state = ? THEN appropriation_adjustment_transactions.amount ELSE -appropriation_adjustment_transactions.amount END) AS remaining',
+            [AppropriateAdjustmentTransactionState::ADD]
+        )
+            ->join('appropriation_adjustments', 'appropriation_adjustments.id', 'appropriation_adjustment_transactions.appropriation_adjustment_id')
+            ->whereIn('appropriation_adjustment_transactions.state', [AppropriateAdjustmentTransactionState::ADD, AppropriateAdjustmentTransactionState::SUBTRACT])
+            ->where('appropriation_adjustments.date_of_entry', '<=', $allotmentReleaseOrderItem->allotmentReleaseOrder->date_of_issue)
+            ->where('appropriation_adjustments.chart_of_account_id', $allotmentReleaseOrderItem->chart_of_account_id)
+            ->where('appropriation_adjustments.responsibility_center_id', $allotmentReleaseOrderItem->allotmentReleaseOrder->responsibility_center_id)
+            ->where('appropriation_adjustments.year', $allotmentReleaseOrderItem->allotmentReleaseOrder->year)
+            ->pluck('remaining')
+            ->first();
         $this->alert(
             'warning',
             $allotmentReleaseOrderItem->chartOfAccount()
@@ -151,7 +164,9 @@ class AllotmentReleaseOrderItemList extends Component
                 'input' => 'text',
                 'reverseButtons' => true,
                 'inputLabel' => 'This Release Amount',
-                'inputValue' => $allotmentReleaseOrderItem->present_release,
+                'inputValue' => (bccomp($currentTotalAppropriation, $allotmentReleaseOrderItem->total_release) === -1)
+                    ? $currentTotalAppropriation
+                    : $allotmentReleaseOrderItem->present_release,
                 'inputValidator' => '(value) => new Promise((resolve) => ' .
                     '  resolve(' .
                     '    /^[+]?([.]\d+|\d+[.]?\d*)$/.test(value) ?' .

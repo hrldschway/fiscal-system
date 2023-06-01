@@ -2,11 +2,13 @@
 
 namespace App\QueryBuilders;
 
+use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Enums\CardState;
 use App\Models\AllotmentReleaseOrderItem;
-use App\Models\AppropriationAdjustment;
+use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\CardItem;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Arr;
 
 class ChartOfAccountQueryBuilder extends Builder
 {
@@ -55,12 +57,18 @@ class ChartOfAccountQueryBuilder extends Builder
 
     public function selectResponsibilityCenterAppropriationAmount($chartOfAccountId, $responsibilityCenterId, $dateRange = []): Builder
     {
-        return AppropriationAdjustment::where('chart_of_account_id', $chartOfAccountId)
-            ->selectRaw('SUM(amount) as amount')
-            ->where('responsibility_center_id', $responsibilityCenterId)
-            ->when(!empty($dateRange) && $dateRange['startDate'] && $dateRange['endDate'], function ($query) use ($dateRange) {
-                $query->whereBetween('date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
-            });
+        return AppropriationAdjustmentTransaction::selectRaw(
+            'SUM(CASE WHEN appropriation_adjustment_transactions.state = ? THEN appropriation_adjustment_transactions.amount ELSE -appropriation_adjustment_transactions.amount END) AS remaining',
+            [AppropriateAdjustmentTransactionState::ADD]
+        )
+            ->join('appropriation_adjustments', 'appropriation_adjustments.id', 'appropriation_adjustment_transactions.appropriation_adjustment_id')
+            ->whereIn('appropriation_adjustment_transactions.state', [AppropriateAdjustmentTransactionState::ADD, AppropriateAdjustmentTransactionState::SUBTRACT])
+            ->when(checkIfValidDate(Arr::get($dateRange, 'startDate')) && checkIfValidDate(Arr::get($dateRange, 'endDate')), function ($query) use ($dateRange) {
+                $query->whereBetween('appropriation_adjustments.date_of_entry', [$dateRange['startDate'], $dateRange['endDate']]);
+            })
+            ->where('appropriation_adjustments.chart_of_account_id', $chartOfAccountId)
+            ->where('appropriation_adjustments.responsibility_center_id', $responsibilityCenterId)
+            ->where('appropriation_adjustments.year', getSelectedYear());
     }
 
     public function selectResponsibilityCenterAllotmentAmount($chartOfAccountId, $responsibilityCenterId, $dateRange = []): Builder

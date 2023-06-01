@@ -6,13 +6,14 @@ use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Models\AppropriationAdjustment;
 use App\Models\AppropriationAdjustmentTransaction;
 use App\Models\AppropriationSource;
-use App\Models\ResponsibilityCenter;
 
 trait ChartOfAccountAttributeAccessor
 {
     public function getResponsibilityCenterTotalAppropriationAmount($responsibilityCenterId, $dateRange = []): float
     {
-        return $this->selectResponsibilityCenterAppropriationAmount($this->id, $responsibilityCenterId, $dateRange)->sum('amount');
+        return $this->selectResponsibilityCenterAppropriationAmount($this->id, $responsibilityCenterId, $dateRange)
+            ->pluck('remaining')
+            ->first();
     }
 
     public function getResponsibilityCenterTotalAllotmentAmount($responsibilityCenterId, $dateRange = []): float
