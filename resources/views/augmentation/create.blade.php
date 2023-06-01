@@ -12,10 +12,10 @@
 
 @section('subcontent')
     @switch($augmentationType)
-        @case('appropriation-source')
+        @case(App\Enums\AugmentationType::APPROPRIATION)
             @livewire('augmentation.augmentation-form', key('augmentation-form'))
         @break
-        @case('allotment')
+        @case(App\Enums\AugmentationType::ALLOTMENT)
             @livewire('augmentation.allotment-augmentation-form', key('allotment-augmentation-form'))
         @break
     @endswitch
