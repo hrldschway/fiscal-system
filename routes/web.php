@@ -177,6 +177,9 @@ Route::middleware('auth')->group(function () {
             Route::get('overview', [ReportController::class, 'saaobIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('index');
             Route::get('lump-sum-overview', [ReportController::class, 'lumpSumIndex'])->middleware('can:viewSaaobReport,' . Card::class)->name('lumpSumIndex');
         });
+
+        Route::get('saaob', [ReportController::class, 'saaobReport'])->name('saaob');
+
         Route::name('scbaa.')->prefix('scbaa')->group(function () {
             Route::get('overview', [ScbaaController::class, 'index'])->middleware('can:viewScbaaReport,' . Card::class)->name('index');
         });

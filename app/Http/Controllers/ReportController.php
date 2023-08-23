@@ -32,6 +32,11 @@ use SnappyPDF;
 
 class ReportController extends Controller
 {
+    public function saaobReport()
+    {
+        return view('reports.saaob.index');
+    }
+
     public function saaobIndex()
     {
         return view('report.saaob.index');
@@ -90,21 +95,15 @@ class ReportController extends Controller
 
     public function responsiblityCenters(Request $request)
     {
-        $responsibilityCenterType = ResponsibilityCenterType::find($request->selectedResponsibilityCenterType);
-
-        $responsibilityCenters = ResponsibilityCenter::query();
-
-        $responsibilityCenters->select('id')
+        $responsibilityCenters = ResponsibilityCenter::select('id')
             ->selectRaw("CONCAT(
                 IFNULL(code, ''),
                 IF(title IS NULL, '',
                 CONCAT(' (', title , ')')))
                 as text");
 
-        if ($responsibilityCenterType) {
-            $responsibilityCenters->whereHas('responsibilityCenterType', function ($query) use ($responsibilityCenterType) {
-                $query->where('id', $responsibilityCenterType->id);
-            });
+        if (ResponsibilityCenterType::where('id', $request->responsibilityCenterType)->exists()) {
+            $responsibilityCenters = $responsibilityCenters->where('responsibility_center_type_id', $request->responsibilityCenterType);
         }
 
         if ($request->search) {
@@ -116,8 +115,9 @@ class ReportController extends Controller
 
         $fetched = $responsibilityCenters->items();
         if ($request->page <= 1) {
-            $fetched = collect($responsibilityCenters->items())
-                ->prepend(['id' => 'all', 'text' => 'All'])->toArray();
+            $fetched = $responsibilityCenters->getCollection()->prepend([
+                'id' => 'all', 'text' => 'All'
+            ])->toArray();
         }
 
         return response()->json([
