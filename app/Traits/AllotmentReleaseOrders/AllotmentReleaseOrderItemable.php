@@ -18,17 +18,24 @@ trait AllotmentReleaseOrderItemable
             ->first();
 
         $currentTotalRelease = 0;
-        foreach ($previousAllotmentReleaseOrderItems = AllotmentReleaseOrderItem::selectRaw('allotment_release_order_items.*')
-            ->join(
-                'allotment_release_orders as aro',
-                'aro.id',
-                'allotment_release_order_items.allotment_release_order_id'
-            )
+        foreach ($succeedingAroItems = AllotmentReleaseOrderItem::selectRaw('allotment_release_order_items.*')
+            ->join('allotment_release_orders as aro', 'aro.id', 'allotment_release_order_items.allotment_release_order_id')
             ->where('aro.responsibility_center_id', $responsibilityCenterId)
             ->where('aro.year', getSelectedYear())
             ->where('allotment_release_order_items.chart_of_account_id', $allotmentReleaseOrderItem->chart_of_account_id)
             ->where('allotment_release_order_items.state', AroState::APPROVED)
-            ->get() as $allotmentReleaseOrderItem) {
+            ->where('allotment_release_order_items.allotment_release_order_id', '>', $allotmentReleaseOrderItem->allotment_release_order_id)
+            ->get() as $succeedingAroItem) {
+            $priorTotalReleaseAmount = AllotmentReleaseOrderItem::selectRaw('SUM(allotment_release_order_items.present_release) AS prior_release')
+                ->join('allotment_release_orders as aro', 'aro.id', 'allotment_release_order_items.allotment_release_order_id')
+                ->where('aro.responsibility_center_id', $responsibilityCenterId)
+                ->where('aro.year', getSelectedYear())
+                ->where('allotment_release_order_items.chart_of_account_id', $succeedingAroItem->chart_of_account_id)
+                ->where('allotment_release_order_items.state', AroState::APPROVED)
+                ->where('allotment_release_order_items.id', '<', $succeedingAroItem->id)
+                ->pluck('prior_release')
+                ->first();
+
             $currentTotalAppropriation = AppropriationAdjustmentTransaction::selectRaw(
                 'SUM(CASE WHEN appropriation_adjustment_transactions.state = ? THEN appropriation_adjustment_transactions.amount ELSE -appropriation_adjustment_transactions.amount END) AS remaining',
                 [AppropriateAdjustmentTransactionState::ADD]
@@ -36,22 +43,28 @@ trait AllotmentReleaseOrderItemable
                 ->withoutGlobalScope(YearRecordScope::class)
                 ->join('appropriation_adjustments', 'appropriation_adjustments.id', 'appropriation_adjustment_transactions.appropriation_adjustment_id')
                 ->whereIn('appropriation_adjustment_transactions.state', [AppropriateAdjustmentTransactionState::ADD, AppropriateAdjustmentTransactionState::SUBTRACT])
-                ->where('appropriation_adjustments.date_of_entry', '<=', $allotmentReleaseOrderItem->allotmentReleaseOrder->date_of_issue)
-                ->where('appropriation_adjustments.chart_of_account_id', $allotmentReleaseOrderItem->chart_of_account_id)
-                ->where('appropriation_adjustments.responsibility_center_id', $allotmentReleaseOrderItem->allotmentReleaseOrder->responsibility_center_id)
-                ->where('appropriation_adjustments.year', $allotmentReleaseOrderItem->allotmentReleaseOrder->year)
+                ->where('appropriation_adjustments.date_of_entry', '<=', $succeedingAroItem->allotmentReleaseOrder->date_of_issue)
+                ->where('appropriation_adjustments.chart_of_account_id', $succeedingAroItem->chart_of_account_id)
+                ->where('appropriation_adjustments.responsibility_center_id', $succeedingAroItem->allotmentReleaseOrder->responsibility_center_id)
+                ->where('appropriation_adjustments.year', $succeedingAroItem->allotmentReleaseOrder->year)
+                ->where('appropriation_adjustment_transactions.date_of_entry', '<=', $succeedingAroItem->allotmentReleaseOrder->date_of_issue)
                 ->pluck('remaining')
                 ->first();
-            $allotmentReleaseOrderItem->total_appropriation = $currentTotalAppropriation;
-            $allotmentReleaseOrderItem->net_program = bcadd($allotmentReleaseOrderItem->total_appropriation, $allotmentReleaseOrderItem->reserved, 2);
-            $allotmentReleaseOrderItem->prior_release = $currentTotalRelease;
-            $allotmentReleaseOrderItem->present_release = (bccomp($currentTotalAppropriation, $allotmentReleaseOrderItem->total_release) === -1)
-                ? $currentTotalAppropriation
-                : $allotmentReleaseOrderItem->present_release;
-            $currentTotalRelease += $allotmentReleaseOrderItem->present_release;
-            $allotmentReleaseOrderItem->total_release = $currentTotalRelease;
-            $allotmentReleaseOrderItem->balance_appropriation = $currentTotalAppropriation - $currentTotalRelease;
-            $allotmentReleaseOrderItem->save();
+
+            $currentTotalRelease = $priorTotalReleaseAmount + $allotmentReleaseOrderItem->present_release;
+
+            $succeedingAroItem->total_appropriation = $currentTotalAppropriation;
+            $succeedingAroItem->prior_release = $priorTotalReleaseAmount;
+            $succeedingAroItem->net_program = bcadd($allotmentReleaseOrderItem->total_appropriation, $allotmentReleaseOrderItem->reserved, 2);
+            if ($currentTotalAppropriation >= $currentTotalRelease) {
+                $succeedingAroItem->total_release = $currentTotalRelease;
+                $succeedingAroItem->balance_appropriation = $currentTotalAppropriation - $currentTotalRelease;
+            } else {
+                $succeedingAroItem->total_release = $priorTotalReleaseAmount;
+                $succeedingAroItem->present_release = 0;
+                $succeedingAroItem->balance_appropriation = $currentTotalAppropriation - $priorTotalReleaseAmount;
+            }
+            $succeedingAroItem->save();
         }
     }
 }
