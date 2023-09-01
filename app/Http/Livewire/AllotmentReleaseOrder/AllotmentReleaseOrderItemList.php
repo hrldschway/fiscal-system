@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\AllotmentReleaseOrder;
 
+use Akaunting\Money\Money;
 use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Enums\AroState;
 use App\Models\AllotmentReleaseOrder;
@@ -137,6 +138,20 @@ class AllotmentReleaseOrderItemList extends Component
 
     public function showEditAroItemForm(AllotmentReleaseOrderItem $allotmentReleaseOrderItem)
     {
+        $priorTotalReleaseAmount = AllotmentReleaseOrderItem::selectRaw('SUM(allotment_release_order_items.present_release) AS prior_release')
+            ->join('allotment_release_orders as aro', 'aro.id', 'allotment_release_order_items.allotment_release_order_id')
+            ->where(
+                'aro.responsibility_center_id',
+                $allotmentReleaseOrderItem->allotmentReleaseOrder()
+                    ->select('responsibility_center_id')
+                    ->pluck('responsibility_center_id')->first()
+            )
+            ->where('aro.year', getSelectedYear())
+            ->where('allotment_release_order_items.chart_of_account_id', $allotmentReleaseOrderItem->chart_of_account_id)
+            ->where('allotment_release_order_items.state', AroState::APPROVED)
+            ->where('allotment_release_order_items.id', '<', $allotmentReleaseOrderItem->id)
+            ->pluck('prior_release')
+            ->first();
         $currentTotalAppropriation = AppropriationAdjustmentTransaction::selectRaw(
             'SUM(CASE WHEN appropriation_adjustment_transactions.state = ? THEN appropriation_adjustment_transactions.amount ELSE -appropriation_adjustment_transactions.amount END) AS remaining',
             [AppropriateAdjustmentTransactionState::ADD]
@@ -149,6 +164,7 @@ class AllotmentReleaseOrderItemList extends Component
             ->where('appropriation_adjustments.year', $allotmentReleaseOrderItem->allotmentReleaseOrder->year)
             ->pluck('remaining')
             ->first();
+        $remainingAppropriationAmount = $currentTotalAppropriation - $priorTotalReleaseAmount;
         $this->alert(
             'warning',
             $allotmentReleaseOrderItem->chartOfAccount()
@@ -163,14 +179,12 @@ class AllotmentReleaseOrderItemList extends Component
                 'onConfirmed' => 'updateAroItem',
                 'input' => 'text',
                 'reverseButtons' => true,
-                'inputLabel' => 'This Release Amount',
-                'inputValue' => (bccomp($currentTotalAppropriation, $allotmentReleaseOrderItem->total_release) === -1)
-                    ? $currentTotalAppropriation
-                    : $allotmentReleaseOrderItem->present_release,
+                'inputLabel' => 'Present Release Amount (Available Appropriation: ' . Money::PHP($remainingAppropriationAmount) . ' )',
+                'inputValue' => $allotmentReleaseOrderItem->present_release,
                 'inputValidator' => '(value) => new Promise((resolve) => ' .
                     '  resolve(' .
-                    '    /^[+]?([.]\d+|\d+[.]?\d*)$/.test(value) ?' .
-                    '    undefined : "Enter a valid amount."' .
+                    '    (/^[1-9]\d*(((,\d{3}){1})?(\.\d{0,2})?)$/.test(value) && value <= ' . $remainingAppropriationAmount . ') ?' .
+                    '    undefined : "Please enter a valid amount."' .
                     '  )' .
                     ')',
                 'allowOutsideClick' => false,
@@ -196,8 +210,10 @@ class AllotmentReleaseOrderItemList extends Component
                 $this->updateAroItemAmounts($allotmentReleaseOrderItem);
                 DB::commit();
             } catch (\Throwable $th) {
+                throw ($th);
                 DB::rollBack();
             } catch (\Exception $e) {
+                throw ($e);
                 DB::rollBack();
             }
 
@@ -235,8 +251,10 @@ class AllotmentReleaseOrderItemList extends Component
                 $this->updateAroItemAmounts($allotmentReleaseOrderItem);
                 DB::commit();
             } catch (\Throwable $th) {
+                throw ($th);
                 DB::rollBack();
             } catch (\Exception $e) {
+                throw ($e);
                 DB::rollBack();
             }
 
