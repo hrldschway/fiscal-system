@@ -113,7 +113,7 @@ class ResponsibilityCenter extends Model
             ->selectSub(function ($query) use ($startDate, $endDate) {
                 $query->from('appropriation_adjustments as aa')
                     ->selectRaw(
-                        'COALESCE(SUM(CASE WHEN aat.state = ? THEN aat.amount ELSE -aat.amount END), 0) AS appropriation',
+                        'SUM(CASE WHEN aat.state = ? THEN aat.amount ELSE -aat.amount END) AS appropriation',
                         [AppropriateAdjustmentTransactionState::ADD]
                     )
                     ->leftJoin('appropriation_adjustment_transactions as aat', function ($leftJoin) {
@@ -158,7 +158,7 @@ class ResponsibilityCenter extends Model
             ->selectRaw('(SELECT IFNULL(allotment, 0) - IFNULL(obligation, 0)) as allotment_balance')
             ->join('allotment_classes as ac', 'ac.id', 'coa.allotment_class_id')
             ->groupBy('ac.id', 'coa.id', 'coa.name', 'coa.code', 'ac.class')
-            ->having('appropriation', '>', 0)
+            ->havingRaw('appropriation IS NOT NULL')
             ->when(AllotmentClass::where('id', $allotmentClassId)->exists(), function ($query) use ($allotmentClassId) {
                 $query->where('coa.allotment_class_id', $allotmentClassId);
             });
