@@ -100,7 +100,7 @@ class ResponsibilityCenterType extends Model
             ->selectSub(function ($query) use ($startDate, $endDate) {
                 $query->from('appropriation_adjustments as aa')
                     ->selectRaw(
-                        'COALESCE(SUM(CASE WHEN aat.state = ? THEN aat.amount ELSE -aat.amount END), 0) AS appropriation',
+                        'SUM(CASE WHEN aat.state = ? THEN aat.amount ELSE -aat.amount END) AS appropriation',
                         [AppropriateAdjustmentTransactionState::ADD]
                     )
                     ->leftJoin('appropriation_adjustment_transactions as aat', function ($leftJoin) {
@@ -163,7 +163,7 @@ class ResponsibilityCenterType extends Model
                 'ac.id',
                 'coa.id'
             )
-            ->havingRaw('appropriation > 0')
+            ->havingRaw('appropriation IS NOT NULL')
             ->orderBy('rc.id')->orderBy('ac.id')->orderBy('coa.id');
 
         $responsibilityCenters = $responsibilityCenters->get();
