@@ -155,7 +155,7 @@ class SaaobIndex extends Component
         $selectedResponsibilityCenterType = $this->getResponsibilityCenterType();
 
         $responsibilityCenters = ResponsibilityCenter::from('responsibility_centers as rc')->distinct()
-            ->select('rc.id', 'rc.code', 'rc.title')
+            ->select('rc.id', 'rc.responsibility_center_type_id', 'rc.code', 'rc.title')
             ->selectRaw('UPPER(rct.name) as responsibility_center_type')
             ->crossJoin('chart_of_accounts as coa')
             ->join('responsibility_center_types as rct', 'rct.id', 'rc.responsibility_center_type_id')
@@ -417,13 +417,11 @@ class SaaobIndex extends Component
         $selectedAllotmentClass = $this->getSelectedAllotmentClass();
         $this->getSelectedResponsibilityText();
 
-        return view('livewire.report.saaob.saaob-index',
-            compact(
-                'selectedAllotmentClass',
-                'selectedResponsibilityCenter',
-                'responsibilityCenters',
-                'responsibilityCenterType',
-            )
-        );
+        return view('livewire.report.saaob.saaob-index', compact(
+            'selectedAllotmentClass',
+            'selectedResponsibilityCenter',
+            'responsibilityCenters',
+            'responsibilityCenterType',
+        ));
     }
 }

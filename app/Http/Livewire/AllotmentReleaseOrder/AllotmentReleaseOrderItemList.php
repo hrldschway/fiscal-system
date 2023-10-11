@@ -199,6 +199,20 @@ class AllotmentReleaseOrderItemList extends Component
         if ($allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find(Arr::get($data, 'data.allotmentReleaseOrderItem'))) {
             try {
                 DB::beginTransaction();
+                $allotmentReleaseOrderItem->prior_release = AllotmentReleaseOrderItem::selectRaw('SUM(allotment_release_order_items.present_release) AS prior_release')
+                    ->join('allotment_release_orders as aro', 'aro.id', 'allotment_release_order_items.allotment_release_order_id')
+                    ->where(
+                        'aro.responsibility_center_id',
+                        $allotmentReleaseOrderItem->allotmentReleaseOrder()
+                            ->select('responsibility_center_id')
+                            ->pluck('responsibility_center_id')->first()
+                    )
+                    ->where('aro.year', getSelectedYear())
+                    ->where('allotment_release_order_items.chart_of_account_id', $allotmentReleaseOrderItem->chart_of_account_id)
+                    ->where('allotment_release_order_items.state', AroState::APPROVED)
+                    ->where('allotment_release_order_items.id', '<', $allotmentReleaseOrderItem->id)
+                    ->pluck('prior_release')
+                    ->first();
                 $allotmentReleaseOrderItem->present_release = Arr::get($data, 'value');
                 $allotmentReleaseOrderItem->total_release = bcadd($allotmentReleaseOrderItem->prior_release, $allotmentReleaseOrderItem->present_release, 2);
                 $allotmentReleaseOrderItem->balance_appropriation = bcsub(
