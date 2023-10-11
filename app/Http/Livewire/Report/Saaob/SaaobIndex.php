@@ -177,7 +177,7 @@ class SaaobIndex extends Component
             ->when($selectedResponsibilityCenter, function ($query) {
                 $query->where('rc.id', $this->responsibilityCenterId);
             })
-            ->groupBy('rc.id', 'rc.code', 'rc.title', 'rct.name')
+            ->groupBy('rc.id', 'rc.responsibility_center_type_id', 'rc.code', 'rc.title', 'rct.name')
             ->orderBy('rc.responsibility_center_type_id')
             ->orderBy('rc.code');
         return $responsibilityCenters;
