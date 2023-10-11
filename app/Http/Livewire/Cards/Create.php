@@ -113,10 +113,14 @@ class Create extends Component
         foreach ($this->cardItemChartOfAccountId as $key => $cardItemChartOfAccount) {
             $chartOfAccount = ChartOfAccount::find($cardItemChartOfAccount);
             if ($chartOfAccount) {
-                $cardTotalAmount = CardItem::whereHas('card', function ($query) {
-                    $query->where('responsibility_center_id', $this->responsibilityCenterId)
-                        ->where('state', '!=', CardState::CANCELED);
-                })->where('chart_of_account_id', $chartOfAccount->id)->sum('amount');
+                $cardTotalAmount = CardItem::selectRaw('SUM(card_items.amount) AS total_amount')
+                    ->join('cards', 'cards.id', 'card_items.card_id')
+                    ->where('cards.responsibility_center_id', $this->responsibilityCenterId)
+                    ->whereIn('cards.state', [CardState::APPROVED, CardState::INPROGRESS])
+                    ->where('cards.year', getSelectedYear())
+                    ->where('card_items.chart_of_account_id', $chartOfAccount->id)
+                    ->pluck('total_amount')
+                    ->first();
 
                 $appropriationAdjustment = $chartOfAccount->appropriationAdjustments()->first();
                 $responsibilityCenter = ResponsibilityCenter::find($this->responsibilityCenterId);
