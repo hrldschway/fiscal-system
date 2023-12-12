@@ -199,7 +199,7 @@ class AllotmentReleaseOrderItemList extends Component
         if ($allotmentReleaseOrderItem = AllotmentReleaseOrderItem::find(Arr::get($data, 'data.allotmentReleaseOrderItem'))) {
             try {
                 DB::beginTransaction();
-                $allotmentReleaseOrderItem->prior_release = AllotmentReleaseOrderItem::selectRaw('SUM(allotment_release_order_items.present_release) AS prior_release')
+                $allotmentReleaseOrderItem->prior_release = (float) AllotmentReleaseOrderItem::selectRaw('SUM(allotment_release_order_items.present_release) AS prior_release')
                     ->join('allotment_release_orders as aro', 'aro.id', 'allotment_release_order_items.allotment_release_order_id')
                     ->where(
                         'aro.responsibility_center_id',
