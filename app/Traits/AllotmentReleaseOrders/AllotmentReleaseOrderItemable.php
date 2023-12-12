@@ -54,7 +54,7 @@ trait AllotmentReleaseOrderItemable
             $currentTotalRelease = $priorTotalReleaseAmount + $allotmentReleaseOrderItem->present_release;
 
             $succeedingAroItem->total_appropriation = $currentTotalAppropriation;
-            $succeedingAroItem->prior_release = $priorTotalReleaseAmount;
+            $succeedingAroItem->prior_release = (float) $priorTotalReleaseAmount;
             $succeedingAroItem->net_program = bcadd($allotmentReleaseOrderItem->total_appropriation, $allotmentReleaseOrderItem->reserved, 2);
             if ($currentTotalAppropriation >= $currentTotalRelease) {
                 $succeedingAroItem->total_release = $currentTotalRelease;
