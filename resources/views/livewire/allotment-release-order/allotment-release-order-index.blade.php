@@ -75,7 +75,7 @@
                         <tbody>
                             @foreach ($allotmentReleaseOrders as $allotmentReleaseOrder)
                                 <tr class="intro-x"
-                                    style="{{ $allotmentReleaseOrder->allotmentReleaseOrderItemUnapproved->count() > 0 ? 'color: red !important;' : '' }}">
+                                    style="{{ $allotmentReleaseOrder->has_unapproved_item ? 'color: red !important;' : '' }}">
                                     <td class="px-3 py-1 border-b border-gray-500">
                                         <div class="text-sm leading-5">
                                             {{ $allotmentReleaseOrder->aro_no }}
@@ -146,6 +146,17 @@
                                                     </svg>
                                                 </a>
                                             @endcan
+
+                                            <button wire:click="confirmDeleteAro({{ $allotmentReleaseOrder->id }})"
+                                                class="btn btn-primary">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-theme-11"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1"
+                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                                    </path>
+                                                </svg>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
