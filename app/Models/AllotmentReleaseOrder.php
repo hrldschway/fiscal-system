@@ -31,6 +31,22 @@ class AllotmentReleaseOrder extends Model
         $this->allotmentReleaseOrderItems()->where('state', AroState::APPROVED)->sum('present_release');
     }
 
+    public function getHasUnapprovedItemAttribute()
+    {
+        return $this->allotmentReleaseOrderItems()
+            ->where('allotment_release_order_items.state', '!=', AroState::APPROVED)
+            ->where('allotment_release_order_items.present_release', '>', 0)
+            ->exists();
+    }
+
+    public function getHasApprovedItemAttribute()
+    {
+        return $this->allotmentReleaseOrderItems()
+            ->where('allotment_release_order_items.state', AroState::APPROVED)
+            ->where('allotment_release_order_items.present_release', '>', 0)
+            ->exists();
+    }
+
     public function functionProgramProject()
     {
         return $this->belongsTo(FunctionProgramProject::class);
