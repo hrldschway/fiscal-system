@@ -42,4 +42,9 @@ class AllotmentReleaseOrderItem extends Model
     {
         return $this->hasOne(AllotmentReleaseOrderItemTransaction::class);
     }
+
+    public function augmentations()
+    {
+        return $this->belongsToMany(AllotmentReleaseOrderItem::class, 'allotment_release_order_item_augmentation');
+    }
 }
