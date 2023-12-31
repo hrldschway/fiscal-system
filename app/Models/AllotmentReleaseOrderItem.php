@@ -45,6 +45,6 @@ class AllotmentReleaseOrderItem extends Model
 
     public function augmentations()
     {
-        return $this->belongsToMany(AllotmentReleaseOrderItem::class, 'allotment_release_order_item_augmentation');
+        return $this->belongsToMany(AllotmentReleaseOrderItem::class, 'allotment_release_order_item_augmentation')->withPivot('amount');
     }
 }
