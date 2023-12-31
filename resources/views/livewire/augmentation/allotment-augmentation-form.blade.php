@@ -246,7 +246,7 @@
         <div class="grid grid-cols-12 gap-6 mt-5">
             <div class="intro-y col-span-12">
                 <div class="grid grid-cols-12 intro-y box p-5">
-                    <div class="mt-3 col-span-5 mr-2">
+                    <div class="mt-3 col-span-6 mr-4">
                         <label class="text-small text-gray-700">
                             Date Entry
                         </label>
@@ -256,35 +256,6 @@
                             value="{{ old('date_entry', $augmentation->date_entry ?? date('Y-m-d')) }}" required
                             autofocus>
                         @error('date_entry')
-                            <span class="mr-2 mt-2 text-theme-6">
-                                {{ $message }}
-                            </span>
-                        @enderror
-                    </div>
-
-                    <div class="mt-3 col-span-7 ml-2">
-                        <label class="text-small text-gray-700">
-                            Allotment Release Order
-                        </label>
-                        <div class="w-full mt-1" wire:ignore>
-                            <select id="allotment_release_order_item_id" name="allotment_release_order_item_id"
-                                value="{{ old('allotment_release_order_item_id', $augmentation->allotment_release_order_item_id ?? null) }}">
-                            </select>
-                        </div>
-                        @error('augmentation.allotment_release_order_item_id')
-                            <span class="mr-2 mt-2 text-theme-6">
-                                {{ $message }}
-                            </span>
-                        @enderror
-                    </div>
-
-                    <div class="mt-3 col-span-6 mr-4">
-                        <label class="text-small text-gray-700">
-                            Reference No.
-                        </label>
-                        <input wire:model="augmentation.reference_number" id="reference_number" type="text"
-                            class="input w-full border mt-1 " name="reference_number">
-                        @error('augmentation.reference_number')
                             <span class="mr-2 mt-2 text-theme-6">
                                 {{ $message }}
                             </span>
@@ -310,6 +281,19 @@
                             </span>
                         </div>
                     </div>
+
+                    <div class="mt-3 col-span-6 mr-4">
+                        <label class="text-small text-gray-700">
+                            Reference No.
+                        </label>
+                        <input wire:model="augmentation.reference_number" id="reference_number" type="text"
+                            class="input w-full border mt-1 " name="reference_number">
+                        @error('augmentation.reference_number')
+                            <span class="mr-2 mt-2 text-theme-6">
+                                {{ $message }}
+                            </span>
+                        @enderror
+                    </div>
                 </div>
             </div>
         </div>
@@ -323,7 +307,6 @@
             renderSourceChartOfAccountsSelect();
             renderDestinationResponsibilityCentersSelect();
             renderDestinationChartOfAccountsSelect();
-            renderAllotmentReleaseOrderItemId();
             renderAppropriationSourceSelect();
 
             $('#source_responsibility_center_id').on('change', function(e) {
@@ -346,17 +329,12 @@
                 @this.set('augmentation.destination_chart_of_account_id', e.target.value);
             });
 
-            $('#allotment_release_order_item_id').on('change', function(e) {
-                @this.set('augmentation.allotment_release_order_item_id', e.target.value);
-            });
-
             $('#appropriation_source_id').on('change', function(e) {
                 @this.set('augmentation.appropriation_source_id', e.target.value);
             });
 
             window.addEventListener('reset-allotment-release-order-item', event => {
                 clearAllotmentReleaseOrderItemId();
-                @this.set('augmentation.allotment_release_order_item_id', null);
                 @this.set('allowedAmount', 0);
             })
         });
@@ -458,64 +436,6 @@
                         var query = {
                             selectedResponsibilityCenter: responsibilityCenterId,
                             except: sourceDestinationChartOfAccountId,
-                            search: params.term,
-                            page: params.page || 1
-                        }
-
-                        return query;
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data.results,
-                            pagination: {
-                                more: data.hasMorePages,
-                            },
-                        };
-                    }
-                },
-            });
-        }
-
-        function renderAllotmentReleaseOrderItemId() {
-            $('#allotment_release_order_item_id').select2({
-                placeholder: 'Select an allotment release order item.',
-                width: "100%",
-                allowClear: true,
-                ajax: {
-                    url: "{{ route('augmentations.allotmentReleaseOrderItems') }}",
-                    data: function(params) {
-                        var query = {
-                            responsibilityCenter: @this.augmentation.source_responsibility_center_id,
-                            chartOfAccount: @this.augmentation.source_chart_of_account_id,
-                            search: params.term,
-                            page: params.page || 1
-                        }
-
-                        return query;
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data.results,
-                            pagination: {
-                                more: data.hasMorePages,
-                            },
-                        };
-                    }
-                },
-            });
-        }
-
-        function clearAllotmentReleaseOrderItemId() {
-            $('#allotment_release_order_item_id').html('').select2({
-                placeholder: 'Select an allotment release order item.',
-                width: "100%",
-                allowClear: true,
-                ajax: {
-                    url: "{{ route('augmentations.allotmentReleaseOrderItems') }}",
-                    data: function(params) {
-                        var query = {
-                            responsibilityCenter: @this.augmentation.source_responsibility_center_id,
-                            chartOfAccount: @this.augmentation.source_chart_of_account_id,
                             search: params.term,
                             page: params.page || 1
                         }
