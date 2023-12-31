@@ -2,16 +2,21 @@
 
 namespace App\Http\Livewire\Augmentation;
 
+use App\Enums\AroState;
 use App\Models\AllotmentClass;
+use App\Models\AllotmentReleaseOrderItem;
 use App\Models\Augmentation;
 use App\Models\ResponsibilityCenter;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
+use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Index extends Component
 {
-    use WithPagination;
+    use LivewireAlert, WithPagination;
 
     protected $queryString = [
         'search' => ['except' => ''],
@@ -35,6 +40,13 @@ class Index extends Component
 
     public $selectedYear;
 
+    protected function getListeners()
+    {
+        return [
+            'deleteAugmentation'
+        ];
+    }
+
     public function setDateRange()
     {
         $this->dispatchBrowserEvent('set-date-range');
@@ -51,6 +63,87 @@ class Index extends Component
     public function updatedSearch()
     {
         $this->resetPage();
+    }
+
+    public function confirmDeleteAugmentation(Augmentation $augmentation)
+    {
+        $this->alert('warning', 'Delete Augmentation?', [
+            'position' => 'center',
+            'timer' => null,
+            'toast' => false,
+            'text' => 'Deleting this augmentation will also return its appropriation assigned.',
+            'showConfirmButton' => true,
+            'onConfirmed' => 'deleteAugmentation',
+            'confirmButtonText' => 'Delete',
+            'showCancelButton' => true,
+            'onDismissed' => '',
+            'data' => ['augmentation' => $augmentation->id]
+        ]);
+    }
+
+    public function deleteAugmentation($data)
+    {
+        if ($augmentation = Augmentation::find(Arr::get($data, 'data.augmentation'))) {
+            try {
+                DB::beginTransaction();
+                foreach ($allotmentReleaseOrderItems = $augmentation->allotmentReleaseOrderItems()->get() as $allotmentReleaseOrderItem) {
+                    $sourceAllotmentReleaseOrderItem = AllotmentReleaseOrderItem::find($allotmentReleaseOrderItem->pivot->allotment_release_order_item_id);
+                    $sourceAllotmentReleaseOrderItem->present_release += $allotmentReleaseOrderItem->pivot->amount;
+                    $sourceAllotmentReleaseOrderItem->save();
+                }
+
+                foreach ($augmentationAllotmentReleaseOrderItems = AllotmentReleaseOrderItem::select('allotment_release_order_items.*')
+                    ->join('allotment_release_orders', 'allotment_release_orders.id', 'allotment_release_order_items.allotment_release_order_id')
+                    ->where('allotment_release_orders.year', getSelectedYear())
+                    ->where('allotment_release_orders.responsibility_center_id', $augmentation->source_responsibility_center_id)
+                    ->where('allotment_release_order_items.chart_of_account_id', $augmentation->source_chart_of_account_id)
+                    ->where('allotment_release_order_items.state', AroState::APPROVED)
+                    ->where('allotment_release_order_items.present_release', '>', 0)
+                    ->get() as $augmentationAllotmentReleaseOrderItem) {
+                    $augmentationAllotmentReleaseOrderItem->prior_release = (float) AllotmentReleaseOrderItem::selectRaw('SUM(allotment_release_order_items.present_release) AS prior_release')
+                        ->join('allotment_release_orders as aro', 'aro.id', 'allotment_release_order_items.allotment_release_order_id')
+                        ->where(
+                            'aro.responsibility_center_id',
+                            $augmentationAllotmentReleaseOrderItem->allotmentReleaseOrder()
+                                ->select('responsibility_center_id')
+                                ->pluck('responsibility_center_id')->first()
+                        )
+                        ->where('aro.year', getSelectedYear())
+                        ->where('allotment_release_order_items.chart_of_account_id', $augmentationAllotmentReleaseOrderItem->chart_of_account_id)
+                        ->where('allotment_release_order_items.state', AroState::APPROVED)
+                        ->where('allotment_release_order_items.id', '<', $augmentationAllotmentReleaseOrderItem->id)
+                        ->pluck('prior_release')
+                        ->first();
+                    $augmentationAllotmentReleaseOrderItem->total_release = bcadd($augmentationAllotmentReleaseOrderItem->prior_release, $augmentationAllotmentReleaseOrderItem->present_release, 2);
+                    $augmentationAllotmentReleaseOrderItem->balance_appropriation = bcsub(
+                        bcadd($augmentationAllotmentReleaseOrderItem->total_appropriation, $augmentationAllotmentReleaseOrderItem->reserved, 2),
+                        $augmentationAllotmentReleaseOrderItem->total_release,
+                        2
+                    );
+
+                    $augmentationAllotmentReleaseOrderItem->save();
+                    $augmentation->allotmentReleaseOrderItems()->detach([$allotmentReleaseOrderItem->id]);
+                }
+
+                $augmentation->delete();
+                DB::commit();
+
+                $this->alert('success', 'Augmentation Deleted!', [
+                    'position' => 'center',
+                    'timer' => '2000',
+                    'toast' => false,
+                    'text' => '',
+                    'showConfirmButton' => false,
+                    'onConfirmed' => '',
+                    'showCancelButton' => false,
+                    'onDismissed' => '',
+                    'confirmButtonText' => 'Delete',
+                ]);
+            } catch (\Throwable $th) {
+                DB::rollBack();
+                throw ($th);
+            }
+        }
     }
 
     public function mount()
