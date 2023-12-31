@@ -59,9 +59,14 @@ class Augmentation extends Model
     {
         return $this->belongsTo(AppropriationSource::class);
     }
-    
+
     public function appropriationAdjustmentTransactions()
     {
         return $this->hasMany(AppropriationAdjustmentTransaction::class);
+    }
+
+    public function allotmentReleaseOrderItems()
+    {
+        return $this->belongsToMany(AllotmentReleaseOrderItem::class, 'allotment_release_order_item_augmentation');
     }
 }
