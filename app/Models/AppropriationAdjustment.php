@@ -6,6 +6,8 @@ use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Scopes\YearRecordScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
 
 class AppropriationAdjustment extends Model
 {
@@ -17,7 +19,7 @@ class AppropriationAdjustment extends Model
         'date_of_entry',
         'chart_of_account_id',
         'responsibility_center_id',
-        'amount', 
+        'amount',
         'year',
         'reference'
     ];
@@ -53,7 +55,7 @@ class AppropriationAdjustment extends Model
     {
         return $this->belongsTo(ResponsibilityCenter::class);
     }
-    
+
     protected static function booted()
     {
         static::addGlobalScope(new YearRecordScope);
@@ -75,5 +77,18 @@ class AppropriationAdjustment extends Model
         }
 
         return $reference;
+    }
+
+
+    public function allotmentReleaseOrderItems(): Builder
+    {
+        return DB::table('allotment_release_order_items as aroi')->select('aroi.*')
+            ->join('allotment_release_orders as aro', 'aro.id', 'aroi.allotment_release_order_id')
+            ->join('appropriation_adjustments as aa', function ($query) {
+                $query->on('aa.responsibility_center_id', 'aro.responsibility_center_id')
+                    ->whereRaw('aroi.chart_of_account_id = aa.chart_of_account_id');
+            })
+            ->where('aro.year', $this->year)
+            ->where('aa.id', $this->id);
     }
 }
