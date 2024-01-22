@@ -72,14 +72,9 @@
                                 @endcan
 
                                 @can('print_saaob_report')
-                                    <a href="{{ route('reports.saaob.lumpSumExcel', [
-                                        'responsibilityCenterTypeId' => $responsibilityCenterTypeId,
-                                        'fundAccountId' => $fundAccountId,
-                                        'startDate' => $startDate,
-                                        'endDate' => $endDate,
-                                    ]) }}"
+                                    <a wire:click="generateExcelReport()"
                                         class="flex items-center block p-2 transition duration-300 ease-in-out bg-white
-                                        dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer">
+                                    dark:bg-dark-1 hover:bg-gray-200 dark:hover:bg-dark-2 rounded-md cursor-pointer">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                                             <path stroke-linecap="round" stroke-linejoin="round"
