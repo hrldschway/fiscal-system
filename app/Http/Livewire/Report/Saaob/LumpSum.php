@@ -37,6 +37,10 @@ class LumpSum extends Component
     public $hasQueuedReport = false;
     public $createdDocumentId;
 
+    public $batchId;
+    public $exporting = false;
+    public $exportFinished = false;
+
     public $queryString = [
         'page' => ['as' => 'p'],
         'responsibilityCenterTypeId' => ['except' => '', 'as' => 'rct'],
@@ -357,9 +361,14 @@ class LumpSum extends Component
     public function generateExcelReport()
     {
         try {
+            $this->exporting = true;
+            $this->exportFinished = false;
+
             $batch = Bus::batch([
                 new LumpSumJob($this->responsibilityCenterTypeId, $this->fundAccountId, $this->startDate, $this->endDate),
             ])->dispatch();
+
+            $this->batchId = $batch->id;
 
             $this->alert('info', 'Material Receiving Report', [
                 'position' => 'center',
@@ -369,6 +378,28 @@ class LumpSum extends Component
             ]);
         } catch (\Throwable $th) {
             throw ($th);
+        }
+    }
+
+    public function getExportBatchProperty()
+    {
+        if (!$this->batchId) {
+            return null;
+        }
+        return Bus::findBatch($this->batchId);
+    }
+
+    public function downloadExport()
+    {
+        return Storage::download('public/saaob-lump-sum.xlsx');
+    }
+
+    public function updateExportProgress()
+    {
+        if ($exportBatch = $this->getExportBatchProperty()) {
+            if ($this->exportFinished = $exportBatch->finished()) {
+                $this->exporting = false;
+            }
         }
     }
 
