@@ -117,7 +117,7 @@
                 <div class="intro-y col-span-12 flex flex-wrap sm:flex-no-wrap items-center justify-end">
                     @if ($exporting && !$exportFinished)
                         <div wire:poll="updateExportProgress"
-                            class="flex items-center bg-green-500 text-white text-sm font-bold px-4 py-3"
+                            class="flex items-center bg-blue-500 text-white text-sm font-bold px-4 py-3"
                             role="alert">
                             <svg class="fill-current w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20">
