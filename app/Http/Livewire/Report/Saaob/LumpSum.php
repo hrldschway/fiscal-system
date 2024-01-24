@@ -408,7 +408,7 @@ class LumpSum extends Component
         $this->selectedYear = getSelectedYear();
         $this->startDate = checkIfValidDate(request()->startDate)
             ? request()->from : $this->selectedYear . '-01-01';
-        $this->endDate = checkIfValidDate(request()->to)
+        $this->endDate = checkIfValidDate(request()->endDate)
             ? request()->to : $this->selectedYear . '-12-31';
 
         $this->reportType = DocumentHistoryType::SAAOB_LUMP_SUM;
