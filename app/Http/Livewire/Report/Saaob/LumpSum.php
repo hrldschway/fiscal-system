@@ -2,12 +2,12 @@
 
 namespace App\Http\Livewire\Report\Saaob;
 
-use Akaunting\Money\Money;
 use App\Enums\AppropriateAdjustmentTransactionState;
 use App\Enums\CardState;
 use App\Enums\DocumentHistoryType;
 use App\Enums\Report;
 use App\Enums\SignatoryLocation;
+use App\Jobs\Report\LumpSumJob;
 use App\Models\DocumentHistory;
 use App\Models\FundAccount;
 use App\Models\FundAccountItem;
@@ -17,8 +17,8 @@ use App\Models\Signatory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Jantinnerezo\LivewireAlert\LivewireAlert;
@@ -36,6 +36,10 @@ class LumpSum extends Component
     public $reportType;
     public $hasQueuedReport = false;
     public $createdDocumentId;
+
+    public $batchId;
+    public $exporting = false;
+    public $exportFinished = false;
 
     public $queryString = [
         'page' => ['as' => 'p'],
@@ -354,12 +358,57 @@ class LumpSum extends Component
         $this->dispatchBrowserEvent('show-created-document', ['documentURL' => $previewDocumentURL]);
     }
 
+    public function generateExcelReport()
+    {
+        try {
+            $this->exporting = true;
+            $this->exportFinished = false;
+
+            $batch = Bus::batch([
+                new LumpSumJob($this->responsibilityCenterTypeId, $this->fundAccountId, $this->startDate, $this->endDate),
+            ])->dispatch();
+
+            $this->batchId = $batch->id;
+
+            $this->alert('info', 'Material Receiving Report', [
+                'position' => 'center',
+                'timer' => 3000,
+                'toast' => false,
+                'text' => 'Export has now started. Please wait for a while to finish the document.',
+            ]);
+        } catch (\Throwable $th) {
+            throw ($th);
+        }
+    }
+
+    public function getExportBatchProperty()
+    {
+        if (!$this->batchId) {
+            return null;
+        }
+        return Bus::findBatch($this->batchId);
+    }
+
+    public function downloadExport()
+    {
+        return Storage::download('public/saaob-lump-sum.xlsx');
+    }
+
+    public function updateExportProgress()
+    {
+        if ($exportBatch = $this->getExportBatchProperty()) {
+            if ($this->exportFinished = $exportBatch->finished()) {
+                $this->exporting = false;
+            }
+        }
+    }
+
     public function mount()
     {
         $this->selectedYear = getSelectedYear();
         $this->startDate = checkIfValidDate(request()->startDate)
             ? request()->from : $this->selectedYear . '-01-01';
-        $this->endDate = checkIfValidDate(request()->to)
+        $this->endDate = checkIfValidDate(request()->endDate)
             ? request()->to : $this->selectedYear . '-12-31';
 
         $this->reportType = DocumentHistoryType::SAAOB_LUMP_SUM;
@@ -377,6 +426,7 @@ class LumpSum extends Component
         $responsibilityCenterTypes = $this->getPaginatedResponsibilityCenterTypes();
         $selectedResponsibilityCenterType = $this->getSelectedResponsibilityCenterType();
         $selectedFundAccount = $this->getSelectedFundAccount();
+
         return view('livewire.report.saaob.lump-sum', compact('responsibilityCenterTypes', 'selectedFundAccount', 'selectedResponsibilityCenterType'));
     }
 }
